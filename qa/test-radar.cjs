@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),crypto=require('crypto');
-const original=[...fs.readFileSync(__dirname+'/../index.html','utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)][1][1];
+const original=(fs.readFileSync(__dirname+'/../precio-mercado.js','utf8')+'\n'+[...fs.readFileSync(__dirname+'/../index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1]);
 const src=original.replace(/\}\s*$/,`globalThis.api={clues,P, S, L, I, T, A, NAT, PF, get G(){return G}, get stk(){return stk}, get today(){return today}, clubs, pool, parse, roundData, mk, codeView, topo, tnew, tray, inew, intruso, reto, share, getC:()=>C,setC:v=>{C=v},carrera,pts,grade, natOf, startClubs, aQ,aT,aRank,aPts, aAnswerI,aAnswerT, liveClose,liveStart, liveTick, setDB:v=>{DB=v;dbState='ok'},getDB:()=>DB, cid, gst, earn, go, store, pval,dtOffers, Cstates:()=>({EV,UNX,DTE}),tm:TM, stats:()=>gst(), getDay:()=>dayN};\n}`);
 const script=new vm.Script(src,{filename:'topo-original.js'});
 function assert(x,msg){if(!x)throw Error(msg)}

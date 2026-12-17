@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),crypto=require('crypto');
-const original=[...fs.readFileSync(__dirname+'/../precio-xi.html','utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)][1][1];
+const original=(fs.readFileSync(__dirname+'/../precio-mercado.js','utf8')+'\n'+[...fs.readFileSync(__dirname+'/../precio-xi.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1]);
 const src=original.split('fireDB(window.TOPO_FIREBASE)')[0]+'globalThis.api={XI,go:()=>{},setDB:v=>{DB=v;dbState="ok"}};}'
 const script=new vm.Script(src,{filename:'topo-original.js'});
 function assert(x,msg){if(!x)throw Error(msg)}
