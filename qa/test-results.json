@@ -1,0 +1,96 @@
+{
+  "out": {
+    "Topo": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "rounds": 500,
+        "rejoins_ok": 100,
+        "double": 185,
+        "ties_resolved": 22
+      }
+    },
+    "Intruso": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "questions": 1000,
+        "classic": 50,
+        "timed": 50
+      }
+    },
+    "Trayectoria": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "questions": 1000,
+        "ties_resolved": 18
+      }
+    },
+    "Reto": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "wins": 86,
+        "attempts": 381,
+        "losses": 14,
+        "long_careers": 5
+      }
+    },
+    "Carrera": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "decisions": 4095,
+        "player_seasons": 1400,
+        "finished": 100,
+        "grade_A": 26,
+        "phase_start": 100,
+        "phase_story": 2100,
+        "phase_result": 700,
+        "phase_event": 600,
+        "phase_match": 595,
+        "grade_B": 66,
+        "grade_C": 8
+      }
+    },
+    "Sala_Intruso": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "rounds": 800
+      }
+    },
+    "Sala_Trayectoria": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "rounds": 800
+      }
+    },
+    "Topo_live": {
+      "pass": 100,
+      "fail": 0,
+      "errors": {},
+      "issues": {},
+      "metrics": {
+        "rounds": 100
+      }
+    }
+  },
+  "details": []
+}
