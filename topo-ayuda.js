@@ -1,0 +1,141 @@
+/* Topo · ayudante con la mascota.
+   Un botón con el Topo en todas las páginas. Al tocarlo, la mascota explica las reglas del modo actual
+   y responde dudas («¿cuántos jugadores?», «¿cómo se gana?»). La primera vez que entras a cada modo se abre sola.
+   Uso: <script src="topo-ayuda.js" data-modo="precio"></script>  (en index.html el modo se detecta solo). */
+(function(){
+const ME=document.currentScript,FIXED=ME&&ME.dataset.modo;
+const BASE=ME&&ME.src?ME.src.replace(/topo-ayuda\.js.*$/,''):'';
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k){try{return localStorage.getItem('topo2:ayuda:'+k)}catch(e){return null}},set(k){try{localStorage.setItem('topo2:ayuda:'+k,'1')}catch(e){}}};
+
+// ---------- Lo que sabe el Topo de cada modo ----------
+// Cada modo: nombre, resumen (lo primero que dice) y preguntas frecuentes [pregunta, palabras clave, respuesta].
+const M={
+ inicio:{n:'Topo',hola:'¡Hola! Soy el Topo. Aquí tienes cinco juegos de fútbol para jugar solo o con amigos. Toca uno para empezar o pregúntame lo que quieras.',
+  r:['<b>Topo:</b> todos saben el futbolista menos uno, el topo. Hay que descubrirlo.','<b>Precio XI:</b> adivina valores de mercado y arma el once más caro.','<b>Carrera:</b> crea tu jugador y vive veinte años de carrera.','<b>Adivina el jugador:</b> me preguntas y yo solo digo sí o no. Tiene reto diario.','<b>Trayectoria:</b> adivina al jugador por los clubes donde jugó.'],
+  f:[['¿Qué juego me recomiendas?','recomiend|cual juego|que juego|empiezo|primero','Si estás con amigos, prueba <b>Topo</b>. Si estás solo, <b>Adivina el jugador</b> o el <b>reto diario</b>, que es rápido.'],
+     ['¿Necesito una cuenta?','cuenta|perfil|registr|iniciar sesion|login','No. Puedes jugar como invitado. Si creas un perfil en «Tu vestuario» se guardan tus cromos, récords y carreras en este celular.'],
+     ['¿Cómo juego con amigos a distancia?','distancia|online|en linea|codigo|sala|cada uno','Crea una sala: te doy un código de 4 letras y tus amigos entran con él desde su celular.'],
+     ['¿Qué son los cromos?','cromo|album|vestuario','Cada vez que ganas te llevas un cromo de un futbolista para tu álbum. Cuanto más ganas, más raros salen.']]},
+ topo:{n:'Topo',hola:'En este juego uno de ustedes es el topo. Les explico rápido:',
+  r:['Todos reciben el mismo futbolista, <b>menos uno: el topo</b>, que recibe una tarjeta roja.','Por turnos, cada uno da una <b>pista corta</b> sobre el jugador. El topo inventa la suya sin que se note.','Al final <b>votan</b> quién es el topo. Si lo pillan, todavía puede salvarse adivinando el futbolista.'],
+  f:[['¿Cuántos pueden jugar?','cuantos|jugadores|personas|minimo|maximo','De 3 a 10 personas.'],
+     ['¿Cómo se juega en un solo celular?','un celular|un solo|pasar|mismo movil|mismo celular','Pasen el celular por turnos: cada uno mira su carta en secreto y la tapa antes de pasarlo.'],
+     ['¿Y cada uno con su celular?','cada uno|su celular|su movil|online|codigo|sala','Elige «en vivo»: se crea una sala con un código y cada uno ve su carta en su celular. El voto también se hace ahí.'],
+     ['¿Qué hago si soy el topo?','soy el topo|si soy|tarjeta roja|disimul','Escucha las pistas de los demás e invéntate una que encaje. Sé vago, pero no demasiado: si te pillan, aún puedes ganar adivinando el jugador.'],
+     ['¿Qué pista doy?','pista|que digo|que dar','Algo corto que confirme que lo sabes, sin regalárselo al topo. Ejemplo para Messi: «zurdo» o «Rosario». Evita su club actual o su número.'],
+     ['¿Cómo se gana?','gana|ganar|puntos|gano','Si votan al topo y no adivina el jugador, gana el grupo. Si el topo se esconde o acierta el futbolista, gana el topo.']]},
+ tray:{n:'Trayectoria',hola:'Trayectoria es para jugar en grupo mirando una pantalla:',
+  r:['Pongan un celular a la vista de todos o compartan pantalla.','Sale el <b>primer club</b> de un futbolista. Si nadie lo sabe, sale el siguiente.','Quien grite el nombre primero se lleva los puntos: <b>5 con un club, 4 con dos…</b> hasta 1.'],
+  f:[['¿Cuántos pueden jugar?','cuantos|jugadores|personas','Los que quieran, mientras vean la pantalla.'],
+     ['¿Cómo se gana?','gana|ganar|puntos','Gana quien más puntos sume. Adivinar con pocos clubes vale más.'],
+     ['¿Se puede jugar cada uno en su celular?','cada uno|su celular|online|sala|codigo','Sí: en «Sala en vivo», con un código. Se revela un club cada 4 segundos y escribes el nombre; cuanto antes, más puntos.']]},
+ sala:{n:'Sala en vivo',hola:'En la sala en vivo cada uno juega desde su celular con el mismo código:',
+  r:['Uno crea la sala y comparte el <b>código de 4 letras</b>. Los demás entran con él.','<b>Intruso:</b> cuatro futbolistas, uno nunca jugó en ese club. Gana quien acierte antes.','<b>Trayectoria:</b> se revela un club cada 4 segundos. Escribe el nombre: cuanto antes, más puntos.'],
+  f:[['¿Cómo entro a una sala?','entrar|unirme|codigo','Pide el código de 4 letras a quien la creó y escríbelo en «Unirse».'],
+     ['¿Qué pasa si se va el anfitrión?','anfitrion|se va|se fue|host','Otro jugador puede tomar el mando de la sala y seguir la partida.'],
+     ['¿Cuántas rondas hay?','rondas|cuanto dura|duracion','El anfitrión elige 5, 8 o 12 rondas.']]},
+ precio:{n:'Precio XI',hola:'En Precio XI armas un once adivinando cuánto valen los jugadores:',
+  r:['De <b>2 a 8 participantes</b>. Sale un futbolista y cada uno escribe cuánto vale en millones de euros.','Quien más se acerque <b>con esa plaza libre</b> lo ficha. Cada ronda das hasta 100 puntos de precisión.','<b>Regla del malo:</b> el 60 % de las veces, al que peor estimó le toca automáticamente un jugador flojo del mismo puesto.','Gana el <b>once más valioso</b>. Si hay empate, desempata la precisión.'],
+  f:[['¿Qué es la regla del malo?','malo|automatic|regla del malo|me toco','Cuando alguien gana la puja de un puesto, el 60 % de las veces al que peor estimó le toca solo un jugador flojo de esa posición. Ejemplo: tú adivinas a Neuer y al otro le toca un portero mucho peor sin pujar.'],
+     ['¿De dónde salen los precios?','precio|valor|de donde|transfermarkt|real','Son valores de mercado de Transfermarkt, en millones de euros.'],
+     ['¿Cómo se escriben los millones?','escrib|millones|decimal|coma|punto','Escribe solo el número en millones. Por ejemplo, 12,5 son 12,5 millones de euros.'],
+     ['¿Qué pasa si ya tengo ese puesto?','ya tengo|cubierto|plaza|puesto ocupado','Sigues pujando para sumar puntos de precisión, pero el jugador se lo lleva alguien con la plaza libre.'],
+     ['¿Cuántos pueden jugar?','cuantos|jugadores|personas','De 2 a 8. En un solo celular por turnos o en sala online, cada uno con el suyo.']]},
+ carrera:{n:'Carrera',hola:'En Carrera vives veinte años de futbolista en unos minutos:',
+  r:['Creas tu jugador (nombre, país, posición, estilo, pierna) y eliges una <b>cantera</b>.','Cada temporada eliges <b>cómo entrenar</b>, respondes a <b>eventos</b> y juegas <b>momentos clave</b>: toca «¡Ahora!» cuando la línea pase por la zona verde.','Hay finales, <b>Mundiales</b>, tandas de penales y el <b>Balón de Oro</b>. Al retirarte ves tu veredicto, de «Carrera de barrio» a «Leyenda eterna».'],
+  f:[['¿Qué ritmo elijo?','ritmo|intensa|expres|rapido','Intensa: decides cada año. Exprés: solo lo importante, termina antes.'],
+     ['¿Cómo acierto en los momentos clave?','momento|barra|zona|verde|ahora|precision','Elige una jugada (las arriesgadas tienen la zona más estrecha) y toca «¡Ahora!» cuando la línea blanca esté en lo verde. En lo dorado sale perfecto.'],
+     ['¿Cómo llego a la selección?','seleccion|convoc|mundial','Sube tu media y juega bien. Cuanto más fuerte es tu país, más alta es la media que te piden.'],
+     ['¿Qué es el código?','codigo|amigo|misma suerte','Con el código de un amigo los dos viven la misma suerte: mismas ofertas, lesiones y sorteos. Gana quien mejor decida.'],
+     ['¿Cómo evito lesiones?','lesion|lesiones|cuidar','Entrena «Cuidar el físico», no hagas retos virales y no te pases con «Al máximo» si ya tienes edad.']]},
+ adivina:{n:'Adivina el jugador',hola:'Yo pienso en un futbolista conocido y tú me preguntas. Solo respondo sí o no:',
+  r:['Pregúntame por su <b>país, posición, época, clubes, ligas, títulos</b> o si es <b>zurdo</b>.','Cada «sí» destapa uno de los <b>5 datos</b> del jugador. Cuando lo sepas, escribe su nombre.','Empiezas con <b>110 puntos</b>: cada pregunta resta 6, cada nombre equivocado 8 y cada pista 12. Tienes 20 preguntas.'],
+  f:[['¿Qué le puedo preguntar?','que puedo|que pregunt|ejemplo','Por ejemplo: «¿Es argentino?», «¿Es delantero?», «¿Está retirado?», «¿Jugó en la Premier?», «¿Ganó la Champions?», «¿Es zurdo?», «¿Jugó en más de 4 clubes?».'],
+     ['¿Qué es el reto diario?','diario|cada dia|hoy','Es el mismo jugador para todo el mundo. Se juega una vez al día y puedes compartir tu resultado.'],
+     ['¿Cómo juego con amigos?','amigos|turnos|varios','Elige «Con amigos»: cada uno adivina su propio jugador por turnos en el mismo celular y gana quien sume más puntos.'],
+     ['¿Qué pasa si no entiendes mi pregunta?','no entiendes|no entiende|pregunta rara','Te lo digo y no te cuento esa pregunta, así no pierdes puntos.']]}
+};
+const GEN=[['puntos','punto|puntua','Depende del modo: pregúntame «¿cómo se gana?» y te lo explico.'],['volver','volver|inicio|salir|atras','Toca «Topo» arriba a la izquierda para volver al inicio.']];
+
+// ---------- Modo actual ----------
+const VIEW={inicio:'inicio',perfil:'inicio',minis:'inicio',topo:'topo',tray:'tray',sala:'sala',precio:'precio'};
+const modo=()=>FIXED||VIEW[document.body.dataset.view||'inicio']||'inicio';
+
+// ---------- Estilos ----------
+const css=`
+#ta-btn{position:fixed;right:14px;bottom:calc(var(--ta-b,16px) + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;padding:0;display:grid;place-items:center;overflow:hidden}
+#ta-btn svg{width:66px;height:80px;margin-top:20px}
+#ta-btn:focus-visible{outline:3px solid #ff3b30;outline-offset:3px}
+#ta-btn .ta-dot{position:absolute;top:4px;right:6px;width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #fff}
+#ta-bg{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#ta{position:fixed;left:0;right:0;bottom:0;z-index:62;max-height:86svh;overflow:auto;background:#0f1813;color:#f3f6f2;border-radius:24px 24px 0 0;border-top:1px solid #22312a;padding:14px 16px calc(16px + env(safe-area-inset-bottom));font:16px/1.5 Archivo,system-ui,sans-serif;animation:taup .3s cubic-bezier(.2,.9,.25,1)}
+@keyframes taup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#ta{animation:none}}
+#ta .ta-in{max-width:560px;margin:0 auto}
+#ta .ta-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#ta .ta-top b{font-size:18px}
+#ta .ta-top button{margin-left:auto;min-height:44px;min-width:44px;border:0;border-radius:12px;background:#1a2620;color:#f3f6f2;font:inherit;font-size:22px;cursor:pointer}
+#ta .ta-talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
+#ta .ta-talk .ta-m{width:96px;height:115px}
+#ta .ta-bub{position:relative;background:#fff;color:#111;border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.4}
+#ta .ta-bub::before{content:"";position:absolute;left:-8px;top:26px;border:8px solid transparent;border-left:0;border-right-color:#fff}
+#ta .ta-bub ul{margin:8px 0 0;padding-left:18px}#ta .ta-bub li{margin:4px 0}
+#ta .ta-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+#ta .ta-chips button{min-height:40px;border-radius:999px;border:1px solid #2a3d33;background:#14201a;color:#f3f6f2;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;cursor:pointer}
+#ta form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#ta input{min-height:50px;border-radius:14px;background:#08110d;border:1px solid #2a3d33;color:#f3f6f2;padding:10px 14px;font:inherit;font-size:16px}
+#ta form button{min-height:50px;border:0;border-radius:14px;background:#ff3b30;color:#fff;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+#ta .ta-go{width:100%;min-height:50px;border:0;border-radius:14px;background:#f3f6f2;color:#0b1410;font:inherit;font-weight:800;font-size:17px;margin-top:10px;cursor:pointer}
+#ta button:focus-visible,#ta input:focus-visible{outline:3px solid #ff3b30;outline-offset:2px}
+#ta .topo .antenna{transform-box:view-box;transform-origin:100px 37px;animation:tasway 3.2s ease-in-out infinite}
+@keyframes tasway{50%{transform:rotate(7deg)}}
+#ta .pose-saludo .arm-r{transform-box:view-box;transform-origin:132px 108px;animation:tawave .55s ease-in-out infinite alternate}
+@keyframes tawave{to{transform:rotate(-16deg)}}
+#ta .topo .bl{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:tablink 4.2s infinite}
+@keyframes tablink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}`;
+
+function svg(pose,anim){return window.topoSVG?window.topoSVG(pose,{anim,id:'ta'+pose+Math.random().toString(36).slice(2,5)}):''}
+let open=false,last='';
+function answer(q,k){const t=norm(q),m=M[k];
+ for(const [,keys,a] of m.f)if(new RegExp(keys).test(t))return a;
+ if(/como se juega|reglas|como funciona|explica|instrucciones|que hago/.test(t))return m.hola+'<ul>'+m.r.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ if(/como se gana|ganar|gano|ganador/.test(t)){const g=m.f.find(f=>/gana/.test(f[1]));if(g)return g[2];return m.r[m.r.length-1]}
+ for(const [,keys,a] of GEN)if(new RegExp(keys).test(t))return a;
+ for(const [kk,mm] of Object.entries(M))if(kk!==k&&new RegExp(norm(mm.n)).test(t))return `Eso es de <b>${mm.n}</b>: ${mm.r[0]}`;
+ return 'Esa no la sé. Pregúntame cómo se juega, cómo se gana o cuántos pueden jugar.'}
+function show(k,txt){const m=M[k];
+ let el=document.getElementById('ta');if(!el){const bg=document.createElement('div');bg.id='ta-bg';bg.onclick=close;document.body.appendChild(bg);el=document.createElement('div');el.id='ta';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','El Topo te explica');document.body.appendChild(el)}
+ const body=txt||(m.hola+'<ul>'+m.r.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+ el.innerHTML=`<div class="ta-in"><div class="ta-top"><b>El Topo te explica · ${esc(m.n)}</b><button type="button" aria-label="Cerrar" data-ta="x">×</button></div>
+ <div class="ta-talk"><div class="ta-m">${svg(txt?'pensando':'saludo',true)}</div><div class="ta-bub" aria-live="polite">${body}</div></div>
+ <div class="ta-chips">${(txt?[['¿Cómo se juega?']]:[]).concat(m.f).map(f=>`<button type="button" data-q="${esc(f[0])}">${esc(f[0])}</button>`).join('')}</div>
+ <form autocomplete="off"><input placeholder="Pregúntale al Topo sobre las reglas" aria-label="Tu pregunta" enterkeyhint="send"><button>Preguntar</button></form>
+ <button type="button" class="ta-go" data-ta="x">¡Entendido, a jugar!</button></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-q],[data-ta]');if(!b)return;if(b.dataset.ta)close();else{const q=b.dataset.q;show(k,`<b>${esc(q)}</b><br>${answer(q,k)}`)}};
+ el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v)show(k,`<b>${esc(v)}</b><br>${answer(v,k)}`)};
+ if(!open){open=true;st.set(k);const dot=document.querySelector('#ta-btn .ta-dot');if(dot)dot.remove();el.querySelector('[data-ta]').focus()}
+ document.addEventListener('keydown',esck)}
+function esck(e){if(e.key==='Escape')close()}
+function close(){open=false;document.getElementById('ta')?.remove();document.getElementById('ta-bg')?.remove();document.removeEventListener('keydown',esck);document.getElementById('ta-btn')?.focus()}
+function obOpen(){const o=document.getElementById('ob');return !!(o&&!o.hidden)}
+function introVisible(){const i=document.getElementById('intro');return i&&!i.hidden&&!i.classList.contains('out')}
+function place(){const b=document.getElementById('ta-btn');if(!b)return;
+ // En la portada el menú de abajo ocupa espacio en celulares
+ const nav=document.getElementById('nav');const bottomNav=nav&&getComputedStyle(nav).position==='fixed'&&nav.getBoundingClientRect().top>innerHeight/2;
+ const ask=document.querySelector('.ask');let off=16;if(bottomNav)off=nav.offsetHeight+12;else if(ask){const r=ask.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)off=Math.max(16,innerHeight-r.top+10)}b.style.setProperty('--ta-b',off+'px');b.hidden=introVisible()}
+function init(){
+ const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+ const b=document.createElement('button');b.id='ta-btn';b.type='button';b.setAttribute('aria-label','Pregúntale al Topo por las reglas');
+ b.innerHTML=svg('capitan',false)+(st.get(modo())?'':'<span class="ta-dot" aria-hidden="true"></span>');b.onclick=()=>show(modo());document.body.appendChild(b);
+ place();addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+ // Se abre solo la primera vez que entras a cada modo, después de la intro
+ let lastMode='';
+ const tick=()=>{place();const k=modo();if(k!==lastMode){lastMode=k;const dot=b.querySelector('.ta-dot');if(st.get(k)){dot&&dot.remove()}else if(!dot)b.insertAdjacentHTML('beforeend','<span class="ta-dot" aria-hidden="true"></span>');
+  if(!st.get(k)&&!open&&!introVisible()&&!obOpen()&&k!=='inicio')setTimeout(()=>{if(modo()===k&&!open&&!introVisible()&&!obOpen())show(k)},700)}};
+ tick();setInterval(tick,800);
+ window.topoAyuda={open:k=>show(k||modo()),answer:(q,k)=>answer(q,k||modo())}}
+function boot(){if(window.topoSVG)init();else{const sc=document.createElement('script');sc.src=BASE+'mascota/topo-svg.js';sc.onload=init;sc.onerror=init;document.head.appendChild(sc)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();

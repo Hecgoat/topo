@@ -16,6 +16,7 @@
 #precio .xi-main,#precio .xi-wide{width:100%;margin-top:15px}
 #precio .xi-main{background:var(--lime);color:#0e1a10;min-height:52px;font-weight:800}
 .xi-line button{white-space:nowrap}.xi-line b,.xi-kicker,.xi-price{color:var(--lime)}
+.xi-auto{background:#ff3b3022;border-left:3px solid #ff3b30;border-radius:10px;padding:10px 12px;color:#ffd0cc!important}
 .xi-names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .xi-top{margin:16px 0 8px;font-size:15px}.xi-top span{font-variant-numeric:tabular-nums;margin-left:auto}.xi-top button{margin-left:6px}
 .xi-progress{height:5px;border-radius:9px;background:#ffffff1a;margin:0 0 18px;overflow:hidden}.xi-progress i{display:block;background:var(--lime);height:100%}
@@ -85,7 +86,7 @@ window.TOPO_FIREBASE = {
 };
 </script>
 </head><body>
-<header><a href="/#inicio">← TOPO</a><button id="help" aria-expanded="false" aria-controls="reglas">Cómo se juega</button></header>
+<header><a href="index.html#inicio">← TOPO</a><button id="help" aria-expanded="false" aria-controls="reglas">Cómo se juega</button></header>
 <main id="v-precio"><div id="xi-head"><h1>Precio <em>XI</em></h1></div>
 <div hidden id="reglas"><p>Elige un celular para jugar por turnos o crea una sala y comparte el código.</p><p>Escribe el valor en millones de euros. Quien más se acerque con el puesto libre ficha al jugador. Si hay empate, se sortea el fichaje.</p><p>Gana el once más valioso. La precisión acumulada desempata.</p></div>
 <div id="precio"><p>Preparando la partida…</p></div></main>
@@ -134,7 +135,8 @@ function create(names,seed=token()){
  if(names.length<2||names.length>8||new Set(names.map(n=>n.trim().toLowerCase())).size!==names.length||names.some(n=>!n.trim()||n.length>18))throw Error('Usa entre 2 y 8 nombres diferentes.');
  const deck=[],n=names.length;
  for(const [s,role] of slots.entries()){
-  const list=shuffle(pool.filter(p=>p.role===role&&!deck.includes(p.i)),seed+s);
+  const free=pool.filter(p=>p.role===role&&!deck.includes(p.i)),known=p=>!(typeof MARKET_LOW!=='undefined'&&MARKET_LOW.has(p.n));
+  const list=[...shuffle(free.filter(known),seed+s),...shuffle(free.filter(p=>!known(p)),seed+s+'b')];
   if(list.length<n)throw Error('Faltan jugadores para '+role);
   deck.push(...list.slice(0,n).map(p=>p.i));
  }
@@ -151,9 +153,20 @@ function resolve(g,bids){
  const free=rows.filter(r=>r.can),w=free[0],t=g.teams[w.i];
  t.xi[s]=p.i;t.total+=p.v;
  for(const r of rows){g.teams[r.i].points+=r.pts;if(r.d===0)g.teams[r.i].exact++}
- g.log.push({s,id:p.i,w:w.i,draw:free.length>1&&w.d===free[1].d,rows});g.stage='reveal';
+ // Regla del malo: el 60 % de las veces, al peor estimador con la plaza libre le toca automáticamente un jugador flojo del mismo puesto.
+ let auto=null;const others=free.slice(1);
+ if(others.length&&rng(g.seed+'-malo-'+g.round)()<.6){
+  const loser=others[others.length-1],used=new Set([...g.deck,...g.teams.flatMap(t=>Object.values(t.xi))]);
+  const fit=q=>q.role===slots[s]&&!used.has(q.i)&&q.a<=31,known=q=>!(typeof MARKET_LOW!=='undefined'&&MARKET_LOW.has(q.n));
+  let c=pool.filter(q=>fit(q)&&known(q));if(!c.length)c=pool.filter(fit);c.sort((a,b)=>a.v-b.v);
+  const m=c.length?c[Math.floor(rng(g.seed+'-malo2-'+g.round)()*Math.min(3,c.length))]:null;
+  if(m){g.teams[loser.i].xi[s]=m.i;g.teams[loser.i].total+=m.v;auto={w:loser.i,id:m.i}}
+ }
+ g.log.push({s,id:p.i,w:w.i,draw:free.length>1&&w.d===free[1].d,rows,auto});g.stage='reveal';
 }
-function next(g){if(g.stage!=='reveal')return;if(g.round+1===g.deck.length)g.stage='end';else{g.round++;g.stage='bid'}}
+// Siguiente ronda jugable: se saltan los puestos que ya están completos.
+function nextRound(g){let r=g.round+1;while(r<g.deck.length&&g.teams.every(t=>t.xi[Math.floor(r/g.names.length)]!=null))r++;return r}
+function next(g){if(g.stage!=='reveal')return;const r=nextRound(g);if(r>=g.deck.length)g.stage='end';else{g.round=r;g.stage='bid'}}
 let mode='localSetup',g=null,tab=0,local=[],names=[],count=2,code='',room=null,players={},unsub=[],busy=false,err='',lock=false,ask=false,viewLog=false,watchKey='',pulse=null;
 const root=$('precio'),title=$('xi-head');
 const btn=(a,l,c='',more='')=>'<button type="button" class="'+c+'" data-xi="'+a+'" '+more+'>'+l+'</button>';
@@ -191,7 +204,8 @@ function reveal(){
  <p>${free.every(r=>r.b===null)?'Sin ofertas válidas para la plaza. Asignación por sorteo.':free.length===1?'Era el único equipo con esa plaza libre.':h.draw?'Igual distancia. Desempate por sorteo.':'Mejor estimación con la plaza libre.'}</p>
  <div class="xi-bids"><div><span>Equipo</span><span>Oferta</span><span>Error</span><span>Puntos</span></div>${h.rows.map(r=>`<div class="${r.i===h.w?'xi-win':''}"><strong>${r.i===h.w?'★ ':''}${by(r.i)}${!r.can?' · ✓':''}</strong><span>${r.b==null?'Pasó':money(r.b)}</span><span>${r.d==null?'—':money(r.d)}</span><b>+${r.pts}</b></div>`).join('')}</div>
  ${free.length<g.names.length?'<small>✓ Ya tenía cubierta esta plaza.</small>':''}
- ${mode==='local'||host()?btn('next',g.round+1===g.deck.length?'Ver clasificación final':'Siguiente futbolista →','xi-main'):'<p>Esperando al anfitrión…</p>'}</div>`
+ ${h.auto?`<p class="xi-auto"><b>${by(h.auto.w)}</b> se queda sin oferta ganadora y le toca automáticamente <b>${esc(pool[h.auto.id].n)}</b> (${money(pool[h.auto.id].v)}).</p>`:''}
+ ${mode==='local'||host()?btn('next',nextRound(g)>=g.deck.length?'Ver clasificación final':'Siguiente futbolista →','xi-main'):'<p>Esperando al anfitrión…</p>'}</div>`
 }
 function bid(){
  const s=slot(g),p=pool[g.deck[g.round]],online=mode==='live',i=online?room.order.indexOf(cid):local.length,bids=online?getBids():local,done=bids.filter(v=>v!=null).length,locked=online&&bids[i]!=null;
@@ -330,4 +344,5 @@ $('help').onclick=()=>{const r=$('reglas');r.hidden=!r.hidden;$('help').setAttri
 XI.draw();
 fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok'}).catch(()=>{dbState='no'});
 }
-</script></body></html>
+</script><script src="topo-ayuda.js" data-modo="precio"></script>
+</body></html>

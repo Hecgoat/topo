@@ -7,6 +7,46 @@
 5. Precio XI ya no aparece siempre resaltado en el menú de abajo. Solo su ícono queda en verde lima.
 6. Los textos pequeños subieron a 12 px como mínimo (11 px en el menú de pantallas muy estrechas y en el calendario), y la tarjeta de Precio XI del vestuario ya no se ve como enlace morado.
 7. La base de precios está en precio-mercado.js, compartida por index.html y precio-xi.html. Las pruebas lo cargan automáticamente.
-8. Las pruebas de la intro se actualizaron al nuevo comportamiento. Las 7 pruebas pasan.
+8. Los enlaces entre páginas ahora son relativos (precio-xi.html e index.html#inicio), así la web abre también desde una carpeta, un subdirectorio o haciendo doble clic en el archivo.
+9. Las pruebas de la intro se actualizaron al nuevo comportamiento. Las 7 pruebas pasan.
 
 Pendiente fuera del código: restringir la clave de API por dominio y activar App Check (ver LEEME-CLAUDE.md).
+
+## Nueva Carrera (estilo Copero)
+- Página nueva: carrera.html. Creas jugador (nombre, país, posición, estilo, pierna, dorsal) y eliges ritmo Intensa (decides cada año) o Exprés.
+- Cada temporada: pretemporada (cómo entrenar), eventos especiales con consecuencias lógicas, dos momentos clave jugables con barra de precisión y una portada de El Balón con el resumen.
+- Eventos con memoria: el tatuaje del escudo pesa si te vas, el capitán que se marcha enfada a la afición, el superagente trae mejores ofertas, la dieta frena el declive, quejarse en redes puede enfadar al seleccionador, la doble nacionalidad abre otra selección.
+- Finales continentales y de selecciones jugables, con tanda de penales interactiva. Mundiales cada cuatro años desde 2030 y torneos continentales desde 2028.
+- Mercado lógico: ofertas según rendimiento, cesiones si eres suplente joven, renovaciones, Arabia para veteranos y regreso al club de origen.
+- Premios: Balón de Oro, Bota de Oro, Guante de Oro y Mejor joven. Veredicto final de Carrera de barrio a Leyenda eterna, con récord guardado.
+- Código de carrera: con el código de un amigo se vive la misma suerte.
+
+## Jugadores conocidos
+- Topo, Intruso, Trayectoria, Reto diario, salas en vivo y cromos solo usan jugadores de fama media o alta: 828 de 922. Los 94 poco conocidos siguen en la base pero no salen en los juegos (lista LOW en index.html).
+- Precio XI saca primero a los jugadores conocidos de cada puesto y solo usa los menos conocidos si faltan para completar el puesto (lista MARKET_LOW en precio-mercado.js).
+- Prueba nueva: qa/test-conocidos.cjs.
+
+## Adivina el jugador (une Intruso y Reto diario)
+- Página nueva adivina.html. El Topo elige un futbolista conocido y responde solo sí o no a preguntas sobre país, continente, posición, época y clubes (también «¿jugó en más de N clubes?»). Entiende gentilicios y apodos de clubes (Barça, Atleti, Juve, City…).
+- Cinco datos del jugador que se destapan con cada «sí»: país, posición, época, un club y último club. Pista a cambio de puntos.
+- Puntos: 110 − 6 por pregunta − 8 por nombre equivocado − 12 por pista (mínimo 10). Máximo 20 preguntas.
+- Modos: Reto diario (igual para todos, se comparte), Partida libre y Con amigos (por turnos en un celular, ranking por puntos).
+- Los botones de Intruso y Reto diario de la portada llevan a esta página. La Sala en vivo sigue igual.
+- Prueba nueva: qa/test-adivina.cjs.
+
+## Precio XI: regla del malo
+- Cuando alguien gana la puja de un puesto, el 60 % de las veces al que peor estimó (con la plaza libre) le toca automáticamente el jugador más flojo disponible de ese puesto (de los de menor valor y hasta 31 años). Con dos jugadores: si tú ganas a Neuer, al otro le toca el malo sin pujar.
+- Las rondas de un puesto ya completo se saltan. Aplicado en index.html y precio-xi.html; pruebas actualizadas.
+
+## La mascota responde y explica
+- Adivina el jugador: el Topo responde en grande con un globo («¡Sí!» / «No.») y cambia de pose. Entiende también ligas («¿Jugó en la Premier?», «¿Jugó en Italia?», «¿Jugó en Europa?»), títulos («¿Ganó la Champions / el Mundial / el Balón de Oro / la Copa América / la Eurocopa / la Libertadores?») y pierna («¿Es zurdo?»). Si le preguntas por las reglas, te las explica sin gastar preguntas.
+- Ayudante en toda la web (topo-ayuda.js): botón con la mascota que explica las reglas del modo y responde dudas. Se abre solo la primera vez en cada modo.
+- El Reto diario ya no es un modo aparte en la portada: vive dentro de Adivina el jugador (tarjeta del vestuario y adivina.html#diario).
+
+## Adivina: edad, colores y datos corregidos
+- El Topo responde por edad («¿Tiene más de 30 años?», «¿Nació en los 90?», «¿Nació antes de 1990?»). Si el jugador falleció, pide preguntar por el año de nacimiento.
+- Colores de camiseta: «¿Su club actual viste de azul?», «¿Jugó en un equipo que viste de rojo?».
+- Arreglado: «¿Es campeón de la Premier?» se tomaba como «jugó en la Premier». Ahora avisa que de ligas solo sabe dónde jugó. Mundial de Clubes, Copa del Rey, Europa League, etc. tampoco se confunden con Mundial/Champions.
+- Datos visibles: se agregó Edad y puntos de color del club.
+- Mascota SVG: volumen con degradados, contorno, brillo, mejillas, manos con pulgar, cuello de camiseta, escudo y botines nuevos.
+- El botón de ayuda ya no tapa el botón Preguntar.

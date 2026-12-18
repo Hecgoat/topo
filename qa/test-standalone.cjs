@@ -21,25 +21,29 @@ async function main(){
 const x=make(51).a.XI;let rounds=0,bids=0;
 for(const p of x.pool)checkXI.equal(p.v,Math.round(market.find(q=>q.n===p.n).v*100));
 checkXI.equal(x.read('1,25'),125);for(let v of ['','-1','501','0.111','NaN'])checkXI.equal(x.read(v),null);
+let autos=0;
 for(let n=2;n<=8;n++){
 const names=Array.from({length:n},(_,i)=>'Team '+i);
 for(let seed=0;seed<100;seed++){
 const g=x.create(names,'test'+seed);
 checkXI.equal(new Set(g.deck.map(i=>x.pool[i].n)).size,11*n);
-for(let j=0;j<n*11;j++){
+while(g.stage!=='end'){const j=g.round;
 let p=x.pool[g.deck[j]],s=Math.floor(j/n);
 checkXI.equal(p.role,x.slots[s]);let b=names.map((_,i)=>seed===0?p.v:seed===1?null:(i*1111+j*223+seed*323)%25000);
 let d=b.map((v,i)=>x.eligible(g,i)?v==null?1e8:Math.abs(v-p.v):Infinity);
-x.resolve(g,b);let w=g.log.at(-1).w;checkXI.equal(d[w],Math.min(...d));checkXI.equal(g.teams[w].xi[s],p.i);rounds++;bids+=n;x.next(g)
+x.resolve(g,b);let h=g.log.at(-1),w=h.w;checkXI.equal(d[w],Math.min(...d));checkXI.equal(g.teams[w].xi[s],p.i);
+if(h.auto){autos++;const m=x.pool[h.auto.id];checkXI.equal(m.role,x.slots[s]);checkXI.equal(g.teams[h.auto.w].xi[s],m.i);checkXI.notEqual(h.auto.w,w);checkXI(!g.deck.includes(m.i))}
+rounds++;bids+=n;x.next(g)
 }
 checkXI.equal(g.stage,'end');for(let t of g.teams){checkXI.equal(Object.keys(t.xi).length,11);checkXI.equal(t.total,Object.values(t.xi).reduce((v,i)=>v+x.pool[i].v,0))}
 checkXI.equal(g.teams[x.rank(g)[0]].total,Math.max(...g.teams.map(t=>t.total)))
 }
+if(n===2){checkXI(autos/1100>.5&&autos/1100<.7,'La regla del malo debe salir en torno al 60 % de los puestos: '+autos/1100)}
 console.log(n,'participants, 100 completed')
 }
 console.log({rounds,bids});
 const e=make(35),xi=e.a.XI;e.a.go('precio');await xi.run('shared');await xi.run('count',8);await xi.run('start');
-for(let j=0;j<88;j++){for(let k=0;k<8;k++){e.el('xi-value').value='12,5';await xi.run('send');if(j===11&&k===2){await xi.run('leave');await xi.run('resume')}}checkXI.equal(xi.state()?.stage,'reveal',e.el('xi-error').textContent);await xi.run('next')}
+for(let j=0;xi.state()?.stage!=='end'&&j<88;j++){for(let k=0;k<8;k++){e.el('xi-value').value='12,5';await xi.run('send');if(j===11&&k===2){await xi.run('leave');await xi.run('resume')}}checkXI.equal(xi.state()?.stage,'reveal',e.el('xi-error').textContent);await xi.run('next')}
 checkXI.equal(xi.state().stage,'end');console.log('shared 8 OK with resume');
 const data=new Map,watch=new Map,copy=v=>v&&JSON.parse(JSON.stringify(v));
 function snap(p){return p.endsWith('/players')?{docs:[...data.keys()].filter(k=>k.startsWith(p+'/')).map(snap)}:{exists:data.has(p),id:p.split('/').pop(),data:()=>copy(data.get(p))}}
@@ -47,7 +51,7 @@ function doc(p){return {get:async()=>snap(p),async set(v){data.set(p,copy(v));fo
 const clients=Array.from({length:6},(_,i)=>make(300+i)),h=clients[0].a.XI;
 for(let [i,c] of clients.entries()){c.a.setDB({doc,collection:doc});c.a.go('precio');c.el('xiname').value='Test'+i;c.el('xicode').value=i?[...data.keys()][0].slice(6):'';await c.a.XI.run(i?'join':'create');checkXI(!c.el('xi-error').textContent,c.el('xi-error').textContent)}
 await h.run('launch');checkXI.equal(h.state()?.names.length,6,clients[0].el('xi-error').textContent);
-for(let j=0;j<66;j++){for(let [k,c] of clients.entries()){c.el('xi-value').value=String(10+j+k);await c.a.XI.run('send')}await new Promise(setImmediate);checkXI.equal(h.state().stage,'reveal',clients[0].el('xi-error').textContent);await h.run('next')}
+for(let j=0;h.state()?.stage!=='end'&&j<66;j++){for(let [k,c] of clients.entries()){c.el('xi-value').value=String(10+j+k);await c.a.XI.run('send')}await new Promise(setImmediate);checkXI.equal(h.state().stage,'reveal',clients[0].el('xi-error').textContent);await h.run('next')}
 for(let c of clients){checkXI.equal(c.a.XI.state().stage,'end');checkXI.equal(JSON.stringify(h.state()),JSON.stringify(c.a.XI.state()))}
 console.log('6 simulated clients synchronized, 66 rounds OK')
 }
