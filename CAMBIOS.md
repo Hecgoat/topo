@@ -50,3 +50,11 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Datos visibles: se agregó Edad y puntos de color del club.
 - Mascota SVG: volumen con degradados, contorno, brillo, mejillas, manos con pulgar, cuello de camiseta, escudo y botines nuevos.
 - El botón de ayuda ya no tapa el botón Preguntar.
+
+## Salas con amigos probadas con varios celulares a la vez
+- Nueva prueba `qa/sala/`: abre de 3 a 6 navegadores separados con un Firebase simulado y juega partidas completas de Topo en vivo (las 3 variantes), Intruso y Trayectoria en sala, y Precio XI online. Uno de los jugadores tiene la hora del celular desajustada.
+- Arreglado: si estabas escribiendo (tu dorsal, una respuesta de Trayectoria o tu intento como topo) cuando cambiaba la ronda, tu pantalla se quedaba congelada en la ronda vieja. Ahora siempre pasa a la nueva.
+- Arreglado: en «Eliminación», quien entraba con la partida empezada veía «Estás eliminado».
+- Arreglado: un celular con la hora mal puesta hacía ver a otros como desconectados y, en Intruso/Trayectoria en sala, se quedaba sin tiempo para responder. Ahora cada celular mide con su propio reloj.
+- Precio XI online: si el anfitrión se va, otro jugador sigue la partida; quien sale o pierde la conexión ya no bloquea la ronda (cuenta como que pasó). Ahora «Pausar» avisa a la sala.
+- Mascota: se puede arrastrar a cualquier lado; se pega al borde más cercano y recuerda el lugar. Si la sueltas contra el borde se esconde a medias; tócala para sacarla. Doble toque la devuelve a su sitio.

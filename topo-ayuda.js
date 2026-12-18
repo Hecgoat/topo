@@ -7,7 +7,9 @@ const ME=document.currentScript,FIXED=ME&&ME.dataset.modo;
 const BASE=ME&&ME.src?ME.src.replace(/topo-ayuda\.js.*$/,''):'';
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const st={get(k){try{return localStorage.getItem('topo2:ayuda:'+k)}catch(e){return null}},set(k){try{localStorage.setItem('topo2:ayuda:'+k,'1')}catch(e){}}};
+const st={get(k){try{return localStorage.getItem('topo2:ayuda:'+k)}catch(e){return null}},set(k){try{localStorage.setItem('topo2:ayuda:'+k,'1')}catch(e){}},
+ pos(){try{return JSON.parse(localStorage.getItem('topo2:ayuda-pos'))}catch(e){return null}},setPos(p){try{p?localStorage.setItem('topo2:ayuda-pos',JSON.stringify(p)):localStorage.removeItem('topo2:ayuda-pos')}catch(e){}},
+ tipDone(){try{return localStorage.getItem('topo2:ayuda-tip')==='1'}catch(e){return true}},setTip(){try{localStorage.setItem('topo2:ayuda-tip','1')}catch(e){}}};
 
 // ---------- Lo que sabe el Topo de cada modo ----------
 // Cada modo: nombre, resumen (lo primero que dice) y preguntas frecuentes [pregunta, palabras clave, respuesta].
@@ -66,7 +68,14 @@ const modo=()=>FIXED||VIEW[document.body.dataset.view||'inicio']||'inicio';
 // ---------- Estilos ----------
 const css=`
 #ta-btn{position:fixed;right:14px;bottom:calc(var(--ta-b,16px) + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;padding:0;display:grid;place-items:center;overflow:hidden}
-#ta-btn svg{width:66px;height:80px;margin-top:20px}
+#ta-btn svg{width:66px;height:80px;margin-top:20px;pointer-events:none}
+#ta-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ta-btn.ta-free{right:auto;bottom:auto;transition:left .28s cubic-bezier(.2,.9,.25,1),top .28s cubic-bezier(.2,.9,.25,1),transform .2s,opacity .2s}
+#ta-btn.ta-drag{transition:none;transform:scale(1.12);box-shadow:0 14px 34px rgba(0,0,0,.55);cursor:grabbing}
+#ta-btn.ta-peek{opacity:.75;transform:translateX(var(--ta-px,38px)) scale(.85)}
+#ta-btn.ta-peek:hover,#ta-btn.ta-peek:focus-visible{opacity:1}
+#ta-tip{position:fixed;z-index:60;background:#fff;color:#111;font:600 13px/1.3 Archivo,system-ui,sans-serif;padding:7px 10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;max-width:170px;animation:taup .3s}
+@media (prefers-reduced-motion:reduce){#ta-btn.ta-free{transition:none}}
 #ta-btn:focus-visible{outline:3px solid #ff3b30;outline-offset:3px}
 #ta-btn .ta-dot{position:absolute;top:4px;right:6px;width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #fff}
 #ta-bg{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -122,13 +131,37 @@ function close(){open=false;document.getElementById('ta')?.remove();document.get
 function obOpen(){const o=document.getElementById('ob');return !!(o&&!o.hidden)}
 function introVisible(){const i=document.getElementById('intro');return i&&!i.hidden&&!i.classList.contains('out')}
 function place(){const b=document.getElementById('ta-btn');if(!b)return;
+ const pos=st.pos();if(pos){b.hidden=introVisible();freeAt(b,pos);return}
  // En la portada el menú de abajo ocupa espacio en celulares
  const nav=document.getElementById('nav');const bottomNav=nav&&getComputedStyle(nav).position==='fixed'&&nav.getBoundingClientRect().top>innerHeight/2;
  const ask=document.querySelector('.ask');let off=16;if(bottomNav)off=nav.offsetHeight+12;else if(ask){const r=ask.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)off=Math.max(16,innerHeight-r.top+10)}b.style.setProperty('--ta-b',off+'px');b.hidden=introVisible()}
+// ---------- Mover la mascota: arrástrala a donde no estorbe ----------
+// Se guarda el lado (izquierda/derecha), la altura (0 a 1) y si está escondida en el borde.
+function bounds(){const nav=document.getElementById('nav'),bn=nav&&getComputedStyle(nav).position==='fixed'&&nav.getBoundingClientRect().top>innerHeight/2;
+ const top=64,bottom=innerHeight-(bn?nav.offsetHeight:0)-60-10;return {top,bottom:Math.max(top,bottom),w:innerWidth}}
+function freeAt(b,pos){const k=bounds(),y=k.top+(k.bottom-k.top)*Math.min(1,Math.max(0,pos.y));
+ b.classList.add('ta-free');b.style.left=(pos.side==='l'?10:k.w-70)+'px';b.style.top=y+'px';
+ b.classList.toggle('ta-peek',!!pos.peek);b.style.setProperty('--ta-px',(pos.side==='l'?-38:38)+'px');
+ b.setAttribute('aria-label',pos.peek?'Mostrar al Topo':'Pregúntale al Topo por las reglas')}
+function drag(b){let sx=0,sy=0,ox=0,oy=0,moved=false,id=null;
+ b.addEventListener('pointerdown',e=>{if(e.button>0)return;id=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;const r=b.getBoundingClientRect();ox=sx-r.left;oy=sy-r.top});
+ addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;
+  if(!moved){moved=true;b.classList.add('ta-free','ta-drag');b.classList.remove('ta-peek');document.getElementById('ta-tip')?.remove()}
+  b.style.left=Math.min(innerWidth-60,Math.max(0,e.clientX-ox))+'px';b.style.top=Math.min(innerHeight-60,Math.max(0,e.clientY-oy))+'px';e.preventDefault()},{passive:false});
+ const end=e=>{if(e.pointerId!==id)return;id=null;if(!moved)return;b.classList.remove('ta-drag');
+  const r=b.getBoundingClientRect(),cx=r.left+30,k=bounds(),side=cx<innerWidth/2?'l':'r';
+  // Si la sueltas pegada al borde, se esconde medio afuera
+  const peek=side==='l'?r.left<6:r.right>innerWidth-6;
+  const pos={side,y:(Math.min(k.bottom,Math.max(k.top,r.top))-k.top)/Math.max(1,k.bottom-k.top),peek};st.setPos(pos);freeAt(b,pos);
+  b.__noclick=true;setTimeout(()=>{b.__noclick=false},50)};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ b.addEventListener('dblclick',()=>{st.setPos(null);b.classList.remove('ta-free','ta-peek');b.style.left=b.style.top='';place()})}
+function tip(b){if(st.tipDone())return;st.setTip();setTimeout(()=>{if(open||b.hidden)return;const r=b.getBoundingClientRect(),t=document.createElement('div');t.id='ta-tip';t.textContent='¿Te estorbo? Arrástrame a otro lado o pégame al borde.';
+ document.body.appendChild(t);const w=t.offsetWidth;t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+30-w/2))+'px';t.style.top=Math.max(8,r.top-t.offsetHeight-10)+'px';setTimeout(()=>t.remove(),5000)},1500)}
 function init(){
  const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
  const b=document.createElement('button');b.id='ta-btn';b.type='button';b.setAttribute('aria-label','Pregúntale al Topo por las reglas');
- b.innerHTML=svg('capitan',false)+(st.get(modo())?'':'<span class="ta-dot" aria-hidden="true"></span>');b.onclick=()=>show(modo());document.body.appendChild(b);
+ b.innerHTML=svg('capitan',false)+(st.get(modo())?'':'<span class="ta-dot" aria-hidden="true"></span>');b.onclick=()=>{if(b.__noclick)return;const pos=st.pos();if(pos&&pos.peek){pos.peek=false;st.setPos(pos);freeAt(b,pos);return}show(modo())};document.body.appendChild(b);drag(b);tip(b);
  place();addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
  // Se abre solo la primera vez que entras a cada modo, después de la intro
  let lastMode='';

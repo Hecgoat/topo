@@ -112,6 +112,10 @@ function fireDB(cfg){const L=s=>new Promise((ok,ko)=>{const e=document.createEle
       collection:p=>{const r=fs.collection(p);return{onSnapshot:(f,er)=>r.onSnapshot(q=>f({docs:q.docs.map(wrapS)}),er)}}}})}
 const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let cid=store.get('cid',null);if(!cid){cid=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('');store.set('cid',cid)}
+// Conexión de cada jugador medida con el reloj de ESTE celular: se anota cuándo llegó su último latido.
+// Así un celular con la hora mal puesta no deja a nadie como «desconectado».
+const SEEN={};function seen(o){const now=Date.now();for(const id in o){const t=o[id]&&o[id].t;if(!SEEN[id]||SEEN[id][0]!==t)SEEN[id]=[t,now]}return o}
+const fresh=(p,ms)=>!!p&&!p.gone&&Date.now()-(SEEN[p.id]?SEEN[p.id][1]:Date.now())<ms;
 let DB=null,dbState='wait';
 const S=Object.assign({scr:'home',way:'live',n:4,f:0,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
 const PF={list:store.get('profiles',[]),cur:store.get('pcur',null)};
@@ -175,7 +179,7 @@ const host=()=>room?.host===cid;
 const saveLocal=()=>scopedSet('xi-v1',{g,local});
 const turn=()=>g.seed+':'+g.round;
 const getBids=()=>room.order.map(id=>{const p=players[id];return p?.gr===turn()?read(p.guess):null});
-const liveList=()=>Object.values(players).filter(p=>!p.gone&&Date.now()-p.t<50000).sort((a,b)=>a.j-b.j);
+const liveList=()=>Object.values(players).filter(p=>fresh(p,50000)).sort((a,b)=>a.j-b.j);
 const dateLine='<p class="xi-source">Valores de Transfermarkt · mayo–junio de 2026 · millones de euros</p>';
 const tones=['#d2fc61','#9ed9ff','#ffb594','#ddafff','#8ff3dc','#ffcaea','#ffd979','#c0caff'];
 function pitch(team,s=-1){
@@ -254,7 +258,8 @@ function publish(board,ids=room.order){
 }
 async function autoResolve(force=false){
  if(lock||!host()||g?.stage!=='bid')return;
- const bids=getBids();if(!force&&bids.some(b=>b==null))return;
+ // Quien se fue o perdió la conexión no bloquea la ronda: cuenta como que pasó
+ const bids=getBids(),act=new Set(liveList().map(p=>p.id));if(!force&&room.order.some((id,k)=>bids[k]==null&&act.has(id)))return;
  lock=true;try{const clone=JSON.parse(JSON.stringify(g));resolve(clone,bids);await publish(clone)}catch(e){fail(e)}finally{lock=false}
 }
 function refresh(){
@@ -266,7 +271,9 @@ function refresh(){
  const k=list.map(p=>p.id+p.name).join('|');if(watchKey!==k||!k){watchKey=k;draw()}return
  }
  if(!room.order.includes(cid)){clear();err='La partida ya empezó sin ti.';draw();return}
- const key=stamp()+'-'+room.over,change=key!==watchKey;
+ // Relevo: si el anfitrión se va, el siguiente jugador conectado sigue la partida
+ if(!host()){const act=liveList().filter(p=>room.order.includes(p.id));if(act.length&&!act.some(p=>p.id===room.host)&&act[0].id===cid)ref().update({host:cid}).catch(()=>{})}
+ const key=stamp()+'-'+room.over+'-'+room.host,change=key!==watchKey;
  if(change){watchKey=key;g=room.score.xi;if(!g)return;tab=g.stage==='end'?rank(g)[0]:room.order.indexOf(cid);err='';if($('xi-value'))$('xi-value').value='';if(cur==='precio')window.scrollTo({top:0,behavior:'instant'})}
  if(!g)return;
  const state=g.stage==='bid'?JSON.stringify(getBids()):'';
@@ -295,7 +302,7 @@ async function connect(isNew){
  if(own.exists)await meRef.update({name,t:Date.now(),gone:false});else await meRef.set({id:cid,name,...myKit(),t:Date.now(),j:Date.now(),vote:'',vr:0,gr:0,guess:'',gone:false});
  clear();mode='live';code=key;room=r;players[cid]={id:cid,name,t:Date.now(),j:Date.now()};store.set('xi-name',name);store.set('xi-room',key);draw();
  unsub.push(ref().onSnapshot(s=>{if(code!==key)return;room=s.data();refresh()},fail));
- unsub.push(DB.collection('rooms/'+key+'/players').onSnapshot(s=>{if(code!==key)return;players=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));refresh()},fail));
+ unsub.push(DB.collection('rooms/'+key+'/players').onSnapshot(s=>{if(code!==key)return;players=seen(Object.fromEntries(s.docs.map(x=>[x.id,x.data()])));refresh()},fail));
  pulse=setInterval(()=>{if(code===key){ref(cid).update({t:Date.now()}).catch(fail);refresh()}},15000)
 }
 async function run(a,i){
@@ -330,18 +337,18 @@ async function run(a,i){
  else if(host()){const clone=JSON.parse(JSON.stringify(g));next(clone);await publish(clone)}
  }
  if(a==='repeat'&&g.stage==='end'){if(mode==='local')take(create(g.names));else if(host())await publish(create(g.names))}
- if(a==='leave'){if(mode==='live'&&!g){store.set('xi-room','');if(host()){await ref().update({over:true})}else await ref(cid).update({gone:true,t:Date.now()})}clear();draw()}
+ if(a==='leave'){if(mode==='live'){store.set('xi-room','');if(host()&&!g){await ref().update({over:true})}else await ref(cid).update({gone:true,t:Date.now()}).catch(()=>{})}clear();draw()}
  if(a==='share'||a==='copy'){await navigator.clipboard.writeText(a==='copy'?code:'Precio XI · TOPO\n'+rank(g).map((j,k)=>(k+1)+'. '+g.names[j]+' · '+money(g.teams[j].total)+' · '+g.teams[j].points+' pts').join('\n'));tell('Copiado')}
  if(['start','resume','next','repeat','send','leave','create','join','launch'].includes(a))window.scrollTo({top:0,behavior:'instant'})
  }catch(e){if(e.message.startsWith('Usa entre'))tell(e.message);else fail(e)}finally{busy=false}
 }
 root.addEventListener('click',e=>{const b=e.target.closest('[data-xi]');if(b)return run(b.dataset.xi,+b.dataset.i)});
 root.addEventListener('submit',e=>{e.preventDefault();return run('send')});
-return {draw,create,resolve,next,slot,eligible,rank,read,pool,slots,run,state:()=>g}
+return {draw,create,resolve,next,slot,eligible,rank,read,pool,slots,run,state:()=>g,room:()=>room,isHost:()=>host()}
 })();
 
 $('help').onclick=()=>{const r=$('reglas');r.hidden=!r.hidden;$('help').setAttribute('aria-expanded',String(!r.hidden))};
-XI.draw();
+XI.draw();window.XI=XI;
 fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok'}).catch(()=>{dbState='no'});
 }
 </script><script src="topo-ayuda.js" data-modo="precio"></script>
