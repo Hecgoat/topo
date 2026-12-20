@@ -58,3 +58,11 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Arreglado: un celular con la hora mal puesta hacía ver a otros como desconectados y, en Intruso/Trayectoria en sala, se quedaba sin tiempo para responder. Ahora cada celular mide con su propio reloj.
 - Precio XI online: si el anfitrión se va, otro jugador sigue la partida; quien sale o pierde la conexión ya no bloquea la ronda (cuenta como que pasó). Ahora «Pausar» avisa a la sala.
 - Mascota: se puede arrastrar a cualquier lado; se pega al borde más cercano y recuerda el lugar. Si la sueltas contra el borde se esconde a medias; tócala para sacarla. Doble toque la devuelve a su sitio.
+
+## Muerte súbita (traída de Futlie) en la sala en vivo
+- Nuevo juego en «Sala en vivo»: cada jugador recibe una condición (selección, club, liga o título) y todos ven las de todos. Cada uno elige en secreto un futbolista y suma un punto por cada condición que cumpla (PSG + Barcelona + Champions → Messi suma 3).
+- El anfitrión elige la meta: 3, 5 o 10 puntos. Gana el líder único al llegar; si hay empate arriba, otra ronda. 60 segundos por ronda.
+- Las condiciones se eligen para que siempre haya al menos un futbolista que cumpla dos o más, y solo con jugadores conocidos.
+- Al final de cada ronda se ve qué eligió cada uno y qué condiciones cumplió.
+- `index.html` ahora carga `datos-extra.js` (títulos y ligas).
+- Prueba nueva: `qa/sala/t_ms.py` (partidas completas con 3 y 4 jugadores, incluido el desempate).
