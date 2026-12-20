@@ -74,3 +74,6 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Inicio: fuera la fila de chips y la escena «¿A qué jugamos?», que repetían los juegos. La última escena ahora es «Con amigos». El vestuario solo muestra tu perfil, la carrera a medias y el reto de hoy.
 - Textos en español latino: ustedes, celular, computadora, penal, arco… y descripciones al día (sin «Intruso y Trayectoria» viejos). En Adivina, el modo de varios en un celular se llama «Por turnos» para no confundirlo con «Con amigos».
 - Prueba nueva `qa/sala/t_hub.py`: crear y entrar desde Amigos a Topo, Precio XI y Muerte súbita, y aviso de código inexistente.
+
+## Muerte súbita siempre visible
+- La lista de juegos de «Amigos» (con Muerte súbita) se ve aunque las salas no logren conectarse; antes se escondía entera y solo salía un aviso. El aviso ahora explica que en la vista previa no conectan y en la web publicada sí.

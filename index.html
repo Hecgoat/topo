@@ -60,6 +60,7 @@ input{min-height:48px;border-radius:14px;border:1px solid var(--line);background
 .agames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:18px 0 6px}
 #nav a{text-decoration:none;color:inherit}
 @media(max-width:560px){#sala .agames{grid-template-columns:1fr 1fr;gap:8px}#sala .agc{min-height:0;padding:12px;border-radius:16px;gap:4px}#sala .agc b{font-size:17px}#sala .agc small{font-size:12px;line-height:1.3}#sala .agc i{width:30px;height:30px;font-size:13px}}
+.hgd{margin:8px 2px 0;font-size:14px;line-height:1.45}
 .hjoin{background:var(--fill,#1b2420);border-radius:16px;padding:4px 14px 12px;margin:14px 0 6px}
 .agc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:20px;background:var(--fill);border:2px solid transparent;min-height:132px;transition:transform .2s,border-color .2s}
 .agc:hover{transform:translateY(-2px)}.agc.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 12%,var(--fill))}
@@ -1351,7 +1352,7 @@ function codeView(){
   const {p,topo:t,topo2:t2,c}=roundData(S.code,S.round),host=S.seat===1,key=S.code+':'+(S.cup||0)+':'+S.round,res=S.done[key],mine=S.seat===t||S.seat===t2;
   let h=`<div class="row" style="justify-content:space-between"><h2>Ronda ${S.round}${c.copa?' de 5':''}</h2><span class="chip">${c.v&&c.n>=6?'Doble topo · ':''}Eres el ${S.seat}</span></div>`+stepper(res&&!res.st?3:(TM.key===joinCode()+':'+S.round&&(TM.run||TM.done)?1:0))+flip(S.show,mine?backT(hintOf(p,c.hint)+(t2?' · Hay otro topo':'')):backP(p),'Ronda '+S.round+' · jugador '+S.seat)+tmrHTML(joinCode()+':'+S.round,Array.from({length:c.n},(_,i)=>nm(i+1)),(S.round-1)%c.n);
   const cupEnd=c.copa&&S.round>=5;
-  h+=`<div class="row c"><button data-a="prev" ${S.round<2?'disabled':''} aria-label="Ronda anterior">←</button><button class="pri" data-a="next">${cupEnd?'Nueva Copa':'Siguiente ronda'}</button></div><p class="muted" style="text-align:center">Pasen de ronda todos a la vez. Código de esta copa: <b>${esc(joinCode())}</b>. Al reincorporarse, usad este código y la ronda actual.</p><div class="row c"><button data-a="copy">Copiar código de la copa</button></div><p id="cp" class="muted" aria-live="polite" style="text-align:center"></p>`;
+  h+=`<div class="row c"><button data-a="prev" ${S.round<2?'disabled':''} aria-label="Ronda anterior">←</button><button class="pri" data-a="next">${cupEnd?'Nueva Copa':'Siguiente ronda'}</button></div><p class="muted" style="text-align:center">Pasen de ronda todos a la vez. Código de esta copa: <b>${esc(joinCode())}</b>. Al reincorporarse, usen este código y la ronda actual.</p><div class="row c"><button data-a="copy">Copiar código de la copa</button></div><p id="cp" class="muted" aria-live="polite" style="text-align:center"></p>`;
   if(host){
     let v='';
     if(!res)v=`<div class="lab">¿A quién votasteis?</div><div class="opts">${Array.from({length:c.n},(_,i)=>`<button data-a="vote" data-x="${i+1}" style="min-height:56px${S.vote===i+1?';outline:3px solid var(--ink)':''}">${esc(nm(i+1))}</button>`).join('')}</div><div class="row c" style="margin-top:12px"><button class="red" data-a="reveal" ${S.vote?'':'disabled'}>Revelar al topo</button></div>`;
@@ -1376,7 +1377,7 @@ function topo(force=true){
     h=`<div class="seg tabs2">${['En vivo','Por código'].map((t,i)=>`<button data-a="way" data-x="${i}" aria-pressed="${(S.way==='live'?0:1)===i}">${t}</button>`).join('')}</div>`;
     if(S.way==='live'){
       if(dbState==='wait')h+=`<h2>Topo en vivo</h2><p class="muted">Comprobando la conexión…</p>`;
-      else if(!live)h+=`<h2>Topo en vivo</h2><div class="note">Las salas en vivo no están conectadas todavía (falta la configuración de Firebase). Mientras tanto: usad «Por código», que funciona en cualquier celular.</div><div class="row c" style="margin-top:16px"><button class="red" data-a="way" data-x="1">Jugar por código</button></div>`;
+      else if(!live)h+=`<h2>Topo en vivo</h2><div class="note">No se pudo conectar con las salas en vivo desde aquí (revisa tu conexión; en una vista previa no funcionan, en tu web publicada sí). Mientras tanto, usen «Por código», que funciona en cualquier celular.</div><div class="row c" style="margin-top:16px"><button class="red" data-a="way" data-x="1">Jugar por código</button></div>`;
       else h+=`<h2>Topo en vivo</h2><p class="muted">Cada celular ve su carta, vota y ve el marcador al momento.</p><div class="lab">Tu nombre</div><input id="nmi" value="${esc(S.name)}" placeholder="Cómo te verán los demás" autocomplete="nickname" maxlength="18">
         <div class="row c" style="margin-top:20px"><button class="red" data-a="lnew" ${L.busy?'disabled':''}>Crear sala</button></div>
         <div class="lab">O únete con un código</div><form id="ljf" class="row"><input id="ljc" placeholder="Código de 4 letras" autocomplete="off" autocapitalize="characters" maxlength="5" style="flex:1 1 160px"><button class="pri" ${L.busy?'disabled':''}>Unirme</button></form>`;
@@ -1750,6 +1751,7 @@ const ALIVE=30000;
 const AGV=()=>Object.keys(AG).filter(k=>!AG[k].hide);
 // Todos los juegos con sala, en un solo sitio
 const HG=[['topo','Topo','#ff3b30','T','3–10','todos ven al mismo futbolista menos el topo'],['precio','Precio XI','#d2fc61','XI','2–8','adivinen valores y armen el once más caro'],['tray','Trayectoria','#e9e9e9','Tr','2–8','los clubes salen uno a uno: el que lo diga antes gana'],['ms','Muerte súbita','#ff9f0a','MS','2–8','una condición cada uno; elige al que cumpla más']];
+const HGD={topo:'Todos reciben al mismo futbolista menos uno, el topo. Dan pistas por turnos y votan quién disimula.',precio:'Sale un futbolista y cada uno escribe cuánto vale. El que más se acerque lo ficha; gana el once más caro.',tray:'Se revela un club del futbolista cada 4 segundos. Escribe su nombre: cuanto antes aciertes, más puntos.',ms:'A cada uno le toca una condición (selección, club, liga o título). Elige en secreto un futbolista: un punto por cada condición que cumpla. Gana el primero que llegue a la meta sin empate.'};
 async function hubCreate(){const g=A.hg,name=aName();if(!name){A.err='Escribe tu nombre primero.';arena();$('ani')?.focus();return}A.err='';
   if(AG[g]){A.g=g;aCreate();return}
   if(g==='precio'){location.assign('precio-xi.html#crear&n='+encodeURIComponent(name));return}
@@ -1849,13 +1851,14 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
   let h='';const live=dbState==='ok';
   if(A.scr==='home'||!A.code){const last=store.get('alast',''),hg=HG.find(x=>x[0]===A.hg)||HG[0];
     h=`<div class="ahome"><h2>Jueguen a la vez, cada uno en su celular</h2>`;
-    if(dbState==='wait')h+=`<p class="muted">Comprobando la conexión…</p>`;
-    else if(!live)h+=`<div class="note">Las salas en vivo todavía no están conectadas (falta la configuración de Firebase). Mientras tanto pueden jugar Topo por código o Precio XI en un solo celular.</div>`;
-    else{h+=`<div class="lab">Tu nombre</div><input id="ani" value="${esc(aName())}" placeholder="Cómo te verán los demás" maxlength="18" autocomplete="nickname">
+    const grid=`<div class="agames">${HG.map(([k,n,c,ic,pl,d])=>`<button data-a="hg" data-x="${k}" class="agc${A.hg===k?' on':''}" style="--mc:${c}" aria-pressed="${A.hg===k}"><i>${ic}</i><b>${n}</b><small>${pl} jugadores · ${esc(d)}</small></button>`).join('')}</div><p class="muted hgd">${esc(HGD[A.hg]||'')}</p>`;
+    if(live){h+=`<div class="lab">Tu nombre</div><input id="ani" value="${esc(aName())}" placeholder="Cómo te verán los demás" maxlength="18" autocomplete="nickname">
       <div class="hjoin"><div class="lab">¿Te pasaron un código?</div><form id="ajf" class="row"><input id="ajc" placeholder="Código de 4 letras" maxlength="5" autocomplete="off" autocapitalize="characters" style="flex:1 1 160px"><button class="pri" ${A.busy?'disabled':''}>Unirme</button></form><small class="muted">Sirve para cualquier juego: te llevamos a la sala que sea.</small></div>
-      <div class="lab">O crea una sala y elige el juego</div>
-      <div class="agames">${HG.map(([k,n,c,ic,pl,d])=>`<button data-a="hg" data-x="${k}" class="agc${A.hg===k?' on':''}" style="--mc:${c}" aria-pressed="${A.hg===k}"><i>${ic}</i><b>${n}</b><small>${pl} jugadores · ${esc(d)}</small></button>`).join('')}</div>
+      <div class="lab">O crea una sala y elige el juego</div>${grid}
       <div class="row c" style="margin-top:16px"><button class="red" data-a="hnew" ${A.busy?'disabled':''}>Crear sala de ${esc(hg[1])}</button>${last?`<button data-a="aback">Volver a la sala ${esc(last)}</button>`:''}</div>`}
+    else{h+=`<div class="lab">Los juegos con sala</div>${grid}`;
+      h+=dbState==='wait'?`<p class="muted" style="text-align:center">Conectando con las salas…</p>`
+        :`<div class="note">No se pudo conectar con las salas desde aquí, así que por ahora no se pueden crear. Revisa tu conexión; si estás en una vista previa, funcionan en tu web publicada. Mientras tanto: <button class="lnk" data-go="topo">Topo por código</button> o <a class="lnk" href="precio-xi.html">Precio XI en un celular</a>.</div>`}
     h+=`</div>`;
   }else if(!A.room){h=`<p class="muted">Entrando en la sala ${esc(A.code)}…</p><div class="row c"><button data-a="aleave">Cancelar</button></div>`}
   else{const R=A.room,g=AG[R.g],host=aHost(),act=aActive().length;
