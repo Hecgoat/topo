@@ -66,3 +66,11 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Al final de cada ronda se ve qué eligió cada uno y qué condiciones cumplió.
 - `index.html` ahora carga `datos-extra.js` (títulos y ligas).
 - Prueba nueva: `qa/sala/t_ms.py` (partidas completas con 3 y 4 jugadores, incluido el desempate).
+
+## Limpieza: menos menús, una sola entrada para jugar con amigos
+- Barra inferior: Inicio · Topo · Amigos · Adivina · Carrera. Desaparecen «Minijuegos» y Precio XI de la barra (está en el inicio y en Amigos).
+- «Con amigos» (antes «Sala en vivo»): un solo cuadro «¿Te pasaron un código?» que encuentra la sala sea de Topo, Precio XI, Trayectoria o Muerte súbita, y un solo «Crear sala» donde eliges el juego.
+- Fuera lo repetido: Intruso ya no está en la sala (vive dentro de Adivina), Trayectoria solo en Amigos, el Reto diario solo dentro de Adivina. Las direcciones viejas (#minis, #tray, #reto, #intruso) llevan al sitio nuevo.
+- Inicio: fuera la fila de chips y la escena «¿A qué jugamos?», que repetían los juegos. La última escena ahora es «Con amigos». El vestuario solo muestra tu perfil, la carrera a medias y el reto de hoy.
+- Textos en español latino: ustedes, celular, computadora, penal, arco… y descripciones al día (sin «Intruso y Trayectoria» viejos). En Adivina, el modo de varios en un celular se llama «Por turnos» para no confundirlo con «Con amigos».
+- Prueba nueva `qa/sala/t_hub.py`: crear y entrar desde Amigos a Topo, Precio XI y Muerte súbita, y aviso de código inexistente.

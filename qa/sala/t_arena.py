@@ -15,7 +15,7 @@ async def run(game,n=3,rounds=5,leave=False):
             await until(pg,"()=>document.getElementById('ani')",what='sala lista')
             await pg.fill('#ani',nm)
         h=pgs[0]
-        await h.click(f'#sala [data-a=ag][data-x={game}]');await h.click('#sala [data-a=anew]')
+        await h.click(f'#sala [data-a=hg][data-x={game}]');await h.click('#sala [data-a=hnew]')
         await until(h,"()=>window.__arena.A.room",what='sala creada');code=await h.evaluate("window.__arena.A.code")
         for g in pgs[1:]:
             await g.fill('#ajc',code);await g.press('#ajc','Enter');await until(g,"()=>window.__arena.A.room",what='entrar')
@@ -50,6 +50,6 @@ async def run(game,n=3,rounds=5,leave=False):
         await b.close()
     return boards[0],errs
 if __name__=='__main__':
-    for g,lv in [('intruso',False),('tray',False),('intruso',True)]:
+    for g,lv in [('tray',False),('tray',True)]:
         bd,errs=asyncio.run(run(g,3,5,lv));print(g,'(se va el anfitrión)' if lv else '','marcador final',bd)
         for e in errs[:8]: print('  ERROR',e)

@@ -349,6 +349,13 @@ return {draw,create,resolve,next,slot,eligible,rank,read,pool,slots,run,state:()
 
 $('help').onclick=()=>{const r=$('reglas');r.hidden=!r.hidden;$('help').setAttribute('aria-expanded',String(!r.hidden))};
 XI.draw();window.XI=XI;
+// Llegada desde «Con amigos» de Topo: #crear&n=Nombre o #unir=ABCD&n=Nombre
+(()=>{if(typeof URLSearchParams!=='function'||!location.hash)return;const q=new URLSearchParams(location.hash.slice(1)),n=q.get('n')||'',code=(q.get('unir')||'').toUpperCase();if(!q.has('crear')&&!code)return;
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ let tries=0;const go=()=>{if(dbState==='wait'&&tries++<40)return setTimeout(go,200);
+  const b=document.querySelector('[data-xi=online]');if(!b)return;b.click();
+  setTimeout(()=>{const ni=$('xiname');if(!ni)return;ni.value=n;if(code&&$('xicode'))$('xicode').value=code;
+   if(n&&DB){const t=document.querySelector(code?'[data-xi=join]':'[data-xi=create]');t&&t.click()}else ni.focus()},60)};go()})();
 fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok'}).catch(()=>{dbState='no'});
 }
 </script><script src="topo-ayuda.js" data-modo="precio"></script>

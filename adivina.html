@@ -198,7 +198,7 @@ const RULES={
  que:'Puedes preguntarme por su país, continente, posición, si está retirado, sus clubes, las ligas donde jugó, sus títulos (Mundial, Champions, Balón de Oro, Copa América, Eurocopa, Libertadores) y si es zurdo.',
  pista:'Con «Pista» te destapo uno de los 5 datos: país, posición, época, un club o su último club. Cuesta 12 puntos.',
  diario:'El reto diario es el mismo jugador para todo el mundo. Solo se juega una vez al día y puedes compartir tu resultado.',
- amigos:'Con amigos, cada uno adivina su propio jugador por turnos en el mismo celular. Gana quien sume más puntos.'};
+ amigos:'En «Por turnos», cada uno adivina su propio jugador por turnos en el mismo celular. Gana quien sume más puntos.'};
 function rulesAnswer(t){
  if(/punto|puntua|cuanto vale|resta/.test(t))return RULES.puntos;
  if(/cuantas preguntas|limite|maximo/.test(t))return RULES.preguntas;
@@ -298,7 +298,7 @@ SCR.home=()=>{const d=store.get('adv-diario',null),done=d&&d.day===today();const
  <div class="modes">
   <button class="mode ${done?'done':''}" data-m="diario"><i style="--c:#bf5af2">${new Date().getDate()}</i><b>Reto diario</b><small>${done?`Hecho hoy: ${d.won?d.pts+' puntos en '+d.q+' preguntas':'no salió'}. Mañana, otro jugador`:'El mismo jugador para todo el mundo'}</small></button>
   <button class="mode" data-m="libre"><i style="--c:#30d158">?</i><b>Partida libre</b><small>Un jugador al azar, todas las veces que quieras</small></button>
-  <button class="mode" data-m="amigos"><i style="--c:#ff3b30">2+</i><b>Con amigos</b><small>Por turnos en un celular. Gana quien menos preguntas necesite</small></button>
+  <button class="mode" data-m="amigos"><i style="--c:#ff3b30">2+</i><b>Por turnos</b><small>Varios amigos en un mismo celular. Gana quien menos preguntas necesite</small></button>
  </div>
  <span class="lab">Jugadores</span><div class="seg" id="fsel">${['Todos','Leyendas','Actuales'].map((x,i)=>`<button data-f="${i}" aria-pressed="${S.f===i}">${x}</button>`).join('')}</div>
  <div class="how"><b>Cómo se juega</b><ol><li>Pregúntale al Topo por su <b>país, posición, edad, época, clubes, colores de sus camisetas, ligas, títulos</b> o si es <b>zurdo</b>. Por ejemplo: «¿Es argentino?», «¿Jugó en la Premier?», «¿Ganó la Champions?».</li><li>Cada respuesta con «sí» destapa uno de los <b>5 datos</b> del jugador.</li><li>Cuando lo sepas, escribe su nombre. Tienes ${MAXQ} preguntas.</li><li>Empiezas con 110 puntos: cada pregunta resta 6, cada nombre equivocado 8 y cada pista 12.</li></ol>${best?`<p style="margin:10px 0 0">Tu récord: <b>${best.pts} puntos</b> adivinando a ${esc(best.n)}.</p>`:''}</div>`};
@@ -311,7 +311,7 @@ AFTER.home=()=>{
 
 // Con amigos: nombres
 let names=['',''];
-SCR.setup=()=>`<section class="hero"><div><h2>Con amigos</h2><p>Cada uno adivina su propio jugador, por turnos en este celular. Gana quien sume más puntos.</p></div>${mas('saludo')}</section>
+SCR.setup=()=>`<section class="hero"><div><h2>Por turnos</h2><p>Cada uno adivina su propio jugador, por turnos en este celular. Gana quien sume más puntos.</p></div>${mas('saludo')}</section>
  <span class="lab">Jugadores (2 a 6)</span><div class="names" id="nm">${names.map((n,i)=>`<input data-i="${i}" maxlength="16" placeholder="Jugador ${i+1}" value="${esc(n)}">`).join('')}</div>
  <div class="tools"><button id="add" ${names.length>=6?'disabled':''}>Añadir jugador</button><button id="rem" ${names.length<=2?'disabled':''}>Quitar</button></div>
  <button class="cta" id="go">Empezar</button><button class="sec" id="home">Volver</button><div style="height:30px"></div>`;

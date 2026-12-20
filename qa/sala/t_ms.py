@@ -10,7 +10,7 @@ async def run(n=3,goal_idx=0,tie=False):
         pgs=[await player(b,store,nm,'index.html#sala',errs,skew=(60000 if i==1 else 0)) for i,nm in enumerate(names)]
         for pg,nm in zip(pgs,names):
             await gate(pg,'sala');await until(pg,"()=>document.getElementById('ani')");await pg.fill('#ani',nm)
-        h=pgs[0];await h.click('#sala [data-a=ag][data-x=ms]');await h.click('#sala [data-a=anew]')
+        h=pgs[0];await h.click('#sala [data-a=hg][data-x=ms]');await h.click('#sala [data-a=hnew]')
         await until(h,"()=>window.__arena.A.room",what='sala');code=await h.evaluate("window.__arena.A.code")
         for g in pgs[1:]:
             await g.fill('#ajc',code);await g.press('#ajc','Enter');await until(g,"()=>window.__arena.A.room")
