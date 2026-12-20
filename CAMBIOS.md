@@ -77,3 +77,7 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 
 ## Muerte súbita siempre visible
 - La lista de juegos de «Amigos» (con Muerte súbita) se ve aunque las salas no logren conectarse; antes se escondía entera y solo salía un aviso. El aviso ahora explica que en la vista previa no conectan y en la web publicada sí.
+
+## Práctica con jugadores virtuales
+- En «Amigos», Trayectoria y Muerte súbita tienen «Practicar con jugadores virtuales»: juegas en este celular contra Paco, Lola y Dani, sin conexión ni sala (funciona también en la vista previa). Cada uno tiene un nivel distinto. No da cromos.
+- Prueba nueva: `qa/sala/t_bots.py`.

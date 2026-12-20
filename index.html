@@ -1768,7 +1768,34 @@ async function hubJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,
     if(r.data()?.res==='precioXI1'){location.assign('precio-xi.html#unir='+code+'&n='+encodeURIComponent(name));return}
     S.name=name;save();S.way='live';ruled.topo=true;nav('topo');liveJoin(code)}
   catch(e){A.busy=false;A.err='No se pudo buscar la sala. Revisa tu conexión.';arena()}}
-const aRef=p=>DB.doc('arena/'+A.code+(p?'/players/'+p:''));
+// ---------- Práctica con jugadores virtuales (sin internet ni sala) ----------
+// Una «base de datos» en memoria con la misma forma que Firestore: la sala funciona igual, pero solo en este celular.
+const LDB=(()=>{const D={},subs=[],cp=x=>JSON.parse(JSON.stringify(x)),snap=p=>({exists:p in D,id:p.split('/').pop(),data:()=>p in D?cp(D[p]):undefined}),
+  kids=c=>Object.keys(D).filter(x=>x.startsWith(c+'/')&&!x.slice(c.length+1).includes('/')).map(snap),
+  fire=p=>setTimeout(()=>subs.slice().forEach(s=>{if(s.k==='d'&&s.p===p)s.f(snap(p));else if(s.k==='c'&&p.startsWith(s.p+'/')&&!p.slice(s.p.length+1).includes('/'))s.f({docs:kids(s.p)})}),0),
+  sub=(k,p,f)=>{const s={k,p,f};subs.push(s);setTimeout(()=>subs.includes(s)&&f(k==='d'?snap(p):{docs:kids(p)}),0);return()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}};
+  return{doc:p=>({get:async()=>snap(p),set:async o=>{D[p]=cp(o);fire(p)},update:async o=>{if(!(p in D))throw Error('no existe');Object.assign(D[p],cp(o));fire(p)},onSnapshot:f=>sub('d',p,f)}),
+    collection:p=>({onSnapshot:f=>sub('c',p,f)}),reset(){for(const k in D)delete D[k];subs.length=0}}})();
+const ADB=()=>A.local?LDB:DB;
+const BOTS=[['Paco','#2563eb',7,.75],['Lola','#e3a312',9,.5],['Dani','#7b3fbf',11,.25]];
+async function aPractice(){const g=AG[A.hg]?A.hg:'ms';aStop();LDB.reset();A.local=true;A.err='';
+  const code='PRAC',now=Date.now();
+  await LDB.doc("arena/"+code).set({host:cid,g,f:0,n:5,goal:5,seed:'',r:0,ph:'lobby',t:now});
+  for(const [n,c,d] of BOTS)await LDB.doc('arena/'+code+'/players/bot-'+n).set({id:'bot-'+n,name:n,color:c,dorsal:d,t:now,j:now+1,pts:0,sd:'',ar:0,a:'',ok:false,k:0,tries:0,gone:false,bot:1});
+  await aEnter(code);clearInterval(A.bot);A.bot=setInterval(aBots,600)}
+// Lo que hace cada jugador virtual: piensa unos segundos y responde según su nivel
+function aBots(){const R=A.room;if(!A.local||!R)return clearInterval(A.bot);const el=Date.now()-A.at;
+  BOTS.forEach(([n,,,lv],i)=>{const id='bot-'+n,p=A.players[id];if(!p)return;const ref=LDB.doc('arena/'+A.code+'/players/'+id);
+    if(Date.now()-(p.t||0)>5000)ref.update({t:Date.now()});
+    if(R.ph!=='q')return;const g=rng(R.seed+':'+R.r+':'+id),wait=2500+g()*9000+i*700;if(el<wait)return;
+    const done=p.sd===R.seed&&p.ar===R.r;
+    if(R.g==='ms'){if(done)return;const cn=R.cn||[],sc=q=>cn.filter(c=>msHit(q,c)).length,known=P.filter(q=>typeof KNOWN!=='function'||KNOWN(q)).sort((a,b)=>sc(b)-sc(a)||a.i-b.i);
+      const pick=known[Math.floor(Math.pow(g(),lv*4)*Math.min(known.length,lv>.6?25:lv>.4?90:400))],k=sc(pick);
+      ref.update({ar:R.r,a:pick.n,ok:k>0,k,pts:(p.sd===R.seed?p.pts||0:0)+k,sd:R.seed,t:Date.now()})}
+    else if(R.g==='tray'){if(done&&(p.ok||(p.tries||0)>=3))return;const k=aK(),need=Math.max(1,Math.round((1-lv)*5));if(k<need)return;
+      const T=aT(R.r),ok=g()<lv+.15,tries=(done?p.tries||0:0)+(ok?0:1),gain=ok?Math.max(20,(7-k)*20):0;
+      ref.update({ar:R.r,a:ok?T.n:'',ok,tries,k,pts:(p.sd===R.seed?p.pts||0:0)+gain,sd:R.seed,t:Date.now()})}})}
+const aRef=p=>ADB().doc('arena/'+A.code+(p?'/players/'+p:''));
 const aActive=()=>Object.values(A.players).filter(p=>fresh(p,ALIVE));
 const aHost=()=>A.room&&A.room.host===cid;
 const aMine=()=>A.players[cid]||{};
@@ -1792,15 +1819,15 @@ async function aJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,''
   A.busy=true;arena();
   try{const s=await DB.doc('arena/'+code).get();if(!s.exists||s.data()?.ph==='closed'){A.busy=false;A.err='No existe o está cerrada la sala '+code+'. Revisa el código.';store.set('alast','');arena();return}await aEnter(code)}
   catch(e){A.busy=false;A.err='No se pudo entrar. Comprueba el código, tu conexión y que Firebase esté configurado.';arena()}}
-async function aEnter(code){aStop();A.code=code;A.scr='room';A.err='';store.set('alast',code);
-  const ref=DB.doc('arena/'+code+'/players/'+cid),snap=await ref.get();if(snap.exists){const data={...snap.data(),t:Date.now(),gone:false};await ref.update({t:data.t,gone:false});A.players[cid]=data}else{const data={id:cid,name:aName()||'Jugador',...myKit(),t:Date.now(),j:Date.now(),pts:0,sd:'',ar:0,a:'',ok:false,k:0,tries:0,gone:false};await ref.set(data);A.players[cid]=data}
+async function aEnter(code){aStop();A.code=code;A.scr='room';A.err='';if(!A.local)store.set('alast',code);
+  const ref=ADB().doc('arena/'+code+'/players/'+cid),snap=await ref.get();if(snap.exists){const data={...snap.data(),t:Date.now(),gone:false};await ref.update({t:data.t,gone:false});A.players[cid]=data}else{const data={id:cid,name:aName()||'Jugador',...myKit(),t:Date.now(),j:Date.now(),pts:0,sd:'',ar:0,a:'',ok:false,k:0,tries:0,gone:false};await ref.set(data);A.players[cid]=data}
   const tm=setTimeout(()=>{if(!A.room){A.err='La sala tarda en responder…';arena()}},9000);
-  A.unsub.push(DB.doc('arena/'+code).onSnapshot(s=>{clearTimeout(tm);A.busy=false;
+  A.unsub.push(ADB().doc('arena/'+code).onSnapshot(s=>{clearTimeout(tm);A.busy=false;
     if(!s.exists||s.data()?.ph==='closed'){A.err='La sala se cerró.';aStop();A.scr='home';A.code='';store.set('alast','');arena();netUpd();return}
     A.room=s.data();const k=A.room.r+':'+A.room.ph+':'+A.room.seed;
     if(k!==A.ck){const was=A.ck;A.ck=k;A.at=Date.now();/* reloj de este celular: no depende de la hora del anfitrión */aPhase(was);}
     arena(false);netUpd()},()=>{A.err='Se perdió la conexión con la sala. Reintentando…';arena();netUpd()}));
-  A.unsub.push(DB.collection('arena/'+code+'/players').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});A.players=seen(o);arena(false);netUpd()},()=>{}));
+  A.unsub.push(ADB().collection('arena/'+code+'/players').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});A.players=seen(o);arena(false);netUpd()},()=>{}));
   A.hb=setInterval(()=>{if(navigator.onLine!==false)aMe({t:Date.now()})},8000);
   A.loop=setInterval(aLoop,500);netUpd()}
 async function aMe(p){const code=A.code;try{await aRef(cid).update(p);if(A.code===code&&A.players[cid])Object.assign(A.players[cid],p)}catch(e){A.err='No se pudo guardar la respuesta. Revisa la conexión.';A.pick=-1;arena()}}
@@ -1811,7 +1838,7 @@ function aPhase(was){const R=A.room;A.pick=-1;A.msg='';
     if(R.r===1&&m.sd!==R.seed){/* se reinicia al responder mediante aPts, sin borrar una respuesta concurrente */}
     if(R.r===1&&was)cine('m-'+R.g,AG[R.g].n+' en vivo',R.g==='ms'?'Meta: '+msGoal(R)+' puntos · ¡a por ellos!':R.n+' rondas · ¡a por ellos!');sfx('pop')}
   if(R.ph==='rev'&&was&&R.g==='intruso'){const m=aMine();if(m.sd===R.seed&&m.ar===R.r)sfx(m.ok?'win':'bad')}
-  if(R.ph==='end'&&was){const r=aRank();if(r.length){const winners=topLeaders(r.map(p=>[p.id,aPts(p)])),names=r.filter(p=>winners.includes(p.id)).map(p=>p.name);cine('trofeo',winners.length>1?'Empate: '+names.join(' y '):winners.includes(cid)?'¡Has ganado!':'Gana '+names[0],aPts(r[0])+' puntos en '+AG[R.g].n);if(winners.includes(cid)&&r.length>1)earn('Sala en vivo')}}}
+  if(R.ph==='end'&&was){const r=aRank();if(r.length){const winners=topLeaders(r.map(p=>[p.id,aPts(p)])),names=r.filter(p=>winners.includes(p.id)).map(p=>p.name);cine('trofeo',winners.length>1?'Empate: '+names.join(' y '):winners.includes(cid)?'¡Has ganado!':'Gana '+names[0],aPts(r[0])+' puntos en '+AG[R.g].n);if(winners.includes(cid)&&r.length>1&&!A.local)earn('Sala en vivo')}}}
 const aRank=()=>Object.values(A.players).filter(p=>!p.gone&&p.sd===A.room?.seed).sort((a,b)=>aPts(b)-aPts(a));
 function aLoop(){const R=A.room;if(!R)return;
   // relevo de anfitrión si se desconecta
@@ -1855,15 +1882,16 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
     if(live){h+=`<div class="lab">Tu nombre</div><input id="ani" value="${esc(aName())}" placeholder="Cómo te verán los demás" maxlength="18" autocomplete="nickname">
       <div class="hjoin"><div class="lab">¿Te pasaron un código?</div><form id="ajf" class="row"><input id="ajc" placeholder="Código de 4 letras" maxlength="5" autocomplete="off" autocapitalize="characters" style="flex:1 1 160px"><button class="pri" ${A.busy?'disabled':''}>Unirme</button></form><small class="muted">Sirve para cualquier juego: te llevamos a la sala que sea.</small></div>
       <div class="lab">O crea una sala y elige el juego</div>${grid}
-      <div class="row c" style="margin-top:16px"><button class="red" data-a="hnew" ${A.busy?'disabled':''}>Crear sala de ${esc(hg[1])}</button>${last?`<button data-a="aback">Volver a la sala ${esc(last)}</button>`:''}</div>`}
-    else{h+=`<div class="lab">Los juegos con sala</div>${grid}`;
+      <div class="row c" style="margin-top:16px"><button class="red" data-a="hnew" ${A.busy?'disabled':''}>Crear sala de ${esc(hg[1])}</button>${AG[A.hg]?'<button data-a="hbot">Practicar con jugadores virtuales</button>':''}${last?`<button data-a="aback">Volver a la sala ${esc(last)}</button>`:''}</div>`}
+    else{h+=`<div class="lab">Los juegos con sala</div>${grid}`;if(AG[A.hg])h+=`<div class="row c" style="margin-top:14px"><button class="red" data-a="hbot">Jugar ${esc(hg[1])} contra 3 jugadores virtuales</button></div><p class="muted" style="text-align:center">Funciona sin conexión, en este celular.</p>`;
       h+=dbState==='wait'?`<p class="muted" style="text-align:center">Conectando con las salas…</p>`
         :`<div class="note">No se pudo conectar con las salas desde aquí, así que por ahora no se pueden crear. Revisa tu conexión; si estás en una vista previa, funcionan en tu web publicada. Mientras tanto: <button class="lnk" data-go="topo">Topo por código</button> o <a class="lnk" href="precio-xi.html">Precio XI en un celular</a>.</div>`}
     h+=`</div>`;
   }else if(!A.room){h=`<p class="muted">Entrando en la sala ${esc(A.code)}…</p><div class="row c"><button data-a="aleave">Cancelar</button></div>`}
   else{const R=A.room,g=AG[R.g],host=aHost(),act=aActive().length;
-    h=`<div class="atop" style="--mc:${g.c}"><div><span class="kick">${esc(g.n)} en vivo</span><div class="acode" aria-label="Código de sala ${esc(A.code)}">${[...A.code].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><div class="row"><span class="conn${navigator.onLine===false?' bad':''}"><i></i>${navigator.onLine===false?'Sin conexión':act+(act===1?' conectado':' conectados')}</span><button data-a="acopy">Copiar invitación</button></div></div>`;
-    if(navigator.onLine===false)h+=`<div class="note red">Sin conexión. Tus respuestas se enviarán al volver la red.</div>`;
+    h=`<div class="atop" style="--mc:${g.c}"><div><span class="kick">${esc(g.n)} ${A.local?'· práctica':'en vivo'}</span>${A.local?'<h2 style="margin:4px 0 0">Contra jugadores virtuales</h2>':`<div class="acode" aria-label="Código de sala ${esc(A.code)}">${[...A.code].map(c=>`<span>${esc(c)}</span>`).join('')}</div>`}</div><div class="row">${A.local?'':`<span class="conn${navigator.onLine===false?' bad':''}"><i></i>${navigator.onLine===false?'Sin conexión':act+(act===1?' conectado':' conectados')}</span>`}${A.local?'':'<button data-a="acopy">Copiar invitación</button>'}</div></div>`;
+    if(A.local)h+=`<div class="note">Práctica en este celular contra Paco, Lola y Dani, jugadores virtuales. No cuenta para tus cromos.</div>`;
+    if(navigator.onLine===false&&!A.local)h+=`<div class="note red">Sin conexión. Tus respuestas se enviarán al volver la red.</div>`;
     if(R.ph==='lobby'||R.ph==='end'){
       if(R.ph==='end'){const r=aRank();h+=r.length?`<div class="vit" style="margin-top:6px"><div>${trophy('cont',70)}<b>${esc(r.filter(p=>aPts(p)===aPts(r[0])).map(p=>p.name).join(' y '))}</b><span>${r.filter(p=>aPts(p)===aPts(r[0])).length>1?'Empate · ':''}${aPts(r[0])} puntos</span></div></div><div class="row c"><button data-a="aimg">Imagen para compartir</button></div>`:''}
       h+=`<div class="lab">${R.ph==='end'?'Clasificación final':'Alineación'}</div>${R.ph==='end'?aBoard(true):`<div class="lineup">${Object.values(A.players).filter(p=>!p.gone).sort((a,b)=>(a.j||0)-(b.j||0)).map(p=>{const off=!fresh(p,ALIVE),c=p.color||'#555';return `<div class="${off?'off':''}${p.id===cid?' me':''}"><span class="shirt" style="--sc:${c};color:${lum(c)>150?'#111':'#fff'}">${esc(p.dorsal??'')}</span><b>${esc(p.name)}</b><small>${p.id===R.host?'Anfitrión':off?'Desconectado':p.id===cid?'Tú':'Listo'}</small></div>`}).join('')}${Object.values(A.players).filter(p=>!p.gone).length<2?'<div class="empty"><span class="shirt"></span><b>Libre</b><small>Pasa el código</small></div>':''}</div>`}`;
@@ -1902,6 +1930,7 @@ $('sala').addEventListener('click',async e=>{const b=e.target.closest('[data-a]'
   if(a==='ag'){A.g=x;arena()}
   else if(a==='hg'){A.hg=x;arena()}
   else if(a==='hnew'){hubCreate()}
+  else if(a==='hbot'){aPractice()}
   else if(a==='anew'){A.err='';aCreate()}
   else if(a==='aback'){A.err='';aJoin(store.get('alast',''))}
   else if(a==='ag2'){aRoom({g:AGV()[+x]})}
@@ -1912,7 +1941,7 @@ $('sala').addEventListener('click',async e=>{const b=e.target.closest('[data-a]'
   else if(a==='askip'){aRoom({ph:'rev'})}
   else if(a==='ai'){aAnswerI(+x)}
   else if(a==='acopy'){const t=`Únete a mi sala de Topo (${AG[A.room?.g||'intruso'].n}): código ${A.code}`;try{await navigator.clipboard.writeText(t);A.err='';b.textContent='¡Copiado!'}catch(err){b.textContent='Código: '+A.code}}
-  else if(a==='aleave'){try{if(A.code)await aRef(cid).update({gone:true})}catch(err){}const was=A.code;aStop();A.code='';A.scr='home';A.err='';if(was)store.set('alast','');arena();netUpd()}
+  else if(a==='aleave'){try{if(A.code)await aRef(cid).update({gone:true})}catch(err){}const was=A.local?'':A.code;clearInterval(A.bot);aStop();A.local=false;A.code='';A.scr='home';A.err='';if(was)store.set('alast','');arena();netUpd()}
   else if(a==='aend'){try{await aRoom({ph:'closed'});await aRef(cid).update({gone:true})}catch(err){}aStop();A.code='';A.scr='home';store.set('alast','');arena();netUpd()}});
 window.__arena={A,aT,P,msHit,get cid(){return cid}};window.__live={L,S,P,get cid(){return cid}};window.arenaWith=g=>{if(g&&AG[g])A.g=g;nav('sala')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sala]');if(b){e.preventDefault();window.arenaWith(b.dataset.sala)}});
