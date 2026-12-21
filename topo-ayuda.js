@@ -240,7 +240,7 @@ function drag(b){let sx=0,sy=0,ox=0,oy=0,moved=false,id=null;
   b.__noclick=true;setTimeout(()=>{b.__noclick=false},50)};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  b.addEventListener('dblclick',()=>{st.setPos(null);b.classList.remove('ta-free','ta-peek');b.style.left=b.style.top='';place()})}
-function tip(b){if(st.tipDone())return;st.setTip();setTimeout(()=>{if(open||b.hidden)return;const r=b.getBoundingClientRect(),t=document.createElement('div');t.id='ta-tip';t.textContent='¿Te estorbo? Arrástrame a otro lado o pégame al borde.';
+function tip(b){if(st.tipDone()||document.querySelector('.career-create'))return;st.setTip();setTimeout(()=>{if(open||b.hidden)return;const r=b.getBoundingClientRect(),t=document.createElement('div');t.id='ta-tip';t.textContent='¿Te estorbo? Arrástrame a otro lado o pégame al borde.';
  document.body.appendChild(t);const w=t.offsetWidth;t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+30-w/2))+'px';t.style.top=Math.max(8,r.top-t.offsetHeight-10)+'px';setTimeout(()=>t.remove(),5000)},1500)}
 function init(){
  const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);

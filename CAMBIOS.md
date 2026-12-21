@@ -146,3 +146,12 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Funciones: tocarlo (salta y dice algo), girarlo con el dedo, te sigue con la mirada, parpadea, se duerme si nadie lo toca. Poses: saludo, gol con confeti, baile, cabecitas, pensar, el topo, triste, dormir.
 - En el panel del Topo: pestaña «Jugar con el Topo» con pregunta rápida (racha guardada) y dato futbolero sacados de la base de jugadores.
 - Base de jugadores: de 922 a 1598 (676 nuevos) con país, puesto, clubes, año de nacimiento, zurdos y títulos. Los menos conocidos quedan fuera de Topo y Adivina.
+
+## Carrera: fotos, camiseta propia y pantallas que no se leían
+- El resumen de temporada («El Balón») volvía a salir oscuro sobre oscuro tras el rediseño. Ahora es papel claro con la camiseta del jugador.
+- Portada: fuera la foto con «TAYLOR III 9». La camiseta lleva el nombre y dorsal que escribes y los colores de tu país; al fichar, los del club (NATKIT, KIT2 y jersey() en carrera.html).
+- Las fotos salen del HTML a la carpeta `fotos/` (hay que subirla junto a carrera.html). El HTML baja de 489 KB a unos 204 KB.
+- Finanzas: tarjetas con foto grande, precio, efecto real de la compra y cuánto te falta. Se confirma en el mismo botón, sin ventana del navegador.
+- Entreno: el futbolista ya no sale con la cabeza cortada; al lado, forma, rol y riesgo de lesión. Vida: fotos de lo que tienes o acceso a la tienda.
+- Matrícula del Porsche difuminada. La foto de Villa Park solo aparece en carreras de Inglaterra.
+- Inicio de temporada: el botón va antes que la tabla y el calendario, que quedan plegados. Escudos con respaldo en la tabla, íconos de un mismo trazo y menú sin textos cortados.
