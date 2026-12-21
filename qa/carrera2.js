@@ -1,0 +1,50 @@
+// Ejecutar con qa/carrera2.py. Se aceleran sólo las esperas en esta simulación.
+([first,runs])=>{
+ const car=window.__car, totals={}, timers=new Map(), timeout=window.setTimeout, cancel=window.clearTimeout;
+ let k=0;
+ window.setTimeout=(fn,ms)=>{timers.set(++k,[fn,ms]);return k};
+ window.clearTimeout=id=>timers.delete(id);
+ const count=key=>totals[key]=(totals[key]||0)+1;
+ const $=s=>document.querySelector(s);
+ function fireNext(){
+   const next=[...timers.entries()].sort((a,b)=>a[1][1]-b[1][1])[0];
+   if(!next)throw Error('Sin próxima acción');
+   timers.delete(next[0]);next[1][0]();
+ }
+ try{
+  for(let i=first;i<first+runs;i++){
+   const pos=['DEL','MED','DEF','POR'][i%4];
+   car.begin({name:'QA '+i,nat:Object.keys(car.NAT)[i%Object.keys(car.NAT).length],pos,style:i%3,foot:'Diestro',
+     dorsal:10,mode:i%8<4?'intensa':'express',code:String(10000+i)});
+   let steps=0;
+   const s=car.S;
+   while(!s.fin&&++steps<1400){
+    const st=s.q[0];
+    count(st.t);
+    timers.clear();
+    if($('#challenge')){
+      const mode=$('#challenge').className;count(mode);
+      $('#ready').click();
+      if(mode==='free')$('#ready').click();
+      else for(let j=0;j<(mode==='dribble'?3:1);j++){
+        fireNext();
+        $('#challenge button:is(.incoming,.mate:not(.marked),[class=""])').click();
+      }
+      fireNext();
+    }else if($('#shoot')){$('#shoot').click();fireNext()}
+    else if($('#g6')){($('#pgo')||$('#g6 button:not(:disabled)')).click();fireNext()}
+    else{
+      const opts=[...document.querySelectorAll('.play .opts button:not(:disabled)')];
+      const b=opts.length?opts[(i+steps)%opts.length]:$('.play .cta');
+      if(!b)throw Error('Sin botón en '+JSON.stringify(st));
+      b.click();
+    }
+    if(!Number.isFinite(s.p.ovr+s.p.cash+s.p.form+s.p.moral+s.p.fame)||s.p.cash<0)throw Error('Atributos inválidos');
+   }
+   if(!s.fin||s.q[0].t!=='end'||s.hist.length!==s.p.age-16||!Number.isFinite(car.scoreOf()))throw Error('Retiro incorrecto '+JSON.stringify(s.q[0]));
+   count('completadas');
+   totals.temporadas=(totals.temporadas||0)+s.hist.length;
+  }
+ }finally{window.setTimeout=timeout;window.clearTimeout=cancel}
+ return totals;
+}

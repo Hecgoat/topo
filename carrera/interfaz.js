@@ -21,16 +21,16 @@ function careerUI(game){
   const act=(key,label,arg='',cls='option')=>`<button class="${cls}" data-action="${key}" data-arg="${esc(arg)}">${label}</button>`;
   const line=(k,v)=>`<div class="item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
   const life=()=>game.s.life??={};
-  let opened='';
+
   function open(k){
     const page=tabs.get(k);if(!page)return;
-    opened=k;
+
     panel.innerHTML=`<header>${icon(k)}<h2 id="panel-title">${page.label}</h2>${act('close',icon('close'),'','dismiss')}</header><section class="sheet">${page.content()}</section>`;
     panel.querySelector('.dismiss').setAttribute('aria-label','Volver a la carrera');
     if(!panel.open)panel.showModal();
     panel.scrollTop=0;save();
   }
-  panel.addEventListener('close',()=>{opened='';refresh()});
+  panel.addEventListener('close',refresh);
   panel.addEventListener('click',e=>{if(e.target===panel&&e.target.getBoundingClientRect().top>e.clientY)panel.close()});
   function refresh(){
     const aside=document.getElementById('profile');
@@ -50,7 +50,7 @@ function careerUI(game){
       '<p class="fine">Tu progreso se guarda en este navegador.</p>'+act('restart','Empezar otra carrera');
   });
   bind('restart',()=>{if(confirm('¿Empezar de cero? Se sustituirá la partida de prueba.')){panel.close();game.restart()}});
-  const api={icon,tab,on,emit,bind,act,line,life,open,refresh,panel,get opened(){return opened}};
+  const api={icon,tab,on,emit,bind,act,line,life,open,refresh,panel};
   for(const fn of window.careerFeatures||[])fn(game,api);
   function sidebar(st){
     const p=P(),s=game.s,c=club(),diff=Math.round(p.ovr)-Math.round(p.prevOvr??p.ovr);

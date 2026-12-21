@@ -195,6 +195,7 @@ a{color:inherit}
 </style>
 
 <link rel="stylesheet" href="carrera/estilo.css">
+<p id="save-warning" role="alert" hidden>No se ha podido guardar. Comprueba el espacio y los permisos del navegador antes de salir.</p>
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
 <script src="carrera/interfaz.js"></script>
 <script src="carrera/vida.js"></script>
@@ -209,7 +210,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store={get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('topo2:'+k)}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('topo2:'+k)}catch(e){}}};
 const hashStr=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 // Generador aleatorio con semilla: el mismo código da la misma suerte.
 function R(){let t=(S.rs+=0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
@@ -279,7 +280,10 @@ const isCN=y=>y>=2028&&(y-2028)%4===0;
 // La beta trabaja con una copia. Las partidas y el récord de la versión oficial quedan intactos.
 const BETA='car2-pruebas',BEST=BETA+'-best';
 let S=store.get(BETA,null)??store.get('car2',null);
-const save=()=>store.set(BETA,S);
+const save=()=>{
+ const warning=$('save-warning');
+ warning.hidden=store.set(BETA,S);
+};
 const P=()=>S.p;
 function blank(){return {v:1,code:'',rs:1,q:[{t:'create'}],p:null,hist:[],tro:[],hl:[],flags:{},cur:{},mode:'intensa',fin:false}}
 if(!S||S.v!==1||!Array.isArray(S.q))S=blank();
@@ -598,7 +602,7 @@ const SCN={
  MED:[['Pase filtrado','Ves el desmarque del nueve entre dos centrales.',[['Pase al hueco','Lo normal',.28,1],['Pase de rabona','Para la afición',.12,2],['Disparo lejano','Sorprende a todos',.15,2]]],
       ['Rechace en la frontal','El balón cae muerto en la media luna.',[['Volea','Golazo si conecta',.14,2.4],['Controlar y colocar','Seguro',.26,1.2],['Abrir a banda','Pase seguro',.34,.6]]],
       ['Contragolpe','Robas en el centro del campo y ves espacio.',[['Conducir y asistir','Seguro',.28,1],['Pase de 50 metros','Visión',.16,1.8],['Ir solo hasta el área','Todo o nada',.12,2.3]]]],
- DEF:[['Contra en tu contra','Te quedas uno contra uno con el delantero más rápido.',[['Temporizar','Seguro',.3,.8],['Barrida al balón','Todo o nada',.15,1.6],['Achicar y anticipar','Leer la jugada',.22,1.2]]],
+ DEF:[['Frenar la contra','Te quedas uno contra uno con el delantero más rápido.',[['Temporizar','Seguro',.3,.8],['Barrida al balón','Todo o nada',.15,1.6],['Achicar y anticipar','Leer la jugada',.22,1.2]]],
       ['Córner a favor','Último minuto, córner a tu favor.',[['Cabezazo al primer palo','Colocado',.22,1.5],['Chilena','Imposible',.1,3],['Bloquear al portero rival','Ayudas a un compañero',.3,.8]]],
       ['Balón largo','El rival lanza en largo para su nueve.',[['Despeje de cabeza','Seguro',.32,.7],['Controlar y salir jugando','Con clase',.18,1.4],['Dejarla pasar al portero','Arriesgado',.22,1]]]],
  POR:[['Penal en contra','El árbitro pita penal en el minuto 88.',[['Esperar hasta el final','Paciencia',.22,1.5],['Tirarte a tu derecha','Intuición',.2,1.5],['Tirarte a tu izquierda','Intuición',.2,1.5]]],
@@ -614,18 +618,18 @@ STEPS.km=st=>{const p=P();
  const [nm,tx,opts]=SCN[p.pos][st.sc];const [cl,col]=CTX[st.ctx]||CTX.liga;
  const title=st.title||cl;const sub=st.sub||'';
  if(st.min==null){
-   st.min=p.pos==='POR'&&st.sc===0?88:p.pos==='DEF'&&st.sc===1?90:st.onDone==='natFinal'?85:st.ctx==='final'?85+Math.floor(R()*6):55+Math.floor(R()*35);
+   st.min=p.pos==='POR'&&st.sc===0?88:p.pos==='DEF'&&st.sc===1?90:st.onDone==='natFinal'?85:st.ctx==='final'?85+Math.floor(R()*6):st.ctx==='debut'?75+Math.floor(R()*15):55+Math.floor(R()*35);
    const a=Math.floor(R()*3);st.mk=[a,st.onDone?a:Math.max(0,a+Math.floor(R()*3)-1)];
  }
  if(st.ch==null)return card(st.kick||kicker(),title,`${sub?esc(sub)+' ':''}<b>${esc(nm)}.</b> ${esc(tx)}`,`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])} · dificultad ${o[2]>=.26?'baja':o[2]>=.18?'media':'alta'}</small></button>`).join('')}</div>`,col);
  const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
  const special=ui.emit('challenge',st,o);
  if(special)return card(st.kick||kicker(),o[0],'',special,col);
- const stake='';
+
  const help=shot?(gk?'La mira recorre el arco. Toca cuando esté sobre la zona verde para lanzarte; en el centro dorado, atajada perfecta.':'La mira recorre el arco. Toca cuando pase por el hueco verde; en el centro dorado, golazo.'):'Toca cuando la línea blanca pase por la zona verde. En el centro dorado sale perfecto.';
  const meter=`<div class="meter${shot?' inarco':''}" id="meter"><div class="zone" id="zone"></div><div class="zone perfect" id="pz"></div><div class="ndl" id="ndl"></div></div>`;
  const scene=shot?`<div class="arco" id="arco"><div class="poste"></div><div class="red-net"></div>${meter}<div class="kp" id="kp"><i></i></div><div class="ball" id="ball"></div><div class="shout" id="shout"></div></div>`:`<div class="barw">${meter}<div class="shout" id="shout"></div></div>`;
- return card(st.kick||kicker(),o[0],help,`${stake}${scene}<button class="big" id="shoot" data-focus>${gk?'¡Lánzate!':shot?'¡Dispara!':'¡Ahora!'}</button>`,col)};
+ return card(st.kick||kicker(),o[0],help,`${scene}<button class="big" id="shoot" data-focus>${gk?'¡Lánzate!':shot?'¡Dispara!':'¡Ahora!'}</button>`,col)};
 STEPS.km.after=st=>{
  const p=P(),opts=SCN[p.pos][st.sc][2];
  if(st.ch==null){$('app').querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;st.ch=+b.dataset.i;render()});return}

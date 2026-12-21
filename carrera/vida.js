@@ -45,6 +45,7 @@
     ];
   }
   on('sync',st=>{
+    if(st.t==="youth")view="Mensajes";
     if(!club()||game.s.fin)return;
     const f=phone(),p=P(),y=p.year;
     if(f.season!==y){

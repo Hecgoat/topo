@@ -156,9 +156,7 @@ dialog h2{font-size:21px;color:white;margin-right:auto}
 #challenge .aim{position:absolute;bottom:20px;left:8%;width:84%;height:22px;border-radius:8px;background:linear-gradient(90deg,#132425 0 var(--start),var(--lime) var(--start) var(--end),#132425 var(--end))}
 #challenge:not(.horizontal) .aim{transform:rotate(-90deg);width:136px;bottom:75px;left:-36px}
 #challenge .aim i{position:absolute;left:var(--pos);top:-4px;height:30px;background:white;width:5px;box-shadow:0 1px 3px black}
-.wall{margin:auto;font-size:26px;letter-spacing:-1px}
 #call{text-align:center;color:var(--lime);font-size:15px;margin:10px auto}
-#ready[hidden]{display:none}
 @media(max-width:375px){.top .code{font-size:10px;padding:5px}.top .wrap{gap:3px}.top h1{font-size:13px}.speaker{margin-left:0}.top .back{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){
  #challenge .incoming span{display:inline-block;animation:ballin .65s ease-out both}
@@ -193,4 +191,19 @@ body:has(#app:is([data-step=km],[data-step=pens])) :is(#ta-tip,#ta-btn){display:
 @media(prefers-reduced-motion:no-preference){
  .cabinet svg,.farewell h2{animation:focusIn .65s ease-out}
  @keyframes focusIn{from{opacity:0;transform:translateY(10px)}}
+}
+.sheet .seg{--n:3}
+.print span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ready[hidden]{display:block;visibility:hidden;pointer-events:none}
+#save-warning{margin:0 auto;padding:10px 18px;max-width:680px;background:#4c2e16;color:#ffdfa0;font-size:14px}
+#challenge.free:before,#ta-tip{display:none!important}
+#challenge.free svg{width:100%;height:100%}
+#challenge.free .fkball{transform:translate(150px,132px)}
+#challenge.free.horizontal .fkball{transform:translate(150px,119px)}
+#challenge.free.win .fkball{transform:translate(var(--land),34px) scale(.7)}
+#challenge.free.missed .fkball{transform:translate(137px,80px)}
+#challenge.free.horizontal.missed .fkball{transform:translate(var(--land),7px)}
+#challenge.free.horizontal .aim{bottom:10px}
+@media(prefers-reduced-motion:no-preference){
+ #challenge.free .fkball{transition:transform .45s ease-out}
 }

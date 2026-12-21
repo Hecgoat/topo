@@ -59,7 +59,7 @@
   function challenge(){
     const g=life().goal;
     if(!g)return '';
-    const label=g.done==null?'Reto de temporada':g.done?'Reto conseguido':'Reto pendiente';
+    const label=g.done==null?'Reto de temporada':g.done?'Reto conseguido':'Reto no conseguido';
     return `<div class="challenge"><small>${label}</small><b>${esc(g.label)}</b>${g.reward?`<span>${esc(g.reward)}</span>`:''}</div>`;
   }
   on('news',st=>st.t==='pre'?challenge():'');

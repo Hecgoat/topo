@@ -60,11 +60,29 @@
     block:'Mira hacia dónde sale el balón. Cierra ese carril antes de que pase el delantero.',
     free:'Fija la altura sobre la barrera y después el efecto hacia el palo. Apunta a las dos franjas verdes.'
   };
+  const wall=`<svg aria-hidden="true" viewBox="0 0 300 165">
+    <defs>
+      <pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M9 0H0V9" stroke="#dbfff5" stroke-width=".75" fill="none"/></pattern>
+      <g id="opponent">
+        <ellipse cy="34" rx="11" ry="3" fill="#062917" opacity=".5"/>
+        <path d="M-4 17V34M4 17V34" stroke="white" stroke-width="5"/>
+        <path d="M-4 17V26M4 17V26" stroke="#182937" stroke-width="7"/>
+        <path d="M-6 0H6L12 6 8 10 7 18H-7L-8 10 -12 6Z" fill="currentColor"/>
+        <circle cy="-5" r="5.5" fill="#f1ae89"/>
+        <path d="M-6 -5Q-6 -13 1 -11Q6 -10 6 -6L-2 -7Z" fill="#29181b"/>
+      </g>
+    </defs>
+    <path d="M58 80V16H242V80Z" fill="#092823"/><path d="M58 80V16H242V80Z" fill="url(#mesh)"/>
+    <path d="M58 80V16H242V80" stroke="white" stroke-width="4" fill="none"/>
+    <use href="#opponent" transform="translate(150 49) scale(.9)" color="#ffd768"/>
+    ${[113,138,163,188].map(x=>`<use href="#opponent" x="${x}" y="81" color="#f04d51"/>`).join('')}
+    <g class="fkball"><circle r="8" fill="white"/><path d="M-4 -1L0 -4 4 -1 3 3H-3Z" fill="#1b2b31"/></g>
+  </svg>`;
   on('challenge',(st,o)=>{
     const mode=type(st,o);
     if(!mode)return '';
     const free=mode==='free';
-    const controls=free?'<div class="wall">▥ ▥ ▥ ▥</div><div class="aim"><i></i></div>':
+    const controls=free?wall+'<div class="aim"><i></i></div>':
       [0,1,2].map(i=>`<button disabled data-lane="${i}" aria-label="${['Izquierda','Centro','Derecha'][i]}"><span></span><b>${['↖','↑','↗'][i]}</b></button>`).join('');
     return `<div class="training"><p>${rules[mode]}</p><div id="challenge" class="${mode}">${controls}</div>
       <div id="call" role="status">Dificultad ${o[2]<.17?'alta':o[2]<.24?'media':'baja'}</div>
@@ -94,6 +112,7 @@
         b.querySelector('span').textContent=mode==='pass'?'●':mode==='dribble'?(hit?'':'●'):hit?'⚽':'';
         b.setAttribute('aria-label',['Izquierda','Centro','Derecha'][i]+(hit?' · '+(mode==='pass'||mode==='dribble'?'libre':'balón'):''));
       }
+      if(!ui.panel.open)lanes[1].focus({preventScroll:true});
       call.textContent=mode==='dribble'?'Regate '+(step+1)+' de 3':'¡Ahora!';
       start=performance.now();timer=setTimeout(()=>end(false),limit);
     }
@@ -128,9 +147,16 @@
       tick(start);
       ready.onclick=()=>{
         cancelAnimationFrame(frame);
+        if(step)el.style.setProperty('--land',(70+x*160)+'px');
         if(Math.abs(x-goal)>width/2)return end(false);
         perfect=perfect&&Math.abs(x-goal)<width/4;
         if(step++)end(true);else aim();
+      };
+    }
+    if(mode!=='free'){
+      el.onkeydown=e=>{
+        const i=['ArrowLeft','ArrowUp','ArrowRight'].indexOf(e.key);
+        if(i>=0&&!ended&&!lanes[i].disabled){e.preventDefault();lanes[i].click()}
       };
     }
     ready.onclick=()=>{
