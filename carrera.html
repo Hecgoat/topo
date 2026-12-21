@@ -277,6 +277,7 @@ if(!S||S.v!==1)S=blank();
 
 // ================= Valores derivados =================
 const club=()=>CLUB(P().club);
+const LASTS=()=>S.hist&&S.hist.length?S.hist[S.hist.length-1]:null;
 const value=()=>{const p=P(),a=p.age<=21?1.5:p.age<=24?1.3:p.age<=28?1:p.age<=31?.6:.3;return Math.max(.15,((p.ovr-55)/10)**3*3.2*a)};
 const roleOf=()=>{const d=P().ovr-req(club().p);return d>=3?['Titular indiscutible',.92]:d>=-2?['Titular',.78]:d>=-7?['Rotación',.48]:['Suplente',.18]};
 const natTh=()=>60+NAT[P().nat][0]*4;
@@ -386,9 +387,11 @@ function nextSeason(){
  else S.cur.focus='eq';
  if(p.age===17)q.push({t:'ev',id:'debut'});
  // Eventos especiales: según lo que pase en tu carrera
- const n=S.mode==='intensa'?(ch(.55)?2:1):(ch(.35)?1:0);
- const used=new Set();
- for(let i=0;i<n;i++){const el=EVS.filter(e=>!used.has(e.id)&&e.ok()&&!(S.flags['ev_'+e.id]>=(e.max||1)));if(!el.length)break;const e=wpick(el.map(x=>({...x,w:x.w||1})));used.add(e.id);q.push({t:'ev',id:e.id})}
+ const n=S.mode==='intensa'?1+(ch(.6)?1:0)+(ch(.2)?1:0):(ch(.6)?1:0)+(ch(.15)?1:0);
+ const used=new Set(),prev=new Set(S.flags.evPrev||[]);
+ // No se repite lo del año pasado, y lo ya visto pesa menos: así salen eventos distintos cada temporada
+ for(let i=0;i<n;i++){const el=EVS.filter(e=>!used.has(e.id)&&!prev.has(e.id)&&e.ok()&&!(S.flags['ev_'+e.id]>=(e.max||1)));if(!el.length)break;const e=wpick(el.map(x=>({...x,w:(x.w||1)/(1+(S.flags['ev_'+x.id]||0)*1.5)})));used.add(e.id);q.push({t:'ev',id:e.id})}
+ S.flags.evPrev=[...used];
  // Momentos clave jugables
  const kms=S.mode==='intensa'?2:1;for(let i=0;i<kms;i++)q.push({t:'km',ctx:i===0&&ch(.4)?'clasico':'liga'});
  q.push({t:'sim'});
@@ -439,7 +442,7 @@ const EVS=[
  {id:'dieta',max:1,ok:()=>P().age>=27,w:1,t:'El nutricionista te pone a prueba',x:()=>'Te propone una dieta estricta y dormir nueve horas cada noche para alargar tu carrera.',o:[
   ['Aceptar el plan','Envejecerás mucho mejor',()=>({fx:{moral:-4,form:5},m:'Adiós a las pizzas de los domingos. Tu cuerpo lo agradecerá dentro de unos años.',set:{diet:1}})],
   ['Seguir como siempre','Disfrutas ahora',()=>({fx:{moral:4},m:'Tú decides cuándo cuidarte.'})]]},
- {id:'reto',max:2,ok:()=>P().age<=28,w:.8,t:'Un reto viral',x:()=>'Un creador de contenido te reta a hacer un truco imposible con el balón para sus millones de seguidores.',o:[
+ {id:'reto',max:1,ok:()=>P().age<=28&&P().fame>=10,w:.45,t:'Un reto viral',x:()=>'Un creador de contenido te reta a hacer un truco imposible con el balón para sus millones de seguidores.',o:[
   ['Hacer el reto','Fama rápida, riesgo de torcerte el tobillo',()=>ch(.22)?(S.cur.inj=Math.max(S.cur.inj,.15),{fx:{fame:2,form:-10},m:'Te tuerces el tobillo en la tercera toma. Tres semanas fuera.',tone:'ko'}):({fx:{fame:7},m:'El video supera los veinte millones de visualizaciones.',tone:'ok'})],
   ['Pasar','No vale la pena',()=>({fx:{},m:'Le mandas una camiseta firmada a cambio.'})]]},
  {id:'arabia',max:1,ok:()=>P().age>=28&&P().ovr>=76&&LG[club().l][2]!=='AFC',w:1.3,t:'Una oferta imposible de rechazar',x:()=>'Un club de Arabia Saudita te ofrece cinco veces tu sueldo. Dejarías la élite europea y sudamericana.',o:[
@@ -454,6 +457,91 @@ const EVS=[
  {id:'regreso',max:1,ok:()=>P().age>=32&&P().club!==P().first&&!!P().first,w:1.6,t:'Tu primer club te llama',x:()=>`${esc(P().first)}, donde empezaste, quiere que vuelvas para cerrar el círculo.`,o:[
   ['Volver a casa','Moral y cariño de la afición',()=>{transfer(P().first,'Regreso a casa');return {fx:{moral:15,fame:4},m:'El estadio se llena para tu presentación.',tone:'ok'}}],
   ['Todavía no','Aún tienes cosas que ganar',()=>({fx:{},m:'Prometes volver algún día.'})]]},
+
+ // ---------- Más eventos: cancha, vestuario, vida fuera del fútbol ----------
+ {id:'sequia',max:2,ok:()=>P().pos==='DEL'&&LASTS()&&LASTS().gm>=10&&LASTS().g<=4,w:2.4,t:'Sequía de goles',x:()=>`La temporada pasada solo marcaste ${LASTS().g}. La prensa ya habla de crisis.`,o:[
+  ['Encerrarte a ver videos con el analista','Corriges tus movimientos',()=>{S.cur.bonus+=.06;return {fx:{ovr:1,moral:2},m:'Descubres que siempre rematas al mismo palo. Ya no.',tone:'ok'}}],
+  ['Cambiar de botines','Pura superstición',()=>ch(.5)?({fx:{moral:8},m:'Primer partido con botines nuevos: doblete. No te los vuelves a quitar.',tone:'ok'}):({fx:{moral:-3},m:'Ni con botines de oro. El arco sigue cerrado.',tone:'ko'})],
+  ['Pedir jugar por la banda','Menos presión de goleador',()=>({fx:{moral:3,form:2},m:'Desde la banda das tres asistencias y respiras.'})]]},
+ {id:'marcaje',max:2,ok:()=>P().pos==='DEF'&&P().ovr>=68,w:1.6,t:'Te toca el mejor del mundo',x:()=>'El técnico te encarga marcar al delantero estrella del rival en todo el partido.',o:[
+  ['Pegarte a él como una sombra','Lo anulas o te hace un baile',()=>ch(.55+(P().ovr-75)/60)?({fx:{fame:7,moral:5},m:'No toca un balón en noventa minutos. Te nombran figura del partido.',tone:'ok'}):({fx:{fame:-3,moral:-5},m:'Te deja sentado con un amague y marca. El video da la vuelta al mundo.',tone:'ko'})],
+  ['Defender en zona con el equipo','Más seguro, menos foco',()=>({fx:{moral:2},m:'El equipo cierra los espacios entre todos. Partido serio.'})]]},
+ {id:'penales_gk',max:2,ok:()=>P().pos==='POR',w:1.8,t:'Estudiar a los pateadores',x:()=>'Viene una eliminatoria y el preparador de porteros te ofrece horas de video de cada pateador rival.',o:[
+  ['Estudiarlos a todos','Más aciertos si hay penales',()=>{S.cur.bonus+=.05;return {fx:{form:-2,ovr:.8},m:'Te sabes hasta hacia dónde mira cada uno antes de patear.',tone:'ok'}}],
+  ['Confiar en tu instinto','Llegas fresco',()=>({fx:{form:4,moral:2},m:'Prefieres leer el momento. Duermes como un bebé.'})]]},
+ {id:'molestia',max:3,ok:()=>P().age>=19,w:1.5,t:'Una molestia antes del gran partido',x:()=>'Sientes un pinchazo en el muslo dos días antes de un partido decisivo.',o:[
+  ['Jugar infiltrado','Llegas al partido… si aguanta',()=>ch(.3)?(S.cur.inj=Math.max(S.cur.inj,.18),{fx:{fame:2,form:-10},m:'Aguantas cuarenta minutos y el músculo dice basta. Varias semanas fuera.',tone:'ko'}):(S.cur.bonus+=.04,{fx:{fame:4,moral:4},m:'Juegas con dolor y eres clave. La grada corea tu nombre.',tone:'ok'})],
+  ['Parar y recuperarte','Te pierdes el partido, cuidas el cuerpo',()=>({fx:{form:6,moral:-3},m:'Lo ves desde la tribuna, pero vuelves al cien por cien.'})],
+  ['Pagar un tratamiento de punta','Te cuesta dinero, pero llegas',()=>({fx:{cash:-Math.min(P().cash*.08,3),form:3},m:'Una clínica privada te deja como nuevo en 48 horas.',tone:'ok'})]]},
+ {id:'tecnico',max:3,ok:()=>P().age>=18,w:1.3,t:'Llega un entrenador nuevo',x:()=>`Despidieron al técnico de ${esc(club().n)}. El nuevo no te conoce y quiere ver a todos desde cero.`,o:[
+  ['Romperte en la pretemporada','Que te vea primero que nadie',()=>({fx:{ovr:1,form:-4,moral:3},m:'Ganas todas las carreras en los entrenamientos. Te nombra en su primera alineación.',tone:'ok'})],
+  ['Pedirle una charla','Que sepa lo que puedes dar',()=>ch(.6)?({fx:{moral:6},m:'Le gusta tu actitud y te explica qué espera de ti.',tone:'ok'}):({fx:{moral:-3},m:'Te escucha, pero te dice que él decide en la cancha.',tone:'ko'})],
+  ['Esperar tu momento','Sin hacer ruido',()=>({fx:{form:2},m:'Trabajas callado. Ya llegará tu oportunidad.'})]]},
+ {id:'posicion',max:1,ok:()=>P().pos!=='POR'&&P().age<=24,w:1,t:'El técnico te prueba en otra posición',x:()=>`Faltan jugadores y el entrenador quiere ponerte de ${P().pos==='DEF'?'mediocampista':P().pos==='MED'?'extremo':'falso nueve, bajando a crear'} unas semanas.`,o:[
+  ['Aceptar el desafío','Aprendes cosas nuevas del juego',()=>({fx:{ovr:1.2,moral:3},m:'Entiendes el fútbol desde otro lugar. El técnico lo valora.',tone:'ok'})],
+  ['Decirle que no','Tu posición es la tuya',()=>({fx:{moral:-2},m:'El técnico no insiste, pero toma nota.',tone:'ko'})]]},
+ {id:'amano',max:1,ok:()=>P().age>=20,w:.7,t:'Una llamada rara',x:()=>'Un desconocido te ofrece mucho dinero por hacerte expulsar en un partido sin importancia.',o:[
+  ['Denunciarlo al club','Lo correcto',()=>({fx:{fame:6,moral:5},m:'El club avisa a la federación y caen los organizadores. Te felicitan públicamente.',tone:'ok'})],
+  ['Colgar y no contar nada','Prefieres no meterte',()=>({fx:{moral:-2},m:'Bloqueas el número. Te queda un mal sabor de boca.'})]]},
+ {id:'nino',max:2,ok:()=>P().fame>=15,w:1.2,t:'Un niño con tu camiseta',x:()=>'Un niño se escapa de la tribuna en el entrenamiento abierto y corre a abrazarte con tu camiseta puesta.',o:[
+  ['Regalarle tus botines','Un recuerdo para toda la vida',()=>({fx:{fame:4,moral:5},m:'El video del niño llorando de alegría se ve en todo el país.',tone:'ok'})],
+  ['Foto rápida y a seguir','El entrenamiento manda',()=>({fx:{moral:1},m:'Se va feliz con su foto.'})]]},
+ {id:'fundacion',max:1,ok:()=>P().fame>=45&&P().cash>=4,w:1,t:'Tu barrio necesita una cancha',x:()=>'La cancha donde empezaste a jugar está destruida. Los vecinos te piden ayuda.',o:[
+  ['Crear una fundación','Te cuesta dinero, te da algo más',()=>({fx:{cash:-Math.min(3,P().cash*.15),fame:6,moral:8},m:'Inauguras una cancha nueva con tu nombre. Cien chicos se inscriben la primera semana.',tone:'ok',set:{fund:1}})],
+  ['Donar sin hacer ruido','Ayudas sin cámaras',()=>({fx:{cash:-Math.min(1,P().cash*.05),moral:6},m:'Nadie sabe que fuiste tú. Tú sí lo sabes.',tone:'ok'})],
+  ['Ahora no puedes','Más adelante',()=>({fx:{moral:-2},m:'Les prometes volver cuando cuelgues los botines.'})]]},
+ {id:'fundacion2',max:1,ok:()=>!!S.flags.fund&&P().age>=24,w:2.5,t:'Premio por tu fundación',x:()=>'Una de las chicas de tu fundación firma su primer contrato profesional y te invitan a recibir un premio.',o:[
+  ['Ir con ella a la gala','La protagonista es ella',()=>({fx:{fame:6,moral:8},m:'Subes al escenario y le das el micrófono. Ovación.',tone:'ok'})],
+  ['Mandar un video','Tienes partido ese día',()=>({fx:{moral:4},m:'Tu mensaje hace llorar a medio salón.'})]]},
+ {id:'idioma',max:2,ok:()=>P().yearsClub===1&&(P().clubs||[]).length>=2,w:2,t:'No entiendes a nadie',x:()=>`Llegaste a ${esc(club().n)} y en el vestuario hablan otro idioma. Te cuesta seguir las charlas tácticas.`,o:[
+  ['Clases todos los días','Te adaptas antes',()=>{S.cur.bonus+=.04;return {fx:{moral:4,form:-2},m:'A los tres meses ya haces chistes en el vestuario.',tone:'ok'}}],
+  ['Juntarte con los de tu país','Más cómodo, más lento',()=>({fx:{moral:5},m:'Te sientes como en casa, pero en la cancha a veces no entiendes al técnico.'})]]},
+ {id:'pelea',max:1,ok:()=>P().age>=20&&!S.flags.feud,w:1,t:'Pelea en el vestuario',x:()=>'Un compañero te culpa delante de todos de la derrota del fin de semana.',o:[
+  ['Responderle de frente','Que quede claro quién eres',()=>({fx:{moral:-4,fame:2},m:'Los separan entre cuatro. Se filtra a la prensa.',tone:'ko',set:{feud:1}})],
+  ['Hablarlo a solas después','Con calma',()=>({fx:{moral:4},m:'Se disculpa. Los dos estaban calientes.',tone:'ok'})],
+  ['Dejar que lo resuelva el capitán','Te mantienes al margen',()=>({fx:{moral:1},m:'El capitán pone orden. Asunto cerrado.'})]]},
+ {id:'pelea2',max:1,ok:()=>S.flags.feud===1,w:3,t:'Un pase que lo cambia todo',x:()=>'El compañero con el que te peleaste te deja solo delante del arco con un pase perfecto.',o:[
+  ['Correr a abrazarlo','Paz en el vestuario',()=>({fx:{moral:8,fame:2},m:'La foto del abrazo es la portada del lunes. Pelea olvidada.',tone:'ok',set:{feud:2}})],
+  ['Celebrar con la grada','Todavía no lo perdonas',()=>({fx:{moral:-2},m:'El vestuario se da cuenta. La tensión sigue.',tone:'ko',set:{feud:2}})]]},
+ {id:'videojuego',max:2,ok:()=>P().fame>=30,w:1.1,t:'Tu carta en el videojuego',x:()=>`Sale la nueva edición del videojuego de fútbol y te pusieron ${Math.round(P().ovr)-3} de media. Tus amigos se burlan.`,o:[
+  ['Quejarte en redes','Pides justicia',()=>({fx:{fame:3,moral:-1},m:'La empresa responde con humor y te sube un punto. Medio mundo lo comenta.'})],
+  ['Usarlo de motivación','Ya verán',()=>{S.cur.bonus+=.04;return {fx:{moral:3},m:'Pegas una captura de tu carta en tu casillero.',tone:'ok'}}]]},
+ {id:'documental',max:1,ok:()=>P().fame>=60,w:1,t:'Quieren grabar tu temporada',x:()=>'Una plataforma de series te ofrece grabar un documental sobre tu vida durante todo el año.',o:[
+  ['Aceptar las cámaras','Dinero y fama, menos intimidad',()=>({fx:{cash:2+P().fame/20,fame:8,form:-4},m:'El documental es número uno en veinte países.',tone:'ok'})],
+  ['Rechazar','Tu vida es tuya',()=>({fx:{moral:3},m:'Prefieres que hablen de ti por lo que haces en la cancha.'})]]},
+ {id:'canterano',max:1,ok:()=>P().age>=30,w:1.5,t:'Un chico de la cantera te pide consejo',x:()=>'Un juvenil de 16 años se te acerca nervioso después del entrenamiento. Quiere ser como tú.',o:[
+  ['Tomarlo bajo tu ala','Le enseñas todo lo que sabes',()=>({fx:{moral:7},m:'Lo llevas a entrenar contigo cada tarde.',tone:'ok',set:{pupil:1}})],
+  ['Darle un par de consejos','Sin compromisos',()=>({fx:{moral:2},m:'Le dices que trabaje más que nadie. Se va sonriendo.'})]]},
+ {id:'canterano2',max:1,ok:()=>S.flags.pupil===1,w:3,t:'Tu pupilo debuta',x:()=>'El chico al que ayudaste debuta en primera y marca. Corre hacia ti para dedicarte el gol.',o:[
+  ['Ir a abrazarlo','Te emociona como un gol tuyo',()=>({fx:{moral:10,fame:3},m:'Las cámaras captan tus lágrimas. Momento del año.',tone:'ok',set:{pupil:2}})]]},
+ {id:'rivaleterno',max:1,ok:()=>P().fame>=45&&P().age>=22&&P().age<=30,w:1,t:'El eterno rival pregunta por ti',x:()=>`El gran rival de ${esc(club().n)} quiere ficharte. Tu agente te pide una reunión discreta.`,o:[
+  ['Reunirte en secreto','Puedes sacar mejor contrato… si no se filtra',()=>ch(.4)?({fx:{fame:-5,moral:-6},m:'Alguien te fotografía en el restaurante. La afición te silba todo el mes.',tone:'ko'}):({fx:{cash:1.5,moral:2},m:'Usas la oferta para que tu club te mejore el sueldo.',tone:'ok'})],
+  ['Decir públicamente que no','Ídolo de tu afición',()=>({fx:{fame:5,moral:4},m:'«Nunca jugaría ahí». La frase ya está en una bandera.',tone:'ok'})]]},
+ {id:'renovar',max:2,ok:()=>P().ctr<=1&&roleOf()[1]>=.78,w:1.8,t:'Te ofrecen renovar',x:()=>`${esc(club().n)} quiere asegurarte antes de que lleguen ofertas: tres años más y mejor sueldo.`,o:[
+  ['Firmar ya','Seguridad y sueldo',()=>{P().ctr+=3;return {fx:{cash:.8+value()*.05,moral:4},m:'Firmas en el césped con tu familia. Tres años más.',tone:'ok'}}],
+  ['Esperar ofertas','Te la juegas en el mercado',()=>({fx:{moral:-1},m:'Tu agente le dice al club que lo hablarán en verano.',set:{wantOut:1}})]]},
+ {id:'gira',max:2,ok:()=>P().age>=18,w:1,t:'Gira de pretemporada',x:()=>'El club se va de gira por Asia y Estados Unidos: partidos amistosos, firmas y actos con patrocinadores.',o:[
+  ['Entrenar en serio','Llegas fino al inicio de liga',()=>({fx:{form:6},m:'Mientras otros hacen fotos, tú haces series de velocidad.',tone:'ok'})],
+  ['Disfrutar la vitrina','Fama y patrocinadores',()=>({fx:{fame:4,cash:.3,form:-3},m:'Miles de fans te esperan en el hotel. Firmas hasta la madrugada.'})]]},
+ {id:'var',max:2,ok:()=>P().pos!=='POR',w:1.1,t:'El VAR te anula un gol',x:()=>'Minuto 93. Marcas el gol de la victoria y el VAR lo anula por un fuera de juego milimétrico.',o:[
+  ['Protestarle al árbitro','Te desahogas',()=>ch(.5)?({fx:{moral:-5},m:'Te ganas una roja directa y tres partidos de sanción.',tone:'ko',set:{bench:1}}):({fx:{fame:2},m:'Te ganas una amarilla. La grada aplaude tu rabia.'})],
+  ['Calmar a tus compañeros','Cabeza fría',()=>({fx:{moral:3},m:'El técnico te pone de ejemplo en la charla del lunes.',tone:'ok',set:{leader:1}})]]},
+ {id:'invertir',max:2,ok:()=>P().cash>=8,w:.9,t:'Te proponen un negocio',x:()=>'Un amigo de la infancia quiere que inviertas en su cadena de restaurantes.',o:[
+  ['Invertir','Puede salir muy bien… o no',()=>{const c=Math.min(P().cash*.2,6);return ch(.55)?{fx:{cash:c*.8},m:'Los restaurantes se llenan. Ya tienes un negocio para el retiro.',tone:'ok'}:{fx:{cash:-c,moral:-3},m:'Los restaurantes cierran a los seis meses. Perdiste lo invertido.',tone:'ko'}}],
+  ['Mejor no mezclar amistad y dinero','Prudencia',()=>({fx:{},m:'Le deseas suerte de corazón.'})]]},
+ {id:'perro',max:1,ok:()=>P().age>=20,w:.7,t:'Un perro en la puerta del estadio',x:()=>'Un perro callejero te sigue todos los días desde el estacionamiento hasta la puerta del vestuario.',o:[
+  ['Adoptarlo','Un compañero más',()=>({fx:{moral:7},m:'Lo llamas como tu primer club. Ya es la mascota del equipo.',tone:'ok'})],
+  ['Llevarlo a un refugio','Que encuentre una familia',()=>({fx:{moral:2},m:'Una semana después lo adopta una familia del barrio.'})]]},
+ {id:'insulto',max:2,ok:()=>P().fame>=25,w:.9,t:'Te insultan en la calle',x:()=>'Saliendo del supermercado, un hincha del rival te insulta y te graba con el celular.',o:[
+  ['Ignorarlo','No le das lo que busca',()=>({fx:{moral:1},m:'El video no le interesa a nadie.'})],
+  ['Responderle','Te defiendes',()=>({fx:{fame:-3,moral:-3},m:'El video se viraliza recortado: pareces tú el agresivo.',tone:'ko'})],
+  ['Invitarlo a un café','Lo desarmas',()=>({fx:{fame:5,moral:3},m:'Terminan sacándose una foto. Medio país se ríe con la historia.',tone:'ok'})]]},
+ {id:'jugadormes',max:3,ok:()=>LASTS()&&LASTS().rt>=7.2,w:1.2,t:'Nominado a jugador del mes',x:()=>'Estás entre los tres nominados a mejor jugador del mes de la liga. Votan los aficionados.',o:[
+  ['Pedir votos en redes','Movilizas a tu gente',()=>ch(.6)?({fx:{fame:5,moral:4},m:'Ganas con el 54% de los votos.',tone:'ok'}):({fx:{moral:-2},m:'Te gana un rival por muy poco.',tone:'ko'})],
+  ['No decir nada','Que hablen los números',()=>ch(.4)?({fx:{fame:4,moral:3},m:'Ganas igual. La humildad también suma votos.',tone:'ok'}):({fx:{},m:'No ganas, pero tu mes fue enorme.'})]]},
+ {id:'estudios',max:1,ok:()=>P().age>=26,w:.6,t:'Pensar en el después',x:()=>'Un compañero veterano te cuenta que estudia una carrera a distancia para cuando se retire.',o:[
+  ['Inscribirte tú también','Preparas tu futuro',()=>({fx:{moral:4,form:-2},m:'Estudias en los viajes del equipo. Primer examen aprobado.',tone:'ok'})],
+  ['Más adelante','Ahora solo fútbol',()=>({fx:{form:2},m:'Por ahora, todo tu tiempo es para la cancha.'})]]},
 ];
 const EV=id=>EVS.find(e=>e.id===id);
 

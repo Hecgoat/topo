@@ -102,3 +102,9 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 ## Fuera Trayectoria
 - Trayectoria desaparece de la web: inicio, salas, práctica, ayuda del Topo y textos. La dirección vieja #tray lleva a Muerte súbita. Una sala vieja de Trayectoria empieza como Muerte súbita.
 - La sala ya no muestra el selector de juego (solo queda Muerte súbita).
+
+## Carrera: muchos más eventos
+- De 16 a 41 eventos. Nuevos: sequía de goles (delanteros), marcar al mejor del mundo (defensas), estudiar penales (porteros), jugar infiltrado, entrenador nuevo, probarte en otra posición, una llamada para amañar un partido, el niño con tu camiseta, tu fundación (y su premio después), el idioma en un club nuevo, pelea en el vestuario (y la reconciliación), tu carta del videojuego, el documental, apadrinar a un canterano (y su debut), el eterno rival, renovación anticipada, gira de pretemporada, gol anulado por el VAR, invertir en un negocio, adoptar un perro, insultos en la calle, jugador del mes y estudiar para el retiro.
+- Algunos dependen de tu posición, edad, fama, dinero, club o temporada anterior, y varios tienen continuación.
+- No se repite un evento de un año al siguiente y los ya vistos salen menos. El reto viral sale como mucho una vez. En modo intensa hay de 1 a 3 eventos por temporada.
+- Prueba `qa/sala/t_eventos.py`: juega carreras completas y cuenta qué eventos salieron.
