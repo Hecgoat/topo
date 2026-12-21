@@ -123,3 +123,13 @@ dialog h2{font-size:21px;color:white;margin-right:auto}
  .option{padding:12px}
 }
 @media(max-width:370px){.editor{padding:13px}.cover p{font-size:12px}.advanced summary span{font-size:11px}.seg button{font-size:11px}.shortcut{font-size:10px}.card{padding:13px}.grade small{font-size:9px}.identity small{font-size:9px}}
+.notice{display:flex;width:100%;background:#182622;color:#ebfff1;border:1px solid #375043;border-radius:12px;padding:12px;gap:8px;margin-bottom:12px;font-size:13px;text-align:left}
+.notice b,.entry strong,.sheet .seg .active{color:var(--lime)}
+.notice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.entry{margin-top:16px;border-radius:16px;background:#182626;padding:16px;line-height:1.4;font-size:15px;overflow-wrap:anywhere}
+.entry small{color:var(--soft);float:right;margin-left:6px}
+.entry p{margin:8px 0}
+.entry .reply{background:#275647;padding:12px;border-radius:12px 12px 0 12px;margin-left:24px}
+.entry strong{font-size:13px}
+.sheet .seg .active{background:#203f32}
+.entry:after{content:"";display:block;clear:both}

@@ -197,6 +197,7 @@ a{color:inherit}
 <link rel="stylesheet" href="carrera/estilo.css">
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
 <script src="carrera/interfaz.js"></script>
+<script src="carrera/vida.js"></script>
 <script>
 {
 // ================= Utilidades =================
@@ -580,6 +581,7 @@ STEPS.ev.after=st=>$('app').querySelector('.opts').addEventListener('click',ev=>
  const e=EV(st.id);S.flags['ev_'+st.id]=(S.flags['ev_'+st.id]||0)+1;
  const r=e.o[+b.dataset.i][2]();const fx=apply(r.fx||{});if(r.set)Object.assign(S.flags,r.set);
  if(r.set&&r.set.bench)S.cur.bonus-=.08;
+ ui.emit('event',e.t,r.m);
  resultStep(kicker(),e.t,esc(r.m),r.tone||'ne',fx)});
 
 // ================= Momentos clave (minijuego de precisión) =================
@@ -661,6 +663,7 @@ function finishKM(st,o,ok,perfect){
  if(ok&&o[3]>=2.2&&perfect){cur.kmBig++;addHL(`${o[0]}: una jugada para la historia (${CTX[st.ctx]?.[0]||'partido'})`)}
  cur.bonus+=ok?.03*mul:-.02;
  st.res={ok,perfect};
+ ui.emit('play',st,o,ok,perfect);
  if(st.onDone){RESOLVE[st.onDone](st,ok);S.q.splice(1,0,{t:'msg',k:st.kick||kicker(),h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:kmText(ok,perfect,o),tone:ok?'ok':'ko',fx});advance();return}
  if(st.ctx==='debut'&&ok)addHL('Debuta con el primer equipo y deja huella');
  resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',kmText(ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
@@ -708,6 +711,7 @@ STEPS.pens.after=st=>{const p=P(),gk=p.pos==='POR';
 
 // ================= Simulación de la temporada =================
 function transfer(n,why){const p=P(),from=p.club;
+ ui.emit('transfer',from,n,why);
  if(S.flags.tattoo===from){apply({fame:-6,moral:-4});addHL(`La afición de ${from} no le perdona el tatuaje del escudo`);S.flags.tattoo=null}
  if(S.flags.captain===from)S.flags.captain=null;
  p.club=n;p.clubs.push({n,from:p.year+1});p.yearsClub=0;p.ctr=why==='Cesión'?1:3+Math.floor(R()*2);
@@ -921,7 +925,7 @@ STEPS.end.after=()=>{
  $('same').onclick=()=>{draft={name:p.name,nat:S.hist.length?p.nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
+const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
  restart(){S=blank();draft=null;render()}});
 // Exponer para pruebas automáticas
 window.__car={get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance};
