@@ -1200,6 +1200,7 @@ const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const SEEN={};function seen(o){const now=Date.now();for(const id in o){const t=o[id]&&o[id].t;if(!SEEN[id]||SEEN[id][0]!==t)SEEN[id]=[t,now]}return o}
 const fresh=(p,ms)=>!!p&&!p.gone&&Date.now()-(SEEN[p.id]?SEEN[p.id][1]:Date.now())<ms;
 let cid=store.get('cid',null);if(!cid){cid=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('');store.set('cid',cid)}
+function offlineBanner(){if(document.getElementById('offb'))return;const d=document.createElement('div');d.id='offb';d.setAttribute('role','status');d.style.cssText='position:sticky;top:0;z-index:60;background:#ffd60a;color:#111;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center';d.innerHTML='Aquí (vista previa) no se puede jugar con amigos. Para salas online abre <a href="https://hecgoat.github.io/topo/" target="_blank" rel="noopener" style="color:#111;text-decoration:underline">hecgoat.github.io/topo</a>';document.body.prepend(d)}
 let DB=null,dbState='wait';
 const S=Object.assign({scr:'home',way:'live',n:4,f:0,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
 S.show=false;if(S.scr==='live'||S.scr==='lobbyJoin')S.scr='home';
@@ -1445,9 +1446,9 @@ $('topo').addEventListener('click',async e=>{const b=e.target.closest('[data-a]'
 let confirmLeave='';
 if(S.scr==='game'&&!parse(S.code))S.scr='home';
 topo();
-(async()=>{let t=setTimeout(()=>{if(dbState==='wait'){dbState='no';topo(false)}},12000);
+(async()=>{let t=setTimeout(()=>{if(dbState==='wait'){dbState='no';offlineBanner();topo(false)}},12000);
   try{if(window.TOPO_FIREBASE&&window.TOPO_FIREBASE.apiKey){DB=await fireDB(window.TOPO_FIREBASE)}else if(window.claude&&window.claude.use){DB=await window.claude.use('db')}}catch(e){console.warn(e);DB=null}
-  clearTimeout(t);dbState=DB?'ok':'no';topo(false)})();
+  clearTimeout(t);dbState=DB?'ok':'no';if(!DB)offlineBanner();topo(false)})();
 
 // ================= INTRUSO =================
 const clubs={};P.forEach(p=>new Set(p.cl).forEach(c=>{(clubs[c]=clubs[c]||[]).push(p.i)}));
@@ -1767,7 +1768,7 @@ async function hubCreate(){const g=A.hg,name=aName();if(!name){A.err='Escribe tu
 async function hubJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const name=aName();
   if(code.length!==4){A.err='El código tiene 4 caracteres.';arena();return}
   if(!name){A.err='Escribe tu nombre primero.';arena();$('ani')?.focus();return}
-  if(!DB){A.err='La sala en vivo no está disponible aquí.';arena();return}
+  if(!DB){A.err='Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.';arena();return}
   A.busy=true;A.err='';arena();
   try{if((await DB.doc('arena/'+code).get()).exists){A.busy=false;aJoin(code);return}
     const r=await DB.doc('rooms/'+code).get();A.busy=false;
@@ -1816,13 +1817,13 @@ function aT(r){const R=A.room;return P[shuffle(pool(R.f||0).filter(p=>p.cl.lengt
 const aDur=()=>{const R=A.room;if(!R)return 0;return R.g==='tray'?Math.min(44000,aT(R.r).cl.length*4000+10000):R.g==='ms'?AG.ms.q:AG.intruso.q};
 const aK=()=>{const p=aT(A.room.r);return Math.min(p.cl.length,1+Math.floor((Date.now()-A.at)/4000))};
 function aStop(){A.unsub.forEach(f=>{try{f()}catch(e){}});A.unsub=[];clearInterval(A.hb);clearInterval(A.loop);A.room=null;A.players={};A.ck=''}
-async function aCreate(){if(!DB){A.err='La sala en vivo no está disponible aquí.';arena();return}
+async function aCreate(){if(!DB){A.err='Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.';arena();return}
   A.busy=true;arena();const code=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');
   try{await DB.doc('arena/'+code).set(roomEnc({host:cid,g:A.g,f:0,n:8,seed:'',r:0,ph:'lobby',t:Date.now()}));await aEnter(code)}
   catch(e){A.busy=false;A.err='No se pudo crear la sala. Comprueba la conexión e inténtalo otra vez.';arena()}}
 async function aJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==4){A.err='El código tiene 4 caracteres.';arena();return}
-  if(!DB){A.err='La sala en vivo no está disponible aquí.';arena();return}
+  if(!DB){A.err='Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.';arena();return}
   A.busy=true;arena();
   try{const s=await DB.doc('arena/'+code).get();if(!s.exists||s.data()?.ph==='closed'){A.busy=false;A.err='No existe o está cerrada la sala '+code+'. Revisa el código.';store.set('alast','');arena();return}await aEnter(code)}
   catch(e){A.busy=false;A.err='No se pudo entrar. Comprueba el código, tu conexión y que Firebase esté configurado.';arena()}}
@@ -3240,7 +3241,7 @@ function refresh(){
 let lastState='';
 async function connect(isNew){
  const name=$('xiname').value.trim().slice(0,18);check(name,'Escribe tu nombre para entrar en la sala.');
- check(DB,'La conexión en vivo todavía no está disponible. Reintenta o usa un dispositivo.');
+ check(DB,'Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.');
  let key=$('xicode').value.trim().toUpperCase();
  if(isNew){
  for(let i=0;i<10;i++){key=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');if(!(await DB.doc('rooms/'+key).get()).exists)break;key=''}

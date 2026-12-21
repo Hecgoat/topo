@@ -131,6 +131,7 @@ let cid=store.get('cid',null);if(!cid){cid=Array.from(crypto.getRandomValues(new
 // Así un celular con la hora mal puesta no deja a nadie como «desconectado».
 const SEEN={};function seen(o){const now=Date.now();for(const id in o){const t=o[id]&&o[id].t;if(!SEEN[id]||SEEN[id][0]!==t)SEEN[id]=[t,now]}return o}
 const fresh=(p,ms)=>!!p&&!p.gone&&Date.now()-(SEEN[p.id]?SEEN[p.id][1]:Date.now())<ms;
+function offlineBanner(){if(document.getElementById('offb'))return;const d=document.createElement('div');d.id='offb';d.setAttribute('role','status');d.style.cssText='position:sticky;top:0;z-index:60;background:#ffd60a;color:#111;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center';d.innerHTML='Aquí (vista previa) no se puede jugar con amigos. Para salas online abre <a href="https://hecgoat.github.io/topo/" target="_blank" rel="noopener" style="color:#111;text-decoration:underline">hecgoat.github.io/topo</a>';document.body.prepend(d)}
 let DB=null,dbState='wait';
 const S=Object.assign({scr:'home',way:'live',n:4,f:0,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
 const PF={list:store.get('profiles',[]),cur:store.get('pcur',null)};
@@ -380,7 +381,7 @@ function refresh(){
 let lastState='';
 async function connect(isNew){
  const name=$('xiname').value.trim().slice(0,18);check(name,'Escribe tu nombre para entrar en la sala.');
- check(DB,'La conexión en vivo todavía no está disponible. Reintenta o usa un dispositivo.');
+ check(DB,'Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.');
  let key=$('xicode').value.trim().toUpperCase();
  if(isNew){
  for(let i=0;i<10;i++){key=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');if(!(await DB.doc('rooms/'+key).get()).exists)break;key=''}
@@ -453,7 +454,7 @@ XI.draw();window.XI=XI;
   const b=document.querySelector('[data-xi=online]');if(!b)return;b.click();
   setTimeout(()=>{const ni=$('xiname');if(!ni)return;ni.value=n;if(code&&$('xicode'))$('xicode').value=code;
    if(n&&DB){const t=document.querySelector(code?'[data-xi=join]':'[data-xi=create]');t&&t.click()}else ni.focus()},60)};go()})();
-fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok'}).catch(()=>{dbState='no'});
+setTimeout(()=>{if(dbState==='wait'){dbState='no';offlineBanner()}},12000);fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok';document.getElementById('offb')?.remove()}).catch(()=>{dbState='no';offlineBanner()});
 }
 </script><script src="topo-ayuda.js" data-modo="precio"></script>
 </body></html>
