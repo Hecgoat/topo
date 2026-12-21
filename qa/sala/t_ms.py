@@ -2,6 +2,16 @@ import asyncio,sys
 from harness import *
 from t_arena import gate
 BEST="""(lvl)=>{const X=window.__arena,R=X.A.room,sc=p=>R.cn.filter(c=>X.msHit(p,c)).length;const l=X.P.filter(p=>typeof KNOWN!=="function"||KNOWN(p)).sort((a,b)=>sc(b)-sc(a));return l[Math.min(l.length-1,lvl*40)].n}"""
+# Las reglas de Firebase ya publicadas (v16) solo aceptan salas «intruso/tray»: Muerte súbita debe caber en ellas
+def v16(store):
+    for path,d in store.docs.items():
+        if not path.startswith('arena/'):continue
+        if path.count('/')==1:
+            assert set(d)<= {'host','g','f','n','seed','r','ph','t','at'},(path,set(d))
+            assert d['g'] in ('intruso','tray') and d['f'] in (0,1,2) and d['n'] in (5,8,12) and d['ph'] in ('lobby','q','rev','end','closed') and isinstance(d['r'],int) and 0<=d['r']<=12,(path,d)
+        else:
+            assert set(d)<={'id','name','color','dorsal','t','j','pts','sd','ar','a','ok','k','tries','gone'},(path,set(d))
+            assert 0<=d['ar']<=12 and 0<=d['pts']<=1500 and len(d['a'])<=100 and 0<=d['tries']<=3,(path,d)
 async def run(n=3,goal_idx=0,tie=False):
     errs=[];store=Store()
     async with async_playwright() as p:
@@ -29,12 +39,12 @@ async def run(n=3,goal_idx=0,tie=False):
                 await pg.fill('#ami',nm);await pg.press('#ami','Enter')
             for pg in pgs: await until(pg,"()=>window.__arena.A.room.ph!=='q'",t=15000,what='todos eligieron → resultado')
             res=await h.evaluate("[...document.querySelectorAll('#sala .msr>div')].map(d=>d.querySelector('b').textContent+':'+d.querySelector('em').textContent).join(' ')")
-            log.append(f'R{r}: {conds}  →  {res}')
+            log.append(f'R{r}: {conds}  →  {res}');v16(store)
             if rounds>15: raise AssertionError('no termina')
         boards=[await pg.evaluate("[...document.querySelectorAll('#sala .aboard b')].map(x=>x.textContent).join(',')") for pg in pgs]
         assert len(set(boards))==1,boards
         win=await h.evaluate("document.querySelector('#sala .vit b').textContent")
-        await b.close()
+        v16(store);await b.close()
     return log,boards[0],win,errs
 if __name__=='__main__':
     for n,tie in [(3,False),(4,True)]:

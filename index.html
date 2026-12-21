@@ -1227,7 +1227,7 @@ async function liveJoin(code){
   L.busy=true;topo();
   try{
     const snap=await DB.doc('rooms/'+code).get();
-    if(snap.exists&&snap.data()?.res==='precioXI1'){location.assign('precio-xi.html#unir='+code+'&n='+encodeURIComponent((S.name||'').trim()));return}if(!snap.exists){L.err='No existe esa sala. Revisa el código.';L.busy=false;topo();return}
+    if(snap.exists&&snap.data()?.res==='precioXI1'){location.assign('precio-xi.html#unir='+code+'&n='+encodeURIComponent((S.name||'').trim()));return}if(!snap.exists){const ar=await DB.doc('arena/'+code).get();L.busy=false;if(ar.exists){A.hg='ms';nav('ms');hubJoin(code);return}L.err='No existe esa sala. Revisa el código.';topo();return}
     const ref=DB.doc('rooms/'+code+'/players/'+cid),existing=await ref.get();if(existing.exists){await ref.update({t:Date.now(),gone:false})}else{await ref.set({id:cid,name:S.name.trim().slice(0,18)||'Jugador',...myKit(),vote:'',vr:0,guess:'',gr:0,t:Date.now(),j:Date.now(),gone:false})}
     liveSub(code,existing.exists?{...existing.data(),gone:false,t:Date.now()}:null);
   }catch(e){L.err='No se pudo entrar. Comprueba el código, tu conexión y que Firebase esté configurado.';L.busy=false;topo()}
@@ -1748,6 +1748,9 @@ function msConds(seed,r,n){const B=msBag(),g=rng(seed+':ms'+r);let best=null,bs=
     const sc=Math.max(0,...B.known.map(p=>out.filter(c=>msHit(p,c)).length));if(sc>bs){bs=sc;best=out}if(sc>=Math.min(n,3))break}
   return best}
 const msGoal=R=>R.goal||5;
+// Muerte súbita se guarda como sala «tray» con sus datos dentro de seed: así la aceptan las reglas de Firebase ya publicadas
+const roomEnc=d=>{if(!d||d.g!=='ms')return d;const {goal,cn,co,seed,...o}=d;return {...o,g:'tray',n:8,f:[0,1,2].includes(o.f)?o.f:0,r:Math.min(12,o.r||0),seed:JSON.stringify({ms:1,s:seed||'',goal:goal||5,cn:cn||[],co:co||[]})}};
+const roomDec=d=>{if(!d||typeof d.seed!=='string'||d.seed[0]!=='{')return d;try{const x=JSON.parse(d.seed);if(!x.ms)return d;return {...d,g:'ms',seed:x.s||'',goal:x.goal||5,cn:x.cn||[],co:x.co||[]}}catch(e){return d}};
 const A={scr:'home',code:'',room:null,players:{},unsub:[],err:'',busy:false,at:0,ck:'',g:'ms',hg:'ms',hb:null,loop:null,tick:null,pick:-1,msg:'',tries:0};
 const ALIVE=30000;
 const AGV=()=>Object.keys(AG).filter(k=>!AG[k].hide);
@@ -1782,7 +1785,7 @@ const ADB=()=>A.local?LDB:DB;
 const BOTS=[['Paco','#2563eb',7,.75],['Lola','#e3a312',9,.5],['Dani','#7b3fbf',11,.25]];
 async function aPractice(){const g=AG[A.hg]?A.hg:'ms';A.g=g;aStop();LDB.reset();A.local=true;A.err='';
   const code='PRAC',now=Date.now();
-  await LDB.doc("arena/"+code).set({host:cid,g,f:0,n:5,goal:5,seed:'',r:0,ph:'lobby',t:now});
+  await LDB.doc("arena/"+code).set(roomEnc({host:cid,g,f:0,n:5,goal:5,seed:'',r:0,ph:'lobby',t:now}));
   for(const [n,c,d] of BOTS)await LDB.doc('arena/'+code+'/players/bot-'+n).set({id:'bot-'+n,name:n,color:c,dorsal:d,t:now,j:now+1,pts:0,sd:'',ar:0,a:'',ok:false,k:0,tries:0,gone:false,bot:1});
   await aEnter(code);clearInterval(A.bot);A.bot=setInterval(aBots,600)}
 // Lo que hace cada jugador virtual: piensa unos segundos y responde según su nivel
@@ -1813,7 +1816,7 @@ const aK=()=>{const p=aT(A.room.r);return Math.min(p.cl.length,1+Math.floor((Dat
 function aStop(){A.unsub.forEach(f=>{try{f()}catch(e){}});A.unsub=[];clearInterval(A.hb);clearInterval(A.loop);A.room=null;A.players={};A.ck=''}
 async function aCreate(){if(!DB){A.err='La sala en vivo no está disponible aquí.';arena();return}
   A.busy=true;arena();const code=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');
-  try{await DB.doc('arena/'+code).set({host:cid,g:A.g,f:0,n:8,seed:'',r:0,ph:'lobby',t:Date.now()});await aEnter(code)}
+  try{await DB.doc('arena/'+code).set(roomEnc({host:cid,g:A.g,f:0,n:8,seed:'',r:0,ph:'lobby',t:Date.now()}));await aEnter(code)}
   catch(e){A.busy=false;A.err='No se pudo crear la sala. Comprueba la conexión e inténtalo otra vez.';arena()}}
 async function aJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==4){A.err='El código tiene 4 caracteres.';arena();return}
@@ -1826,7 +1829,7 @@ async function aEnter(code){aStop();A.code=code;A.scr='room';A.err='';if(!A.loca
   const tm=setTimeout(()=>{if(!A.room){A.err='La sala tarda en responder…';arena()}},9000);
   A.unsub.push(ADB().doc('arena/'+code).onSnapshot(s=>{clearTimeout(tm);A.busy=false;
     if(!s.exists||s.data()?.ph==='closed'){A.err='La sala se cerró.';aStop();A.scr='home';A.code='';store.set('alast','');arena();netUpd();return}
-    A.room=s.data();const k=A.room.r+':'+A.room.ph+':'+A.room.seed;
+    A.room=roomDec(s.data());const k=A.room.r+':'+A.room.ph+':'+A.room.seed;
     if(k!==A.ck){const was=A.ck;A.ck=k;A.at=Date.now();/* reloj de este celular: no depende de la hora del anfitrión */aPhase(was);}
     arena(false);netUpd()},()=>{A.err='Se perdió la conexión con la sala. Reintentando…';arena();netUpd()}));
   A.unsub.push(ADB().collection('arena/'+code+'/players').onSnapshot(s=>{const o={};s.docs.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});A.players=seen(o);arena(false);netUpd()},()=>{}));
@@ -1834,7 +1837,7 @@ async function aEnter(code){aStop();A.code=code;A.scr='room';A.err='';if(!A.loca
   A.loop=setInterval(aLoop,500);netUpd()}
 async function aMe(p){const code=A.code;try{await aRef(cid).update(p);if(A.code===code&&A.players[cid])Object.assign(A.players[cid],p)}catch(e){A.err='No se pudo guardar la respuesta. Revisa la conexión.';A.pick=-1;arena()}}
 let aLock=false;
-async function aRoom(p){if(aLock)return;aLock=true;try{await aRef().update((p.ph&&p.ph!==A.room?.ph)||p.r!==undefined?{...p,at:Date.now()}:p)}catch(e){A.err='No se pudo actualizar la sala.';arena()}aLock=false}
+async function aRoom(p){if(aLock)return;aLock=true;try{const q=(p.ph&&p.ph!==A.room?.ph)||p.r!==undefined?{...p,at:Date.now()}:p,full={...(A.room||{}),...q};await aRef().update(full.g==='ms'?roomEnc(full):q)}catch(e){A.err='No se pudo actualizar la sala.';arena()}aLock=false}
 function aPhase(was){const R=A.room;A.pick=-1;A.msg='';
   if(R.ph==='q'){const m=aMine();A.tries=m.sd===R.seed&&m.ar===R.r?m.tries||0:0;
     if(R.r===1&&m.sd!==R.seed){/* se reinicia al responder mediante aPts, sin borrar una respuesta concurrente */}
@@ -1851,8 +1854,8 @@ function aLoop(){const R=A.room;if(!R)return;
     if(aHost()){const ps=act;const done=ps.length&&ps.every(p=>p.sd===R.seed&&p.ar===R.r&&(p.ok||R.g!=='tray'||(p.tries||0)>=3));if(el>d||done)aRoom({ph:'rev'})}}
   else if(R.ph==='rev'&&aHost()&&el>(R.g==='ms'?7000:4500)){
     if(R.g==='ms'){const r=aRank(),top=r.length?aPts(r[0]):0,lead=r.filter(p=>aPts(p)===top);
-      // Gana el líder único al llegar a la meta; si hay empate arriba, otra ronda (tope de 30 por seguridad)
-      if((top>=msGoal(R)&&lead.length===1)||R.r>=30)aRoom({ph:'end'});else msNext(R.r+1)}
+      // Gana el líder único al llegar a la meta; si hay empate arriba, otra ronda (tope de 12 rondas)
+      if((top>=msGoal(R)&&lead.length===1)||R.r>=12)aRoom({ph:'end'});else msNext(R.r+1)}
     else if(R.r>=R.n)aRoom({ph:'end'});else aRoom({ph:'q',r:R.r+1})}}
 function msNext(r,seed,extra){const R=A.room,sd=seed||R.seed,ids=aActive().sort((a,b)=>(a.j||0)-(b.j||0)).map(p=>p.id),cn=msConds(sd,r,Math.max(2,ids.length));
   aRoom({...(extra||{}),ph:'q',r,cn:cn.slice(0,Math.max(2,ids.length)),co:ids})}
@@ -3294,7 +3297,8 @@ return {draw,create,resolve,next,slot,eligible,rank,read,pool,slots,run,state:()
 views.push('precio');TAB.precio='precio';
 {const prior=show;show=function(v){prior(v);if(v==='precio'){XI.draw();if(!ruled.precio)ruled.precio=true}}}
 
-sndBtn();tray();applyProfile();go(location.hash.slice(1));
+sndBtn();tray();applyProfile();
+{const m=/^#unir=([A-Za-z0-9]{4})(?:&n=([^&]*))?/.exec(location.hash);if(m){const n=decodeURIComponent(m[2]||'').trim().slice(0,18);if(n){S.name=n;save()}try{history.replaceState(null,'','#ms')}catch(e){}go('ms');setTimeout(()=>{if(DB)hubJoin(m[1].toUpperCase());else{const w=setInterval(()=>{if(DB){clearInterval(w);hubJoin(m[1].toUpperCase())}},300);setTimeout(()=>clearInterval(w),15000)}},50)}else go(location.hash.slice(1))}
 }
 </script>
 

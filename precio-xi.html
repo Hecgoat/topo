@@ -388,7 +388,11 @@ async function connect(isNew){
  await DB.doc('rooms/'+key).set({host:cid,f:0,v:0,phase:'lobby',round:0,order:[],alive:[],score:{},res:'precioXI1',turn:'',over:false,t:Date.now()})
  }
  check(/^[A-Z0-9]{4}$/.test(key),'Escribe el código de cuatro caracteres.');
- const snapshot=await DB.doc('rooms/'+key).get();check(snapshot.exists&&snapshot.data().res==='precioXI1','No existe una sala de Precio XI con ese código.');
+ const snapshot=await DB.doc('rooms/'+key).get();
+ // Si el código es de otro juego (Topo o Muerte súbita), lo manda a esa sala
+ if(!isNew&&!(snapshot.exists&&snapshot.data().res==='precioXI1')){let other=snapshot.exists;if(!other){try{other=(await DB.doc('arena/'+key).get()).exists}catch(e){}}
+  if(other){location.assign('index.html#unir='+key+'&n='+encodeURIComponent(name));return}}
+ check(snapshot.exists&&snapshot.data().res==='precioXI1','No hay ninguna sala con ese código. Revísalo con quien la creó.');
  const r=snapshot.data();check(!(r.phase==='lobby'&&r.over),'La sala está cerrada.');check(r.phase==='lobby'||r.order.includes(cid),'La partida ya está en marcha.');
  const meRef=DB.doc('rooms/'+key+'/players/'+cid),own=await meRef.get();
  if(own.exists)await meRef.update({name,t:Date.now(),gone:false});else await meRef.set({id:cid,name,...myKit(),t:Date.now(),j:Date.now(),vote:'',vr:0,gr:0,guess:'',gone:false});
