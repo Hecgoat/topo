@@ -182,14 +182,19 @@ function resolve(g,bids){
  const bidders=rows.filter(r=>r.can&&r.b!=null),broke=bidders.filter(r=>!r.money).map(r=>r.i),w=bidders.find(r=>r.money);
  if(w){const t=g.teams[w.i];t.xi[s]=p.i;t.total+=p.v;t.budget=left(t)-p.v}
  for(const r of rows){if(!r.can)continue;g.teams[r.i].points+=r.pts;if(r.d===0)g.teams[r.i].exact++}
- // Regla del malo: el 60 % de las veces, al peor estimador (que no pasó) le toca un jugador flojo del mismo puesto, y lo paga.
- let auto=null;const others=w?bidders.filter(r=>r.i!==w.i&&!broke.includes(r.i)):[];
- if(others.length&&rng(g.seed+'-malo-'+g.round)()<.6){
+ // Con 2 equipos: si uno ficha, al otro (si tenía el puesto libre y no pasó) se le asigna solo otro jugador del mismo puesto, sin pujar.
+ // Con 3 o más: regla del malo, el 60 % de las veces al peor estimador le toca un jugador flojo del mismo puesto. En ambos casos lo paga.
+ let auto=null;const others=w?bidders.filter(r=>r.i!==w.i&&!broke.includes(r.i)):[],duo=g.names.length===2;
+ if(others.length&&(duo||rng(g.seed+'-malo-'+g.round)()<.6)){
   const loser=others[others.length-1],lt=g.teams[loser.i],used=new Set([...g.deck,...g.teams.flatMap(t=>Object.values(t.xi))]);
   const fit=q=>q.role===slots[s]&&!used.has(q.i)&&q.a<=31&&q.v<=left(lt),known=q=>!(typeof MARKET_LOW!=='undefined'&&MARKET_LOW.has(q.n));
   let c=pool.filter(q=>fit(q)&&known(q));if(!c.length)c=pool.filter(fit);c.sort((a,b)=>a.v-b.v);
-  const m=c.length?c[Math.floor(rng(g.seed+'-malo2-'+g.round)()*Math.min(3,c.length))]:null;
-  if(m){lt.xi[s]=m.i;lt.total+=m.v;lt.budget=left(lt)-m.v;auto={w:loser.i,id:m.i}}
+  let m=null;
+  if(duo){// Uno de precio razonable para lo que le queda: no lo deja sin dinero para el resto del once
+   const need=11-Object.keys(lt.xi).length,cap=need>0?left(lt)/need*1.2:left(lt),ok=c.filter(q=>q.v<=cap),L=ok.length?ok:c.slice(0,3);
+   m=L.length?L[Math.floor(rng(g.seed+'-duo-'+g.round)()*L.length)]:null}
+  else m=c.length?c[Math.floor(rng(g.seed+'-malo2-'+g.round)()*Math.min(3,c.length))]:null;
+  if(m){lt.xi[s]=m.i;lt.total+=m.v;lt.budget=left(lt)-m.v;auto={w:loser.i,id:m.i,duo}}
  }
  g.log.push({s,id:p.i,w:w?w.i:-1,draw:!!w&&bidders.length>1&&bidders[1].d===w.d,rows,auto,broke});g.stage='reveal';
 }
@@ -277,7 +282,7 @@ function reveal(){
  return `<div class="xi-box xi-reveal"><div class="xi-kicker">Valor de mercado</div><h2>${esc(p.n)}</h2><div class="xi-price">${money(p.v)}</div>
  <h3>${h.w<0?'Queda libre':by(h.w)+' ficha a '+esc(p.n)}</h3><p>${why}</p>
  <div class="xi-bids"><div><span>Equipo</span><span>Oferta</span><span>Error</span><span>Le queda</span></div>${pl.map(r=>`<div class="${r.i===h.w?'xi-win':''}"><strong>${r.i===h.w?'★ ':''}${by(r.i)}</strong><span>${r.pass?'Pasó':r.b==null?'—':money(r.b)}</span><span>${r.d==null?'—':money(r.d)}</span><b>${money(left(g.teams[r.i]))}</b></div>`).join('')}</div>
- ${h.auto?`<p class="xi-auto"><b>${by(h.auto.w)}</b> se queda sin la oferta ganadora y le toca <b>${esc(pool[h.auto.id].n)}</b> (${money(pool[h.auto.id].v)}), que se descuenta de su presupuesto.</p>`:''}
+ ${h.auto?`<p class="xi-auto"><b>${by(h.auto.w)}</b> ${h.auto.duo?'no tiene que volver a pujar: le toca automáticamente':'se queda sin la oferta ganadora y le toca'} <b>${esc(pool[h.auto.id].n)}</b> (${money(pool[h.auto.id].v)}), que se descuenta de su presupuesto.</p>`:''}
  ${mode==='local'||host()?btn('next',nextRound(g)>=g.deck.length?'Cerrar el mercado →':'Siguiente futbolista →','xi-main'):'<p>Esperando al anfitrión…</p>'}</div>`
 }
 function bid(){

@@ -132,3 +132,6 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Muerte súbita fallaba porque las reglas de Firebase publicadas no la conocían. Ahora guarda sus datos dentro de una sala compatible con esas reglas, así funciona sin tener que publicar reglas nuevas (máximo 12 rondas).
 - Un código sirve en cualquier casilla: si pones el código de Topo o de Muerte súbita en Precio XI (o al revés), te lleva a la sala correcta.
 - La pantalla de la sala ya no se redibuja sola cada segundo (eso hacía que se perdieran toques en «Empezar», «Enviar», etc.). El reloj tampoco parpadea a 0:60.
+
+## Precio XI entre 2
+- Si juegan 2 y uno ficha al jugador, al otro se le asigna automáticamente otro del mismo puesto (de precio razonable para su presupuesto) y no tiene que volver a pujar. Con 3 o más sigue la regla del malo (60 %).
