@@ -7,7 +7,7 @@ let n=0;
 for(const hash of ['','#inicio','#carrera','#topo'])for(const reduced of [true,false])for(const seen of [true,false])for(const action of ['skip','timer']){
  const nodes={},timers=new Map();let seq=0,board=0;
  const el=id=>nodes[id]??={hidden:false,classes:new Set(),classList:{add(...keys){keys.forEach(k=>el(id).classes.add(k))},remove(...keys){keys.forEach(k=>el(id).classes.delete(k))}},setAttribute(k,v){this[k]=v},focus(){},contains:()=>false,addEventListener(k,f){this[k]=f}};
- const ctx={document:{getElementById:el,documentElement:{style:{overflow:''}}},location:{hash},localStorage:{getItem:()=>seen?'1':null},window:{onboard:()=>board++},matchMedia:()=>({matches:reduced}),setTimeout:(fn,ms)=>{timers.set(++seq,{fn,ms});return seq},clearTimeout:k=>timers.delete(k)};
+ const ctx={document:{getElementById:el,documentElement:{style:{overflow:''}}},location:{hash},localStorage:{getItem:()=>seen?'1':null,setItem(){}},sessionStorage:{getItem:()=>seen?'1':null,setItem(){}},window:{onboard:()=>board++},matchMedia:()=>({matches:reduced}),setTimeout:(fn,ms)=>{timers.set(++seq,{fn,ms});return seq},clearTimeout:k=>timers.delete(k)};
  vm.runInNewContext(script,ctx);
  const it=el('intro');
  if(seen){assert(it.hidden&&!it.classes.has('playing')&&board===0&&timers.size===0)}else{

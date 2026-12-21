@@ -3351,8 +3351,9 @@ window.replayIntro=playIntro;
 audioButton.addEventListener('click',()=>introAudio?introSoundOff():introSoundOn());
 skip.addEventListener('click',()=>finishIntro());
 it.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finishIntro()}else if(e.key==='Tab'){if(e.shiftKey&&document.activeElement===audioButton){e.preventDefault();skip.focus()}else if(!e.shiftKey&&document.activeElement===skip){e.preventDefault();audioButton.focus()}}});
-let seenIntro=false;try{seenIntro=localStorage.getItem('topo2:intro')==='1'}catch(e){}
-// La intro se ve sola solo la primera vez; luego se repite con "Ver la intro".
+// La cinemática sale cada vez que abres Topo (una vez por visita); con «Saltar intro» la pasas.
+// Si en esta misma visita ya la viste (por ejemplo, vuelves desde Adivina o Precio XI), no se repite.
+let seenIntro=false;try{seenIntro=sessionStorage.getItem('topo2:intro-s')==='1';sessionStorage.setItem('topo2:intro-s','1')}catch(e){}
 if(seenIntro){it.hidden=true;it.classList.add('out');it.setAttribute('aria-hidden','true')}else playIntro();
 }
 </script>

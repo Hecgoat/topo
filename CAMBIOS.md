@@ -87,3 +87,6 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Cada juego menos Carrera tiene su opción «Con amigos»: Topo (pestaña «Con amigos» / «Por código»), Precio XI («Un celular» / «Con amigos»), Adivina («Con amigos», por turnos en un celular), Muerte súbita y Trayectoria («Con amigos» / «Práctica» contra jugadores virtuales).
 - Muerte súbita y Trayectoria tienen su propia escena en el inicio y su propia página (#ms, #tray).
 - El cuadro «¿Te pasaron un código?» sigue encontrando cualquier sala (Topo, Precio XI, Muerte súbita o Trayectoria).
+
+## La cinemática vuelve a salir
+- La intro de la tarjeta roja sale cada vez que abres Topo (una vez por visita; si vuelves desde Adivina o Precio XI en la misma visita no se repite). Antes solo salía la primera vez en la vida. Sigue el botón «Saltar intro».
