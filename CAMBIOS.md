@@ -90,3 +90,11 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 
 ## La cinemática vuelve a salir
 - La intro de la tarjeta roja sale cada vez que abres Topo (una vez por visita; si vuelves desde Adivina o Precio XI en la misma visita no se repite). Antes solo salía la primera vez en la vida. Sigue el botón «Saltar intro».
+
+## Carrera: tiros más suaves y penales uno por uno
+- Jugadas de remate (y atajadas si eres portero): ahora se juegan sobre un arco con portero. La mira recorre el arco como un péndulo, más despacio que antes y sin tirones (se mueve con transform, no recalculando la página en cada cuadro). Al tocar: el balón vuela, el portero se lanza y sale «¡GOL!», «¡LA ATAJÓ!» o «¡AFUERA!» antes de pasar al resultado.
+- Las demás jugadas (pases, cortes) usan la barra, con el mismo movimiento suave y aviso verde o rojo.
+- Cada jugada muestra minuto, marcador y lo que está en juego.
+- Tanda de penales penal por penal: si eres de campo eliges dónde patea tu equipo (el 3.º lo tiras tú); si eres portero eliges hacia dónde te lanzas en cada penal rival. Con muerte súbita si hay empate tras cinco.
+- Los números del resumen de temporada suben contando.
+- Prueba nueva `qa/sala/t_carrera.py`: 4 carreras completas (una por posición) jugadas desde la pantalla.

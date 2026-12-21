@@ -23,6 +23,40 @@ a{color:inherit}
 [tabindex="-1"]:focus{outline:none}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 .muted{color:var(--soft)}
+
+/* Jugada clave: arco con mira que se mueve suave */
+.meter .ndl{left:0!important;will-change:transform;transition:background .2s,box-shadow .2s}
+.meter .ndl.okn{background:var(--green);box-shadow:0 0 18px var(--green)}.meter .ndl.kon{background:var(--red);box-shadow:0 0 18px var(--red)}
+.meter.okm{border-color:var(--green);box-shadow:0 0 0 3px #30d15840}.meter.kom{border-color:var(--red);box-shadow:0 0 0 3px #ff3b3040}
+.barw{position:relative}
+.arco{position:relative;height:210px;margin:14px 0 12px;border-radius:18px;overflow:hidden;touch-action:manipulation;background:radial-gradient(120% 80% at 50% 110%,#1f7a3d 0,#145a2d 45%,#0b2a18 100%)}
+.arco .poste{position:absolute;left:9%;right:9%;top:16px;height:112px;border:5px solid #f2f2f2;border-bottom:none;border-radius:4px 4px 0 0;box-shadow:0 6px 18px #0008}
+.arco .red-net{position:absolute;left:calc(9% + 5px);right:calc(9% + 5px);top:21px;height:107px;opacity:.28;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 11px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 11px)}
+.meter.inarco{position:absolute;left:calc(9% + 5px);right:calc(9% + 5px);top:21px;height:107px;margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
+.meter.inarco .zone{border-radius:0;background:linear-gradient(#30d15840,#30d15822)}
+.meter.inarco .zone.perfect{background:#ffd60a44}
+.meter.inarco .ndl{top:8px;bottom:8px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 3px #ffffff40,0 0 16px #fff}
+.arco .kp{position:absolute;top:70px;width:34px;height:52px;margin-left:-17px;left:50%;transition:left .42s cubic-bezier(.3,1.2,.5,1),transform .42s cubic-bezier(.3,1.2,.5,1);transform-origin:50% 50%;pointer-events:none;z-index:1}
+.arco .kp i{position:absolute;inset:0;border-radius:18px 18px 8px 8px;background:linear-gradient(#ffd60a,#e0a800);box-shadow:0 4px 10px #0007}
+.arco .kp i::before{content:'';position:absolute;left:50%;top:-14px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:#f1c7a6}.arco .kp i::after{content:'';position:absolute;left:-12px;right:-12px;top:6px;height:9px;border-radius:6px;background:inherit}
+.arco .kp.me i{background:linear-gradient(#30d158,#1f9d55)}
+.arco .kp.dl{transform:translateY(-8px) rotate(-70deg)}.arco .kp.dr{transform:translateY(-8px) rotate(70deg)}
+.arco .ball{position:absolute;left:50%;bottom:14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0,#e9e9e9 45%,#9a9a9a 100%);box-shadow:0 4px 8px #0008;transition:transform .55s cubic-bezier(.2,.75,.3,1);will-change:transform}
+.arco.golazo .red-net{animation:net .5s ease .45s}
+@keyframes net{40%{transform:translateY(-4px) scale(1.03);opacity:.5}}
+.shout{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:34px;font-weight:900;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 4px 18px #000c}
+.shout.ok,.shout.ko{animation:shout .9s cubic-bezier(.2,1.4,.4,1) .35s both}.shout.ok{color:#fff}.shout.ko{color:#ffb3ae}
+.barw .shout{top:auto;bottom:-6px;translate:0 100%;font-size:24px}
+@keyframes shout{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.arco .ball,.arco .kp{transition-duration:.01s}.shout.ok,.shout.ko{animation-duration:.01s}}
+
+.arco.pk{height:230px}
+.pkz{position:absolute;left:calc(9% + 5px);right:calc(9% + 5px);top:21px;height:107px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;z-index:2}
+.pkz button{background:transparent;border:1px dashed #ffffff33;border-radius:0;min-height:0;transition:background .15s}
+.pkz button:not(:disabled):hover,.pkz button:not(:disabled):focus-visible{background:#ffffff26}
+.pkz button:disabled{border-color:transparent;cursor:default}
+.arco .kp.up{transform:translateY(-22px)}
+.kmhud{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 -4px}.kmhud span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#ffffff12;letter-spacing:.02em}.kmhud span:first-child{background:#ff3b3022;color:#ffb3ae}
 </style>
 </head>
 <body>
@@ -271,6 +305,9 @@ function render(){
  app.innerHTML=(st.t==='create'||st.t==='end'?'':pcard())+H;
  const f=app.querySelector('.card h2,.np h3,.legend h2')||app.querySelector('[data-focus]');if(f&&st.t!=='create'){f.setAttribute('tabindex','-1');try{f.focus({preventScroll:true})}catch(e){}}
  if(STEPS[st.t].after)STEPS[st.t].after(st);
+ // Los números del resumen suben contando (más vivo que aparecer de golpe)
+ if(!RM)app.querySelectorAll('.stats b').forEach(b=>{const t=b.textContent.trim(),m=t.match(/^(\d+)(,\d+)?$/);if(!m)return;const end=parseFloat(t.replace(',','.')),dec=m[2]?1:0,t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);b.textContent=(end*e).toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(f)};b.textContent='0';requestAnimationFrame(f)});
  window.scrollTo({top:0,behavior:RM?'auto':'smooth'});save()}
 function advance(){S.q.shift();render()}
 function card(kick,title,text,inner,kc){return `<article class="card" style="${kc?'--kc:'+kc:''}"><div class="kick">${esc(kick)}</div><h2>${esc(title)}</h2>${text?`<p>${text}</p>`:''}${inner||''}</article>`}
@@ -447,29 +484,56 @@ const SCN={
       ['Mano a mano','El delantero se planta solo delante de ti.',[['Salir a los pies','Valentía',.2,1.5],['Aguantar de pie','Seguro',.26,1],['Hacerte grande','Imponer',.22,1.2]]]]};
 const CTX={liga:['Partido de liga','#0a84ff'],clasico:['El clásico','#ff3b30'],debut:['Tu debut','#30d158'],final:['Final','#ffd60a'],nat:['Con la selección','#bf5af2']};
 let anim=0;
+// ¿La acción es un remate (o una atajada)? Entonces se juega sobre un arco; si no, sobre la barra.
+const isShot=(p,o)=>p.pos==='POR'||/Disparo|Volea|colocar|solo|Cabezazo|Chilena|Picarla|Definir|Regatear|barrera|Potencia|remate/i.test(o[0]);
 STEPS.km=st=>{const p=P();
  if(st.sc==null)st.sc=Math.floor(R()*3);
  const [nm,tx,opts]=SCN[p.pos][st.sc];const [cl,col]=CTX[st.ctx]||CTX.liga;
  const title=st.title||cl;const sub=st.sub||'';
  if(st.ch==null)return card(st.kick||kicker(),title,`${sub?esc(sub)+' ':''}<b>${esc(nm)}.</b> ${esc(tx)}`,`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])} · zona ${o[2]>=.26?'amplia':o[2]>=.18?'media':'estrecha'}</small></button>`).join('')}</div>`,col);
- const o=opts[st.ch];
- return card(st.kick||kicker(),o[0],'Toca el botón cuando la línea blanca pase por la zona verde. En el centro dorado sale perfecto.',`<div class="meter" id="meter"><div class="zone" id="zone"></div><div class="zone perfect" id="pz"></div><div class="ndl" id="ndl"></div></div><button class="big" id="shoot" data-focus>¡Ahora!</button>`,col)};
+ const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
+ // Minuto y marcador: para que se sienta lo que está en juego
+ if(st.min==null){st.min=st.ctx==='final'||/85/.test(st.sub||'')?85+Math.floor(R()*6):55+Math.floor(R()*35);const a2=Math.floor(R()*3);st.mk=st.ctx==='final'?[a2,a2]:[a2,Math.max(0,a2+Math.floor(R()*3)-1)]}
+ const stake=`<div class="kmhud"><span>Min ${st.min}'</span><span>${st.mk[0]} - ${st.mk[1]}</span><span>${o[3]>=2?'Si sale: jugada para la historia':o[3]>=1.4?'Si sale: +fama':'Lo seguro'}</span></div>`;
+ const help=shot?(gk?'La mira recorre el arco. Toca cuando esté sobre la zona verde para lanzarte; en el centro dorado, atajada perfecta.':'La mira recorre el arco. Toca cuando pase por el hueco verde; en el centro dorado, golazo.'):'Toca cuando la línea blanca pase por la zona verde. En el centro dorado sale perfecto.';
+ const meter=`<div class="meter${shot?' inarco':''}" id="meter"><div class="zone" id="zone"></div><div class="zone perfect" id="pz"></div><div class="ndl" id="ndl"></div></div>`;
+ const scene=shot?`<div class="arco" id="arco"><div class="poste"></div><div class="red-net"></div>${meter}<div class="kp" id="kp"><i></i></div><div class="ball" id="ball"></div><div class="shout" id="shout"></div></div>`:`<div class="barw">${meter}<div class="shout" id="shout"></div></div>`;
+ return card(st.kick||kicker(),o[0],help,`${stake}${scene}<button class="big" id="shoot" data-focus>${gk?'¡Lánzate!':shot?'¡Dispara!':'¡Ahora!'}</button>`,col)};
 STEPS.km.after=st=>{
  const p=P(),opts=SCN[p.pos][st.sc][2];
  if(st.ch==null){$('app').querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;st.ch=+b.dataset.i;render()});return}
- const o=opts[st.ch];
+ const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
  // El ancho de la zona depende de tu media, forma, moral, pierna y la presión
  const pressure=st.ctx==='final'?.82:st.ctx==='nat'||st.ctx==='clasico'?.9:1;
  let w=o[2]*(0.55+(p.ovr-50)/70)*(0.85+p.form/600+p.moral/600)*pressure*(p.foot==='Ambidiestro'?1.15:1);
  w=clamp(w,.06,.5);
  if(st.zc==null)st.zc=clamp(.2+R()*.6,w/2+.02,1-w/2-.02);
- const z=$('zone'),pz=$('pz'),n=$('ndl');z.style.left=(st.zc-w/2)*100+'%';z.style.width=w*100+'%';pz.style.left=(st.zc-w/8)*100+'%';pz.style.width=w/4*100+'%';
- const speed=(st.ctx==='final'?2.3:st.ctx==='debut'?1.4:1.8)*(RM?.55:1);
- const t0=performance.now();let x=0;cancelAnimationFrame(anim);
- const tick=t=>{x=(Math.sin((t-t0)/1000*speed*Math.PI-Math.PI/2)+1)/2;n.style.left=x*100+'%';anim=requestAnimationFrame(tick)};anim=requestAnimationFrame(tick);
- const fire=()=>{cancelAnimationFrame(anim);$('shoot').disabled=true;const d=Math.abs(x-st.zc);const ok=d<=w/2,perfect=d<=w/8;finishKM(st,o,ok,perfect)};
+ const m=$('meter'),z=$('zone'),pz=$('pz'),n=$('ndl');z.style.left=(st.zc-w/2)*100+'%';z.style.width=w*100+'%';pz.style.left=(st.zc-w/8)*100+'%';pz.style.width=w/4*100+'%';
+ // El portero rival tapa el lado contrario al hueco
+ if(shot&&!gk){const kp=$('kp');kp.style.left=(st.zc<.5?Math.min(.86,st.zc+w/2+.18):Math.max(.14,st.zc-w/2-.18))*100+'%'}
+ if(shot&&gk){$('kp').style.left='50%';$('kp').classList.add('me')}
+ // Movimiento suave: va y viene a velocidad constante y frena con suavidad en los bordes.
+ // Segundos por ida y vuelta: más tiempo en el debut, menos en una final.
+ const period=(st.ctx==='final'?2.0:st.ctx==='nat'||st.ctx==='clasico'?2.2:st.ctx==='debut'?2.9:2.5)*(RM?1.6:1);
+ const ease=u=>.5-.5*Math.cos(Math.PI*u); // va y viene como un péndulo: sin tirones al dar la vuelta
+ const t0=performance.now();let x=0,W=m.clientWidth;cancelAnimationFrame(anim);
+ const onR=()=>{W=m.clientWidth};addEventListener('resize',onR);
+ const tick=t=>{const ph=((t-t0)/1000/period)%1,tri=ph<.5?ph*2:2-ph*2;x=ease(tri);n.style.transform=`translate3d(${x*W}px,0,0)`;anim=requestAnimationFrame(tick)};anim=requestAnimationFrame(tick);
+ let fired=false;
+ const fire=e=>{if(fired)return;fired=true;if(e&&e.preventDefault)e.preventDefault();cancelAnimationFrame(anim);removeEventListener('resize',onR);$('shoot').disabled=true;
+  const d=Math.abs(x-st.zc),ok=d<=w/2,perfect=d<=w/8;n.classList.add(ok?'okn':'kon');
+  const sh=$('shout');sh.textContent=ok?(perfect?(gk?'¡PARADÓN!':shot?'¡GOLAZO!':'¡PERFECTO!'):(gk?'¡ATAJADA!':shot?'¡GOL!':'¡BIEN!')):(gk?'GOL EN CONTRA':shot?(d>w?'¡AFUERA!':'¡LA ATAJÓ!'):'NO SALIÓ');sh.className='shout '+(ok?'ok':'ko');
+  if(shot){const ar=$('arco'),ball=$('ball'),kp=$('kp'),AW=ar.clientWidth,mx=m.offsetLeft+x*W;
+   const out=!ok&&!gk&&d>w;const ty=out?-(ar.clientHeight-40):-ar.clientHeight*.55+(perfect?-10:0);
+   ball.style.transform=`translate3d(${mx-AW/2}px,${ty}px,0) scale(.55)`;
+   const kx=gk?(ok?x:(x<.5?Math.min(.9,x+.35):Math.max(.1,x-.35))):(ok?(st.zc<.5?.8:.2):x);
+   if(!out){kp.style.left=(m.offsetLeft+kx*W)/AW*100+'%';kp.classList.add(kx<.5?'dl':'dr')}else kp.classList.add('up');
+   if(ok&&!gk)ar.classList.add('golazo')}
+  else m.classList.add(ok?'okm':'kom');
+  if(ok&&navigator.vibrate)try{navigator.vibrate(perfect?[30,40,60]:40)}catch(_){}
+  setTimeout(()=>finishKM(st,o,ok,perfect),RM?500:1300)};
  $('shoot').onclick=fire;
- $('meter').addEventListener('pointerdown',fire,{once:true})};
+ (shot?$('arco'):m).addEventListener('pointerdown',fire,{once:true})};
 function kmText(ok,perfect,o){const p=P(),pos=p.pos;
  if(pos==='DEL'||(pos==='MED'&&/Disparo|Volea|colocar|solo/.test(o[0]))||(pos==='DEF'&&/Cabezazo|Chilena/.test(o[0]))){return ok?(perfect?'¡Golazo! El estadio se viene abajo.':'¡Gol! Lo celebras con la grada.'):pick(['El balón se va rozando el palo.','El portero la saca con la punta de los dedos.','Se te va alta. La grada se agarra la cabeza.'])}
  if(pos==='POR')return ok?(perfect?'¡Paradón! Atajas el balón sin dar rebote.':'¡Atajada! Mandas el balón al córner.'):pick(['Llegas a tocarla, pero entra.','Te engaña con la mirada. Gol en contra.']);
@@ -488,31 +552,45 @@ function finishKM(st,o,ok,perfect){
  resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',kmText(ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
 
 // ================= Tanda de penales =================
-STEPS.pens=st=>{const p=P();
- st.a=st.a||[];st.b=st.b||[];st.i=st.i||0;
- const dots=arr=>`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${arr[i]==null?'':arr[i]?'g':'x'}"></i>`).join('')}</div>`;
+// Se tira penal por penal. Si eres de campo, eliges dónde patea tu equipo (el 3.º lo tiras tú);
+// si eres portero, eliges hacia dónde te lanzas en cada penal del rival.
+const PZ=['arriba a la izquierda','arriba al centro','arriba a la derecha','abajo a la izquierda','abajo al centro','abajo a la derecha'];
+function pensState(st){const a=st.a.filter(x=>x!=null),b=st.b.filter(x=>x!=null),ga=a.filter(Boolean).length,gb=b.filter(Boolean).length,na=a.length,nb=b.length;
+ if(na<=5&&nb<=5){const la=5-na,lb=5-nb;if(ga+la<gb||gb+lb<ga)return ga>gb?'w':'l';if(na===5&&nb===5&&ga!==gb)return ga>gb?'w':'l';return null}
+ if(na===nb&&ga!==gb)return ga>gb?'w':'l';return null}
+STEPS.pens=st=>{const p=P(),gk=p.pos==='POR';
+ st.a=st.a||[];st.b=st.b||[];
+ const n=Math.max(5,st.a.length,st.b.length);
+ const dots=arr=>`<div class="dots">${Array.from({length:n},(_,i)=>`<i class="${arr[i]==null?'':arr[i]?'g':'x'}"></i>`).join('')}</div>`;
  const board=`<div class="pens"><b>${esc(st.us)}</b>${dots(st.a)}<b>${esc(st.them)}</b>${dots(st.b)}</div>`;
- const gk=p.pos==='POR';
- if(st.done)return card(st.kick,st.done==='w'?'¡Campeones por penales!':'Se escapó en los penales',st.done==='w'?'El estadio estalla.':'El fútbol a veces es cruel.',board+`<button class="cta" data-focus>Continuar</button>`,'#ffd60a');
- const turnMe=gk?'Te toca atajar':'Te toca patear';
- return card(st.kick,'Tanda de penales',`${esc(turnMe)}. ${gk?'Elige hacia dónde te lanzas.':'Elige a qué parte del arco disparas.'}`,board+`<div class="goal6" id="g6">${['Arriba izquierda','Arriba centro','Arriba derecha','Abajo izquierda','Abajo centro','Abajo derecha'].map((t,i)=>`<button data-z="${i}">${t}</button>`).join('')}</div>`,'#ffd60a')};
+ if(st.done)return card(st.kick,st.done==='w'?'¡Campeones por penales!':'Se escapó en los penales',st.last||(st.done==='w'?'El estadio estalla.':'El fútbol a veces es cruel.'),board+`<button class="cta" data-focus>Continuar</button>`,'#ffd60a');
+ const ours=st.a.length<=st.b.length,k=(ours?st.a:st.b).length+1,mine=ours&&!gk&&k===3;
+ const who=ours?(gk?`Patea tu equipo · penal ${k}`:mine?'Te toca a ti':`Patea un compañero · penal ${k}`):(gk?`Patea ${esc(st.them)} · penal ${k}`:`Patea ${esc(st.them)} · penal ${k}`);
+ const ask=ours?(gk?'Mira a tus compañeros.':mine?'Elige a qué parte del arco disparas.':'Dile a dónde patear.'):(gk?'Elige hacia dónde te lanzas.':'Cruza los dedos.');
+ const pick=(ours&&!gk)||(!ours&&gk);
+ return card(st.kick,'Tanda de penales',`${who}. ${ask}${st.last?' <span class="muted">'+esc(st.last)+'</span>':''}`,board+`<div class="arco pk" id="arco"><div class="poste"></div><div class="red-net"></div><div class="pkz" id="g6">${PZ.map((t,i)=>`<button data-z="${i}" aria-label="${t}" ${pick?'':'disabled'}></button>`).join('')}</div><div class="kp ${(!ours&&gk)?'me':''}" id="kp"><i></i></div><div class="ball" id="ball"></div><div class="shout" id="shout"></div></div>${pick?'':'<button class="big" id="pgo" data-focus>Ver el penal</button>'}`,'#ffd60a')};
 STEPS.pens.after=st=>{const p=P(),gk=p.pos==='POR';
  if(st.done){$('app').querySelector('.cta').onclick=()=>{RESOLVE[st.onDone](st,st.done==='w');advance()};return}
- $('g6').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=+b.dataset.z;
-  // Simula la tanda con tu intervención
-  const kick=(skill,keeperCol)=>{const aim=Math.floor(R()*6),col=aim%3;if(R()<.08)return false;return !(col===keeperCol&&R()<.55)||R()<.15};
-  const myOk=gk?null:(()=>{const kc=Math.floor(R()*3),col=z%3;const miss=z<3&&R()<.12-(p.ovr-70)/500;if(miss)return false;if(z===1||z===4)return !(kc===1)||R()<.2;return !(col===kc&&R()<.6)})();
-  for(let r=0;r<5;r++){
-   st.a[r]=gk?kick(.8,Math.floor(R()*3)):(r===2?myOk:kick(.8,Math.floor(R()*3)));
-   if(gk){const sc=Math.floor(R()*3),mine=z%3;st.b[r]=!(sc===mine&&R()<.6+(p.ovr-70)/150)}else st.b[r]=kick(.8,Math.floor(R()*3))}
-  let A=st.a.filter(Boolean).length,B=st.b.filter(Boolean).length;
-  let sd=0;while(A===B&&sd<6){const a=R()<.75,b=R()<.75;if(a!==b){A+=a?1:0;B+=b?1:0}sd++}
-  if(A===B)A+=1;
-  st.done=A>B?'w':'l';
-  const me=gk?`Te lanzaste ${['arriba a la izquierda','arriba al centro','arriba a la derecha','abajo a la izquierda','abajo al centro','abajo a la derecha'][z]} toda la tanda.`:myOk?'Tu penal: ¡adentro!':'Tu penal: ¡fallado!';
-  st.me=me;
-  if(!gk&&myOk)apply({fame:2});if(!gk&&!myOk)apply({moral:-5});
-  render();$('app').querySelector('.card p').textContent=me+(st.done==='w'?' El estadio estalla.':' El fútbol a veces es cruel.')})};
+ const ours=st.a.length<=st.b.length,k=(ours?st.a:st.b).length+1,mine=ours&&!gk&&k===3;let busy=false;
+ const kick=z=>{if(busy)return;busy=true;$('app').querySelectorAll('#g6 button,#pgo').forEach(b=>b.disabled=true);
+  // Dónde va el balón y hacia dónde se lanza el portero
+  const shotZ=z!=null&&(ours?!gk:false)?z:Math.floor(R()*6),diveZ=(!ours&&gk&&z!=null)?z:(R()<.34?1:R()<.5?0:2)+(R()<.5?0:3);
+  let goal;
+  if(ours){const top=shotZ<3,skill=mine?(p.ovr-70)/500:0;const miss=top&&R()<.1-skill;const saved=(diveZ%3)===(shotZ%3)&&R()<(shotZ%3===1?.7:.55)-(mine?(p.ovr-70)/300:0);goal=!miss&&!saved;st.a.push(goal);
+   if(mine){if(goal)apply({fame:2});else apply({moral:-5})}}
+  else{const saved=(diveZ%3)===(shotZ%3)&&R()<(gk?.6+(p.ovr-70)/150:.5);const miss=R()<.07;goal=!miss&&!saved;st.b.push(goal)}
+  const ar=$('arco'),ball=$('ball'),kp=$('kp'),AW=ar.clientWidth,col=shotZ%3,row=shotZ<3?0:1;
+  const gx=AW*(.09+.82*((col+.5)/3)),gy=row?-95:-150,miss=!goal&&!((diveZ%3)===(shotZ%3));
+  ball.style.transform=`translate3d(${gx-AW/2+(miss?(col===1?0:col===0?-40:40):0)}px,${miss?-190:gy}px,0) scale(.55)`;
+  const dc=diveZ%3;kp.style.left=(9+82*((dc+.5)/3))+'%';kp.classList.add(dc===0?'dl':dc===2?'dr':'up');
+  const sh=$('shout');sh.textContent=goal?'¡GOL!':miss?'¡AFUERA!':gk&&!ours?'¡LA ATAJASTE!':'¡ATAJADA!';sh.className='shout '+((goal===ours)?'ok':'ko');
+  if(goal&&ours)ar.classList.add('golazo');
+  st.last=(ours?(mine?'Tu penal':'Penal '+k+' de '+st.us):'Penal '+k+' de '+st.them)+': '+(goal?'gol':miss?'afuera':'atajado')+'.';
+  st.done=pensState(st);
+  if(st.done){const me=gk?'Atajaste en la tanda.':(st.a[2]?'Tu penal entró.':'Fallaste tu penal.');st.last+=' '+me+(st.done==='w'?' ¡El estadio estalla!':' El fútbol a veces es cruel.')}
+  setTimeout(render,RM?400:1250)};
+ $('g6').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b&&!b.disabled)kick(+b.dataset.z)});
+ const go=$('pgo');if(go)go.onclick=()=>kick(null)};
 
 // ================= Simulación de la temporada =================
 function transfer(n,why){const p=P(),from=p.club;
