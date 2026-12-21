@@ -135,3 +135,8 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 
 ## Precio XI entre 2
 - Si juegan 2 y uno ficha al jugador, al otro se le asigna automáticamente otro del mismo puesto (de precio razonable para su presupuesto) y no tiene que volver a pujar. Con 3 o más sigue la regla del malo (60 %).
+
+## Celular y Topo simple
+- Topo ahora es solo: tu nombre, «Crear sala» y «¿Te pasaron un código?» + «Unirme». Se quitó el modo «Por código» (un solo juego de cartas).
+- Al entrar a cada juego ya no se abren solas ventanas que tapaban la pantalla del celular (ayuda del Topo, bienvenida, reglas previas de Topo). La ayuda sigue en el botón del Topo.
+- El botón del Topo es más chico en el celular para no tapar botones.

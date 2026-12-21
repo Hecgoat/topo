@@ -23,7 +23,7 @@ const M={
  topo:{n:'Topo',hola:'En este juego uno de ustedes es el topo. Les explico rápido:',
   r:['Todos reciben el mismo futbolista, <b>menos uno: el topo</b>, que recibe una tarjeta roja.','Por turnos, cada uno da una <b>pista corta</b> sobre el jugador. El topo inventa la suya sin que se note.','Al final <b>votan</b> quién es el topo. Si lo atrapan, todavía puede salvarse adivinando el futbolista.'],
   f:[['¿Cuántos pueden jugar?','cuantos|jugadores|personas|minimo|maximo','De 3 a 10 personas.'],
-     ['¿Cómo se juega en un solo celular?','un celular|un solo|pasar|mismo movil|mismo celular','Pasen el celular por turnos: cada uno mira su carta en secreto y la tapa antes de pasarlo.'],
+     ['¿Cómo entro a una sala?','entrar|unir|codigo|sala|un celular|mismo celular','Uno toca «Crear sala» y pasa el código de 4 letras. Los demás lo escriben en «¿Te pasaron un código?» y tocan «Unirme». Cada uno juega con su propio celular.'],
      ['¿Y cada uno con su celular?','cada uno|su celular|su movil|online|codigo|sala','Elige «en vivo»: se crea una sala con un código y cada uno ve su carta en su celular. El voto también se hace ahí.'],
      ['¿Qué hago si soy el topo?','soy el topo|si soy|tarjeta roja|disimul','Escucha las pistas de los demás e invéntate una que encaje. Sé vago, pero no demasiado: si te atrapan, aún puedes ganar adivinando el jugador.'],
      ['¿Qué pista doy?','pista|que digo|que dar','Algo corto que confirme que lo sabes, sin regalárselo al topo. Ejemplo para Messi: «zurdo» o «Rosario». Evita su club actual o su número.'],
@@ -68,6 +68,7 @@ const css=`
 #ta-btn{position:fixed;right:14px;bottom:calc(var(--ta-b,16px) + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;padding:0;display:grid;place-items:center;overflow:hidden}
 #ta-btn svg{width:66px;height:80px;margin-top:20px;pointer-events:none}
 #ta-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:600px){#ta-btn{width:48px;height:48px}#ta-btn svg{width:52px;height:64px;margin-top:16px}}
 #ta-btn.ta-free{right:auto;bottom:auto;transition:left .28s cubic-bezier(.2,.9,.25,1),top .28s cubic-bezier(.2,.9,.25,1),transform .2s,opacity .2s}
 #ta-btn.ta-drag{transition:none;transform:scale(1.12);box-shadow:0 14px 34px rgba(0,0,0,.55);cursor:grabbing}
 #ta-btn.ta-peek{opacity:.75;transform:translateX(var(--ta-px,38px)) scale(.85)}
@@ -136,18 +137,18 @@ function place(){const b=document.getElementById('ta-btn');if(!b)return;
 // ---------- Mover la mascota: arrástrala a donde no estorbe ----------
 // Se guarda el lado (izquierda/derecha), la altura (0 a 1) y si está escondida en el borde.
 function bounds(){const nav=document.getElementById('nav'),bn=nav&&getComputedStyle(nav).position==='fixed'&&nav.getBoundingClientRect().top>innerHeight/2;
- const top=64,bottom=innerHeight-(bn?nav.offsetHeight:0)-60-10;return {top,bottom:Math.max(top,bottom),w:innerWidth}}
+ const top=64,bottom=innerHeight-(bn?nav.offsetHeight:0)-(document.getElementById('ta-btn')?.offsetWidth||60)-10;return {top,bottom:Math.max(top,bottom),w:innerWidth}}
 function freeAt(b,pos){const k=bounds(),y=k.top+(k.bottom-k.top)*Math.min(1,Math.max(0,pos.y));
- b.classList.add('ta-free');b.style.left=(pos.side==='l'?10:k.w-70)+'px';b.style.top=y+'px';
- b.classList.toggle('ta-peek',!!pos.peek);b.style.setProperty('--ta-px',(pos.side==='l'?-38:38)+'px');
+ b.classList.add('ta-free');const W=b.offsetWidth||60;b.style.left=(pos.side==='l'?10:k.w-W-10)+'px';b.style.top=y+'px';
+ b.classList.toggle('ta-peek',!!pos.peek);b.style.setProperty('--ta-px',(pos.side==='l'?-1:1)*Math.round((b.offsetWidth||60)*.63)+'px');
  b.setAttribute('aria-label',pos.peek?'Mostrar al Topo':'Pregúntale al Topo por las reglas')}
 function drag(b){let sx=0,sy=0,ox=0,oy=0,moved=false,id=null;
  b.addEventListener('pointerdown',e=>{if(e.button>0)return;id=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;const r=b.getBoundingClientRect();ox=sx-r.left;oy=sy-r.top});
  addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;
   if(!moved){moved=true;b.classList.add('ta-free','ta-drag');b.classList.remove('ta-peek');document.getElementById('ta-tip')?.remove()}
-  b.style.left=Math.min(innerWidth-60,Math.max(0,e.clientX-ox))+'px';b.style.top=Math.min(innerHeight-60,Math.max(0,e.clientY-oy))+'px';e.preventDefault()},{passive:false});
+  const W=b.offsetWidth||60;b.style.left=Math.min(innerWidth-W,Math.max(0,e.clientX-ox))+'px';b.style.top=Math.min(innerHeight-W,Math.max(0,e.clientY-oy))+'px';e.preventDefault()},{passive:false});
  const end=e=>{if(e.pointerId!==id)return;id=null;if(!moved)return;b.classList.remove('ta-drag');
-  const r=b.getBoundingClientRect(),cx=r.left+30,k=bounds(),side=cx<innerWidth/2?'l':'r';
+  const r=b.getBoundingClientRect(),cx=r.left+r.width/2,k=bounds(),side=cx<innerWidth/2?'l':'r';
   // Si la sueltas pegada al borde, se esconde medio afuera
   const peek=side==='l'?r.left<6:r.right>innerWidth-6;
   const pos={side,y:(Math.min(k.bottom,Math.max(k.top,r.top))-k.top)/Math.max(1,k.bottom-k.top),peek};st.setPos(pos);freeAt(b,pos);
@@ -164,7 +165,7 @@ function init(){
  // Se abre solo la primera vez que entras a cada modo, después de la intro
  let lastMode='';
  const tick=()=>{place();const k=modo();if(k!==lastMode){lastMode=k;const dot=b.querySelector('.ta-dot');if(st.get(k)){dot&&dot.remove()}else if(!dot)b.insertAdjacentHTML('beforeend','<span class="ta-dot" aria-hidden="true"></span>');
-  if(!st.get(k)&&!open&&!introVisible()&&!obOpen()&&k!=='inicio')setTimeout(()=>{if(modo()===k&&!open&&!introVisible()&&!obOpen())show(k)},700)}};
+  /* La ayuda ya no se abre sola: queda el punto rojo en el Topo para quien la quiera */}};
  tick();setInterval(tick,800);
  window.topoAyuda={open:k=>show(k||modo()),answer:(q,k)=>answer(q,k||modo())}}
 function boot(){if(window.topoSVG)init();else{const sc=document.createElement('script');sc.src=BASE+'mascota/topo-svg.js';sc.onload=init;sc.onerror=init;document.head.appendChild(sc)}}

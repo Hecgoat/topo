@@ -8,10 +8,8 @@ async def run(n=4,variant=0,rounds=2):
         names=['Hector','Ana','Beto','Cris','Dani','Eva','Fran'][:n]
         pgs=[await player(b,store,nm,'index.html#topo',errs,skew=(-240000 if i==1 else 0)) for i,nm in enumerate(names)]
         for pg,nm in zip(pgs,names):
-            await until(pg,"()=>document.querySelector('[data-ok=topo]')",what='reglas Topo')
-            await pg.click('[data-ok=topo]')
-            await pg.click('#topo [data-a=way][data-x="0"]')
-            await until(pg,"()=>document.getElementById('nmi')",what='Firebase conectado')
+            await until(pg,"()=>document.getElementById('nmi')",what='sala Topo directa')
+            await until(pg,"()=>!document.querySelector('#topo [data-a=lnew]').disabled",what='Firebase conectado')
             await pg.fill('#nmi',nm)
         h=pgs[0];await h.click('#topo [data-a=lnew]')
         await until(h,"()=>window.__live.L.code&&window.__live.L.room",what='sala creada')
@@ -57,8 +55,8 @@ async def run(n=4,variant=0,rounds=2):
         await h.click('#topo [data-a=lstart]')
         for pg in pgs: await until(pg,"()=>window.__live.L.room.phase=='play'")
         late=await player(b,store,'Tarde','index.html#topo',errs)
-        await until(late,"()=>document.querySelector('[data-ok=topo]')");await late.click('[data-ok=topo]')
-        await late.click('#topo [data-a=way][data-x="0"]');await until(late,"()=>document.getElementById('nmi')");await late.fill('#nmi','Tarde')
+        await until(late,"()=>document.getElementById('nmi')")
+        await until(late,"()=>document.getElementById('nmi')");await late.fill('#nmi','Tarde')
         await late.fill('#ljc',code);await late.press('#ljc','Enter')
         await until(late,"()=>document.querySelector('#topo').textContent.includes('Jugarás desde la')",what='aviso de entrar tarde')
         await h.click('#topo [data-a=lleave]');await h.click('#topo [data-a=lleave]')

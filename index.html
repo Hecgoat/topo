@@ -1203,6 +1203,8 @@ let cid=store.get('cid',null);if(!cid){cid=Array.from(crypto.getRandomValues(new
 function offlineBanner(){if(document.getElementById('offb'))return;const d=document.createElement('div');d.id='offb';d.setAttribute('role','status');d.style.cssText='position:sticky;top:0;z-index:60;background:#ffd60a;color:#111;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center';d.innerHTML='Aquí (vista previa) no se puede jugar con amigos. Para salas online abre <a href="https://hecgoat.github.io/topo/" target="_blank" rel="noopener" style="color:#111;text-decoration:underline">hecgoat.github.io/topo</a>';document.body.prepend(d)}
 let DB=null,dbState='wait';
 const S=Object.assign({scr:'home',way:'live',n:4,f:0,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
+// El modo «por código» en un solo juego de cartas ya no existe: siempre salas en vivo
+S.way='live';if(S.scr==='code'||S.scr==='game')S.scr='home';
 S.show=false;if(S.scr==='live'||S.scr==='lobbyJoin')S.scr='home';
 const save=()=>store.set('topo',{cv:S.cv,cc:S.cc,cup:S.cup,color:S.color,dorsal:S.dorsal,way:S.way,n:S.n,f:S.f,hint:S.hint,name:S.name,names:S.names,code:S.code,seat:S.seat,round:S.round,score:S.score,done:S.done,scr:S.scr==='code'||S.scr==='game'?S.scr:'home'});
 const hintOf=(p,h)=>h?`Pista: es ${POS[p.p].toLowerCase()}`:'';
@@ -1220,7 +1222,7 @@ async function liveCreate(){
     await DB.doc('rooms/'+code).set({host:cid,f:S.f,hint:S.hint,v:0,copa:0,phase:'lobby',round:0,turn:'',pi:-1,topo:'',topo2:'',order:[],alive:[],over:false,score:{},res:'',win:'',champ:'',elim:'',t:Date.now()});
     await DB.doc('rooms/'+code+'/players/'+cid).set({id:cid,name:S.name.trim().slice(0,18)||'Anfitrión',...myKit(),vote:'',vr:0,guess:'',gr:0,t:Date.now(),j:Date.now(),gone:false});
     liveSub(code);
-  }catch(e){L.err='No se pudo crear la sala en vivo. Usen el modo por código.';L.busy=false;S.scr='home';topo()}
+  }catch(e){L.err='No se pudo crear la sala. Revisa tu internet e inténtalo otra vez.';L.busy=false;S.scr='home';topo()}
 }
 async function liveJoin(code){
   code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -1292,7 +1294,7 @@ function liveView(){
   const host=isHost(),me2=L.players[cid];
   let h=`<div class="row" style="justify-content:space-between"><h2>${r.phase==='lobby'?'Sala':'Ronda '+r.round+(r.copa&&r.v!==2?' de 5':'')}</h2><span class="chip">${esc(VAR[r.v||0])} · ${esc(L.code)}</span></div>`;
   if(r.phase==='lobby'){
-    h+=`<div class="code">${esc(L.code)}</div><p class="muted" style="text-align:center">Pasen este código. Cada uno lo escribe en Topo → «Con amigos» → «Unirme».</p>`;
+    h+=`<div class="code">${esc(L.code)}</div><p class="muted" style="text-align:center">Pasen este código. Cada uno lo escribe en «¿Te pasaron un código?» y toca «Unirme».</p>`;
     h+=`<div class="lab">En la sala (${ids.length})</div><div class="chips">${ids.map(id=>pchip(id,'','ok')).join('')}</div>`;
     h+=`<div class="lab">Tu camiseta</div><div class="row"><div class="cols">${PCOL.map(c=>`<button data-a="lcol" data-c="${c}" aria-label="Color ${c}" aria-pressed="${me2?.color===c}" style="background:${c}"></button>`).join('')}</div><input id="ldor" type="number" min="1" max="99" value="${esc(me2?.dorsal??10)}" aria-label="Dorsal" style="width:90px"></div>`;
     if(host){
@@ -1377,19 +1379,13 @@ function topo(force=true){
   let h='';
   if(S.scr==='home'){
     const live=dbState==='ok';
-    h=`<div class="seg tabs2">${['Con amigos','Por código'].map((t,i)=>`<button data-a="way" data-x="${i}" aria-pressed="${(S.way==='live'?0:1)===i}">${t}</button>`).join('')}</div>`;
-    if(S.way==='live'){
-      if(dbState==='wait')h+=`<h2>Topo en vivo</h2><p class="muted">Comprobando la conexión…</p>`;
-      else if(!live)h+=`<h2>Topo en vivo</h2><div class="note">No se pudo conectar con las salas en vivo desde aquí (revisa tu conexión; en una vista previa no funcionan, en tu web publicada sí). Mientras tanto, usen «Por código», que funciona en cualquier celular.</div><div class="row c" style="margin-top:16px"><button class="red" data-a="way" data-x="1">Jugar por código</button></div>`;
-      else h+=`<h2>Topo en vivo</h2><p class="muted">Cada celular ve su carta, vota y ve el marcador al momento.</p><div class="lab">Tu nombre</div><input id="nmi" value="${esc(S.name)}" placeholder="Cómo te verán los demás" autocomplete="nickname" maxlength="18">
-        <div class="row c" style="margin-top:20px"><button class="red" data-a="lnew" ${L.busy?'disabled':''}>Crear sala</button></div>
-        <div class="lab">O únete con un código</div><form id="ljf" class="row"><input id="ljc" placeholder="Código de 4 letras" autocomplete="off" autocapitalize="characters" maxlength="5" style="flex:1 1 160px"><button class="pri" ${L.busy?'disabled':''}>Unirme</button></form>`;
-    }else{
-      const c=parse(S.code);
-      h+=`<h2>Sala por código</h2><p class="muted">Sin cuentas: funciona en cualquier celular. Todos deben usar la misma versión de Topo.</p><div class="row c" style="margin-top:18px"><button class="red" data-a="new">Crear sala</button></div>
-        <div class="lab">O únete con un código</div><input id="jc" value="${esc(c?S.code:'')}" placeholder="Ej.: 5C KQ7M" autocomplete="off" autocapitalize="characters">
-        ${c?`<div class="lab">Tu número</div><div class="seg">${Array.from({length:c.n},(_,i)=>`<button data-a="seat" data-x="${i+1}">${i+1}</button>`).join('')}</div>`:''}`;
-    }
+    // Topo: solo crear sala o unirse con código
+    h=`<h2>Topo con amigos</h2><p class="muted">Cada uno en su celular: uno crea la sala y pasa el código.</p>`;
+    if(dbState==='wait')h+=`<p class="muted">Conectando…</p>`;
+    else if(!live)h+=`<div class="note">No se pudo conectar con las salas. Revisa tu internet y recarga. Si estás en la vista previa de Claude, abre hecgoat.github.io/topo.</div>`;
+    h+=`<div class="lab">Tu nombre</div><input id="nmi" value="${esc(S.name)}" placeholder="Cómo te verán los demás" autocomplete="nickname" maxlength="18">
+        <div class="row c" style="margin-top:20px"><button class="red" data-a="lnew" ${L.busy||!live?'disabled':''}>Crear sala</button></div>
+        <div class="lab">¿Te pasaron un código?</div><form id="ljf" class="row"><input id="ljc" placeholder="Código de 4 letras" autocomplete="off" autocapitalize="characters" maxlength="5" inputmode="text" style="flex:1 1 160px"><button class="pri" ${L.busy||!live?'disabled':''}>Unirme</button></form>`;
     if(L.err)h+=`<div class="note red">${esc(L.err)}</div>`;
   }else if(S.scr==='live')h=liveView();
   else h=codeView();
@@ -1574,7 +1570,7 @@ const MODES={
   r:['Cada día hay un futbolista secreto, el mismo para todos.','Prueba un nombre. El ✓ marca coincidencias de país, posición, inicial o número de letras. ↑ pide más letras y ↓ menos. Cada fallo desbloquea una pista.','Tienes seis intentos. Al acabar, copia tu resultado y mándalo al grupo.'],
   ex:'<b>Ejemplo:</b> Si tu respuesta tiene 8 letras y ves ↑, busca un nombre de más de 8 letras.'}
 };
-const ruled={precio:true};
+const ruled={precio:true,topo:true,carrera:true,intruso:true,reto:true};
 function rulesUpdate(v){const m=MODES[v],rl=$('rl-'+v),pn=$(v==='tray'?'tray':v);if(!m||!rl)return;
   if(ruled[v]){rl.hidden=true;pn.hidden=false;return}
   rl.style.setProperty('--mc',m.c);
@@ -1714,7 +1710,8 @@ const OB=[{t:'Esto es Topo',x:'Juegos de fútbol en una sola web, sin descargas:
   {t:'Crea tu perfil',x:'Así guardamos tus carreras, récords y rachas en este celular.',a:''}];
 let obI=0;
 function onboard(){obI=0;PE={mode:'new',name:'',color:PCOL[0],club:'',del:false};$('ob').hidden=false;obR();$('ob').querySelector('button')?.focus()}
-window.onboard=()=>{if(cur!=='precio'&&!me()&&!store.get('obdone',false))onboard()};
+// La bienvenida ya no se abre sola (tapaba la pantalla en el celular); se abre con «Iniciar sesión»
+window.onboard=()=>{};
 function obR(){const s=OB[obI],last=obI===OB.length-1;
   $('obc').innerHTML=`<div class="obart">${s.a}</div><h2>${esc(s.t)}</h2><p class="muted">${esc(s.x)}</p>${last?pform():''}
   <div class="dots">${OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join('')}</div>

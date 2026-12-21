@@ -10,8 +10,8 @@ async def run():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
         # Topo: creada desde Topo → Con amigos
-        h=await player(b,store,'Hector','index.html#topo',errs);await until(h,"()=>document.querySelector('[data-ok=topo]')");await h.click('[data-ok=topo]')
-        await h.click('#topo [data-a=way][data-x="0"]');await until(h,"()=>document.getElementById('nmi')");await h.fill('#nmi','Hector');await h.click('#topo [data-a=lnew]')
+        h=await player(b,store,'Hector','index.html#topo',errs);await until(h,"()=>document.getElementById('nmi')",what='sala Topo sin reglas previas')
+        await until(h,"()=>document.getElementById('nmi')");await h.fill('#nmi','Hector');await h.click('#topo [data-a=lnew]')
         await until(h,"()=>window.__live.L.room&&window.__live.L.code",t=12000,what='sala de Topo');tc=await h.evaluate("window.__live.L.code")
         g=await join_with(b,store,errs,tc,'Ana');await until(g,"()=>window.__live.L.room&&document.body.dataset.view==='topo'",t=12000,what='entrar a Topo con el código');out.append('Topo OK')
         # Precio XI: creada desde Precio XI → Con amigos
