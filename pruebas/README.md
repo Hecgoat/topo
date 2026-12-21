@@ -5,12 +5,34 @@
 ## Primera partida
 
 1. Abre la vista previa directa de Carrera 2.0. En la copia local, desde la raíz del repositorio, ejecuta `python3 -m http.server 8091 --bind 127.0.0.1` y abre [Carrera](http://127.0.0.1:8091/carrera.html).
-2. Prueba un defensa en ritmo **Intensa** para vivir una jugada defensiva y otra de ataque a balón parado. En **Personalizar** puedes elegir sus inicios, pierna y ritmo. Prueba el código `TOPO2` para repetir el sorteo inicial.
+2. Elige **Normal** o **Exprés** debajo del estilo de juego. En **Personalizar** puedes elegir los inicios y la pierna hábil del futbolista. Prueba el código `TOPO2` para repetir el sorteo inicial.
 3. Elige cantera, abre el mensaje de tu familia y revisa **Finanzas** antes de acabar la temporada. Desde **Tienda** puedes hacer dos compras de temporada. Desde **Finanzas** puedes firmar un patrocinio y comprar equipo permanente. El altavoz se activa con un toque.
 4. Juega el debut y consulta **Mundo** y **Museo** al terminar la temporada. Si llega una oferta, puedes pedir un 20 % más, con riesgo de perderla.
 5. Recarga la página y comprueba que sigues en el mismo punto. **Mi ficha** permite empezar de cero con confirmación. El navegador conserva una sola carrera de prueba por origen.
 
-## Segunda ronda de pruebas
+## Ritmos de partida
+
+| | Normal · unos 10 minutos | Exprés · unos 5 minutos |
+| --- | --- | --- |
+| Pretemporada | Al debutar y cada dos años | Al debutar y cada cuatro años |
+| Temporadas de club | Alternan un plan con una jugada y una decisión con dos jugadas. Se reserva tiempo en año de Mundial si el futbolista está en la selección. | De cada cuatro temporadas, tres tienen una jugada y una gira en torno a una decisión. El orden cambia con el código de partida. |
+| Jugadas | El jugador elige la técnica. | La liga arranca con una técnica sugerida. Para cambiarla, pulsa **Elegir otra jugada** antes de actuar. |
+| Mercado | Negociación con opción de contraoferta. | El botón **Firmar con** muestra las condiciones y confirma el fichaje en un toque. |
+| Cierre | En años con dos jugadas, el último resultado se integra en el resumen. | Se agrupan el resultado y las estadísticas. La fase inicial de selecciones se simula directamente. |
+
+El debut y las eliminatorias decisivas conservan sus controles. Los contratos pendientes, los regresos de cesión y las peticiones de salida se atienden en ambos ritmos. No hay un límite de tiempo para decidir. Cada año conserva su simulación de liga, evolución, ingresos y trofeos. Las historias y eventos principales no se repiten en la misma carrera nueva.
+
+Las partidas de la beta anterior conservan el modo, la temporada en curso y las decisiones guardadas. La siguiente temporada ya utiliza el calendario nuevo. Para elegir otro ritmo, crea una nueva carrera. La clave interna de Normal sigue siendo `intensa`.
+
+### Cómo estimamos la duración
+
+El modelo de `qa/carrera2.js` suma tiempos de referencia a los pasos que recorre cada partida. Cuenta 20 segundos para crear el perfil y elegir cantera, 6 para pretemporada, 5 para eventos, 4 por pantalla de mercado, 3 para elegir técnica, entre 4 y 7 para jugar, 4 por resumen y 2 por pantalla breve o lanzamiento de penales. La estimación excluye visitas opcionales a la tienda, redes, museo o ficha. Las esperas de la prueba automática se aceleran. Las cifras no son mediciones de jugadores reales.
+
+
+
+Se completaron 104 carreras en Chromium (52 por modalidad, 1.929 temporadas). Las medianas estimadas fueron 9 min 50 s en Normal y 5 min 07 s en Exprés, redondeadas al segundo. Los extremos fueron de 8 min 24 s a 14 min 27 s y de 4 min 16 s a 8 min 23 s, respectivamente. Reproducir con `python3 qa/carrera2.py 104`. También se comprobó la reanudación en mitad del debut desde `ccd5bee` en ambos ritmos.
+
+## Segunda ronda de pruebas (anterior al cambio de ritmo)
 
 | Cambio | Cómo comprobarlo |
 | --- | --- |
@@ -22,7 +44,7 @@
 
 La nueva tanda de 100 carreras registró 2.658 partidos de liga ordinarios y 194 clásicos, contando solo los momentos jugables de liga. Se comprobó en cada temporada intensa que los defensas tuvieran una ocasión ofensiva. Los rivales adicionales completan los calendarios sin cambiar las opciones de cantera. Los nombres de estadios se muestran cuando están disponibles.
 
-Con el mismo servidor de pruebas se puede ejecutar `python3 qa/carrera-variedad.py`. Esta comprobación independiente recorrió los 30 planes, las 32 respuestas de las historias nuevas y cinco partidos con cada uno de los 117 clubes. También verificó el récord, la tienda, el marcador y los goles en remates de cabeza, tiros potentes y rebotes dentro y fuera del arco. El código de las pruebas está en `6f4dee1`.
+Con el mismo servidor de pruebas se puede ejecutar `python3 qa/carrera-variedad.py`. Esta comprobación independiente recorrió los 30 planes, las 32 respuestas de las historias nuevas y cinco partidos con cada uno de los 117 clubes. También verificó el récord, la tienda, el marcador y los goles en remates de cabeza, tiros potentes y rebotes dentro y fuera del arco. La versión inicial de estas pruebas está en `6f4dee1`.
 
 ## Cambios que se pueden revisar
 
@@ -46,6 +68,6 @@ Con el mismo servidor de pruebas se puede ejecutar `python3 qa/carrera-variedad.
 
 ## Notas de integración para Claude
 
-`carrera.html` conserva el motor, la cola de pasos y la simulación de temporadas. Carga `carrera/interfaz.js` para los paneles y los módulos de portada, vida, fútbol, remates, partido, mundo, temporada, finanzas y legado. Los datos nuevos se conservan en `S.life`. En esta rama la clave de partida es `topo2:car2-pruebas` y el récord usa `topo2:car2-pruebas-best`. Si existe un guardado estable en **el mismo origen** y aún no existe una beta, se toma una copia al iniciar. No hay sincronización entre dispositivos o dominios.
+`carrera.html` conserva el motor, la cola de pasos y la simulación de temporadas. Carga `carrera/interfaz.js` para los paneles y los módulos de portada, vida, fútbol, remates, partido, mundo, ritmo, temporada, finanzas y legado. Los datos nuevos se conservan en `S.life`. En esta rama la clave de partida es `topo2:car2-pruebas` y el récord usa `topo2:car2-pruebas-best`. Si existe un guardado estable en **el mismo origen** y aún no existe una beta, se toma una copia al iniciar. No hay sincronización entre dispositivos o dominios.
 
 La camiseta se dibuja en SVG y usa el estadio de la introducción de Topo como fondo. Las fuentes se sirven localmente desde `carrera/`, con las licencias de Archivo y Barlow Condensed. Mantener el directorio junto al HTML. El orden de los commits refleja las dependencias. Para retirar una fase, revisar sus llamadas desde el motor y los módulos posteriores, y repetir la batería de pruebas. Antes de publicar hay que decidir qué mejoras se aceptan y cómo tratar los guardados. Esperar la aprobación de Hecgoat para integrar en `main` o publicar.
