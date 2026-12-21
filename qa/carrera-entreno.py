@@ -50,6 +50,23 @@ with sync_playwright() as pw:
     p.click('.practice-top a')
     p.wait_for_selector('[data-arg=profile]')
     assert saved() == before
+    # Se puede editar la presentación y volver sin reemplazar la partida actual.
+    p.goto(url + '?presentacion=1')
+    p.fill('#fname', 'Alicia Gómez')
+    p.fill('#fdor', '17')
+    for pos, x in [('POR', 9), ('DEF', 25), ('MED', 49), ('DEL', 76)]:
+        p.click('#fpos [data-v=' + pos + ']')
+        p.click('#fsty [data-v="1"]')
+        assert p.locator('.lineup circle').last.get_attribute('cx') == str(x)
+        assert p.locator('#shirt-style').text_content() == p.locator('#fsty [aria-pressed=true]').text_content()
+        assert p.locator('#print-name').text_content() == 'GÓMEZ'
+        assert p.locator('#print-num').text_content() == '17'
+    p.once('dialog', lambda dialog: dialog.dismiss())
+    p.click('#start')
+    assert saved() == before
+    p.click('.resume-player')
+    p.wait_for_selector('[data-arg=profile]')
+    assert saved() == before
     assert not errors, errors
-    print('OK · Nueve jugadas y partida intacta al volver')
+    print('OK · Nueve jugadas, presentación y partida intacta al volver')
     browser.close()

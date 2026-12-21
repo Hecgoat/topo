@@ -54,7 +54,7 @@ function careerUI(game){
   for(const fn of window.careerFeatures||[])fn(game,api);
   function sidebar(st){
     const p=P(),s=game.s,c=club(),diff=Math.round(p.ovr)-Math.round(p.prevOvr??p.ovr);
-    const kit=c?.c||'#bdf557';
+    const kit=c?.c||'#f01432';
     const info=c?esc(c.n)+' · '+roleOf()[0]:esc(p.nat)+' · Cantera';
     const season=seasonLabel(p.year);
     const nav=[...tabs].map(([k,t])=>{

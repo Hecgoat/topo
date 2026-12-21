@@ -196,9 +196,12 @@ a{color:inherit}
 
 <link rel="stylesheet" href="carrera/estilo.css">
 <link rel="stylesheet" href="carrera/figuras.css">
+<link rel="stylesheet" href="carrera/camiseta.css">
+<link rel="stylesheet" href="carrera/presentacion.css">
 <p id="save-warning" role="alert" hidden>No se ha podido guardar. Comprueba el espacio y los permisos del navegador antes de salir.</p>
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
 <script src="carrera/interfaz.js"></script>
+<script src="carrera/camiseta.js"></script>
 <script src="carrera/portada.js"></script>
 <script src="carrera/vida.js"></script>
 <script src="carrera/futbol.js"></script>
@@ -289,14 +292,19 @@ const isCN=y=>y>=2028&&(y-2028)%4===0;
 const BETA='car2-pruebas',BEST=BETA+'-best';
 let S=store.get(BETA,null)??store.get('car2',null);
 const practice=careerTraining();
+// Ver la presentación no debe sustituir una carrera que ya existe.
+let preview=!practice&&new URLSearchParams(location.search).get('presentacion')==='1';
 const save=()=>{
- if(practice)return;
+ if(practice||preview)return;
  const warning=$('save-warning');
  warning.hidden=store.set(BETA,S);
 };
 const P=()=>S.p;
 function blank(){return {v:1,code:'',rs:1,q:[{t:'create'}],p:null,hist:[],tro:[],hl:[],flags:{},cur:{},mode:'intensa',fin:false}}
 if(!S||S.v!==1||!Array.isArray(S.q))S=blank();
+
+let returning=preview&&S.p;
+if(preview)S=blank();
 
 // ================= Valores derivados =================
 if(practice){
@@ -369,9 +377,9 @@ STEPS.create=()=>{
  draft=draft||{name:'',nat:'Argentina',pos:'DEL',foot:'Diestro',style:0,dorsal:10,mode:'intensa',code:''};
  const seg=(id,opts,val,n)=>`<div class="seg" style="--n:${n||opts.length}" role="group" id="${id}">${opts.map(([v,t,s])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${String(val)===String(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')}</div>`;
  return `<div class="setup">
- ${ui.emit("cover",START_YEAR)}
+ ${ui.emit("cover",START_YEAR,draft)}
  <section class="editor">
- <div class="edithead"><h3>Tu futbolista</h3><span>16 años</span></div>
+ <div class="edithead"><h3>Crea tu futbolista</h3><span>16 años</span></div>
  <div class="duo">
  <div class="field"><label for="fname">Nombre</label><input id="fname" maxlength="18" autocomplete="off" placeholder="Nombre y apellido" value="${esc(draft.name)}"></div>
  <div class="field"><label for="fdor">Dorsal</label><input id="fdor" type="number" min="1" max="99" inputmode="numeric" value="${draft.dorsal}"></div></div>
@@ -385,17 +393,22 @@ STEPS.create=()=>{
  <div class="field"><span class="lab">Pierna hábil</span>${seg('ffoot',[['Diestro','Diestro'],['Zurdo','Zurdo'],['Ambidiestro','Ambidiestro']],draft.foot,3)}<p class="note">Ambidiestro amplía la zona de acierto a cambio de dos puntos de media inicial.</p></div>
  <div class="field"><label for="fcode">Código de un amigo (opcional)</label><input id="fcode" maxlength="5" autocomplete="off" placeholder="5 caracteres" value="${esc(draft.code)}" style="text-transform:uppercase"><p class="note">El mismo perfil y código dan el mismo punto de partida. Tus decisiones cambian el resto.</p></div>
  </details>
- <button class="cta" id="start">Empezar carrera ${ui.icon('arrow')}</button>
+ ${returning?'<a href="?" class="resume-player">Continuar con '+esc(returning.name)+ui.icon('arrow')+'</a>':''}
+ <button class="cta" id="start">${returning?'Empezar otra carrera':'Empezar carrera'} ${ui.icon('arrow')}</button>
  <a href="?entreno=ataque" class="train-link">Practicar jugadas</a>
  </section></div>`};
 STEPS.create.after=()=>{
  const rd=()=>{draft.origin=+$('origin').value;draft.open=document.querySelector('.advanced').open;draft.name=$('fname').value;draft.nat=$('fnat').value;draft.dorsal=clamp(parseInt($('fdor').value)||10,1,99);draft.code=$('fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
  const bindSeg=(id,key,re)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;rd();draft[key]=key==='style'?+b.dataset.v:b.dataset.v;if(re){draft.style=0;const y=scrollY;render();scrollTo(0,y);$('fpos').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('shirt-style').textContent=STYLE[draft.pos][draft.style][0];
  $('style-note').textContent=STYLE[draft.pos][draft.style][1];
  $('setup-desc').textContent=draft.foot});
  bindSeg('fpos','pos',true);bindSeg('fsty','style');bindSeg('ffoot','foot');bindSeg('fmode','mode');
- $('start').onclick=()=>{rd();if(!draft.name.trim()){$('fname').focus();$('fname').placeholder='Escribe un nombre para empezar';return}begin(draft)}};
+ $('start').onclick=()=>{rd();if(!draft.name.trim()){$('fname').focus();$('fname').placeholder='Escribe un nombre para empezar';return}
+ if(returning&&!confirm('¿Sustituir la carrera de '+returning.name+' por una nueva?'))return;
+ if(preview){preview=false;returning=null;history.replaceState(null,'',location.pathname)}
+ begin(draft)}};
 
 function begin(d){
  const code=d.code&&d.code.length===5?d.code:newCode();
@@ -674,6 +687,7 @@ function kmText(st,ok,perfect,o){
  if(o[4]==='block')return ok?(perfect?'Robo limpio y salida jugando. Te aplaude hasta el rival.':'Cortas la jugada a tiempo.'):pick(['Llegas tarde y te ven la amarilla.','Te gana la espalda y casi es gol.']);
  if(o[4]==='header')return ok?(perfect?'¡Gol de cabeza! Te elevas por encima del central y la clavas en la escuadra.':'¡Gol! Ganas el salto y cabeceas a la red.'):'Saltas a destiempo. El centro pasa de largo.';
  if(o[4]==='power')return ok?'¡Gol! Tu remate sale como un misil y dobla las manos del portero.':st.short?'El remate se queda corto y el portero atrapa el balón.':'Demasiada potencia. El balón se va por encima del larguero.';
+ if(st.postResult==='save')return 'El remate sale demasiado centrado. El portero llega y lo atrapa.';
  if(o[4]==='post'&&!ok)return 'La pelota se marcha junto al poste derecho.';
  if(!ok)return st.miss||'La defensa consigue evitar el gol.';
  if(o[4]==='post')return '¡Gol! El balón entra pegado al poste.';

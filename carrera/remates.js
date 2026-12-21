@@ -20,7 +20,7 @@
   SCN.POR[0][2][1][0]='Estudiar la carrera';
   SCN.POR[0][2][2][0]='Leer el pie de apoyo';
   const strike=['Remate duro','Carga la potencia',.2,1.8,'power'];
-  const post=['Ajustar al palo','Busca el poste interior',.14,2.2,'post'];
+  const post=['Ajustar al palo','Apunta al poste derecho',.14,2.2,'post'];
   const header=['Cabezazo picado','Calcula el salto',.24,1.6,'header'];
   const layoff=['Dejarla de cara','Encuentra al compañero libre',.31,1,'pass'];
   const volley=['Volea de primera','Sin dejarla caer',.16,2.3,'power'];
@@ -64,8 +64,11 @@
     header:['Saltar','Toca cuando el centro cruce la franja verde para ganar el salto.'],
     claim:['Salir por alto','Intercepta el centro cuando el balón cruce la franja verde.'],
     power:['Rematar','Frena la barra en verde. Con poca potencia llega el portero. Si te pasas, la mandas fuera.'],
-    post:['Colocar','Detén la mira junto al poste, dentro del verde. En el centro de la franja entra tras tocar el palo.']
+    post:['Disparar','Frena la mira en la franja verde para marcar. En la dorada, el balón pega en el palo y entra.']
   };
+  // Las posiciones de la mira, la red y el balón comparten el ancho del campo.
+  const rightPost=.84;
+  const sight='<div class="post-guide"><i></i></div><div class="post-zone"></div><div class="post-sight"></div>';
   const ball='<div class="matchball"></div>';
   const net='<div class="target-net"></div>';
   on('challenge',(st,o)=>{
@@ -83,28 +86,66 @@
       <text x="29" y="46" text-anchor="middle" font-family="Archivo" font-size="17" font-weight="900" fill="#122020">${Number(P().dorsal)}</text></g></svg>`;
     return `<div class="training"><p>${instructions[kind][1]}</p>
       <div id="challenge" class="${kind}">${net}
-        ${high?'<div class="landing"></div>'+jumper:'<div class="force"><b></b><i></i></div>'}
+        ${high?'<div class="landing"></div>'+jumper:kind==='post'?sight:'<div class="force"><b></b><i></i></div>'}
         ${ball}</div><div id="call" role="status">Cuando quieras</div><button id="ready" class="big">Preparado</button></div>`;
   });
+  function playPost(el,msg,x,result,ok,finish){
+    const ball=el.querySelector('.matchball'),wood=result==='in'||result==='out';
+    const contact=wood?rightPost+(result==='in'?-.012:.012):x;
+    const labels={save:'¡La para el portero!',net:'¡Gol ajustado!',in:'¡Palo y gol!',out:'¡Al palo!',wide:'¡Fuera!'};
+    const point=(x,y,scale)=>({left:x*100+'%',top:y*100+'%',transform:'translate(-50%,-50%) scale('+scale+')'});
+    const end={
+      save:point(x,.38,.72),net:point(x-.025,.45,.62),in:point(.745,.49,.63),
+      out:point(.93,.79,.93),wide:point(Math.min(.99,x+.03),.43,.55)
+    }[result];
+    el.dataset.result=result;
+    const centered=result==='save'&&x>=.44&&x<=.58;
+    const reach=x<.44?.14:-.14;
+    const keeper=result==='save'?x+(centered?0:reach):.54;
+    el.style.setProperty('--keeper',keeper*100+'%');
+    el.classList.add('hit');
+    if(!centered)el.querySelector('.rm-keeper .tf')?.classList.replace('ready',x<.44?'divel':'diver');
+    const impact=()=>{
+      if(!el.isConnected)return;
+      el.classList.add('contact',ok?'win':'missed');
+      if(wood)ui.emit('sound','kick');
+      msg.textContent=labels[result];
+    };
+    if(RM){
+      Object.assign(ball.style,end);impact();
+    }else{
+      msg.textContent='¡Disparo!';
+      const frames=[point(.5,.89,1),{...point(.5,.89,1),offset:.1},
+        {...point(.5+(contact-.5)*.56,.55,.85),offset:.38},
+        {...point(contact,.38,.7),offset:.62},end];
+      ball.animate(frames,{duration:850,fill:'forwards'});
+      setTimeout(impact,527);
+    }
+    setTimeout(()=>{if(el.isConnected)finish()},RM?600:1450);
+  }
   on('startGame',(st,o,finish)=>{
     const kind=o[4];
     if(!instructions[kind])return;
     const el=document.getElementById('challenge'),b=document.getElementById('ready'),msg=document.getElementById('call');
     const high=kind==='header'||kind==='claim',post=kind==='post';
-    const s=game.s,p=P(),goal=high?.58:post?.88:.76;
-    const width=clamp(o[2]*(.55+p.ovr/220+p.form/700+p.moral/900)*(1+(s.cur.accuracy||0)/100)*(st.onDone?.86:1),.10,post?.22:.39);
+    const s=game.s,p=P(),target=high?.58:.76;
+    const precision=clamp(o[2]*(.55+p.ovr/220+p.form/700+p.moral/900)*(1+(s.cur.accuracy||0)/100)*(st.onDone?.86:1),.10,post?.22:.39);
+    const width=post?precision*.55:precision;
+    const goal=post?rightPost-width/6:target;
+    if(post)el.style.setProperty('--post',rightPost*100+'%');
     el.style.setProperty('--left',(goal-width/2)*100+'%');
     el.style.setProperty('--width',width*100+'%');
-    const speed=(high?1850:1330)+(s.cur.reaction||0);
+    const speed=(high?1850:post?1590:1330)+(s.cur.reaction||0);
     let frame,x=0;
     b.onclick=()=>{
       const start=performance.now();
       b.textContent=instructions[kind][0];
-      msg.textContent=high?'¡Llega el centro!':post?'Ajusta al palo derecho':'Mide la potencia';
+      msg.textContent=high?'¡Llega el centro!':post?'Apunta junto al palo derecho':'Mide la potencia';
       function tick(t){
         if(!el.isConnected)return;
         const phase=Math.max(0,t-start)/(speed*(RM?1.65:1));
         x=high?phase%1:1-Math.abs(phase%2-1);
+        if(post)x=.40+.56*x;
         el.style.setProperty('--cursor',x*100+'%');
         if(high)el.style.setProperty('--lift',(78-Math.sin(x*Math.PI)*58)+'px');
         frame=requestAnimationFrame(tick);
@@ -112,8 +153,17 @@
       tick(start);
       b.onclick=()=>{
         cancelAnimationFrame(frame);b.disabled=true;
+        if(post){
+          const result=x<goal-width/2?'save':x<goal-width/6?'net':x<rightPost?'in':x<=rightPost+width/3?'out':'wide';
+          const ok=result==='net'||result==='in',perfect=result==='in';
+          st.postResult=result;
+          if(perfect||result==='out')st.wood=result;
+          st.pending=[ok,perfect];game.save();
+          playPost(el,msg,x,result,ok,()=>finish(ok,perfect));
+          return;
+        }
         const error=Math.abs(x-goal),ok=error<=width/2,perfect=error<=width/6;
-        const wood=post?perfect||(!ok&&error<=width*.9):kind==='power'&&!ok&&x>goal&&error<width*.68;
+        const wood=kind==='power'&&!ok&&x>goal&&error<width*.68;
         if(kind==='power')st.short=x<goal;
         if(wood)st.wood=ok?'in':'out';
         st.pending=[ok,perfect];game.save();
@@ -121,7 +171,7 @@
         const ball=el.querySelector('.matchball');
         if(!RM){
           const end=high?(kind==='claim'&&ok?['58%','30px']:ok?['92%','98px']:['103%','137px']):
-            ok?[post?'80%':'26%','56px']:wood?['55%','130px']:x<goal?['50%','85px']:['94%','-16px'];
+            ok?['26%','56px']:wood?['55%','130px']:x<goal?['50%','85px']:['94%','-16px'];
           const keyframes=[{left:ball.offsetLeft+'px',top:ball.offsetTop+'px'}];
           if(wood)keyframes.push({left:'82%',top:'45px',offset:.63});
           keyframes.push({left:end[0],top:end[1],transform:'translate(-50%,-50%) scale(.65)'});

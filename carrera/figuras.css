@@ -78,8 +78,7 @@
 /* Remate y palo */
 .rm-shooter{position:absolute;bottom:-14px;left:calc(50% - 46px);width:40px;height:70px;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px #0008)}
 .rm-keeper{position:absolute;bottom:62px;left:50%;width:30px;height:52px;margin-left:-15px;pointer-events:none;transition:left .4s ease}
-.post .rm-keeper{left:38%}
-#challenge.hit.missed .rm-keeper{left:60%}
+#challenge.power.hit.missed .rm-keeper{left:60%}
 .jumper .body{transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 
 /* Gol: texto y papelitos */

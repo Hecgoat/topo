@@ -71,8 +71,11 @@ with sync_playwright() as pw:
         ('DEF',1,0,0,'2 – 1',1,'Gol de cabeza'),
         ('DEF',3,0,0,'2 – 1',2,'remate sale'),
         ('DEF',3,1,0,'2 – 1',3,'Palo y gol'),
-        ('DEF',3,1,-.72,'1 – 1',3,'Al palo'),
-        ('POR',3,0,0,'1 – 1',3,'Atrapas el centro')]:
+        ('DEF',3,1,.34,'1 – 1',3,'Al palo'),
+        ('DEF',3,1,-.33,'2 – 1',4,'entra pegado al poste'),
+        ('DEF',3,1,-1.5,'1 – 1',4,'demasiado centrado'),
+        ('DEF',3,1,1.1,'1 – 1',4,'junto al poste derecho'),
+        ('POR',3,0,0,'1 – 1',4,'Atrapas el centro')]:
         p.evaluate("""([pos,sc,ch])=>{const s=__car.S;s.p.pos=pos;s.q=[{t:'km',ctx:'liga',sc,ch,min:90,mk:[1,1]},{t:'pre'}];__car.render()}""",[pos,scene,choice])
         p.click('#ready')
         p.evaluate("""offset=>new Promise((resolve,reject)=>{

@@ -1,0 +1,22 @@
+/* Portada del selector y vestuario previo al debut. */
+@font-face{font-family:Carrera;src:url(barlow.woff2);font-style:italic;font-weight:800;font-display:swap}
+.kit-stage{position:relative;isolation:isolate;overflow:hidden;color:#fff}
+#v-inicio .cover-carrera .cover-art.kit-stage,.setup .kit-stage{
+ background:radial-gradient(ellipse at 50% 48%,#ff3e35 0%,#b80822 41%,#3a050f 78%,#120909),url(../estadio.webp) center/cover;
+ background-blend-mode:hard-light;
+}
+.kit-stage:before{content:"";inset:0;position:absolute;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,#11030855,transparent 34%,transparent 64%,#0d060ada),
+ linear-gradient(118deg,transparent 0 15%,#ff929322 15% 16%,transparent 16% 18%,#ff4c5529 18% 29%,transparent 29% 66%,#35041535 66% 80%,transparent 80% 82%,#ffa9a42b 82% 83%,transparent 83%)}
+.kit-stage .shirt-frame{display:block;position:relative;rotate:-7deg;filter:drop-shadow(10px 19px 13px #17000699);pointer-events:none}
+.kit-stage .kit-preview{display:block;width:100%;max-width:none;--fabric:#f01432;--trim:#fff4f0;--print:white}
+.kit-stage .kit-preview svg{display:block;width:100%;filter:drop-shadow(-1px -1px 1px #ffb1a878)}
+#v-inicio .showcase.cover-carrera .pin{background:radial-gradient(ellipse at 72% 52%,#390a10,#0b090c 66%)}
+#v-inicio .cover-carrera .play-mode{color:white;background:#db1028}
+#v-inicio .cover-carrera .cover-art{container-type:inline-size}
+.cover-carrera .shirt-frame{margin:auto;width:55%;transform:scale(calc(.94 + var(--drive,0)*.1))}
+.cover-lettering{position:absolute;top:50%;left:50%;translate:-50% -50%;font:italic 800 26cqw/1 Carrera,sans-serif;letter-spacing:-.03em;opacity:.83;color:#fff;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .cover-carrera .shirt-frame{transition:rotate .35s}
+ .cover-carrera .cover-art:hover .shirt-frame{rotate:1deg}
+}

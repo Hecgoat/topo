@@ -77,3 +77,9 @@ La camiseta se dibuja en SVG y usa el estadio de la introducción de Topo como f
 Desde la creación del jugador o desde **Mi ficha**, pulsa **Practicar jugadas**. También puedes entrar por [Ataque combinado](../carrera.html?entreno=ataque). Toca el carril donde llega el balón, el hueco entre los defensores y el carril libre frente al portero. Los nueve ejercicios usan los controles de los partidos. Cada intento se inicia con una partida temporal y no concede dinero, experiencia ni récords.
 
 Para verificar los nueve ejercicios y comparar el guardado antes y después, ejecuta `python3 qa/carrera-entreno.py` con el servidor local en el puerto 8091.
+
+## Presentación y tiro al palo
+
+- Para ver la portada sin reiniciar la partida, abre `carrera.html?presentacion=1`. Puedes cambiar el nombre, el dorsal, la posición y el estilo. Si hay una carrera guardada, el botón de continuar vuelve a ella. Empezar otra requiere confirmar la sustitución.
+- En `carrera.html?entreno=palo`, la mira recorre la portería hasta pasar el poste derecho. Un tiro centrado termina en parada, la zona verde da gol y la dorada da palo y gol. Al tocar el borde exterior, la pelota rebota fuera. Más a la derecha, el tiro se va desviado.
+- La portada del menú y la presentación usan `carrera/camiseta.js` y `carrera/camiseta.css`. Para comprobar los cinco desenlaces con sus marcadores, ejecuta `python3 qa/carrera-variedad.py`.

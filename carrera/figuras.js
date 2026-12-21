@@ -180,9 +180,9 @@
       const sh=document.createElement('div');sh.className='rm-shooter';sh.innerHTML=fig({kit:us,num:p.dorsal,back:true,pose:'ready',seed:p.name});ch.appendChild(sh);
       const kp=document.createElement('div');kp.className='rm-keeper';kp.innerHTML=fig({gk:true,kit:keeperKit(them),num:1,pose:'ready',seed:'gk'});ch.appendChild(kp);
       new MutationObserver(()=>{if(!ch.classList.contains('hit'))return;sh.firstElementChild?.classList.add('kick');
-        kp.firstElementChild?.classList.add(ch.classList.contains('win')?'diver':'jump')}).observe(ch,{attributes:true,attributeFilter:['class']});
+        if(!ch.classList.contains('post'))kp.firstElementChild?.classList.add(ch.classList.contains('win')?'diver':'jump')}).observe(ch,{attributes:true,attributeFilter:['class']});
     }
-    new MutationObserver(()=>{if(ch.classList.contains('win')&&(ch.classList.contains('header')||ch.classList.contains('power')||ch.classList.contains('post')))setTimeout(()=>goalBurst('¡GOL!'),380)}).observe(ch,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>{if(ch.classList.contains('win')&&(ch.classList.contains('header')||ch.classList.contains('power')))setTimeout(()=>goalBurst('¡GOL!'),380)}).observe(ch,{attributes:true,attributeFilter:['class']});
   }
 
   // ---------- Transiciones entre pantallas ----------
