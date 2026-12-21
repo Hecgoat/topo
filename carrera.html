@@ -200,6 +200,7 @@ a{color:inherit}
 <script src="carrera/interfaz.js"></script>
 <script src="carrera/portada.js"></script>
 <script src="carrera/vida.js"></script>
+<script src="carrera/futbol.js"></script>
 <script src="carrera/partido.js"></script>
 <script src="carrera/mundo.js"></script>
 <script src="carrera/temporada.js"></script>
@@ -419,7 +420,7 @@ function nextSeason(){
  for(let i=0;i<n;i++){const el=EVS.filter(e=>!used.has(e.id)&&!prev.has(e.id)&&e.ok()&&!(S.flags['ev_'+e.id]>=(e.max||1)));if(!el.length)break;const e=wpick(el.map(x=>({...x,w:(x.w||1)/(1+(S.flags['ev_'+x.id]||0)*1.5)})));used.add(e.id);q.push({t:'ev',id:e.id})}
  S.flags.evPrev=[...used];
  // Momentos clave jugables
- const kms=S.mode==='intensa'?2:1;for(let i=0;i<kms;i++)q.push({t:'km',ctx:i===0&&ch(.4)?'clasico':'liga'});
+ const kms=S.mode==='intensa'?2:1;for(let i=0;i<kms;i++)q.push({t:'km',ctx:'liga'});
  q.push({t:'sim'});
  S.q=q;render()}
 
@@ -594,6 +595,7 @@ let anim=0;
 const isShot=(p,o)=>p.pos==='POR'||/Disparo|Volea|colocar|solo|Cabezazo|Chilena|Picarla|Definir|Regatear|barrera|Potencia|remate/i.test(o[0]);
 const isPass=(p,o)=>!isShot(p,o)&&(p.pos==="MED"||p.pos==="DEL");
 STEPS.km=st=>{const p=P();
+ ui.emit('fixture',st);
  if(st.sc==null)st.sc=Math.floor(R()*3);
  const [nm,tx,opts]=SCN[p.pos][st.sc];const [cl,col]=CTX[st.ctx]||CTX.liga;
  const title=st.title||cl;const sub=st.sub||'';

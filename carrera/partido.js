@@ -1,23 +1,14 @@
 (window.careerFeatures??=[]).push(function partido(game,ui){
-  const {P,club,CL,esc,hashStr,RM}=game;
+  const {P,esc,hashStr,RM}=game;
   const {on,icon,life}=ui;
   const seed=(st,key)=>hashStr([game.s.code,P().year,game.s.cur.km,st.sc,st.ch,key].join('/'));
-  const national=st=>st.onDone?.startsWith('nat');
-  function teams(st){
-    if(national(st))return [P().nat,st.onDone==='natSemi'?game.s.tour.semiRival:game.s.tour.rival];
-    const c=club(),pool=CL.filter(x=>x.l===c.l&&x.n!==c.n).sort((a,b)=>b.p-a.p);
-    const rivals=st.ctx==='final'?CL.filter(x=>x.l!==c.l&&game.LG[x.l][2]===game.LG[c.l][2]):pool;
-    const opp=rivals[st.ctx==='clasico'?0:seed(st,'rival')%rivals.length]||pool[0];
-    return [c.n,opp?.n||'Visitante'];
-  }
   function board(st,score,caption){
     const [a,b]=st.teams;
     return `<span class="scoreline"><small>${esc(caption)}</small><span><b>${esc(a)}</b><strong>${score.join(' – ')}</strong><b>${esc(b)}</b></span></span>`;
   }
   on('before',st=>{
     if(st.t!=='km')return '';
-    st.teams??=teams(st);
-    return board(st,st.mk,'En juego · '+st.min+'′');
+    return board(st,st.mk,(st.venue||'En juego')+' · '+st.min+'′');
   });
   on('report',(st,o,ok,perfect)=>{
     const score=st.mk.slice(),s=game.s,p=P();

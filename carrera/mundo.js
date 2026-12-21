@@ -59,7 +59,6 @@
       emit('press','Ofertas confirmadas por tu agente',st.o.join(' · '));
       w.offerYear=p.year;
     }
-    if(st.t==='km'&&st.ctx==='clasico'&&!st.teams&&r.c!==p.club&&game.CLUB(r.c)?.l===club().l)st.teams=[p.club,r.c];
   });
   on('before',st=>{
     if(st.t!=='km'||!st.teams||st.onDone?.startsWith('nat'))return '';
@@ -83,7 +82,7 @@
       line('Temporadas con mejor nota',wins+' de '+w.seasons.length)+
       line('Jugadas ganadas en duelos directos',w.meetings.filter(m=>m.ok).length+' de '+w.meetings.length)+
       (w.rumor&&!game.s.fin&&w.offerYear!==P().year?line('Rumor de mercado',w.rumor):'')+
-      (latest?`<h3>Tu generación · ${seasonLabel(latest.y)}</h3><div class="seg">`+
+      emit('archive')+(latest?`<h3>Tu generación · ${seasonLabel(latest.y)}</h3><div class="seg">`+
        [['rt','Nota'],['goals','Goles'],['ovr','Media']].map(([k,v])=>act('metric',v,k,k===metric?'active':'')).join('')+'</div>'+
        ranking.map((x,i)=>`<div class="item rank ${x.me?'you':''}"><b>${i+1}</b><div>${esc(x.name)}${x.rival?' · Rival':''}<small>${esc(x.team)}</small></div><b>${x[metric]}</b></div>`).join('')+
        '<h3>Historial de gala</h3>'+(w.seasons.filter(y=>y.awards).map(y=>line(seasonLabel(y.y),y.awards.join(' · '))).join('')||'<p class="fine">Aún sin nominaciones.</p>'):
