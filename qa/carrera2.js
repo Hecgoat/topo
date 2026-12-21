@@ -16,12 +16,26 @@
    const pos=['DEL','MED','DEF','POR'][i%4];
    car.begin({name:'QA '+i,nat:Object.keys(car.NAT)[i%Object.keys(car.NAT).length],pos,style:i%3,foot:'Diestro',
      dorsal:10,mode:i%8<4?'intensa':'express',code:String(10000+i)});
-   let steps=0;
+   let steps=0,prior='';
+   const lastOpp=new Map(),defChances=new Set();
    const s=car.S;
    while(!s.fin&&++steps<1400){
     const st=s.q[0];
     count(st.t);
     timers.clear();
+    if(st.t==='pre'){
+      const plans=[...document.querySelectorAll('.plans .opts [data-plan]')].map(b=>b.dataset.plan).join(',');
+      if(!plans||plans===prior||document.querySelectorAll('.plans details [data-plan]').length!==30)throw Error('Rotación de planes');
+      prior=plans;
+    }
+    if(st.t==='km'&&st.ch==null&&!st.onDone){
+      const [home,away]=st.teams;
+      if(!away||home===away||lastOpp.get(home)===away)throw Error('Calendario incorrecto '+st.teams);
+      lastOpp.set(home,away);
+      if(pos==='DEF'&&[1,3,4].includes(st.sc))defChances.add(s.p.year);
+      count(st.ctx);
+    }
+    if(st.t==='sum'&&pos==='DEF'&&s.mode==='intensa'&&!defChances.has(s.p.year))throw Error('Faltó ocasión de gol para defensa');
     if($('#challenge')){
       const mode=$('#challenge').className;count(mode);
       $('#ready').click();
