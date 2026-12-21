@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carrera 2.0 · TOPO</title>
 <meta name="claude:search" content="Modo Carrera de Topo: creas un futbolista con país, posición y pierna hábil y vives veinte años de carrera en pocos minutos. Cada temporada eliges cómo entrenar, respondes a eventos con consecuencias, juegas momentos clave con una barra de precisión y tandas de penales, disputas Mundiales y finales y compites por el Balón de Oro. Al retirarte ves un resumen con títulos y portadas de periódico para compartir. Parecido a un simulador de carrera futbolística de decisiones.">
-<link rel="preload" href="carrera/cantera.webp" as="image">
+
 <style>
 :root{color-scheme:dark;--bg:#030705;--card:#0f1813;--card2:#14201a;--ink:#f3f6f2;--soft:#9aaba1;--line:#22312a;--fill:#1a2620;--blue:#0a84ff;--red:#ff3b30;--gold:#ffd60a;--green:#30d158;--paper:#f3f1ea}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -198,6 +198,7 @@ a{color:inherit}
 <p id="save-warning" role="alert" hidden>No se ha podido guardar. Comprueba el espacio y los permisos del navegador antes de salir.</p>
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
 <script src="carrera/interfaz.js"></script>
+<script src="carrera/portada.js"></script>
 <script src="carrera/vida.js"></script>
 <script src="carrera/partido.js"></script>
 <script src="carrera/mundo.js"></script>
@@ -345,16 +346,10 @@ function resultStep(kick,title,msg,tone,fx,kc){S.q.splice(1,0,{t:'msg',k:kick,h:
 const STEPS={};
 let draft=null;
 STEPS.create=()=>{
- const best=store.get(BEST,store.get('car2best',null));
  draft=draft||{name:'',nat:'Argentina',pos:'DEL',foot:'Diestro',style:0,dorsal:10,mode:'intensa',code:''};
  const seg=(id,opts,val,n)=>`<div class="seg" style="--n:${n||opts.length}" role="group" id="${id}">${opts.map(([v,t,s])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${String(val)===String(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')}</div>`;
  return `<div class="setup">
- <section class="cover">
-  <span class="eyebrow"><i></i> Temporada ${seasonLabel(START_YEAR)}</span>
-  <h2>Modo<br><em>Carrera</em></h2>
-  <p>De la cantera al <br>Balón de Oro.</p>
-  <div class="print"><span id="print-name"></span><strong id="print-num">${draft.dorsal}</strong></div>
- </section>
+ ${ui.emit("cover",START_YEAR)}
  <section class="editor">
  <div class="edithead"><h3>Tu futbolista</h3><span>16 años</span></div>
  <div class="duo">
@@ -371,13 +366,8 @@ STEPS.create=()=>{
  <div class="field"><label for="fcode">Código de un amigo (opcional)</label><input id="fcode" maxlength="5" autocomplete="off" placeholder="5 caracteres" value="${esc(draft.code)}" style="text-transform:uppercase"><p class="note">El mismo perfil y código dan el mismo punto de partida. Tus decisiones cambian el resto.</p></div>
  </details>
  <button class="cta" id="start">Empezar carrera ${ui.icon('arrow')}</button>
- ${best?`<div class="best">Récord · <b>${esc(best.name)}</b>, ${esc(best.verdict)} con ${best.score} puntos.</div>`:''}</section></div>`};
+ </section></div>`};
 STEPS.create.after=()=>{
- function print(){
-  $('print-name').textContent=$('fname').value.trim().split(/\s+/).pop().slice(0,11);
-  $('print-num').textContent=clamp(parseInt($('fdor').value)||10,1,99);
- }
- $('fname').oninput=$('fdor').oninput=print;print();
  const rd=()=>{draft.origin=+$('origin').value;draft.open=document.querySelector('.advanced').open;draft.name=$('fname').value;draft.nat=$('fnat').value;draft.dorsal=clamp(parseInt($('fdor').value)||10,1,99);draft.code=$('fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
  const bindSeg=(id,key,re)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;rd();draft[key]=key==='style'?+b.dataset.v:b.dataset.v;if(re){draft.style=0;const y=scrollY;render();scrollTo(0,y);$('fpos').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -951,7 +941,7 @@ STEPS.end.after=()=>{
  $('same').onclick=()=>{draft={origin:S.life?.originId,name:p.name,nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,transfer,card,resultStep,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
+const ui=careerUI({get s(){return S},BEST,P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,transfer,card,resultStep,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
  restart(){S=blank();draft=null;render()}});
 // Exponer para pruebas automáticas
 window.__car={get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance};
