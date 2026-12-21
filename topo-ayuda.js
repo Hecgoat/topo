@@ -15,10 +15,10 @@ const st={get(k){try{return localStorage.getItem('topo2:ayuda:'+k)}catch(e){retu
 // Cada modo: nombre, resumen (lo primero que dice) y preguntas frecuentes [pregunta, palabras clave, respuesta].
 const M={
  inicio:{n:'Topo',hola:'¡Hola! Soy el Topo. Aquí hay juegos de fútbol para jugar solo o con amigos. Toca uno para empezar o pregúntame lo que quieras.',
-  r:['<b>Topo:</b> todos saben el futbolista menos uno, el topo. Hay que descubrirlo.','<b>Precio XI:</b> adivina valores de mercado y arma el once más caro.','<b>Carrera:</b> crea tu jugador y vive veinte años de carrera.','<b>Adivina el jugador:</b> me preguntas y yo solo digo sí o no. Tiene reto diario.','<b>Con amigos:</b> crea una sala y elige Topo, Precio XI, Trayectoria o Muerte súbita.'],
+  r:['<b>Topo:</b> todos saben el futbolista menos uno, el topo. Hay que descubrirlo.','<b>Precio XI:</b> adivina valores de mercado y arma el once más caro.','<b>Carrera:</b> crea tu jugador y vive veinte años de carrera.','<b>Adivina el jugador:</b> me preguntas y yo solo digo sí o no. Tiene reto diario.','<b>Muerte súbita</b> y <b>Trayectoria:</b> con amigos o en práctica contra jugadores virtuales.','Todos los juegos menos Carrera tienen su opción <b>Con amigos</b>.'],
   f:[['¿Qué juego me recomiendas?','recomiend|cual juego|que juego|empiezo|primero','Si estás con amigos, prueba <b>Topo</b>. Si estás solo, <b>Adivina el jugador</b> o el <b>reto diario</b>, que es rápido.'],
      ['¿Necesito una cuenta?','cuenta|perfil|registr|iniciar sesion|login','No. Puedes jugar como invitado. Si creas un perfil en «Tu vestuario» se guardan tus cromos, récords y carreras en este celular.'],
-     ['¿Cómo juego con amigos a distancia?','distancia|online|en linea|codigo|sala|cada uno','Ve a «Con amigos»: creas una sala, eliges el juego y tus amigos entran con el código de 4 letras desde su celular.'],
+     ['¿Cómo juego con amigos a distancia?','distancia|online|en linea|codigo|sala|cada uno','Entra al juego y elige «Con amigos»: creas una sala y tus amigos entran con el código de 4 letras desde su celular.'],
      ['¿Qué son los cromos?','cromo|album|vestuario','Cada vez que ganas te llevas un cromo de un futbolista para tu álbum. Cuanto más ganas, más raros salen.']]},
  topo:{n:'Topo',hola:'En este juego uno de ustedes es el topo. Les explico rápido:',
   r:['Todos reciben el mismo futbolista, <b>menos uno: el topo</b>, que recibe una tarjeta roja.','Por turnos, cada uno da una <b>pista corta</b> sobre el jugador. El topo inventa la suya sin que se note.','Al final <b>votan</b> quién es el topo. Si lo atrapan, todavía puede salvarse adivinando el futbolista.'],
@@ -32,9 +32,9 @@ const M={
   r:['Pongan un celular a la vista de todos o compartan pantalla.','Sale el <b>primer club</b> de un futbolista. Si nadie lo sabe, sale el siguiente.','Quien grite el nombre primero se lleva los puntos: <b>5 con un club, 4 con dos…</b> hasta 1.'],
   f:[['¿Cuántos pueden jugar?','cuantos|jugadores|personas','Los que quieran, mientras vean la pantalla.'],
      ['¿Cómo se gana?','gana|ganar|puntos','Gana quien más puntos sume. Adivinar con pocos clubes vale más.'],
-     ['¿Se puede jugar cada uno en su celular?','cada uno|su celular|online|sala|codigo','Sí: en «Con amigos», con un código. Se revela un club cada 4 segundos y escribes el nombre; cuanto antes, más puntos.']]},
- sala:{n:'Con amigos',hola:'Aquí juegan todos a la vez, cada uno desde su celular:',
-  r:['Uno crea la sala, elige el juego y comparte el <b>código de 4 letras</b>. Los demás lo escriben en «¿Te pasaron un código?» y entran, sea el juego que sea.','<b>Topo</b> y <b>Precio XI</b> abren su propia pantalla; <b>Trayectoria</b> y <b>Muerte súbita</b> se juegan aquí y pueden cambiar de uno a otro sin salir.','<b>Trayectoria:</b> se revela un club cada 4 segundos. Escribe el nombre: cuanto antes, más puntos.','<b>Muerte súbita:</b> cada uno recibe una condición (selección, club, liga o título). Elige en secreto un futbolista: un punto por cada condición que cumpla. Gana el primero que llegue a la meta sin empate.'],
+     ['¿Se puede jugar cada uno en su celular?','cada uno|su celular|online|sala|codigo','Sí: en Trayectoria → «Con amigos», con un código. Se revela un club cada 4 segundos y escribes el nombre; cuanto antes, más puntos.']]},
+ sala:{n:'Muerte súbita y Trayectoria',hola:'Puedes jugar con amigos, cada uno en su celular, o practicar contra jugadores virtuales:',
+  r:['<b>Con amigos:</b> uno crea la sala y comparte el <b>código de 4 letras</b>; los demás lo escriben en «¿Te pasaron un código?».','<b>Práctica:</b> juegas en este celular contra Paco, Lola y Dani, sin conexión.','<b>Trayectoria:</b> se revela un club cada 4 segundos. Escribe el nombre: cuanto antes, más puntos.','<b>Muerte súbita:</b> cada uno recibe una condición (selección, club, liga o título). Elige en secreto un futbolista: un punto por cada condición que cumpla. Gana el primero que llegue a la meta sin empate.'],
   f:[['¿Cómo entro a una sala?','entrar|unirme|codigo','Pide el código de 4 letras a quien la creó y escríbelo en «¿Te pasaron un código?». Te llevo a la sala del juego que sea.'],
      ['¿Qué pasa si se va el anfitrión?','anfitrion|se va|se fue|host','Otro jugador puede tomar el mando de la sala y seguir la partida.'],
      ['¿Cuántas rondas hay?','rondas|cuanto dura|duracion','El anfitrión elige 5, 8 o 12 rondas. En Muerte súbita no hay rondas fijas: se juega hasta que alguien llegue a la meta (3, 5 o 10 puntos) sin empate.'],
@@ -57,7 +57,7 @@ const M={
   r:['Pregúntame por su <b>país, posición, época, clubes, ligas, títulos</b> o si es <b>zurdo</b>.','Cada «sí» destapa uno de los <b>5 datos</b> del jugador. Cuando lo sepas, escribe su nombre.','Empiezas con <b>110 puntos</b>: cada pregunta resta 6, cada nombre equivocado 8 y cada pista 12. Tienes 20 preguntas.'],
   f:[['¿Qué le puedo preguntar?','que puedo|que pregunt|ejemplo','Por ejemplo: «¿Es argentino?», «¿Es delantero?», «¿Está retirado?», «¿Jugó en la Premier?», «¿Ganó la Champions?», «¿Es zurdo?», «¿Jugó en más de 4 clubes?».'],
      ['¿Qué es el reto diario?','diario|cada dia|hoy','Es el mismo jugador para todo el mundo. Se juega una vez al día y puedes compartir tu resultado.'],
-     ['¿Cómo juego con amigos?','amigos|turnos|varios','Elige «Por turnos»: cada uno adivina su propio jugador en el mismo celular y gana quien sume más puntos.'],
+     ['¿Cómo juego con amigos?','amigos|turnos|varios','Elige «Con amigos»: por turnos, cada uno adivina su propio jugador en el mismo celular y gana quien sume más puntos.'],
      ['¿Qué pasa si no entiendes mi pregunta?','no entiendes|no entiende|pregunta rara','Te lo digo y no te cuento esa pregunta, así no pierdes puntos.']]}
 };
 const GEN=[['puntos','punto|puntua','Depende del modo: pregúntame «¿cómo se gana?» y te lo explico.'],['volver','volver|inicio|salir|atras','Toca «Topo» arriba a la izquierda para volver al inicio.']];

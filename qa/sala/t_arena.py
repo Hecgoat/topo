@@ -9,13 +9,13 @@ async def run(game,n=3,rounds=5,leave=False):
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
         names=['Hector','Ana','Beto','Cris','Dani'][:n]
-        pgs=[await player(b,store,nm,'index.html#sala',errs,skew=(90000 if i==2 else 0)) for i,nm in enumerate(names)]
+        pgs=[await player(b,store,nm,'index.html#'+game,errs,skew=(90000 if i==2 else 0)) for i,nm in enumerate(names)]
         for pg,nm in zip(pgs,names):
             await gate(pg,'sala')
             await until(pg,"()=>document.getElementById('ani')",what='sala lista')
             await pg.fill('#ani',nm)
         h=pgs[0]
-        await h.click(f'#sala [data-a=hg][data-x={game}]');await h.click('#sala [data-a=hnew]')
+        await h.click('#sala [data-a=hnew]')
         await until(h,"()=>window.__arena.A.room",what='sala creada');code=await h.evaluate("window.__arena.A.code")
         for g in pgs[1:]:
             await g.fill('#ajc',code);await g.press('#ajc','Enter');await until(g,"()=>window.__arena.A.room",what='entrar')

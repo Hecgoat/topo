@@ -58,7 +58,7 @@ input{min-height:48px;border-radius:14px;border:1px solid var(--line);background
 #sala{min-height:300px}
 .ahome h2{margin:6px 0 8px;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em}
 .agames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:18px 0 6px}
-#nav a{text-decoration:none;color:inherit}
+nav#nav :is(button,a){white-space:nowrap}nav#nav a{text-decoration:none;color:var(--soft);font-weight:500}
 @media(max-width:560px){#sala .agames{grid-template-columns:1fr 1fr;gap:8px}#sala .agc{min-height:0;padding:12px;border-radius:16px;gap:4px}#sala .agc b{font-size:17px}#sala .agc small{font-size:12px;line-height:1.3}#sala .agc i{width:30px;height:30px;font-size:13px}}
 .hgd{margin:8px 2px 0;font-size:14px;line-height:1.45}
 .hjoin{background:var(--fill,#1b2420);border-radius:16px;padding:4px 14px 12px;margin:14px 0 6px}
@@ -297,8 +297,9 @@ nav :is(button,a)[aria-current=true]{color:var(--ink);background:var(--fill)}
   <nav id="nav" aria-label="Secciones">
     <button data-v="inicio" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
     <button data-v="topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9h4"/></svg>Topo</button>
-    <button data-v="sala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg>Amigos</button>
+    <a href="precio-xi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Precio XI</a>
     <a href="adivina.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>Adivina</a>
+    <button data-v="ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Súbita</button>
     <button data-v="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg>Carrera</button>
   </nav>
   <button id="net" class="net" hidden></button><button id="sbtn" class="ib" aria-label="Sonido"></button><button id="pbtn">Iniciar sesión</button>
@@ -817,16 +818,30 @@ a.qc{color:inherit;text-decoration:none}
 <!-- ESCENA 3: TÚNEL -->
 <section data-scene class="scene showcase cover-tray" style="--tone:#ffda91">
  <div class="pin"><div class="cover-inner">
- <button class="cover-art" data-go="sala" aria-label="Jugar con amigos"><svg class="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <button class="cover-art" data-go="ms" aria-label="Abrir Muerte súbita"><svg class="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
    <defs><radialGradient id="end"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#d8f2df" stop-opacity=".7"/><stop offset="1" stop-color="#0a120e" stop-opacity="0"/></radialGradient></defs>
    <rect width="1600" height="900" fill="#070c09"/>
    <circle cx="800" cy="430" r="520" fill="url(#end)" style="opacity:calc(.4 + var(--p,0))"/>
    <g id="rings" fill="none" stroke="#c9d6cd" stroke-width="3"></g>
    <g id="walls" font-family="Inter,sans-serif" font-weight="800" fill="#fff"></g>
   </svg></button>
- <div class="cap"><div class="mode-meta"><i></i>2–10 amigos · cada uno en su celular</div>
- <h2>Con amigos</h2><p>Crea una sala y elige el juego: Topo, Precio XI, Trayectoria o Muerte súbita. Tus amigos entran con un código de 4 letras.</p>
- <div class="row"><button class="play-mode" data-go="sala">Crear o unirme <span aria-hidden="true">↗</span></button></div>
+ <div class="cap"><div class="mode-meta"><i></i>2–8 jugadores · con amigos o práctica</div>
+ <h2>Muerte súbita</h2><p>A cada uno le toca una condición: selección, club, liga o título. Elige en secreto al futbolista que cumpla más. PSG + Barcelona + Champions → Messi suma 3.</p>
+ <div class="row"><button class="play-mode" data-go="ms">Jugar <span aria-hidden="true">↗</span></button></div>
+ </div></div></div>
+</section>
+<section data-scene class="scene showcase cover-tray" style="--tone:#ffda91">
+ <div class="pin"><div class="cover-inner">
+ <button class="cover-art" data-go="tray" aria-label="Abrir Trayectoria"><svg class="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs><radialGradient id="end"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#d8f2df" stop-opacity=".7"/><stop offset="1" stop-color="#0a120e" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1600" height="900" fill="#070c09"/>
+   <circle cx="800" cy="430" r="520" fill="url(#end)" style="opacity:calc(.4 + var(--p,0))"/>
+   <g id="rings" fill="none" stroke="#c9d6cd" stroke-width="3"></g>
+   <g id="walls" font-family="Inter,sans-serif" font-weight="800" fill="#fff"></g>
+  </svg></button>
+ <div class="cap"><div class="mode-meta"><i></i>2–8 jugadores · con amigos o práctica</div>
+ <h2>Trayectoria</h2><p>Los clubes del futbolista salen uno a uno, cada 4 segundos. Escribe su nombre: cuanto antes aciertes, más puntos.</p>
+ <div class="row"><button class="play-mode" data-go="tray">Jugar <span aria-hidden="true">↗</span></button></div>
  </div></div></div>
 </section>
 <div class="wrap" id="hub"></div></section>
@@ -904,7 +919,7 @@ a.qc{color:inherit;text-decoration:none}
 </section>
 <!-- SALA EN VIVO -->
 <section class="view" id="v-sala" hidden>
-  <div class="hero wrap"><button class="back" data-go="inicio">← Inicio</button><h1>Con <em>amigos</em>.</h1><p>Uno crea la sala, los demás entran con el código y cada uno juega desde su celular.</p></div>
+  <div class="hero wrap"><button class="back" data-go="inicio">← Inicio</button><h1 id="ah1">Muerte <em>súbita</em>.</h1><p id="ahp">Una condición para cada uno. Elige al futbolista que cumpla más.</p></div>
   <div class="wrap"><div class="panel in" id="sala"></div></div>
 </section>
 <!-- RETO -->
@@ -914,7 +929,7 @@ a.qc{color:inherit;text-decoration:none}
 </section>
 </main><style>
 a[href="precio-xi.html"]{text-decoration:none;touch-action:manipulation;font-weight:650;cursor:pointer}
-#nav a[href] svg{color:#d2fc61}.snav a[href]{color:#d2fc61}
+.snav a[href]{color:#d2fc61}
 #nav a[href],.snav a[href]{display:flex;align-items:center;justify-content:center;border-radius:20px}
 #snav a[aria-current=true]{background:#d2fc61;color:#08221a}
 #v-inicio a.play-mode{font-size:15px;min-height:50px;border-radius:14px;padding:10px 18px}
@@ -1179,7 +1194,7 @@ const TAB={inicio:'inicio',topo:'topo',carrera:'carrera',minis:'minis',intruso:'
 let cur=null,pend=null;
 function show(v){views.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===TAB[v]));cur=v;document.body.dataset.view=v;
   if(MODES[v])rulesUpdate(v);if(v==='inicio')hub();if(v==='perfil')perfil();if(v==='minis')minis();if(v==='carrera')carrera();window.scrollTo?.({top:0,left:0,behavior:'instant'});window.storyOn?.(v==='inicio')}
-function go(v,anim){if(v==='historia')v='inicio';if(v==='minis')v='sala';if(v==='tray'){A.g='tray';v='sala'}if(v==='carrera'&&!window.__oldCareer&&location.assign){location.assign('carrera.html');return}if((v==='intruso'||v==='reto')&&!window.__oldCareer&&location.assign){location.assign(v==='reto'?'adivina.html#diario':'adivina.html');return}if(!views.includes(v))v='inicio';if(v!=='precio'&&anim&&!RM&&MODES[v]&&v!==cur){pend=v;transition(v,()=>{show(v);pend=null})}else show(v)}
+function go(v,anim){if(v==='historia')v='inicio';if(v==='minis')v='ms';if(v==='ms'||v==='tray'){A.hg=v;if(!A.code)A.g=v;v='sala'}if(v==='sala'&&!AG[A.hg])A.hg='ms';TAB.sala=A.hg==='tray'?'inicio':'ms';document.body.dataset.sub=A.hg;if(v==='carrera'&&!window.__oldCareer&&location.assign){location.assign('carrera.html');return}if((v==='intruso'||v==='reto')&&!window.__oldCareer&&location.assign){location.assign(v==='reto'?'adivina.html#diario':'adivina.html');return}if(!views.includes(v))v='inicio';if(v!=='precio'&&anim&&!RM&&MODES[v]&&v!==cur){pend=v;transition(v,()=>{show(v);pend=null})}else show(v)}
 const nav=(v,rules=false)=>{if(v==='precio'&&!rules){location.assign("precio-xi.html");return}if(v==='precio'){ruled.precio=!rules||!!XI.state();pend=null}go(v,true);if(location.hash!=='#'+v){try{history.pushState(null,'','#'+v)}catch(e){location.hash=v}}};window.navTo=nav;
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)nav(b.dataset.v)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();nav(b.dataset.go)}});
@@ -1289,7 +1304,7 @@ function liveView(){
   const host=isHost(),me2=L.players[cid];
   let h=`<div class="row" style="justify-content:space-between"><h2>${r.phase==='lobby'?'Sala':'Ronda '+r.round+(r.copa&&r.v!==2?' de 5':'')}</h2><span class="chip">${esc(VAR[r.v||0])} · ${esc(L.code)}</span></div>`;
   if(r.phase==='lobby'){
-    h+=`<div class="code">${esc(L.code)}</div><p class="muted" style="text-align:center">Pasen este código. Cada uno lo escribe en «Con amigos» → «¿Te pasaron un código?».</p>`;
+    h+=`<div class="code">${esc(L.code)}</div><p class="muted" style="text-align:center">Pasen este código. Cada uno lo escribe en Topo → «Con amigos» → «Unirme».</p>`;
     h+=`<div class="lab">En la sala (${ids.length})</div><div class="chips">${ids.map(id=>pchip(id,'','ok')).join('')}</div>`;
     h+=`<div class="lab">Tu camiseta</div><div class="row"><div class="cols">${PCOL.map(c=>`<button data-a="lcol" data-c="${c}" aria-label="Color ${c}" aria-pressed="${me2?.color===c}" style="background:${c}"></button>`).join('')}</div><input id="ldor" type="number" min="1" max="99" value="${esc(me2?.dorsal??10)}" aria-label="Dorsal" style="width:90px"></div>`;
     if(host){
@@ -1374,7 +1389,7 @@ function topo(force=true){
   let h='';
   if(S.scr==='home'){
     const live=dbState==='ok';
-    h=`<div class="seg tabs2">${['En vivo','Por código'].map((t,i)=>`<button data-a="way" data-x="${i}" aria-pressed="${(S.way==='live'?0:1)===i}">${t}</button>`).join('')}</div>`;
+    h=`<div class="seg tabs2">${['Con amigos','Por código'].map((t,i)=>`<button data-a="way" data-x="${i}" aria-pressed="${(S.way==='live'?0:1)===i}">${t}</button>`).join('')}</div>`;
     if(S.way==='live'){
       if(dbState==='wait')h+=`<h2>Topo en vivo</h2><p class="muted">Comprobando la conexión…</p>`;
       else if(!live)h+=`<h2>Topo en vivo</h2><div class="note">No se pudo conectar con las salas en vivo desde aquí (revisa tu conexión; en una vista previa no funcionan, en tu web publicada sí). Mientras tanto, usen «Por código», que funciona en cualquier celular.</div><div class="row c" style="margin-top:16px"><button class="red" data-a="way" data-x="1">Jugar por código</button></div>`;
@@ -1703,8 +1718,8 @@ function hub(){const p=me(),s=gst(),cont=C.ph&&!['setup','end'].includes(C.ph),r
   const hh=$('hello');if(hh)hh.innerHTML=p?`Hola, ${esc(p.name.split(' ')[0])}. Esta noche <em>juegas tú</em>.`:'Se encienden los focos. Esta noche <em>juegas tú</em>.'}
 
 function minis(){$('minis').innerHTML=`<div class="mgrid2">${mcard('precio')}${mcard('intruso')}${mcard('tray')}</div>`}
-const OB=[{t:'Esto es Topo',x:'Juegos de fútbol en una sola web, sin descargas: Topo, Precio XI, Carrera y Adivina el jugador (con su reto diario). En «Con amigos» también están Trayectoria y Muerte súbita.',a:'<div class="mrow5 st"><span style="--c:#d2fc61"><b>XI</b><small>Precio XI</small></span><span style="--c:#ff3b30"><b>T</b><small>Topo</small></span><span style="--c:#0a84ff"><b>C</b><small>Carrera</small></span><span style="--c:#30d158"><b>?</b><small>Adivina</small></span><span style="--c:#ffd60a"><b>S</b><small>Con amigos</small></span></div>'},
-  {t:'Con amigos',x:'En «Con amigos» uno crea la sala, elige el juego y los demás entran con un código de 4 letras, cada uno desde su celular.',a:'<div class="heads"><i></i><i></i><i class="r"></i><i></i></div>'},
+const OB=[{t:'Esto es Topo',x:'Juegos de fútbol en una sola web, sin descargas: Topo, Precio XI, Adivina el jugador (con su reto diario), Muerte súbita, Trayectoria y Carrera. Todos, menos Carrera, se pueden jugar con amigos.',a:'<div class="mrow5 st"><span style="--c:#d2fc61"><b>XI</b><small>Precio XI</small></span><span style="--c:#ff3b30"><b>T</b><small>Topo</small></span><span style="--c:#0a84ff"><b>C</b><small>Carrera</small></span><span style="--c:#30d158"><b>?</b><small>Adivina</small></span><span style="--c:#ff9f0a"><b>MS</b><small>Muerte súbita</small></span></div>'},
+  {t:'Con amigos',x:'Cada juego (menos Carrera) tiene su opción «Con amigos»: uno crea la sala y los demás entran con un código de 4 letras, cada uno desde su celular.',a:'<div class="heads"><i></i><i></i><i class="r"></i><i></i></div>'},
   {t:'Tú solo',x:'Carrera, Adivina el jugador y el Reto diario. Antes de cada juego te explicamos las reglas con un ejemplo.',a:SIG},
   {t:'Crea tu perfil',x:'Así guardamos tus carreras, récords y rachas en este celular.',a:''}];
 let obI=0;
@@ -1778,7 +1793,7 @@ const LDB=(()=>{const D={},subs=[],cp=x=>JSON.parse(JSON.stringify(x)),snap=p=>(
     collection:p=>({onSnapshot:f=>sub('c',p,f)}),reset(){for(const k in D)delete D[k];subs.length=0}}})();
 const ADB=()=>A.local?LDB:DB;
 const BOTS=[['Paco','#2563eb',7,.75],['Lola','#e3a312',9,.5],['Dani','#7b3fbf',11,.25]];
-async function aPractice(){const g=AG[A.hg]?A.hg:'ms';aStop();LDB.reset();A.local=true;A.err='';
+async function aPractice(){const g=AG[A.hg]?A.hg:'ms';A.g=g;aStop();LDB.reset();A.local=true;A.err='';
   const code='PRAC',now=Date.now();
   await LDB.doc("arena/"+code).set({host:cid,g,f:0,n:5,goal:5,seed:'',r:0,ph:'lobby',t:now});
   for(const [n,c,d] of BOTS)await LDB.doc('arena/'+code+'/players/bot-'+n).set({id:'bot-'+n,name:n,color:c,dorsal:d,t:now,j:now+1,pts:0,sd:'',ar:0,a:'',ok:false,k:0,tries:0,gone:false,bot:1});
@@ -1876,16 +1891,18 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
   // Si cambia la fase o la ronda, se dibuja aunque estés escribiendo; si no, no te borra lo que escribes
   const sk=A.scr+'|'+A.code+'|'+(A.room?A.room.ph+':'+A.room.r+':'+A.room.seed:'');if(!force&&ae&&ae.tagName==='INPUT'&&el.contains(ae)&&arena.sk===sk)return;arena.sk=sk;
   let h='';const live=dbState==='ok';
-  if(A.scr==='home'||!A.code){const last=store.get('alast',''),hg=HG.find(x=>x[0]===A.hg)||HG[0];
-    h=`<div class="ahome"><h2>Jueguen a la vez, cada uno en su celular</h2>`;
-    const grid=`<div class="agames">${HG.map(([k,n,c,ic,pl,d])=>`<button data-a="hg" data-x="${k}" class="agc${A.hg===k?' on':''}" style="--mc:${c}" aria-pressed="${A.hg===k}"><i>${ic}</i><b>${n}</b><small>${pl} jugadores · ${esc(d)}</small></button>`).join('')}</div><p class="muted hgd">${esc(HGD[A.hg]||'')}</p>`;
-    if(live){h+=`<div class="lab">Tu nombre</div><input id="ani" value="${esc(aName())}" placeholder="Cómo te verán los demás" maxlength="18" autocomplete="nickname">
-      <div class="hjoin"><div class="lab">¿Te pasaron un código?</div><form id="ajf" class="row"><input id="ajc" placeholder="Código de 4 letras" maxlength="5" autocomplete="off" autocapitalize="characters" style="flex:1 1 160px"><button class="pri" ${A.busy?'disabled':''}>Unirme</button></form><small class="muted">Sirve para cualquier juego: te llevamos a la sala que sea.</small></div>
-      <div class="lab">O crea una sala y elige el juego</div>${grid}
-      <div class="row c" style="margin-top:16px"><button class="red" data-a="hnew" ${A.busy?'disabled':''}>Crear sala de ${esc(hg[1])}</button>${AG[A.hg]?'<button data-a="hbot">Practicar con jugadores virtuales</button>':''}${last?`<button data-a="aback">Volver a la sala ${esc(last)}</button>`:''}</div>`}
-    else{h+=`<div class="lab">Los juegos con sala</div>${grid}`;if(AG[A.hg])h+=`<div class="row c" style="margin-top:14px"><button class="red" data-a="hbot">Jugar ${esc(hg[1])} contra 3 jugadores virtuales</button></div><p class="muted" style="text-align:center">Funciona sin conexión, en este celular.</p>`;
-      h+=dbState==='wait'?`<p class="muted" style="text-align:center">Conectando con las salas…</p>`
-        :`<div class="note">No se pudo conectar con las salas desde aquí, así que por ahora no se pueden crear. Revisa tu conexión; si estás en una vista previa, funcionan en tu web publicada. Mientras tanto: <button class="lnk" data-go="topo">Topo por código</button> o <a class="lnk" href="precio-xi.html">Precio XI en un celular</a>.</div>`}
+  if(A.scr==='home'||!A.code){const last=store.get('alast',''),k=AG[A.hg]?A.hg:'ms',hg=HG.find(x=>x[0]===k);
+    const H1={ms:['Muerte <em>súbita</em>.','Una condición para cada uno. Elige al futbolista que cumpla más.'],tray:['Trayec<em>toria</em>.','Los clubes salen uno a uno. El que diga antes el nombre, gana más.']}[k];
+    if($('ah1')){$('ah1').innerHTML=H1[0];$('ahp').textContent=H1[1]}
+    h=`<div class="ahome"><p class="hgd" style="margin-top:0">${esc(HGD[k])}</p>
+      <div class="seg tabs2 hmode">${['Con amigos','Práctica'].map((t,i)=>`<button data-a="hmo" data-x="${i}" aria-pressed="${(A.hm||0)===i}">${t}</button>`).join('')}</div>`;
+    if((A.hm||0)===1)h+=`<p class="muted">Juegas en este celular contra Paco, Lola y Dani, jugadores virtuales con niveles distintos. Funciona sin conexión.</p><div class="row c" style="margin-top:12px"><button class="red" data-a="hbot">Jugar contra 3 virtuales</button></div>`;
+    else if(dbState==='wait')h+=`<p class="muted" style="text-align:center">Conectando con las salas…</p>`;
+    else if(!live)h+=`<div class="note">No se pudo conectar con las salas desde aquí, así que por ahora no se pueden crear. Revisa tu conexión; si estás en una vista previa, funcionan en tu web publicada. Mientras tanto, prueba en «Práctica».</div>`;
+    else h+=`<p class="muted">Cada uno juega desde su celular. Uno crea la sala y pasa el código de 4 letras.</p>
+      <div class="lab">Tu nombre</div><input id="ani" value="${esc(aName())}" placeholder="Cómo te verán los demás" maxlength="18" autocomplete="nickname">
+      <div class="hjoin"><div class="lab">¿Te pasaron un código?</div><form id="ajf" class="row"><input id="ajc" placeholder="Código de 4 letras" maxlength="5" autocomplete="off" autocapitalize="characters" style="flex:1 1 160px"><button class="pri" ${A.busy?'disabled':''}>Unirme</button></form></div>
+      <div class="row c" style="margin-top:16px"><button class="red" data-a="hnew" ${A.busy?'disabled':''}>Crear sala de ${esc(hg[1])}</button>${last?`<button data-a="aback">Volver a la sala ${esc(last)}</button>`:''}</div>`;
     h+=`</div>`;
   }else if(!A.room){h=`<p class="muted">Entrando en la sala ${esc(A.code)}…</p><div class="row c"><button data-a="aleave">Cancelar</button></div>`}
   else{const R=A.room,g=AG[R.g],host=aHost(),act=aActive().length;
@@ -1931,6 +1948,7 @@ $('sala').addEventListener('click',async e=>{const b=e.target.closest('[data-a]'
   else if(a==='hg'){A.hg=x;arena()}
   else if(a==='hnew'){hubCreate()}
   else if(a==='hbot'){aPractice()}
+  else if(a==='hmo'){A.hm=+x;arena()}
   else if(a==='anew'){A.err='';aCreate()}
   else if(a==='aback'){A.err='';aJoin(store.get('alast',''))}
   else if(a==='ag2'){aRoom({g:AGV()[+x]})}
@@ -1967,12 +1985,12 @@ document.getElementById('topo').addEventListener('click',e=>{const b=e.target.cl
 }}
 
 // ---------- conexión entre modos: «sigue jugando» ----------
-const NEXT={topo:['sala','intruso','carrera'],sala:['topo','intruso','carrera']};
-const NX={topo:['Topo','Descubran quién miente','#ff3b30','T'],carrera:['Carrera','De promesa a leyenda','#0a84ff','C'],intruso:['Adivina el jugador','El Topo solo responde sí o no · Reto diario','#30d158','?'],sala:['Con amigos','Topo, Precio XI, Trayectoria y Muerte súbita','#ffd60a','S']};
+const NEXT={topo:['ms','intruso','carrera'],sala:['topo','intruso','carrera']};
+const NX={topo:['Topo','Descubran quién miente','#ff3b30','T'],carrera:['Carrera','De promesa a leyenda','#0a84ff','C'],intruso:['Adivina el jugador','El Topo solo responde sí o no · Reto diario','#30d158','?'],ms:['Muerte súbita','Una condición cada uno · con amigos o práctica','#ff9f0a','MS']};
 Object.keys(NEXT).forEach(v=>{const sec=$('v-'+v);if(!sec)return;sec.insertAdjacentHTML('beforeend',`<div class="wrap nxt"><span class="kick">Sigue jugando</span><div class="nxr">${NEXT[v].map(k=>`<button data-go="${k}" style="--mc:${NX[k][2]}"><i>${NX[k][3]}</i><span><b>${NX[k][0]}</b><small>${NX[k][1]}</small></span><em>→</em></button>`).join('')}</div></div>`)});
 // botones «con amigos» en Intruso y Trayectoria
 
-views.push('sala');TAB.sala='sala';TAB.minis='sala';TAB.tray='sala';
+views.push('sala');TAB.sala='ms';TAB.minis='ms';
 {const _s=show;show=function(v){_s(v);if(v==='sala')arena()}}
 
 {const _h=hub;hub=function(){_h();const vs=document.querySelector('#hub .vside');if(vs&&A.code)vs.insertAdjacentHTML('afterbegin',`<button data-go="sala" class="qc big"><span class="ico" style="background:#ffd60a;color:#111">S</span><span><span class="kick">Con amigos</span><b>Vuelve a tu sala</b><small>Estás en la sala ${esc(A.code)}</small></span></button>`)}}
@@ -3382,8 +3400,8 @@ if(window.ResizeObserver){
  }});
  sc.slice(1).forEach(s=>sizePins.observe(s.querySelector('.pin')))
 }
-const SC_GO=[null,'precio','topo','carrera','intruso','sala'],SC_N=['','Precio XI','Topo','Carrera','Adivina','con amigos'],SC_C=['','#d2fc61','#ff3b30','#0a84ff','#30d158','#ffd60a'];let curSc=-1;
-function scUpd(){const anchor=headerEl.offsetHeight+$('snav').offsetHeight+65;let k=sc.length;sc.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=anchor&&r.bottom>anchor)k=i});k=Math.min(k,sc.length-1);if(k===curSc)return;curSc=k;document.querySelectorAll('#snav [data-sc]').forEach(b=>b.setAttribute('aria-current',+b.dataset.sc===k));const cb=document.querySelector(`#snav [data-sc="${k}"]`);if(cb){const n=$('snav');n.scrollTo?.({left:cb.offsetLeft-n.clientWidth/2+cb.clientWidth/2,behavior:'smooth'})}const cta=$('scta'),g=SC_GO[k];if(g&&act){cta.hidden=false;cta.textContent=g==='sala'?'Jugar con amigos':'Jugar a '+SC_N[k];cta.dataset.go=g;cta.style.background=SC_C[k];cta.style.color=g==='carrera'?'#fff':'#000'}else cta.hidden=true}
+const SC_GO=[null,'precio','topo','carrera','intruso','ms','tray'],SC_N=['','Precio XI','Topo','Carrera','Adivina','Muerte súbita','Trayectoria'],SC_C=['','#d2fc61','#ff3b30','#0a84ff','#30d158','#ff9f0a','#e5e5ea'];let curSc=-1;
+function scUpd(){const anchor=headerEl.offsetHeight+$('snav').offsetHeight+65;let k=sc.length;sc.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=anchor&&r.bottom>anchor)k=i});k=Math.min(k,sc.length-1);if(k===curSc)return;curSc=k;document.querySelectorAll('#snav [data-sc]').forEach(b=>b.setAttribute('aria-current',+b.dataset.sc===k));const cb=document.querySelector(`#snav [data-sc="${k}"]`);if(cb){const n=$('snav');n.scrollTo?.({left:cb.offsetLeft-n.clientWidth/2+cb.clientWidth/2,behavior:'smooth'})}const cta=$('scta'),g=SC_GO[k];if(g&&act){cta.hidden=false;cta.textContent='Jugar a '+SC_N[k];cta.dataset.go=g;cta.style.background=SC_C[k];cta.style.color=g==='carrera'?'#fff':'#000'}else cta.hidden=true}
 $('snav').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const i=+b.dataset.sc;if(b.hasAttribute('data-go')||b.hasAttribute('href'))return;if(i>=sc.length-1){$('hub').scrollIntoView({behavior:RM?'auto':'smooth'});return}const s=sc[i],top=i===0?0:s.getBoundingClientRect().top+scrollY-headerEl.offsetHeight-$('snav').offsetHeight;window.scrollTo({top,behavior:RM?'auto':'smooth'})});
 function upd(){
  tk=false;if(!act)return;

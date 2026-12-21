@@ -193,7 +193,7 @@ function table(){
 function setup(){
  const last=store.get('xi-room',''),sav=scopedGet('xi-v1',null);
  return `<div class="xi-layout"><div class="xi-box xi-config"><div class="xi-kicker">2–8 participantes · 4-3-3</div><h2>Arma tu once</h2>
- <div class="xi-tabs">${btn('shared','Un celular',mode==='localSetup'?'on':'')}${btn('online','Sala online',mode!=='localSetup'?'on':'')}</div>
+ <div class="xi-tabs">${btn('shared','Un celular',mode==='localSetup'?'on':'')}${btn('online','Con amigos',mode!=='localSetup'?'on':'')}</div>
  ${mode==='localSetup'?`<label>¿Cuántos juegan?</label><div class="xi-count">${[2,3,4,5,6,7,8].map(n=>btn('count',n,n===count?'on':'','data-i="'+n+'"')).join('')}</div>
  <small>Nombres opcionales</small><div class="xi-names">${Array.from({length:count},(_,i)=>`<input maxlength="18" autocomplete="off" id="xin${i}" aria-label="Participante ${i+1}" placeholder="Equipo ${i+1}" value="${esc(names[i]||'')}">`).join('')}</div>
  ${btn('start','Empezar partida →','xi-main')}`:

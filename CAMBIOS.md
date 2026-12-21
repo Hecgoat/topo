@@ -81,3 +81,9 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 ## Práctica con jugadores virtuales
 - En «Amigos», Trayectoria y Muerte súbita tienen «Practicar con jugadores virtuales»: juegas en este celular contra Paco, Lola y Dani, sin conexión ni sala (funciona también en la vista previa). Cada uno tiene un nivel distinto. No da cromos.
 - Prueba nueva: `qa/sala/t_bots.py`.
+
+## «Con amigos» dentro de cada juego; Muerte súbita como modo propio
+- Se quita la pestaña «Amigos». Barra: Inicio · Topo · Precio XI · Adivina · Súbita · Carrera.
+- Cada juego menos Carrera tiene su opción «Con amigos»: Topo (pestaña «Con amigos» / «Por código»), Precio XI («Un celular» / «Con amigos»), Adivina («Con amigos», por turnos en un celular), Muerte súbita y Trayectoria («Con amigos» / «Práctica» contra jugadores virtuales).
+- Muerte súbita y Trayectoria tienen su propia escena en el inicio y su propia página (#ms, #tray).
+- El cuadro «¿Te pasaron un código?» sigue encontrando cualquier sala (Topo, Precio XI, Muerte súbita o Trayectoria).
