@@ -200,6 +200,7 @@ a{color:inherit}
 <script src="carrera/vida.js"></script>
 <script src="carrera/partido.js"></script>
 <script src="carrera/mundo.js"></script>
+<script src="carrera/finanzas.js"></script>
 <script>
 {
 // ================= Utilidades =================
@@ -631,6 +632,7 @@ STEPS.km.after=st=>{
  // El ancho de la zona depende de tu media, forma, moral, pierna y la presión
  const pressure=st.ctx==='final'?.82:st.ctx==='nat'||st.ctx==='clasico'?.9:1;
  let w=o[2]*(0.55+(p.ovr-50)/70)*(0.85+p.form/600+p.moral/600)*pressure*(p.foot==='Ambidiestro'?1.15:1);
+ if(shot&&!gk&&S.life?.money?.items.boots)w*=1.05;
  w=clamp(w,.06,.5);
  if(st.zc==null)st.zc=clamp(.2+R()*.6,w/2+.02,1-w/2-.02);
  const m=$('meter'),z=$('zone'),pz=$('pz'),n=$('ndl');z.style.left=(st.zc-w/2)*100+'%';z.style.width=w*100+'%';pz.style.left=(st.zc-w/8)*100+'%';pz.style.width=w/4*100+'%';
@@ -736,6 +738,7 @@ function simSeason(){
  // Lesiones: dependen del entrenamiento, la edad y la forma
  let risk=.1+(cur.focus==='max'?.1:cur.focus==='care'?-.06:0)+Math.max(0,p.age-29)*.015+(p.form<40?.06:0)+cur.extraRisk;
  let injTxt='';
+ if(S.life?.money?.items.physio)risk=Math.max(0,risk-.04);
  if(ch(risk)){const sev=R();cur.inj=Math.max(cur.inj,sev<.6?.12:sev<.9?.35:.7);injTxt=sev<.6?'una lesión muscular leve':sev<.9?'una rotura de fibras':'una grave lesión de rodilla';
   if(cur.inj>=.7){p.ovr-=p.age>=30?4:2;addHL(`Sufre ${injTxt}`)}}
  const share=clamp(share0*(1-cur.inj)*(0.85+p.form/650),.03,.97);
@@ -802,11 +805,12 @@ function endSeason(){
  g*= (cur.focus==='max'?1.3:cur.focus==='care'?.8:1)*(0.8+s.games/110)*(0.85+p.moral/400);
  const peakEnd=p.pos==='POR'?33:30;
  if(p.age>peakEnd){g-=(p.age-peakEnd)*(0.8+R()*.6)*(cur.focus==='care'?.65:1)*(S.flags.diet?.75:1)}
+ if(S.life?.money?.items.coach&&p.age<=28)g+=clamp(p.pot-p.ovr-g,0,.3);
  g+=gauss()*.6;p.ovr=clamp(p.ovr+g,35,99);
  p.form=clamp(70+(s.rt-6.5)*12-cur.inj*30+gauss()*6,15,100);
  p.moral=clamp(p.moral+(s.titles.length*6)+(s.rt-6.6)*6+(s.role==='Suplente'?-6:0),5,100);
  p.fame=clamp(p.fame+s.titles.length*2.5+Math.max(0,s.rt-6.8)*3.5+(p.pos==='DEL'?s.goals/10:p.pos==='POR'?s.cs/8:(s.goals+s.ast)/10),0,100);
- p.cash+=Math.max(.05,value()*.11*(LG[club().l][2]==='AFC'&&club().l==='ksa'?3:1));
+ ui.emit('pay',s);
  p.ctr--;
  S.hist.push({y:s.y,age:p.age,club:s.club,g:s.goals,a:s.ast,cs:s.cs,gm:s.games,rt:s.rt,t:s.titles.slice(),ovr:Math.round(p.ovr)});
  const q=[];
@@ -881,6 +885,7 @@ STEPS.market=st=>{const p=P(),c=club(),s=S.last,[role]=roleOf();
   if(role==='Suplente'&&p.age<=22&&!S.flags.loanFrom){const ln=CL.filter(x=>x.n!==c.n&&x.p<=c.p-1&&x.p>=c.p-2&&x.l!=='ksa');if(ln.length)st.loan=pick(ln).n}
   if(p.age>=32&&p.ovr<req(c.p)-2){const mls=CL.filter(x=>(x.l==='usa'||x.l==='ksa'||x.l===NAT[p.nat][2])&&x.n!==c.n&&req(x.p)<=p.ovr+4);if(mls.length)o.push(pick(mls).n)}
   st.o=[...new Set(o)].slice(0,3)}
+ if(st.neg!=null)return ui.emit('negotiation',st);
  const renew=p.ctr<=0;
  if(st.loanBack){return card('Mercado de verano','Fin de la cesión',`Vuelves a ${esc(st.loanBack)} después de un año en ${esc(c.n)}.`,`<div class="opts"><button class="opt pri" data-a="back"><b>Volver a ${esc(st.loanBack)}</b><small>Con más experiencia</small></button>${p.ovr>=req(c.p)+1?`<button class="opt" data-a="stayloan"><b>Fichar en propiedad por ${esc(c.n)}</b><small>Aquí ya eres importante</small></button>`:''}</div>`)}
  if(!st.o.length&&!st.loan&&!renew)return null;
@@ -891,12 +896,13 @@ STEPS.market=st=>{const p=P(),c=club(),s=S.last,[role]=roleOf();
  const why=S.flags.wantOut?'Pediste salir y tu agente trae opciones.':s.rt>=7.5?'Tu temporada no pasó desapercibida.':renew?'Se acaba tu contrato.':'Hay movimientos en el mercado.';
  return card('Mercado de verano',st.o.length?'Llegan ofertas':'Tu futuro',why,`<div class="opts">${offers}${loan}${stay}</div>`)};
 STEPS.market.after=st=>{const box=$('app').querySelector('.opts');if(!box)return;box.addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-a]');if(!b)return;const p=P(),c=club();
- if(b.dataset.o!=null){const n=st.o[+b.dataset.o];const promised=S.flags.captain===c.n;transfer(n,'Traspaso');const fx=apply({fame:4,moral:promised?-6:4,cash:value()*.04});resultStep('Mercado de verano',`¡Fichaje por ${n}!`,esc(`Te presentan ante la afición de ${n}.${promised?' En '+c.n+' no entienden que el capitán se vaya.':''}`),'ok',fx);return}
+ if(b.dataset.o!=null){st.neg=+b.dataset.o;render();return}
+ if(st.neg!=null){ui.emit('offer',st,b.dataset.a);return}
  const a=b.dataset.a;
  if(a==='loan'){transfer(st.loan,'Cesión');resultStep('Mercado de verano','Cesión cerrada',esc(`Un año en ${st.loan} para demostrar que mereces más.`),'ne',[])}
- else if(a==='back'){const from=p.club;p.club=st.loanBack;p.clubs.push({n:st.loanBack,from:p.year+1});p.yearsClub=0;p.ctr=3;S.flags.loanFrom=null;resultStep('Mercado de verano','De vuelta',esc(`Regresas a ${st.loanBack} con otra mirada.`),'ne',[])}
+ else if(a==='back'){const from=p.club;ui.emit('transfer',from,st.loanBack,'Fin de cesión');p.club=st.loanBack;p.clubs.push({n:st.loanBack,from:p.year+1});p.yearsClub=0;p.ctr=3;S.flags.loanFrom=null;resultStep('Mercado de verano','De vuelta',esc(`Regresas a ${st.loanBack} con otra mirada.`),'ne',[])}
  else if(a==='stayloan'){S.flags.loanFrom=null;p.ctr=3;resultStep('Mercado de verano','Te quedas',esc(`${c.n} paga tu pase. Ya eres de la casa.`),'ok',apply({moral:6}))}
- else if(a==='renew'){p.ctr=p.age>=31?1:3;resultStep('Mercado de verano','Renovado',esc(`Firmas tu renovación con ${c.n}.`),'ok',apply({moral:5,cash:value()*.05}))}
+ else if(a==='renew'){if(S.life?.money)S.life.money.factor=1;p.ctr=p.age>=31?1:3;resultStep('Mercado de verano','Renovado',esc(`Firmas tu renovación con ${c.n}.`),'ok',apply({moral:5,cash:value()*.05}))}
  else if(a==='free'){const cand=CL.filter(x=>x.n!==c.n&&req(x.p)<=p.ovr+2).sort((a,b)=>b.p-a.p).slice(0,8);const n=cand.length?pick(cand).n:pick(CL.filter(x=>x.p<=1.5)).n;transfer(n,'Fichaje libre');resultStep('Mercado de verano','Nuevo equipo',esc(`Después de semanas de espera, firmas con ${n}.`),'ne',apply({moral:-3}))}
  else{if(S.flags.wantOut){apply({moral:-4})}S.flags.wantOut=0;advance()}})};
 
@@ -938,7 +944,7 @@ STEPS.end.after=()=>{
  $('same').onclick=()=>{draft={name:p.name,nat:S.hist.length?p.nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
+const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,transfer,card,resultStep,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
  restart(){S=blank();draft=null;render()}});
 // Exponer para pruebas automáticas
 window.__car={get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance};

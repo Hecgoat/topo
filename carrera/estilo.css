@@ -169,3 +169,12 @@ body:has(#app:is([data-step=km],[data-step=pens])) :is(#ta-tip,#ta-btn){display:
 .rank small{display:block;color:var(--soft);margin-top:2px}
 .rank.you,.rival{color:var(--lime);font-weight:700}
 .rival{margin-bottom:12px;text-align:center;font-size:14px}
+.option:disabled{opacity:.57;cursor:not-allowed}
+.signing{display:grid;place-items:center;background:linear-gradient(#07161840,#071517eb),url(../estadio.webp) center/cover;border-radius:16px;margin-bottom:12px;padding:24px}
+.signing .jersey{margin:16px auto 24px;transform:scale(1.5)}
+.signing b{font-size:24px}
+.signing small{color:var(--lime);font-weight:bold}
+@media(prefers-reduced-motion:no-preference){
+ .signing .jersey{animation:revealKit .7s ease-out}
+ @keyframes revealKit{from{transform:scale(.5) rotate(-12deg);opacity:0}}
+}
