@@ -131,3 +131,4 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Probado en la web publicada con dos personas distintas: Topo y Precio XI ya unían bien.
 - Muerte súbita fallaba porque las reglas de Firebase publicadas no la conocían. Ahora guarda sus datos dentro de una sala compatible con esas reglas, así funciona sin tener que publicar reglas nuevas (máximo 12 rondas).
 - Un código sirve en cualquier casilla: si pones el código de Topo o de Muerte súbita en Precio XI (o al revés), te lleva a la sala correcta.
+- La pantalla de la sala ya no se redibuja sola cada segundo (eso hacía que se perdieran toques en «Empezar», «Enviar», etc.). El reloj tampoco parpadea a 0:60.

@@ -1392,6 +1392,8 @@ function topo(force=true){
     if(L.err)h+=`<div class="note red">${esc(L.err)}</div>`;
   }else if(S.scr==='live')h=liveView();
   else h=codeView();
+  // Sin cambios visibles no se redibuja: los toques en botones no se pierden
+  if(!force&&topo.sig===sk+'#'+h)return;topo.sig=sk+'#'+h;
   el.innerHTML=h;
 }
 function mk(){const r=crypto.getRandomValues(new Uint32Array(4));let c=(S.n===10?'X':String(S.n))+FL[S.f+(S.hint?3:0)+(S.cv?6:0)+(S.cc?12:0)];for(const x of r)c+=AL[x%AL.length];return c}
@@ -1906,7 +1908,7 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
         <div class="row c" style="margin-top:18px"><button class="red" data-a="astart" ${act<1?'disabled':''}>${R.ph==='end'?'Otra partida':'Empezar'}</button></div>${act<2?'<p class="muted" style="text-align:center">Puedes empezar solo, pero es mejor con alguien más: pásales el código.</p>':''}`}
       else h+=`<p class="muted" style="text-align:center;margin-top:16px">${esc(A.players[R.host]?.name||'El anfitrión')} elige el juego y empieza la partida.</p>`;
     }else{const rev=R.ph==='rev',m=aMine(),mine=m.sd===R.seed&&m.ar===R.r;
-      h+=`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="chip">${R.g==='ms'?`Ronda ${R.r} · Meta ${msGoal(R)}`:`Ronda ${R.r} de ${R.n}`}</span><span class="clock${rev?' done':''}">${rev?'Final':`0:<b id="at">${String(Math.ceil(aDur()/1000)).padStart(2,'0')}</b>`}</span></div><div class="bar"><i id="ab" style="width:${rev?0:100}%"></i></div>`;
+      h+=`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="chip">${R.g==='ms'?`Ronda ${R.r} · Meta ${msGoal(R)}`:`Ronda ${R.r} de ${R.n}`}</span><span class="clock${rev?' done':''}">${rev?'Final':`0:<b id="at">${String(Math.max(0,Math.ceil((aDur()-(Date.now()-A.at))/1000))).padStart(2,'0')}</b>`}</span></div><div class="bar"><i id="ab" style="width:${rev?0:Math.max(0,100-(Date.now()-A.at)/aDur()*100)}%"></i></div>`;
       if(R.g==='intruso'){const q=aQ(R.r),pk=mine?+m.a:A.pick;
         h+=`<h2 class="aq">¿Quién no jugó en este club?</h2><div class="opts">${q.opts.map(i=>{const cls=rev?(i===q.odd?'good':i===pk?'bad':'dim'):i===pk?'sel':'';return `<button data-a="ai" data-x="${i}" class="${cls}" ${pk>=0||rev?'disabled style="opacity:1"':''}>${esc(P[i].n)}</button>`}).join('')}</div>`;
         if(rev)h+=`<div class="note ${pk===q.odd?'ok':'red'} in" style="display:flex;gap:10px;align-items:center">${crest(q.club,26)}<span>${pk<0?'No respondiste. ':pk===q.odd?'¡Correcto! ':'Fallaste. '}${esc(P[q.odd].n)} nunca jugó en el <b>${esc(q.club)}</b>.</span></div>`;
@@ -1928,9 +1930,11 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
       if(host&&!rev)h+=`<div class="row c" style="margin-top:12px"><button data-a="askip">Cerrar ronda</button></div>`}
     if(A.err)h+=`<div class="note red">${esc(A.err)}</div>`;
     h+=`<div class="row c" style="margin-top:18px"><button data-a="aleave">Salir de la sala</button>${host&&(R.ph==='lobby'||R.ph==='end')?'<button data-a="aend">Cerrar la sala</button>':''}</div>`;
+    // Si nada visible cambió (solo latidos de conexión), no se redibuja: así no se pierden toques en botones
+    {const sig=sk+'#'+h.replace(/id="at">\d+/,'').replace(/id="ab" style="width:[\d.e-]+/,'');if(!force&&arena.sig===sig)return;arena.sig=sig}
     el.innerHTML=h;if(R.g==='tray'&&R.ph!=='lobby'&&R.ph!=='end')aSteps();return}
   if(A.err)h+=`<div class="note red">${esc(A.err)}</div>`;
-  el.innerHTML=h}
+  arena.sig='';el.innerHTML=h}
 $('sala').addEventListener('input',e=>{if(e.target.id==='ani'){S.name=e.target.value;save()}});
 $('sala').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ajf')hubJoin($('ajc').value);if(e.target.id==='atf'){aAnswerT($('ati').value);setTimeout(()=>$('ati')?.focus(),30)}if(e.target.id==='amf')aAnswerM($('ami').value)});
 $('sala').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,x=b.dataset.x;
