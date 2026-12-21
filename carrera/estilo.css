@@ -178,3 +178,19 @@ body:has(#app:is([data-step=km],[data-step=pens])) :is(#ta-tip,#ta-btn){display:
  .signing .jersey{animation:revealKit .7s ease-out}
  @keyframes revealKit{from{transform:scale(.5) rotate(-12deg);opacity:0}}
 }
+.cabinet,.farewell{padding:24px 18px;border:1px solid #625838;background:linear-gradient(#231c0a55,#14120cfa),url(../estadio.webp) center/cover;border-radius:16px;margin:12px auto}
+.cabinet{display:flex;align-items:center;justify-content:center;gap:14px}
+.cabinet svg{color:#ffdd7d;width:40px;height:40px}
+.cabinet strong{font:italic 800 56px/1 Barlow}
+.farewell{margin-top:0}
+.farewell h2{font:italic 800 44px/1 Barlow;text-transform:uppercase;margin:10px 0}
+.farewell small{color:#ffdf77}
+.farewell p{margin-bottom:15px}
+.farewell .option{text-align:center;background:#ffe391;color:#20180a}
+.challenge{border-left:3px solid var(--lime);padding:10px 14px;background:#14231f;border-radius:0 12px 12px 0;margin-bottom:12px}
+.challenge b,.challenge span{display:block;font-size:14px}
+.challenge small{color:var(--lime);text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.09em}
+@media(prefers-reduced-motion:no-preference){
+ .cabinet svg,.farewell h2{animation:focusIn .65s ease-out}
+ @keyframes focusIn{from{opacity:0;transform:translateY(10px)}}
+}

@@ -201,6 +201,7 @@ a{color:inherit}
 <script src="carrera/partido.js"></script>
 <script src="carrera/mundo.js"></script>
 <script src="carrera/finanzas.js"></script>
+<script src="carrera/legado.js"></script>
 <script>
 {
 // ================= Utilidades =================
@@ -360,6 +361,7 @@ STEPS.create=()=>{
  <div class="field"><span class="lab">Estilo de juego</span>${seg('fsty',STYLE[draft.pos].map((s,i)=>[i,s[0]]),draft.style,3)}
  <p class="note" id="style-note">${STYLE[draft.pos][draft.style][1]}</p></div>
  <details class="advanced" ${draft.open?'open':''}><summary>Personalizar <span id="setup-desc">${draft.foot} · ${draft.mode==='express'?'Exprés':'Intensa'}</span></summary>
+ ${ui.emit("origins",draft)}
  <div class="field"><span class="lab">Pierna hábil</span>${seg('ffoot',[['Diestro','Diestro'],['Zurdo','Zurdo'],['Ambidiestro','Ambidiestro']],draft.foot,3)}<p class="note">Ambidiestro amplía la zona de acierto a cambio de dos puntos de media inicial.</p></div>
  <div class="field"><span class="lab">Ritmo</span>${seg('fmode',[['intensa','Intensa','Decide cada año'],['express','Exprés','Solo lo esencial']],draft.mode,2)}</div>
  <div class="field"><label for="fcode">Código de un amigo (opcional)</label><input id="fcode" maxlength="5" autocomplete="off" placeholder="5 caracteres" value="${esc(draft.code)}" style="text-transform:uppercase"><p class="note">El mismo perfil y código dan el mismo punto de partida. Tus decisiones cambian el resto.</p></div>
@@ -372,7 +374,7 @@ STEPS.create.after=()=>{
   $('print-num').textContent=clamp(parseInt($('fdor').value)||10,1,99);
  }
  $('fname').oninput=$('fdor').oninput=print;print();
- const rd=()=>{draft.open=document.querySelector('.advanced').open;draft.name=$('fname').value;draft.nat=$('fnat').value;draft.dorsal=clamp(parseInt($('fdor').value)||10,1,99);draft.code=$('fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
+ const rd=()=>{draft.origin=+$('origin').value;draft.open=document.querySelector('.advanced').open;draft.name=$('fname').value;draft.nat=$('fnat').value;draft.dorsal=clamp(parseInt($('fdor').value)||10,1,99);draft.code=$('fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
  const bindSeg=(id,key,re)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;rd();draft[key]=key==='style'?+b.dataset.v:b.dataset.v;if(re){draft.style=0;const y=scrollY;render();scrollTo(0,y);$('fpos').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  $('style-note').textContent=STYLE[draft.pos][draft.style][1];
@@ -386,6 +388,7 @@ function begin(d){
  const nat=d.nat,base=54+R()*8+(d.foot==='Ambidiestro'?-2:0);
  const dual=ch(.35)?pick(Object.keys(NAT).filter(n=>n!==nat)):null;
  S.p={name:d.name.trim().slice(0,18),nat,dual,pos:d.pos,style:d.style,foot:d.foot,dorsal:d.dorsal,age:16,year:START_YEAR-1,ovr:Math.round(base),pot:clamp(81+gauss()*6.5,68,98),form:70,moral:70,fame:5,cash:0.05,ctr:3,club:null,first:null,clubs:[],caps:0,natG:0,called:false,inj:0,yearsClub:0};
+ ui.emit("origin",d.origin);
  S.q.push({t:'youth'});render()}
 
 // Primer club: tres canteras de tu país
@@ -941,7 +944,7 @@ STEPS.end.after=()=>{
  $('share').onclick=async()=>{try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Resumen copiado. Pégalo donde quieras.')}catch(e){toast('No se pudo copiar. Mantén pulsado para copiar el texto.')}};
  $('again').onclick=()=>{draft=null;S=blank();render()};
- $('same').onclick=()=>{draft={name:p.name,nat:S.hist.length?p.nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
+ $('same').onclick=()=>{draft={origin:S.life?.originId,name:p.name,nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,transfer,card,resultStep,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
