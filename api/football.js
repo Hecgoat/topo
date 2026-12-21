@@ -12,10 +12,18 @@ async function get(path,id,year){
 module.exports=async function(req,res){
  res.setHeader('Content-Type','application/json; charset=utf-8');
  if(req.method!=='GET')return res.status(405).json({error:'Método no admitido'});
- const l=req.query.league;if(typeof l!=='string'||!Object.hasOwn(leagues,l)||Object.keys(req.query).length!==1)return res.status(400).json({error:'Liga no admitida'});
+ const l=req.query.league,kind=req.query.kind;if(typeof l!=='string'||!Object.hasOwn(leagues,l)||(kind!==undefined&&kind!=='teams')||Object.keys(req.query).some(k=>!['league','kind'].includes(k)))return res.status(400).json({error:'Liga no admitida'});
  if(!process.env.API_FOOTBALL_KEY)return res.status(503).json({error:'La clave de fútbol no está configurada'});
  const now=new Date(),year=now.getUTCFullYear()-(now.getUTCMonth()<6&&!calendarYear.has(l)?1:0),id=leagues[l];
  try{
+  if(kind==='teams'){
+   for(const y of [2024,2023]){
+    const raw=await get('teams',id,y);
+    const teams=raw?.filter(t=>Number.isInteger(t.team?.id)&&t.team?.name).map(t=>({id:t.team.id,name:t.team.name}));
+    if(teams?.length){res.setHeader('Cache-Control','public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400');return res.status(200).json({source:'API-Football',teams})}
+   }
+   res.setHeader('Cache-Control','public, max-age=300, s-maxage=3600');return res.status(404).json({error:'Escudos no disponibles'});
+  }
   for(const y of [year,year-1,year-2]){
    const standings=await get('standings',id,y);
    const groups=standings?.[0]?.league?.standings;
