@@ -79,6 +79,29 @@ const css=`
 #ta-btn .ta-dot{position:absolute;top:4px;right:6px;width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #fff}
 #ta-bg{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #ta{position:fixed;left:0;right:0;bottom:0;z-index:62;max-height:86svh;overflow:auto;background:#0f1813;color:#f3f6f2;border-radius:24px 24px 0 0;border-top:1px solid #22312a;padding:14px 16px calc(16px + env(safe-area-inset-bottom));font:16px/1.5 Archivo,system-ui,sans-serif;animation:taup .3s cubic-bezier(.2,.9,.25,1)}
+
+#ta .ta-stage{position:sticky;top:-14px;z-index:2;height:min(230px,28svh);margin:2px -16px 8px;background:radial-gradient(60% 70% at 50% 60%,#1e3a2b,#0f1813 70%);overflow:hidden}
+#ta .ta-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#ta .ta-stage .ta-m2{position:absolute;left:50%;top:50%;width:120px;height:144px;transform:translate(-50%,-50%)}
+#ta .ta-stage .ta-m2 svg{width:100%;height:100%}
+#ta .ta-say{position:absolute;left:12px;top:10px;max-width:46%;background:#fff;color:#111;border-radius:14px;padding:7px 11px;font-size:14px;font-weight:650;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .25s}
+#ta .ta-say:empty{opacity:0}
+#ta .ta-hint{position:absolute;right:12px;bottom:8px;font-size:12px;color:#8fa197}
+#ta .ta-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#08110d;border-radius:14px;padding:4px;margin:0 0 12px}
+#ta .ta-tabs button{min-height:42px;white-space:nowrap;font-size:15px;border:0;border-radius:11px;background:transparent;color:#8fa197;font:inherit;font-weight:700;cursor:pointer}
+#ta .ta-tabs button[aria-pressed=true]{background:#f3f6f2;color:#0b1410}
+#ta .ta-poses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+#ta .ta-poses button{min-height:44px;border-radius:12px;border:1px solid #2a3d33;background:#14201a;color:#f3f6f2;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px}
+#ta .ta-poses button[aria-pressed=true]{border-color:#ff3b30;background:#2a1513}
+#ta .ta-card{background:#14201a;border:1px solid #22312a;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+#ta .ta-card h3{margin:0 0 6px;font-size:15px;color:#8fa197;font-weight:700}
+#ta .ta-card p{margin:0 0 10px}
+#ta .ta-opts{display:grid;gap:6px}
+#ta .ta-opts button,#ta .ta-sec{min-height:46px;border-radius:12px;border:1px solid #2a3d33;background:#0b1410;color:#f3f6f2;font:inherit;font-weight:650;cursor:pointer;text-align:left;padding:8px 12px}
+#ta .ta-opts button.ok{background:#16452a;border-color:#2fbf63}#ta .ta-opts button.no{background:#4a1714;border-color:#ff3b30}
+#ta .ta-sec{width:100%;text-align:center}
+#ta .ta-racha{font-size:13px;color:#8fa197;margin-top:8px}
+@media (max-width:420px){#ta .ta-poses{grid-template-columns:repeat(3,1fr)}}
 @keyframes taup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#ta{animation:none}}
 #ta .ta-in{max-width:560px;margin:0 auto}
@@ -88,7 +111,7 @@ const css=`
 #ta .ta-talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
 #ta .ta-talk .ta-m{width:96px;height:115px}
 #ta .ta-bub{position:relative;background:#fff;color:#111;border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.4}
-#ta .ta-bub::before{content:"";position:absolute;left:-8px;top:26px;border:8px solid transparent;border-left:0;border-right-color:#fff}
+#ta .ta-bub.ta-bub2::before{display:none}#ta .ta-bub::before{content:"";position:absolute;left:-8px;top:26px;border:8px solid transparent;border-left:0;border-right-color:#fff}
 #ta .ta-bub ul{margin:8px 0 0;padding-left:18px}#ta .ta-bub li{margin:4px 0}
 #ta .ta-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
 #ta .ta-chips button{min-height:40px;border-radius:999px;border:1px solid #2a3d33;background:#14201a;color:#f3f6f2;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;cursor:pointer}
@@ -113,20 +136,82 @@ function answer(q,k){const t=norm(q),m=M[k];
  for(const [,keys,a] of GEN)if(new RegExp(keys).test(t))return a;
  for(const [kk,mm] of Object.entries(M))if(kk!==k&&new RegExp(norm(mm.n)).test(t))return `Eso es de <b>${mm.n}</b>: ${mm.r[0]}`;
  return 'Esa no la sé. Pregúntame cómo se juega, cómo se gana o cuántos pueden jugar.'}
+let tab='reglas',T3=null,T3mod=null,quiz=null;
+const POSE_BTN=[['saludo','Saludo'],['gol','¡Gol!'],['baile','Baile'],['cabecitas','Cabecitas'],['pensando','Pensar'],['topo','El topo'],['triste','Triste'],['dormido','Dormir']];
+function stage(){return `<div class="ta-stage"><div class="ta-m2">${svg('saludo',true)}</div><canvas aria-label="El Topo en 3D: tócalo o gíralo con el dedo"></canvas><div class="ta-say" aria-live="polite"></div><div class="ta-hint">Tócalo · gíralo</div></div>`}
+function say(t){const e=document.querySelector('#ta .ta-say');if(!e)return;e.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>{if(e.isConnected)e.textContent=''},4200)}
+// El Topo en 3D: se carga solo al abrir el panel; si el celular no puede, queda el dibujo
+async function mount3D(){const c=document.querySelector('#ta .ta-stage canvas');if(!c)return;
+ try{const gl=document.createElement('canvas').getContext('webgl2');if(!gl)throw 0;
+  T3mod=T3mod||await import(BASE+'mascota/topo3d.js');if(!c.isConnected)return;
+  if(T3){T3.dispose();T3=null}
+  T3=T3mod.mount(c,{onSay:say});document.querySelector('#ta .ta-m2')?.remove();T3.pose(tab==='juega'?'saludo':'capitan',{quiet:true});window.topoMascota=T3}
+ catch(e){c.remove();document.querySelector('#ta .ta-hint')?.remove()}}
+// ---------- Datos y preguntas con la base de jugadores ----------
+let DB=null;
+async function base(){if(DB)return DB;
+ const get=async f=>{try{const r=await fetch(BASE+f);return r.ok?await r.text():''}catch(e){return ''}};
+ const [a,b]=await Promise.all([get('jugadores.js'),get('datos-extra.js')]);
+ try{const o=new Function(a+'\n'+b+'\nreturn {RAW,LOW,NACIO:typeof NACIO!=="undefined"?NACIO:{},TITULOS:typeof TITULOS!=="undefined"?TITULOS:{},ZURDOS:typeof ZURDOS!=="undefined"?ZURDOS:[]}')();
+  const P=o.RAW.trim().split('\n').map(l=>{const [n,c,p,leg,cl]=l.split(';');return {n,c,p,leg:leg==='1',cl:[...new Set((cl||'').split('|').filter(Boolean))]}}).filter(p=>!o.LOW.has(p.n));
+  const tit={};for(const [k,l] of Object.entries(o.TITULOS))for(const n of l)(tit[n]=tit[n]||[]).push(k);
+  DB={P,nac:o.NACIO,tit,zur:new Set(o.ZURDOS)}}catch(e){DB={P:[],nac:{},tit:{},zur:new Set()}}
+ return DB}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const POS={POR:'arquero',DEF:'defensor',MED:'mediocampista',DEL:'delantero'};
+const TIT={mundial:'el Mundial',champions:'la Champions',balon:'el Balón de Oro',copaamerica:'la Copa América',eurocopa:'la Eurocopa',libertadores:'la Libertadores'};
+const lista=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0];
+function dato(){const D=DB;if(!D.P.length)return 'Messi jugó en Barcelona, PSG e Inter Miami.';
+ for(let i=0;i<40;i++){const p=rnd(D.P),t=D.tit[p.n],y=D.nac[p.n],f=Math.floor(Math.random()*5);
+  if(f===0&&p.cl.length>=3)return `<b>${esc(p.n)}</b> jugó en ${esc(p.cl.length>5?p.cl.slice(0,5).join(', ')+' y otros clubes':lista(p.cl))}.`;
+  if(f===1&&t)return `<b>${esc(p.n)}</b> ganó ${lista(t.map(x=>TIT[x]))}.`;
+  if(f===2&&y)return `<b>${esc(p.n)}</b> nació en ${y}${p.leg?'':', así que hoy tiene unos '+(new Date().getFullYear()-y)+' años'}.`;
+  if(f===3&&D.zur.has(p.n))return `<b>${esc(p.n)}</b> es zurdo: ${POS[p.p]} de ${esc(p.c)}.`;
+  if(f===4)return `<b>${esc(p.n)}</b> es ${POS[p.p]} de ${esc(p.c)}${p.leg?' y ya es leyenda':''}${p.cl.length?'. Su primer club fue '+esc(p.cl[0]):''}.`}
+ return 'Ronaldinho jugó en Grêmio, PSG, Barcelona y AC Milan.'}
+function pregunta(){const D=DB,P=D.P;if(P.length<20)return null;
+ for(let i=0;i<60;i++){const p=rnd(P),f=Math.floor(Math.random()*4);
+  if(f===0&&p.cl.length){if(!D.top){const cnt={};P.forEach(q=>q.cl.forEach(c=>cnt[c]=(cnt[c]||0)+1));D.cnt=cnt;D.top=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]).slice(0,45)}const known=p.cl.filter(c=>D.top.includes(c));if(!known.length)continue;const ok=rnd(known),bad=shuf(D.top.filter(c=>!p.cl.includes(c))).slice(0,2);return {q:`¿En cuál de estos clubes jugó <b>${esc(p.n)}</b>?`,o:shuf([ok,...bad]),ok}}
+  if(f===1){const ps=[...new Set(P.map(q=>q.c))].filter(c=>c!==p.c);return {q:`¿De qué país es <b>${esc(p.n)}</b>?`,o:shuf([p.c,...shuf(ps).slice(0,2)]),ok:p.c}}
+  if(f===2){const k=rnd(Object.keys(TIT)),win=P.filter(q=>(D.tit[q.n]||[]).includes(k)),lose=P.filter(q=>!(D.tit[q.n]||[]).includes(k)&&q.p===p.p);if(win.length&&lose.length>2){const ok=rnd(win).n;return {q:`¿Quién de estos ganó ${TIT[k]}?`,o:shuf([ok,...shuf(lose).slice(0,2).map(q=>q.n)]),ok}}}
+  if(f===3){const y=D.nac[p.n];if(!y)continue;const opts=shuf([y,y+3+Math.floor(Math.random()*4),y-3-Math.floor(Math.random()*4)]);return {q:`¿En qué año nació <b>${esc(p.n)}</b>?`,o:opts.map(String),ok:String(y)}}}
+ return null}
+const racha={get(){try{return JSON.parse(localStorage.getItem('topo2:quiz'))||{r:0,b:0}}catch(e){return {r:0,b:0}}},set(v){try{localStorage.setItem('topo2:quiz',JSON.stringify(v))}catch(e){}}};
+function juega(){const R=racha.get();
+ return `<div class="ta-poses" role="group" aria-label="Poses del Topo">${POSE_BTN.map(([k,n])=>`<button type="button" data-pose="${k}">${n}</button>`).join('')}</div>
+ <div class="ta-card" id="ta-quiz"><h3>Pregunta rápida</h3>${quiz?`<p>${quiz.q}</p><div class="ta-opts">${quiz.o.map(o=>`<button type="button" data-op="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:`<p>Responde y suma racha. Si aciertas, el Topo lo celebra.</p><button type="button" class="ta-sec" data-quiz="1">Hazme una pregunta</button>`}<div class="ta-racha">Racha: <b>${R.r}</b> · Mejor: <b>${R.b}</b></div></div>
+ <div class="ta-card"><h3>Dato futbolero</h3><p id="ta-dato">Toca el botón y te cuento algo de un jugador.</p><button type="button" class="ta-sec" data-dato="1">Otro dato</button></div>`}
 function show(k,txt){const m=M[k];
- let el=document.getElementById('ta');if(!el){const bg=document.createElement('div');bg.id='ta-bg';bg.onclick=close;document.body.appendChild(bg);el=document.createElement('div');el.id='ta';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','El Topo te explica');document.body.appendChild(el)}
- const body=txt||(m.hola+'<ul>'+m.r.map(x=>`<li>${x}</li>`).join('')+'</ul>');
- el.innerHTML=`<div class="ta-in"><div class="ta-top"><b>El Topo te explica · ${esc(m.n)}</b><button type="button" aria-label="Cerrar" data-ta="x">×</button></div>
- <div class="ta-talk"><div class="ta-m">${svg(txt?'pensando':'saludo',true)}</div><div class="ta-bub" aria-live="polite">${body}</div></div>
- <div class="ta-chips">${(txt?[['¿Cómo se juega?']]:[]).concat(m.f).map(f=>`<button type="button" data-q="${esc(f[0])}">${esc(f[0])}</button>`).join('')}</div>
- <form autocomplete="off"><input placeholder="Pregúntale al Topo sobre las reglas" aria-label="Tu pregunta" enterkeyhint="send"><button>Preguntar</button></form>
- <button type="button" class="ta-go" data-ta="x">¡Entendido, a jugar!</button></div>`;
- el.onclick=e=>{const b=e.target.closest('[data-q],[data-ta]');if(!b)return;if(b.dataset.ta)close();else{const q=b.dataset.q;show(k,`<b>${esc(q)}</b><br>${answer(q,k)}`)}};
- el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v)show(k,`<b>${esc(v)}</b><br>${answer(v,k)}`)};
- if(!open){open=true;st.set(k);const dot=document.querySelector('#ta-btn .ta-dot');if(dot)dot.remove();el.querySelector('[data-ta]').focus()}
- document.addEventListener('keydown',esck)}
+ let el=document.getElementById('ta');const fresh=!el;
+ if(!el){const bg=document.createElement('div');bg.id='ta-bg';bg.onclick=close;document.body.appendChild(bg);el=document.createElement('div');el.id='ta';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','El Topo');document.body.appendChild(el);
+  el.innerHTML=`<div class="ta-in"><div class="ta-top"><b>El Topo · ${esc(m.n)}</b><button type="button" aria-label="Cerrar" data-ta="x">×</button></div>${stage()}<div class="ta-tabs" role="group"><button type="button" data-tab="reglas">Reglas</button><button type="button" data-tab="juega">Jugar con el Topo</button></div><div class="ta-body"></div></div>`;
+  el.onclick=async e=>{const b=e.target.closest('[data-q],[data-ta],[data-tab],[data-pose],[data-quiz],[data-op],[data-dato]');if(!b)return;
+   if(b.dataset.ta)return close();
+   if(b.dataset.tab){tab=b.dataset.tab;if(tab==='juega')await base();show(k);T3&&T3.pose(tab==='juega'?'saludo':'capitan',{quiet:tab!=='juega'});return}
+   if(b.dataset.q){const q=b.dataset.q;T3&&T3.pose('pensando',{quiet:true,back:'capitan',time:1.6});return show(k,`<b>${esc(q)}</b><br>${answer(q,k)}`)}
+   if(b.dataset.pose){T3?T3.pose(b.dataset.pose):say('Mi versión 3D no carga en este celular, pero aquí sigo.');el.querySelectorAll('[data-pose]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+   if(b.dataset.dato){await base();const d=dato();el.querySelector('#ta-dato').innerHTML=d;T3&&T3.pose(rnd(['pensando','saludo','capitan']),{quiet:true});say('¿Sabías esto?');return}
+   if(b.dataset.quiz){await base();quiz=pregunta();show(k);return}
+   if(b.dataset.op!=null&&quiz&&!quiz.done){quiz.done=1;const R=racha.get(),ok=b.dataset.op===quiz.ok;
+    el.querySelectorAll('[data-op]').forEach(x=>{x.disabled=true;if(x.dataset.op===quiz.ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    if(ok){R.r++;R.b=Math.max(R.b,R.r);T3?T3.pose('gol'):0;say(rnd(['¡Golazo! Correcto.','¡Eso! Sabes un montón.','¡Bien! Sigue la racha.']))}
+    else{R.r=0;T3&&T3.pose('triste',{quiet:true,back:'capitan',time:2.2});say('Uy… era '+quiz.ok+'.')}
+    racha.set(R);const rr=el.querySelector('.ta-racha');if(rr)rr.innerHTML=`Racha: <b>${R.r}</b> · Mejor: <b>${R.b}</b>`;
+    const nx=document.createElement('button');nx.type='button';nx.className='ta-sec';nx.dataset.quiz='1';nx.textContent='Otra pregunta';nx.style.marginTop='8px';el.querySelector('#ta-quiz .ta-opts').after(nx)}};
+  document.addEventListener('keydown',esck);mount3D()}
+ el.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===tab));
+ const body=el.querySelector('.ta-body');
+ if(tab==='juega')body.innerHTML=juega();
+ else{const t=txt||(m.hola+'<ul>'+m.r.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+  body.innerHTML=`<div class="ta-bub ta-bub2" aria-live="polite">${t}</div>
+  <div class="ta-chips">${(txt?[['¿Cómo se juega?']]:[]).concat(m.f).map(f=>`<button type="button" data-q="${esc(f[0])}">${esc(f[0])}</button>`).join('')}</div>
+  <form autocomplete="off"><input placeholder="Pregúntale al Topo sobre las reglas" aria-label="Tu pregunta" enterkeyhint="send"><button>Preguntar</button></form>
+  <button type="button" class="ta-go" data-ta="x">¡Entendido, a jugar!</button>`;
+  body.querySelector('form').onsubmit=e=>{e.preventDefault();const v=body.querySelector('input').value.trim();if(v){T3&&T3.pose('pensando',{quiet:true,back:'capitan',time:1.6});show(k,`<b>${esc(v)}</b><br>${answer(v,k)}`)}}}
+ if(fresh&&!open){open=true;st.set(k);const dot=document.querySelector('#ta-btn .ta-dot');if(dot)dot.remove();el.querySelector('[data-ta]').focus()}}
 function esck(e){if(e.key==='Escape')close()}
-function close(){open=false;document.getElementById('ta')?.remove();document.getElementById('ta-bg')?.remove();document.removeEventListener('keydown',esck);document.getElementById('ta-btn')?.focus()}
+function close(){open=false;quiz=null;if(T3){T3.dispose();T3=null;window.topoMascota=null}document.getElementById('ta')?.remove();document.getElementById('ta-bg')?.remove();document.removeEventListener('keydown',esck);document.getElementById('ta-btn')?.focus()}
 function obOpen(){const o=document.getElementById('ob');return !!(o&&!o.hidden)}
 function introVisible(){const i=document.getElementById('intro');return i&&!i.hidden&&!i.classList.contains('out')}
 function place(){const b=document.getElementById('ta-btn');if(!b)return;

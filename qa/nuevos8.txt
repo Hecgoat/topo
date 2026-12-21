@@ -1,0 +1,70 @@
+Manuel Ugarte;Uruguay;MED;0;Fénix|Famalicão|Sporting CP|PSG|Manchester United;2001;
+Mason Greenwood;Inglaterra;DEL;0;Manchester United|Getafe|Marsella;2001;Z
+Scott McTominay;Escocia;MED;0;Manchester United|Napoli;1996;
+Luke Shaw;Inglaterra;DEF;0;Southampton|Manchester United;1995;Z
+Victor Lindelöf;Suecia;DEF;0;Västerås|Benfica|Manchester United|Aston Villa;1994;
+André Onana;Camerún;POR;0;Ajax|Inter|Manchester United|Trabzonspor;1996;
+Matheus Cunha;Brasil;DEL;0;Sion|RB Leipzig|Hertha Berlín|Atlético Madrid|Wolves|Manchester United;1999;
+Bryan Mbeumo;Camerún;DEL;0;Troyes|Brentford|Manchester United;1999;Z
+Patrick Dorgu;Dinamarca;DEF;0;Lecce|Manchester United;2004;Z
+Leny Yoro;Francia;DEF;0;Lille|Manchester United;2005;
+Anthony Martial;Francia;DEL;0;Lyon|Monaco|Manchester United|Sevilla|Manchester United|AEK Atenas;1995;
+Juan Mata;España;MED;0;Valencia|Chelsea|Manchester United|Galatasaray|Vissel Kobe;1988;ZCE
+Ander Herrera;España;MED;0;Zaragoza|Athletic Club|Manchester United|PSG|Athletic Club|Boca Juniors;1989;
+Antonio Valencia;Ecuador;DEF;1;El Nacional|Villarreal|Recreativo|Wigan|Manchester United|LDU Quito|Querétaro;1985;C
+Chris Smalling;Inglaterra;DEF;0;Fulham|Manchester United|Roma|Al-Fayha;1989;
+Phil Jones;Inglaterra;DEF;1;Blackburn Rovers|Manchester United;1992;
+Javier Hernández;México;DEL;0;Chivas|Manchester United|Real Madrid|Bayer Leverkusen|West Ham|Sevilla|LA Galaxy|Chivas;1988;
+Patrice Evra;Francia;DEF;1;Marsala|Monza|Niza|Monaco|Manchester United|Juventus|Marsella|West Ham;1981;ZC
+Nemanja Vidić;Serbia;DEF;1;Estrella Roja|Spartak Moscú|Manchester United|Inter;1981;C
+Edwin van der Sar;Países Bajos;POR;1;Ajax|Juventus|Fulham|Manchester United;1970;C
+Park Ji-sung;Corea del Sur;MED;1;Kyoto Purple Sanga|PSV|Manchester United|QPR|PSV;1981;C
+Darren Fletcher;Escocia;MED;1;Manchester United|West Brom|Stoke City;1984;C
+Michael Carrick;Inglaterra;MED;1;West Ham|Tottenham|Manchester United;1981;C
+Wes Brown;Inglaterra;DEF;1;Manchester United|Sunderland|Blackburn Rovers|Kerala Blasters;1979;C
+Owen Hargreaves;Inglaterra;MED;1;Bayern Múnich|Manchester United|Manchester City;1981;C
+Dimitar Berbatov;Bulgaria;DEL;1;CSKA Sofía|Bayer Leverkusen|Tottenham|Manchester United|Fulham|Monaco|PAOK|Kerala Blasters;1981;
+Louis Saha;Francia;DEL;1;Metz|Newcastle United|Fulham|Manchester United|Everton|Tottenham|Sunderland|Lazio;1978;
+Ruud van Nistelrooy;Países Bajos;DEL;1;Den Bosch|Heerenveen|PSV|Manchester United|Real Madrid|Hamburgo|Málaga;1976;
+Mikaël Silvestre;Francia;DEF;1;Rennes|Inter|Manchester United|Arsenal|Werder Bremen;1977;Z
+Denis Irwin;Irlanda;DEF;1;Leeds United|Oldham|Manchester United|Wolves;1965;
+Jaap Stam;Países Bajos;DEF;1;Zwolle|Cambuur|Willem II|PSV|Manchester United|Lazio|AC Milan|Ajax;1972;C
+Dwight Yorke;Trinidad y Tobago;DEL;1;Aston Villa|Manchester United|Blackburn Rovers|Birmingham City|Sydney FC|Sunderland;1971;C
+Andy Cole;Inglaterra;DEL;1;Arsenal|Bristol City|Newcastle United|Manchester United|Blackburn Rovers|Fulham|Manchester City|Portsmouth|Birmingham City|Sunderland|Burnley|Nottingham Forest;1971;C
+Nicky Butt;Inglaterra;MED;1;Manchester United|Newcastle United|Birmingham City|Newcastle United|South China;1975;C
+Steve Bruce;Inglaterra;DEF;1;Gillingham|Norwich City|Manchester United|Birmingham City|Sheffield United;1960;
+Gary Pallister;Inglaterra;DEF;1;Middlesbrough|Manchester United|Middlesbrough;1965;
+Mark Hughes;Gales;DEL;1;Manchester United|Barcelona|Bayern Múnich|Manchester United|Chelsea|Southampton|Everton|Blackburn Rovers;1963;
+Norman Whiteside;Irlanda del Norte;MED;1;Manchester United|Everton;1965;
+Lou Macari;Escocia;MED;1;Celtic|Manchester United|Swindon;1949;
+Matheus Nunes;Portugal;MED;0;Estoril|Sporting CP|Wolves|Manchester City;1998;
+Nico O'Reilly;Inglaterra;DEF;0;Manchester City;2005;Z
+Rico Lewis;Inglaterra;DEF;0;Manchester City;2004;
+Rayan Aït-Nouri;Argelia;DEF;0;Angers|Wolves|Manchester City;2001;Z
+Oleksandr Zinchenko;Ucrania;DEF;0;Ufá|Manchester City|PSV|Manchester City|Arsenal|Nottingham Forest;1996;Z
+Fernandinho;Brasil;MED;1;Athletico Paranaense|Shakhtar Donetsk|Manchester City|Athletico Paranaense;1985;
+Joe Hart;Inglaterra;POR;1;Shrewsbury|Manchester City|Torino|West Ham|Burnley|Tottenham|Celtic;1987;
+Aleksandar Kolarov;Serbia;DEF;1;Čukarički|OFK Belgrado|Lazio|Manchester City|Roma|Inter;1985;Z
+Shaun Wright-Phillips;Inglaterra;DEL;1;Manchester City|Chelsea|Manchester City|QPR|New York Red Bulls|Phoenix Rising;1981;
+Micah Richards;Inglaterra;DEF;1;Manchester City|Fiorentina|Aston Villa;1988;
+Elano;Brasil;MED;1;Guarani|Santos|Shakhtar Donetsk|Manchester City|Galatasaray|Santos|Grêmio|Flamengo|Chennaiyin;1981;A
+Robinho;Brasil;DEL;1;Santos|Real Madrid|Manchester City|Santos|AC Milan|Santos|Guangzhou Evergrande|Atlético Mineiro|Sivasspor|İstanbul Başakşehir;1984;A
+Georgi Kinkladze;Georgia;MED;1;Dinamo Tbilisi|Manchester City|Ajax|Derby County|Anorthosis|Rubin Kazán;1973;
+Harvey Barnes;Inglaterra;DEL;0;Leicester City|MK Dons|Barnsley|West Brom|Leicester City|Newcastle United;1997;
+Jacob Murphy;Inglaterra;DEL;0;Norwich City|Newcastle United;1995;
+Dan Burn;Inglaterra;DEF;0;Darlington|Fulham|Wigan|Brighton|Newcastle United;1992;Z
+Tino Livramento;Inglaterra;DEF;0;Southampton|Newcastle United;2002;
+Lewis Hall;Inglaterra;DEF;0;Chelsea|Newcastle United;2004;Z
+Allan Saint-Maximin;Francia;DEL;0;Saint-Étienne|Hannover|Monaco|Bastia|Niza|Newcastle United|Al-Ahli|Fenerbahçe|América;1997;
+Miguel Almirón;Paraguay;MED;0;Cerro Porteño|Lanús|Atlanta United|Newcastle United|Atlanta United;1994;Z
+Jonjo Shelvey;Inglaterra;MED;0;Charlton|Liverpool|Swansea|Newcastle United|Nottingham Forest|Çaykur Rizespor;1992;
+Yohan Cabaye;Francia;MED;1;Lille|Newcastle United|PSG|Crystal Palace|Al-Nasr|Saint-Étienne;1986;
+Hatem Ben Arfa;Francia;DEL;1;Lyon|Marsella|Newcastle United|Hull City|Niza|PSG|Rennes|Real Valladolid|Burdeos|Lille;1987;Z
+Papiss Cissé;Senegal;DEL;1;Metz|Friburgo|Newcastle United|Shandong Taishan|Alanyaspor|Fenerbahçe;1985;
+Fabricio Coloccini;Argentina;DEF;1;Boca Juniors|AC Milan|San Lorenzo|Alavés|Atlético Madrid|Villarreal|Deportivo La Coruña|Newcastle United|San Lorenzo;1982;
+Shay Given;Irlanda;POR;1;Blackburn Rovers|Swindon|Sunderland|Newcastle United|Manchester City|Aston Villa|Stoke City;1976;
+Gary Speed;Gales;MED;1;Leeds United|Everton|Newcastle United|Bolton|Sheffield United;1969;Z
+Laurent Robert;Francia;MED;1;Montpellier|PSG|Newcastle United|Portsmouth|Benfica|Levante|Derby County|Toronto FC;1975;Z
+Kieron Dyer;Inglaterra;MED;1;Ipswich Town|Newcastle United|West Ham|Ipswich Town|QPR|Middlesbrough;1978;
+David Ginola;Francia;DEL;1;Toulon|Racing París|Brest|PSG|Newcastle United|Tottenham|Aston Villa|Everton;1967;
+Philippe Albert;Bélgica;DEF;1;Charleroi|Mechelen|Anderlecht|Newcastle United|Fulham|Charleroi;1967;

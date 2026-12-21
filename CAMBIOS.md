@@ -140,3 +140,9 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Topo ahora es solo: tu nombre, «Crear sala» y «¿Te pasaron un código?» + «Unirme». Se quitó el modo «Por código» (un solo juego de cartas).
 - Al entrar a cada juego ya no se abren solas ventanas que tapaban la pantalla del celular (ayuda del Topo, bienvenida, reglas previas de Topo). La ayuda sigue en el botón del Topo.
 - El botón del Topo es más chico en el celular para no tapar botones.
+
+## El Topo en 3D y 676 jugadores nuevos
+- Mascota en 3D en vivo (mascota/topo3d.js, con three.js guardado en el propio sitio): textura de plastilina, camiseta con el 10 y TOPO en la espalda, cachetes, pulgares, brazalete de capitán, botines con tapones y pelota.
+- Funciones: tocarlo (salta y dice algo), girarlo con el dedo, te sigue con la mirada, parpadea, se duerme si nadie lo toca. Poses: saludo, gol con confeti, baile, cabecitas, pensar, el topo, triste, dormir.
+- En el panel del Topo: pestaña «Jugar con el Topo» con pregunta rápida (racha guardada) y dato futbolero sacados de la base de jugadores.
+- Base de jugadores: de 922 a 1598 (676 nuevos) con país, puesto, clubes, año de nacimiento, zurdos y títulos. Los menos conocidos quedan fuera de Topo y Adivina.

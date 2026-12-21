@@ -921,7 +921,683 @@ Lucho González;Argentina;MED;1;Huracán|River Plate|Porto|Marsella|Porto|Al-Ray
 Ezequiel Garay;Argentina;DEF;1;Newell's|Racing de Santander|Real Madrid|Benfica|Zenit|Valencia
 Nicolás Burdisso;Argentina;DEF;1;Boca Juniors|Inter|Roma|Genoa|Torino
 Fernando Cavenaghi;Argentina;DEL;1;River Plate|Spartak Moscú|Burdeos|Mallorca|Internacional|Villarreal|River Plate|Pachuca|APOEL
-Germán Burgos;Argentina;POR;1;Ferro Carril Oeste|River Plate|Mallorca|Atlético Madrid`;
+Germán Burgos;Argentina;POR;1;Ferro Carril Oeste|River Plate|Mallorca|Atlético Madrid
+Pablo Fornals;España;MED;0;Málaga|Villarreal|West Ham|Real Betis
+Marco Asensio;España;DEL;0;Mallorca|Real Madrid|Espanyol|PSG|Aston Villa|Fenerbahçe
+Oihan Sancet;España;MED;0;Athletic Club
+Yeremy Pino;España;DEL;0;Villarreal|Crystal Palace
+Borja Iglesias;España;DEL;0;Celta de Vigo|Zaragoza|Espanyol|Real Betis|Bayer Leverkusen|Celta de Vigo
+Raúl Asencio;España;DEF;0;Real Madrid
+Andriy Lunin;Ucrania;POR;0;Zorya|Real Madrid|Leganés|Real Valladolid|Real Oviedo|Real Madrid
+Íñigo Martínez;España;DEF;0;Real Sociedad|Athletic Club|Barcelona|Al-Nassr
+Xabi Prieto;España;MED;1;Real Sociedad
+Joaquín;España;DEL;1;Real Betis|Valencia|Málaga|Fiorentina|Real Betis
+Jorge Molina;España;DEL;1;Benidorm|Poli Ejido|Elche|Real Betis|Getafe|Granada
+Bruno Soriano;España;MED;1;Villarreal
+Raúl Albiol;España;DEF;1;Valencia|Getafe|Valencia|Real Madrid|Napoli|Villarreal|Pisa
+Thomas Partey;Ghana;MED;0;Atlético Madrid|Mallorca|Almería|Atlético Madrid|Arsenal|Villarreal
+Saúl Ñíguez;España;MED;0;Atlético Madrid|Rayo Vallecano|Atlético Madrid|Chelsea|Sevilla|Flamengo
+Arda Turan;Turquía;MED;1;Galatasaray|Manisaspor|Galatasaray|Atlético Madrid|Barcelona|İstanbul Başakşehir|Galatasaray
+Sergio Canales;España;MED;0;Racing de Santander|Real Madrid|Valencia|Real Sociedad|Real Betis|Monterrey
+Brais Méndez;España;MED;0;Celta de Vigo|Real Sociedad
+Ander Barrenetxea;España;DEL;0;Real Sociedad
+Unai Núñez;España;DEF;0;Athletic Club|Celta de Vigo|Hellas Verona
+Dani Vivian;España;DEF;0;Athletic Club
+Gorka Guruzeta;España;DEL;0;Athletic Club|Amorebieta|Athletic Club
+Álex Remiro;España;POR;0;Athletic Club|Levante|Huesca|Real Sociedad
+Mikel Jauregizar;España;MED;0;Athletic Club
+Sergio Gómez;España;DEF;0;Barcelona|Borussia Dortmund|Anderlecht|Manchester City|Real Sociedad
+Aitor Paredes;España;DEF;0;Athletic Club
+Yuri Berchiche;España;DEF;0;Tottenham|Real Valladolid|Eibar|Real Sociedad|PSG|Athletic Club
+Raúl García;España;MED;1;Osasuna|Atlético Madrid|Osasuna|Atlético Madrid|Athletic Club
+Iker Muniain;España;DEL;0;Athletic Club|San Lorenzo
+Ander Iturraspe;España;MED;1;Athletic Club|Espanyol
+Óscar de Marcos;España;DEF;1;Alavés|Athletic Club
+Markel Susaeta;España;DEL;1;Athletic Club|Melbourne City
+Ismael Urzaiz;España;DEL;1;Real Madrid|Celta de Vigo|Rayo Vallecano|Salamanca|Albacete|Espanyol|Athletic Club|Ajax
+Rafael Alkorta;España;DEF;1;Athletic Club|Real Madrid|Athletic Club
+Carlos Soler;España;MED;0;Valencia|PSG|West Ham|Real Sociedad
+Hugo Duro;España;DEL;0;Getafe|Real Madrid|Valencia
+Diego López;España;DEL;0;Valencia
+Javi Guerra;España;MED;0;Villarreal|Valencia
+Rodrigo Moreno;España;DEL;1;Real Madrid|Benfica|Bolton|Benfica|Valencia|Leeds United|Al-Rayyan
+Paco Alcácer;España;DEL;1;Valencia|Getafe|Valencia|Barcelona|Borussia Dortmund|Villarreal|Sharjah
+Sergi Roberto;España;MED;1;Barcelona|Como
+Sergi Barjuán;España;DEF;1;Barcelona|Atlético Madrid
+Albert Ferrer;España;DEF;1;Barcelona|Tenerife|Barcelona|Chelsea
+Miguel Ángel Nadal;España;DEF;1;Mallorca|Barcelona|Mallorca
+Abelardo Fernández;España;DEF;1;Sporting Gijón|Barcelona|Alavés
+Juan Antonio Pizzi;Argentina;DEL;1;Rosario Central|Tenerife|Valencia|Tenerife|Barcelona|River Plate|Porto
+Gaizka Toquero;España;DEL;1;Athletic Club|Alavés
+Antonio López;España;DEF;1;Osasuna|Atlético Madrid|Mallorca|Celta de Vigo
+Mista;España;DEL;1;Real Madrid|Tenerife|Valencia|Atlético Madrid|Deportivo La Coruña|Toronto FC
+Rubén Castro;España;DEL;1;Las Palmas|Deportivo La Coruña|Racing de Santander|Real Betis|Las Palmas
+Jonathan Viera;España;MED;0;Las Palmas|Valencia|Standard Lieja|Las Palmas|Beijing Guoan|Las Palmas
+Pablo Sarabia;España;DEL;0;Real Madrid|Getafe|Sevilla|PSG|Sporting CP|Wolves|Al-Arabi
+Lucas Ocampos;Argentina;DEL;0;River Plate|Monaco|Marsella|Genoa|AC Milan|Marsella|Sevilla|Ajax|Sevilla|Monterrey
+Jesús Corona;México;DEL;0;Monterrey|Twente|Porto|Sevilla|Monterrey
+Vicente Iborra;España;MED;0;Levante|Sevilla|Leicester City|Villarreal|Levante
+Daniel Carriço;Portugal;DEF;1;Sporting CP|Reading|Sevilla|Wuhan
+Kevin Gameiro;Francia;DEL;1;Estrasburgo|Lorient|PSG|Sevilla|Atlético Madrid|Valencia|Estrasburgo
+Carlos Bacca;Colombia;DEL;1;Junior|Club Brujas|Sevilla|AC Milan|Villarreal|Granada|Junior
+Andrés Palop;España;POR;1;Valencia|Villarreal|Valencia|Sevilla|Bayer Leverkusen
+Federico Fazio;Argentina;DEF;0;Ferro Carril Oeste|Sevilla|Tottenham|Roma|Salernitana
+Gerard Deulofeu;España;DEL;0;Barcelona|Everton|Sevilla|AC Milan|Watford|Udinese
+Samu Castillejo;España;DEL;0;Málaga|Villarreal|AC Milan|Valencia|Sassuolo
+Samuel Chukwueze;Nigeria;DEL;0;Villarreal|AC Milan|Fulham
+Etienne Capoue;Francia;MED;0;Toulouse|Tottenham|Watford|Villarreal
+Pepe Reina;España;POR;1;Barcelona|Villarreal|Liverpool|Napoli|Bayern Múnich|AC Milan|Aston Villa|Lazio|Villarreal|Como
+Diego López Rodríguez;España;POR;1;Real Madrid|Villarreal|Sevilla|Real Madrid|AC Milan|Espanyol
+Luis Milla;España;MED;0;Fuenlabrada|Tenerife|Getafe
+Mauro Arambarri;Uruguay;MED;0;Defensor Sporting|Burdeos|Getafe
+Jaime Mata;España;DEL;0;Lleida|Girona|Real Valladolid|Getafe|Las Palmas
+Enes Ünal;Turquía;DEL;0;Bursaspor|Manchester City|Twente|Villarreal|Real Valladolid|Getafe|Bournemouth
+Ante Budimir;Croacia;DEL;0;Lokomotiva|Crotone|Mallorca|Osasuna
+Chimy Ávila;Argentina;DEL;0;San Lorenzo|Huesca|Osasuna|Real Betis
+Kike García;España;DEL;0;Real Murcia|Middlesbrough|Eibar|Osasuna|Alavés|Espanyol
+Iñigo Pérez;España;MED;1;Athletic Club|Osasuna
+Óscar Mingueza;España;DEF;0;Barcelona|Celta de Vigo
+Hugo Mallo;España;DEF;0;Celta de Vigo|Aris Salónica
+Fran Beltrán;España;MED;0;Rayo Vallecano|Celta de Vigo
+Isaac Palazón;España;MED;0;Real Madrid|Ponferradina|Rayo Vallecano
+Óscar Trejo;Argentina;MED;0;Boca Juniors|Mallorca|Sporting Gijón|Rayo Vallecano|Toulouse|Rayo Vallecano
+Raúl de Tomás;España;DEL;0;Real Madrid|Rayo Vallecano|Benfica|Espanyol|Rayo Vallecano
+Joseba Llorente;España;DEL;1;Real Sociedad|Eibar|Real Valladolid|Villarreal|Real Sociedad
+Nihat Kahveci;Turquía;DEL;1;Beşiktaş|Real Sociedad|Villarreal|Beşiktaş
+Darko Kovačević;Serbia;DEL;1;Estrella Roja|Sheffield Wednesday|Real Sociedad|Juventus|Lazio|Real Sociedad|Olympiacos
+Asier Illarramendi;España;MED;1;Real Sociedad|Real Madrid|Real Sociedad|FC Dallas
+Willian José;Brasil;DEL;0;Grêmio|Real Madrid|Zaragoza|Las Palmas|Real Sociedad|Wolves|Real Betis
+Pedro Munitis;España;DEL;1;Racing de Santander|Real Madrid|Racing de Santander|Deportivo La Coruña|Racing de Santander
+Gonzalo Colsa;España;MED;1;Racing de Santander|Atlético Madrid|Racing de Santander
+Nikola Žigić;Serbia;DEL;1;Estrella Roja|Racing de Santander|Valencia|Birmingham City
+Gerónimo Rulli;Argentina;POR;0;Estudiantes|Maldonado|Real Sociedad|Montpellier|Villarreal|Ajax|Marsella
+Walter Benítez;Argentina;POR;0;Quilmes|Niza|PSV|Crystal Palace
+Juan Musso;Argentina;POR;0;Racing Club|Udinese|Atalanta|Atlético Madrid
+Facundo Medina;Argentina;DEF;0;Talleres|Lens|Marsella
+Leonardo Balerdi;Argentina;DEF;0;Boca Juniors|Borussia Dortmund|Marsella
+Guido Rodríguez;Argentina;MED;0;River Plate|Tijuana|América|Real Betis|West Ham|Valencia
+Carlos Alcaraz;Argentina;MED;0;Racing Club|Southampton|Juventus|Flamengo|Everton
+Facundo Buonanotte;Argentina;MED;0;Rosario Central|Brighton|Leicester City|Chelsea
+Alan Varela;Argentina;MED;0;Boca Juniors|Porto
+Santiago Castro;Argentina;DEL;0;Vélez Sarsfield|Bologna
+Lucas Beltrán;Argentina;DEL;0;River Plate|Colón|Fiorentina|Valencia
+Valentín Castellanos;Argentina;DEL;0;Universitario|New York City FC|Torque|Girona|Lazio|West Ham
+Luka Romero;Argentina;MED;0;Mallorca|Lazio|AC Milan|Almería|Cruz Azul
+Franco Carboni;Argentina;DEF;0;Inter|Monza|Ternana|Inter|Empoli
+Máximo Perrone;Argentina;MED;0;Vélez Sarsfield|Manchester City|Las Palmas|Como
+Tomás Avilés;Argentina;DEF;0;Racing Club|Inter Miami
+Kevin Zenón;Argentina;MED;0;Unión|Boca Juniors
+Miguel Merentiel;Uruguay;DEL;0;Defensor Sporting|Godoy Cruz|Palmeiras|Boca Juniors
+Exequiel Zeballos;Argentina;DEL;0;Boca Juniors
+Cristian Medina;Argentina;MED;0;Boca Juniors|Estudiantes|Botafogo
+Darío Benedetto;Argentina;DEL;0;Arsenal de Sarandí|Gimnasia de Jujuy|América|Boca Juniors|Marsella|Elche|Boca Juniors|Querétaro|Olimpia
+Carlos Izquierdoz;Argentina;DEF;1;Lanús|Santos Laguna|Boca Juniors|Sporting Gijón
+Agustín Rossi;Argentina;POR;0;Estudiantes|Chacarita|Defensa y Justicia|Lanús|Boca Juniors|Al-Nassr|Flamengo
+Esteban Andrada;Argentina;POR;0;Lanús|Arsenal de Sarandí|Boca Juniors|Monterrey|Zaragoza
+Cristian Pavón;Argentina;DEL;0;Talleres|Boca Juniors|LA Galaxy|Boca Juniors|Atlético Mineiro|Grêmio
+Sebastián Villa;Colombia;DEL;0;Deportes Tolima|Boca Juniors|Independiente Rivadavia
+Nahitan Nández;Uruguay;MED;0;Peñarol|Boca Juniors|Cagliari|Al-Qadsiah
+Rodrigo Battaglia;Argentina;MED;0;Huracán|Braga|Sporting CP|Alavés|Mallorca|Atlético Mineiro
+Miguel Borja;Colombia;DEL;0;Cortuluá|Olimpo|Livorno|Independiente Santa Fe|Atlético Nacional|Palmeiras|Junior|Grêmio|River Plate|Cruz Azul
+Facundo Colidio;Argentina;DEL;0;Boca Juniors|Inter|Sint-Truiden|Tigre|River Plate
+Paulo Díaz;Chile;DEF;0;Palestino|San Lorenzo|Al-Ahli|River Plate
+Milton Casco;Argentina;DEF;0;Gimnasia La Plata|Newell's|River Plate
+Leonardo Ponzio;Argentina;MED;1;Newell's|Zaragoza|River Plate|Zaragoza|River Plate
+Rafael Santos Borré;Colombia;DEL;0;Deportivo Cali|Atlético Madrid|Villarreal|River Plate|Eintracht Fráncfort|Werder Bremen|Internacional
+Ignacio Fernández;Argentina;MED;0;Gimnasia La Plata|River Plate|Atlético Mineiro|River Plate|Gimnasia La Plata
+Lucas Pratto;Argentina;DEL;1;Boca Juniors|Lyn|Unión|Universidad Católica|Genoa|Tigre|Vélez Sarsfield|Atlético Mineiro|São Paulo|River Plate|Feyenoord|Vélez Sarsfield
+Gonzalo Martínez;Argentina;MED;0;Huracán|River Plate|Atlanta United|Al-Nassr|River Plate
+Juan Fernando Quintero;Colombia;MED;0;Envigado|Atlético Nacional|Pescara|Porto|Rennes|Independiente Medellín|River Plate|Shenzhen|Junior|Racing Club|River Plate
+Marcelo Barovero;Argentina;POR;1;Atlético Rafaela|Huracán|Vélez Sarsfield|River Plate|Necaxa|Monterrey|Rosario Central
+Ariel Garcé;Argentina;DEF;1;River Plate|Monarcas Morelia|Rosario Central|Argentinos Juniors|Colón|Olimpo
+Matías Almeyda;Argentina;MED;1;River Plate|Sevilla|Lazio|Parma|Inter|Brescia|River Plate
+Hernán Díaz;Argentina;DEF;1;Rosario Central|River Plate|Los Andes
+Ramón Medina Bello;Argentina;DEL;1;Racing Club|River Plate|Yokohama F. Marinos|River Plate
+Sergio Goycochea;Argentina;POR;1;River Plate|Millonarios|Racing Club|Cerro Porteño|Brest|Olimpia|River Plate|Vélez Sarsfield|Newell's
+Nery Pumpido;Argentina;POR;1;Unión|Vélez Sarsfield|River Plate|Real Betis|Unión
+José Luis Brown;Argentina;DEF;1;Estudiantes|Atlético Nacional|Boca Juniors|Deportivo Español|Brest|Real Murcia|Racing Club
+Héctor Enrique;Argentina;MED;1;Lanús|River Plate|Deportivo Español|Lanús|Tigres
+Sergio Batista;Argentina;MED;1;Argentinos Juniors|River Plate|Real Valladolid
+Ricardo Giusti;Argentina;MED;1;Newell's|Argentinos Juniors|Independiente|Unión
+Jorge Olguín;Argentina;DEF;1;San Lorenzo|Independiente|Argentinos Juniors
+Américo Gallego;Argentina;MED;1;Newell's|River Plate
+Leopoldo Luque;Argentina;DEL;1;Rosario Central|Unión|River Plate|Racing Club
+René Houseman;Argentina;DEL;1;Defensores de Belgrano|Huracán|River Plate|Colo-Colo|Independiente
+Alberto Tarantini;Argentina;DEF;1;Boca Juniors|Birmingham City|Talleres|River Plate|Bastia|Toulouse
+Gabriel Milito;Argentina;DEF;1;Independiente|Zaragoza|Barcelona|Independiente
+Federico Insúa;Argentina;MED;1;Argentinos Juniors|Independiente|Necaxa|Boca Juniors|Borussia Mönchengladbach|Independiente|Vélez Sarsfield|Defensor Sporting
+Mauro Zárate;Argentina;DEL;1;Vélez Sarsfield|Al-Sadd|Birmingham City|Lazio|Inter|Vélez Sarsfield|West Ham|QPR|Fiorentina|Watford|Al-Nasr|Vélez Sarsfield|Boca Juniors
+Lisandro López;Argentina;DEL;1;Racing Club|Porto|Lyon|Al-Gharafa|Internacional|Racing Club
+Gustavo Bou;Argentina;DEL;0;River Plate|Olimpo|Gimnasia La Plata|Racing Club|Tijuana|Racing Club|New England Revolution|Talleres
+Darío Cvitanich;Argentina;DEL;1;Banfield|Ajax|Pachuca|Boca Juniors|Niza|Pachuca|Banfield|Racing Club|Banfield
+Maximiliano Salas;Argentina;DEL;0;Crucero del Norte|Defensores de Belgrano|Racing Club|River Plate
+Adrián Martínez;Argentina;DEL;0;Libertad|Instituto|Racing Club
+Gabriel Arias;Chile;POR;0;Defensa y Justicia|Racing Club
+Leonardo Sigali;Argentina;DEF;0;Godoy Cruz|Dinamo Zagreb|Racing Club
+Agustín Almendra;Argentina;MED;0;Boca Juniors|Racing Club
+Roger Martínez;Colombia;DEL;0;Racing Club|Jiangsu|Villarreal|América|Racing Club
+Lautaro Acosta;Argentina;DEL;1;Lanús|Sevilla|Racing de Santander|Boca Juniors|Lanús
+José Sand;Argentina;DEL;1;Colón|River Plate|Deportivo Cali|Lanús|Aldosivi|Lanús
+Walter Erviti;Argentina;MED;1;San Lorenzo|Monterrey|Banfield|Boca Juniors|Banfield
+Nicolás Blandi;Argentina;DEL;1;Boca Juniors|Argentinos Juniors|Evian|San Lorenzo|Colo-Colo|San Lorenzo
+Néstor Ortigoza;Paraguay;MED;1;Argentinos Juniors|Al-Nassr|San Lorenzo|Olimpia|Rosario Central|San Lorenzo
+Leandro Romagnoli;Argentina;MED;1;San Lorenzo|Veracruz|Sporting CP|San Lorenzo|Bahia
+Marco Ruben;Argentina;DEL;1;Rosario Central|Villarreal|Recreativo|Villarreal|Dynamo Kiev|Evian|Rosario Central|Tigres|Athletico Paranaense|Rosario Central
+Ignacio Malcorra;Argentina;MED;0;Unión|Talleres|Rosario Central
+Mauricio Pochettino;Argentina;DEF;1;Newell's|Espanyol|PSG|Burdeos|Espanyol
+Gerardo Martino;Argentina;MED;1;Newell's|Tenerife|Newell's|Lanús|Barcelona SC
+Lucas Bernardi;Argentina;MED;1;Newell's|Marsella|Monaco|Newell's
+Ignacio Scocco;Argentina;DEL;1;Newell's|Pumas UNAM|AEK Atenas|Newell's|Internacional|Sunderland|Newell's|River Plate|Newell's
+Mariano Pavone;Argentina;DEL;1;Estudiantes|Real Betis|Lanús|Cruz Azul|River Plate|Lanús|Vélez Sarsfield
+Mauro Boselli;Argentina;DEL;1;Boca Juniors|Estudiantes|Wigan|Estudiantes|León|Corinthians|Estudiantes
+Rodrigo Braña;Argentina;MED;1;Estudiantes|Quilmes|Estudiantes
+Juan Pablo Ángel;Colombia;DEL;1;Atlético Nacional|River Plate|Aston Villa|New York Red Bulls|LA Galaxy|Chivas USA|Atlético Nacional
+Santiago Solari;Argentina;MED;1;River Plate|Atlético Madrid|Real Madrid|Inter|San Lorenzo|Atlante|Peñarol
+Fernando Gamboa;Argentina;DEF;1;Newell's|Boca Juniors|Real Oviedo|Colón|Boca Juniors|Chacarita
+Hugo Ibarra;Argentina;DEF;1;Colón|Boca Juniors|Porto|Boca Juniors|Monaco|Espanyol|Boca Juniors
+Rolando Schiavi;Argentina;DEF;1;Argentinos Juniors|Boca Juniors|Hércules|Newell's|Boca Juniors
+Sebastián Battaglia;Argentina;MED;1;Boca Juniors|Villarreal|Boca Juniors
+Pablo Ledesma;Argentina;MED;1;Boca Juniors|Catania|Boca Juniors|Colón
+Óscar Córdoba;Colombia;POR;1;Millonarios|Deportivo Cali|América de Cali|Boca Juniors|Perugia|Beşiktaş|Antalyaspor
+Roberto Abbondanzieri;Argentina;POR;1;Rosario Central|Boca Juniors|Getafe|Internacional|Boca Juniors
+Diego Cagna;Argentina;MED;1;Argentinos Juniors|Independiente|Villarreal|Boca Juniors
+Antonio Barijho;Argentina;DEL;1;Huracán|Boca Juniors
+Marcelo Delgado;Argentina;DEL;1;Racing Club|Cruz Azul|Boca Juniors|Cruz Azul|Monterrey|Boca Juniors
+Domenico Berardi;Italia;DEL;0;Sassuolo
+Gianluca Scamacca;Italia;DEL;0;Sassuolo|PSV|Cremonese|Ascoli|Genoa|Sassuolo|West Ham|Atalanta
+Giacomo Raspadori;Italia;DEL;0;Sassuolo|Napoli|Atlético Madrid
+Mattia De Sciglio;Italia;DEF;0;AC Milan|Juventus|Lyon|Juventus|Empoli
+Leonardo Spinazzola;Italia;DEF;0;Juventus|Atalanta|Juventus|Roma|Napoli
+Emerson Palmieri;Italia;DEF;0;Santos|Palermo|Roma|Chelsea|Lyon|West Ham
+Jorginho;Italia;MED;0;Hellas Verona|Napoli|Chelsea|Arsenal|Flamengo
+Federico Bernardeschi;Italia;DEL;0;Fiorentina|Crotone|Fiorentina|Juventus|Toronto FC|Bologna
+Andrea Belotti;Italia;DEL;0;AlbinoLeffe|Palermo|Torino|Roma|Fiorentina|Como
+Salvatore Sirigu;Italia;POR;1;Palermo|PSG|Sevilla|Osasuna|Torino|Genoa|Fiorentina
+Francesco Acerbi;Italia;DEF;0;Pavia|Genoa|AC Milan|Sassuolo|Lazio|Inter
+Rafael Tolói;Italia;DEF;0;Goiás|São Paulo|Roma|Atalanta
+Gianluca Caprari;Italia;DEL;0;Roma|Pescara|Inter|Sampdoria|Hellas Verona|Monza
+Simone Zaza;Italia;DEL;1;Atalanta|Sampdoria|Ascoli|Sassuolo|Juventus|West Ham|Valencia|Torino
+Graziano Pellè;Italia;DEL;1;Lecce|AZ Alkmaar|Parma|Sampdoria|Feyenoord|Southampton|Shandong Taishan|Parma
+Éder Citadin;Italia;DEL;1;Criciúma|Empoli|Brescia|Sampdoria|Inter|Jiangsu|São Paulo
+Stephan El Shaarawy;Italia;DEL;0;Genoa|AC Milan|Monaco|Roma|Shanghai Shenhua|Roma
+Riccardo Montolivo;Italia;MED;1;Atalanta|Fiorentina|AC Milan
+Antonio Candreva;Italia;MED;0;Ternana|Udinese|Livorno|Juventus|Parma|Cesena|Lazio|Inter|Sampdoria|Salernitana
+Marco Parolo;Italia;MED;1;Como|Foggia|Hellas Verona|Cesena|Parma|Lazio
+Giorgio Scalvini;Italia;DEF;0;Atalanta
+Samuele Ricci;Italia;MED;0;Empoli|Torino|AC Milan
+Raoul Bellanova;Italia;DEF;0;AC Milan|Burdeos|Atalanta|Cagliari|Inter|Torino|Atalanta
+Michael Folorunsho;Italia;MED;0;Lazio|Bari|Napoli|Hellas Verona|Fiorentina|Cagliari
+Nicolò Fagioli;Italia;MED;0;Juventus|Cremonese|Juventus|Fiorentina
+Wilfried Gnonto;Italia;DEL;0;Zürich|Leeds United
+Lorenzo Lucca;Italia;DEL;0;Pisa|Ajax|Udinese|Napoli
+Alessandro Florenzi;Italia;DEF;1;Roma|Crotone|Roma|Valencia|PSG|AC Milan
+Francesco Caputo;Italia;DEL;1;Bari|Virtus Entella|Empoli|Sassuolo|Sampdoria|Empoli
+Fabio Quagliarella;Italia;DEL;1;Torino|Udinese|Sampdoria|Napoli|Juventus|Torino|Sampdoria
+Antonio Floro Flores;Italia;DEL;1;Napoli|Udinese|Granada|Sassuolo
+Sebastian Giovinco;Italia;DEL;1;Juventus|Empoli|Parma|Juventus|Toronto FC|Al-Hilal|Sampdoria
+Daniele Bonera;Italia;DEF;1;Brescia|Parma|AC Milan|Villarreal
+Massimo Oddo;Italia;DEF;1;AC Milan|Napoli|Hellas Verona|Lazio|AC Milan|Bayern Múnich|Lecce
+Simone Perrotta;Italia;MED;1;Reggina|Juventus|Bari|Chievo|Roma
+Cristian Zaccardo;Italia;DEF;1;Bologna|Palermo|Wolfsburg|Parma|AC Milan
+Simone Barone;Italia;MED;1;Parma|Palermo|Torino|Cagliari
+Angelo Di Livio;Italia;MED;1;Padova|Juventus|Fiorentina
+Moreno Torricelli;Italia;DEF;1;Juventus|Fiorentina|Espanyol
+Fabrizio Ravanelli;Italia;DEL;1;Perugia|Juventus|Middlesbrough|Marsella|Lazio|Derby County|Perugia
+Attilio Lombardo;Italia;MED;1;Cremonese|Sampdoria|Juventus|Crystal Palace|Lazio|Sampdoria
+Pierluigi Casiraghi;Italia;DEL;1;Monza|Juventus|Lazio|Chelsea
+Giuseppe Giannini;Italia;MED;1;Roma|Sturm Graz|Napoli|Lecce
+Aldo Serena;Italia;DEL;1;Inter|Torino|Juventus|Inter|AC Milan
+Salvatore Schillaci;Italia;DEL;1;Messina|Juventus|Inter|Júbilo Iwata
+Francesco Coco;Italia;DEF;1;AC Milan|Barcelona|Inter|Livorno|Torino
+Christian Panucci;Italia;DEF;1;Genoa|AC Milan|Real Madrid|Inter|Chelsea|Monaco|Roma|Parma
+Marco Di Vaio;Italia;DEL;1;Lazio|Bari|Salernitana|Parma|Juventus|Valencia|Monaco|Genoa|Bologna|Montreal Impact
+Massimo Ambrosini;Italia;MED;1;Cesena|AC Milan|Vicenza|AC Milan|Fiorentina
+Stefano Fiore;Italia;MED;1;Cosenza|Parma|Padova|Chievo|Udinese|Lazio|Valencia|Fiorentina|Torino|Livorno|Mantova|Cosenza
+Vincenzo Iaquinta;Italia;DEL;1;Padova|Castel di Sangro|Udinese|Juventus|Cesena
+Luca Marchegiani;Italia;POR;1;Torino|Lazio|Chievo
+Enrico Albertosi;Italia;POR;1;Fiorentina|Cagliari|AC Milan
+Giorgio Chinaglia;Italia;DEL;1;Swansea|Lazio|New York Cosmos
+Roberto Boninsegna;Italia;DEL;1;Inter|Cagliari|Juventus|Hellas Verona
+Francesco Graziani;Italia;DEL;1;Torino|Fiorentina|Roma|Udinese
+Alessandro Altobelli;Italia;DEL;1;Latina|Brescia|Inter|Juventus|Brescia
+Claudio Gentile;Italia;DEF;1;Varese|Juventus|Fiorentina|Piacenza
+Antonio Cabrini;Italia;DEF;1;Atalanta|Cremonese|Juventus|Bologna
+Fulvio Collovati;Italia;DEF;1;AC Milan|Inter|Udinese|Roma|Genoa
+Gabriele Oriali;Italia;MED;1;Inter|Fiorentina
+Hernanes;Brasil;MED;1;São Paulo|Lazio|Inter|Juventus|Hebei|São Paulo|Sport Recife
+Senad Lulić;Bosnia;MED;1;Chur|Bellinzona|Grasshoppers|Young Boys|Lazio
+Luis Alberto;España;MED;0;Sevilla|Liverpool|Málaga|Deportivo La Coruña|Lazio|Al-Duhail
+Felipe Anderson;Brasil;DEL;0;Santos|Lazio|West Ham|Porto|Lazio|Palmeiras
+Gustav Isaksen;Dinamarca;DEL;0;Midtjylland|Lazio
+Boulaye Dia;Senegal;DEL;0;Reims|Villarreal|Salernitana|Lazio
+Ivan Provedel;Italia;POR;0;Pro Vercelli|Spezia|Lazio
+Thomas Strakosha;Albania;POR;0;Lazio|Brentford|AEK Atenas
+Stefan Radu;Rumanía;DEF;1;Dinamo Bucarest|Lazio
+Edin Džeko;Bosnia;DEL;0;Željezničar|Teplice|Wolfsburg|Manchester City|Roma|Inter|Fenerbahçe|Fiorentina
+Radja Nainggolan;Bélgica;MED;1;Piacenza|Cagliari|Roma|Inter|Cagliari|Amberes|SPAL
+Kostas Manolas;Grecia;DEF;1;AEK Atenas|Olympiacos|Roma|Napoli|Olympiacos
+Stephan Lichtsteiner;Suiza;DEF;1;Grasshoppers|Lille|Lazio|Juventus|Arsenal|Augsburg
+Kwadwo Asamoah;Ghana;MED;1;Bellinzona|Udinese|Juventus|Inter|Cagliari
+Alex Sandro;Brasil;DEF;0;Athletico Paranaense|Santos|Porto|Juventus|Flamengo
+Douglas Costa;Brasil;DEL;0;Grêmio|Shakhtar Donetsk|Bayern Múnich|Juventus|Bayern Múnich|Grêmio|LA Galaxy|Fluminense|Sydney FC
+Danilo;Brasil;DEF;0;América Mineiro|Santos|Porto|Real Madrid|Manchester City|Juventus|Napoli|Flamengo
+Federico Gatti;Italia;DEF;0;Pro Patria|Frosinone|Juventus
+Manuel Lazzari;Italia;DEF;0;SPAL|Lazio
+Rade Krunić;Bosnia;MED;0;Empoli|AC Milan|Fenerbahçe|Estrella Roja
+Ismaël Bennacer;Argelia;MED;0;Arsenal|Tours|Empoli|AC Milan|Marsella
+Pierre Kalulu;Francia;DEF;0;Lyon|AC Milan|Juventus
+Malick Thiaw;Alemania;DEF;0;Schalke 04|AC Milan|Newcastle United
+Luka Jović;Serbia;DEL;0;Estrella Roja|Benfica|Eintracht Fráncfort|Real Madrid|Eintracht Fráncfort|Fiorentina|AC Milan|AEK Atenas
+Ante Rebić;Croacia;DEL;1;Split|Fiorentina|RB Leipzig|Hellas Verona|Eintracht Fráncfort|AC Milan|Beşiktaş|Lecce
+Davide Calabria;Italia;DEF;0;AC Milan|Bologna
+Simon Kjær;Dinamarca;DEF;1;Midtjylland|Palermo|Wolfsburg|Roma|Lille|Fenerbahçe|Sevilla|Atalanta|AC Milan
+Niclas Füllkrug;Alemania;DEL;0;Werder Bremen|Greuther Fürth|Núremberg|Hannover|Werder Bremen|Borussia Dortmund|West Ham
+Amine Adli;Marruecos;DEL;0;Toulouse|Bayer Leverkusen|Bournemouth
+Nathan Tella;Nigeria;DEL;0;Southampton|Burnley|Bayer Leverkusen
+Odilon Kossounou;Costa de Marfil;DEF;0;Club Brujas|Bayer Leverkusen|Atalanta
+Stefan Kießling;Alemania;DEL;1;Núremberg|Bayer Leverkusen
+Bernd Leno;Alemania;POR;0;Stuttgart|Bayer Leverkusen|Arsenal|Fulham
+Simon Rolfes;Alemania;MED;1;Werder Bremen|Alemannia Aachen|Bayer Leverkusen
+Lars Bender;Alemania;MED;1;1860 Múnich|Bayer Leverkusen
+Sven Bender;Alemania;DEF;1;1860 Múnich|Borussia Dortmund|Bayer Leverkusen
+Gonzalo Castro;Alemania;MED;1;Bayer Leverkusen|Borussia Dortmund|Stuttgart|Arminia Bielefeld
+Ulf Kirsten;Alemania;DEL;1;Dynamo Dresden|Bayer Leverkusen
+Carsten Ramelow;Alemania;MED;1;Hertha Berlín|Bayer Leverkusen
+Zé Roberto;Brasil;MED;1;Portuguesa|Real Madrid|Flamengo|Bayer Leverkusen|Bayern Múnich|Santos|Bayern Múnich|Hamburgo|Al-Gharafa|Grêmio|Palmeiras
+Yıldıray Baştürk;Turquía;MED;1;Wattenscheid|Bochum|Bayer Leverkusen|Hertha Berlín|Stuttgart|Blackburn Rovers
+Bernd Schuster;Alemania;MED;1;1. FC Köln|Barcelona|Real Madrid|Atlético Madrid|Bayer Leverkusen|Pumas UNAM
+Pierre Littbarski;Alemania;DEL;1;1. FC Köln|Racing París|1. FC Köln|JEF United
+Toni Schumacher;Alemania;POR;1;1. FC Köln|Schalke 04|Fenerbahçe|Bayern Múnich|Borussia Dortmund
+Thomas Berthold;Alemania;DEF;1;Eintracht Fráncfort|Hellas Verona|Roma|Bayern Múnich|Stuttgart
+Guido Buchwald;Alemania;DEF;1;Stuttgarter Kickers|Stuttgart|Urawa Reds|Karlsruhe
+Jürgen Klopp;Alemania;DEF;1;Eintracht Fráncfort|Mainz
+Thomas Hitzlsperger;Alemania;MED;1;Aston Villa|Chesterfield|Stuttgart|Lazio|West Ham|Wolfsburg|Everton
+Cacau;Alemania;DEL;1;Türk Gücü München|Núremberg|Stuttgart|Cerezo Osaka
+Timo Werner;Alemania;DEL;0;Stuttgart|RB Leipzig|Chelsea|RB Leipzig|Tottenham|RB Leipzig|San Jose Earthquakes
+Chris Führich;Alemania;DEL;0;Borussia Dortmund|Paderborn|Stuttgart
+Angelo Stiller;Alemania;MED;0;Bayern Múnich|Hoffenheim|Stuttgart
+Ermedin Demirović;Bosnia;DEL;0;Alavés|RB Leipzig|Friburgo|Augsburg|Stuttgart
+Maximilian Mittelstädt;Alemania;DEF;0;Hertha Berlín|Stuttgart
+Benjamin Henrichs;Alemania;DEF;0;Bayer Leverkusen|Monaco|RB Leipzig
+David Raum;Alemania;DEF;0;Greuther Fürth|Hoffenheim|RB Leipzig
+Lukas Klostermann;Alemania;DEF;0;Bochum|RB Leipzig
+Emil Forsberg;Suecia;MED;0;GIF Sundsvall|Malmö|RB Leipzig|New York Red Bulls
+Yussuf Poulsen;Dinamarca;DEL;0;Lyngby|RB Leipzig|Hamburgo
+Marcel Halstenberg;Alemania;DEF;0;Borussia Dortmund|St. Pauli|RB Leipzig|Hannover
+Xaver Schlager;Austria;MED;0;Salzburg|Wolfsburg|RB Leipzig
+Kevin Kampl;Eslovenia;MED;0;Bayer Leverkusen|Salzburg|Borussia Dortmund|Bayer Leverkusen|RB Leipzig
+Wout Weghorst;Países Bajos;DEL;0;Emmen|Heracles|AZ Alkmaar|Wolfsburg|Burnley|Beşiktaş|Manchester United|Hoffenheim|Ajax
+Grischa Prömel;Alemania;MED;0;Hoffenheim|Karlsruhe|Union Berlín|Hoffenheim
+Kevin Vogt;Alemania;DEF;0;Bochum|Augsburg|1. FC Köln|Hoffenheim|Werder Bremen|Hoffenheim|Union Berlín
+Vedad Ibišević;Bosnia;DEL;1;PSG|Dijon|Alemannia Aachen|Hoffenheim|Stuttgart|Hertha Berlín|Schalke 04
+Demba Ba;Senegal;DEL;1;Rouen|Mouscron|Hoffenheim|West Ham|Newcastle United|Chelsea|Beşiktaş|Shanghai Shenhua|Beşiktaş|Göztepe|İstanbul Başakşehir|Lugano
+Benedikt Höwedes;Alemania;DEF;1;Schalke 04|Juventus|Lokomotiv Moscú
+Julian Draxler;Alemania;MED;0;Schalke 04|Wolfsburg|PSG|Benfica|Al-Ahli Doha
+Max Meyer;Alemania;MED;0;Schalke 04|Crystal Palace|1. FC Köln|Fenerbahçe|Midtjylland|Basilea|Luzern
+Ralf Fährmann;Alemania;POR;0;Schalke 04|Eintracht Fráncfort|Schalke 04|Norwich City|Brann|Schalke 04
+Ebbe Sand;Dinamarca;DEL;1;Brøndby|Schalke 04
+Marc Wilmots;Bélgica;MED;1;Sint-Truiden|Mechelen|Standard Lieja|Schalke 04|Burdeos|Schalke 04
+Olaf Thon;Alemania;MED;1;Schalke 04|Bayern Múnich|Schalke 04
+Ailton;Brasil;DEL;1;Werder Bremen|Schalke 04|Beşiktaş|Hamburgo|Estrella Roja|Duisburgo
+Johan Micoud;Francia;MED;1;Cannes|Burdeos|Parma|Werder Bremen|Burdeos
+Tim Wiese;Alemania;POR;1;Fortuna Köln|Kaiserslautern|Werder Bremen|Hoffenheim
+Naldo;Brasil;DEF;1;Juventude|Werder Bremen|Wolfsburg|Schalke 04|Monaco|Antalyaspor
+Hugo Almeida;Portugal;DEL;1;Porto|Werder Bremen|Beşiktaş|Cesena|Kuban|Hannover|AEK Atenas
+Aaron Hunt;Alemania;MED;1;Werder Bremen|Wolfsburg|Hamburgo
+Marko Marin;Alemania;MED;1;Borussia Mönchengladbach|Werder Bremen|Chelsea|Sevilla|Fiorentina|Anderlecht|Trabzonspor|Olympiacos|Estrella Roja|Al-Ahli
+Milot Rashica;Kosovo;DEL;0;Vushtrria|Vitesse|Werder Bremen|Norwich City|Galatasaray|Beşiktaş
+Marvin Ducksch;Alemania;DEL;0;Borussia Dortmund|Paderborn|Holstein Kiel|St. Pauli|Fortuna Düsseldorf|Hannover|Werder Bremen
+Mitchell Weiser;Alemania;DEF;0;1. FC Köln|Bayern Múnich|Hertha Berlín|Bayer Leverkusen|Werder Bremen
+Pal Dardai;Hungría;MED;1;Pécs|Hertha Berlín
+Marcelinho;Brasil;MED;1;Grêmio|Hertha Berlín|Trabzonspor|Wolfsburg
+Arne Friedrich;Alemania;DEF;1;Arminia Bielefeld|Hertha Berlín|Wolfsburg|Chicago Fire
+Zecke Neuendorf;Alemania;MED;1;Bayer Leverkusen|Hertha Berlín
+Kieran Tierney;Escocia;DEF;0;Celtic|Arsenal|Real Sociedad|Celtic
+Takehiro Tomiyasu;Japón;DEF;0;Avispa Fukuoka|Sint-Truiden|Bologna|Arsenal
+Aaron Ramsdale;Inglaterra;POR;0;Sheffield United|Bournemouth|Sheffield United|Arsenal|Southampton|Newcastle United
+Emile Smith Rowe;Inglaterra;MED;0;Arsenal|Fulham
+Eddie Nketiah;Inglaterra;DEL;0;Arsenal|Crystal Palace
+Alexandre Lacazette;Francia;DEL;0;Lyon|Arsenal|Lyon|Neom
+Héctor Bellerín;España;DEF;0;Arsenal|Real Betis|Barcelona|Sporting CP|Real Betis
+Nacho Monreal;España;DEF;1;Osasuna|Málaga|Arsenal|Real Sociedad
+Alex Iwobi;Nigeria;MED;0;Arsenal|Everton|Fulham
+Lukas Fabianski;Polonia;POR;0;Legia Varsovia|Arsenal|Swansea|West Ham
+Bacary Sagna;Francia;DEF;1;Auxerre|Arsenal|Manchester City|Benevento|Montreal Impact
+Gaël Clichy;Francia;DEF;1;Cannes|Arsenal|Manchester City|İstanbul Başakşehir|Servette
+Gilberto Silva;Brasil;MED;1;América Mineiro|Atlético Mineiro|Arsenal|Panathinaikos|Grêmio|Atlético Mineiro
+Lauren;Camerún;DEF;1;Utrera|Levante|Mallorca|Arsenal|Portsmouth|Córdoba
+Martin Keown;Inglaterra;DEF;1;Arsenal|Aston Villa|Everton|Arsenal|Leicester City|Reading
+Nigel Winterburn;Inglaterra;DEF;1;Wimbledon|Arsenal|West Ham
+Lee Dixon;Inglaterra;DEF;1;Burnley|Chester City|Bury|Stoke City|Arsenal
+Ray Parlour;Inglaterra;MED;1;Arsenal|Middlesbrough|Hull City
+Marc Guiu;España;DEL;0;Barcelona|Chelsea|Sunderland
+Robert Sánchez;España;POR;0;Brighton|Forest Green|Rochdale|Brighton|Chelsea
+Filip Jörgensen;Dinamarca;POR;0;Villarreal|Chelsea
+Trevoh Chalobah;Inglaterra;DEF;0;Chelsea|Ipswich Town|Huddersfield|Lorient|Chelsea|Crystal Palace|Chelsea
+Benoît Badiashile;Francia;DEF;0;Monaco|Chelsea
+Mykhailo Mudryk;Ucrania;DEL;0;Shakhtar Donetsk|Chelsea
+César Azpilicueta;España;DEF;1;Osasuna|Marsella|Chelsea|Atlético Madrid
+Branislav Ivanović;Serbia;DEF;1;Srem|OFK Belgrado|Lokomotiv Moscú|Chelsea|Zenit|West Brom
+Gary Cahill;Inglaterra;DEF;1;Aston Villa|Burnley|Sheffield United|Bolton|Chelsea|Crystal Palace|Bournemouth
+John Obi Mikel;Nigeria;MED;1;Lyn|Chelsea|Tianjin|Middlesbrough|Trabzonspor|Stoke City|Kuwait SC
+Ramires;Brasil;MED;1;Cruzeiro|Benfica|Chelsea|Jiangsu|Palmeiras
+Juan Mata;España;MED;0;Valencia|Chelsea|Manchester United|Galatasaray|Vissel Kobe|Western Sydney
+Oscar;Brasil;MED;0;São Paulo|Internacional|Chelsea|Shanghai SIPG|São Paulo
+Salomon Kalou;Costa de Marfil;DEL;1;Feyenoord|Excelsior|Chelsea|Lille|Hertha Berlín|Botafogo
+Paulo Ferreira;Portugal;DEF;1;Vitória Setúbal|Porto|Chelsea
+Dennis Wise;Inglaterra;MED;1;Wimbledon|Chelsea|Leicester City|Millwall|Southampton|Coventry City
+Frank Leboeuf;Francia;DEF;1;Hazebrouck|Laval|Estrasburgo|Chelsea|Marsella|Al-Sadd
+Roberto Di Matteo;Italia;MED;1;Schaffhausen|Zürich|Aarau|Lazio|Chelsea
+Gustavo Poyet;Uruguay;MED;1;River Plate|Grenoble|Bella Vista|Zaragoza|Chelsea|Tottenham|Swindon
+Daniel Sturridge;Inglaterra;DEL;1;Manchester City|Chelsea|Bolton|Liverpool|West Brom|Trabzonspor|Perth Glory
+Callum Hudson-Odoi;Inglaterra;DEL;0;Chelsea|Bayer Leverkusen|Nottingham Forest
+Tammy Abraham;Inglaterra;DEL;0;Chelsea|Bristol City|Swansea|Aston Villa|Chelsea|Roma|AC Milan|Beşiktaş
+Ben Chilwell;Inglaterra;DEF;0;Leicester City|Chelsea|Crystal Palace|Estrasburgo
+Édouard Mendy;Senegal;POR;0;Cherbourg|Marsella|Reims|Rennes|Chelsea|Al-Ahli
+Diogo Jota;Portugal;DEL;1;Paços de Ferreira|Atlético Madrid|Porto|Wolves|Liverpool
+Joe Gomez;Inglaterra;DEF;0;Charlton|Liverpool
+Kostas Tsimikas;Grecia;DEF;0;Olympiacos|Esbjerg|Willem II|Liverpool|Roma
+Caoimhín Kelleher;Irlanda;POR;0;Liverpool|Brentford
+Georginio Wijnaldum;Países Bajos;MED;1;Feyenoord|PSV|Newcastle United|Liverpool|PSG|Roma|Al-Ettifaq
+James Milner;Inglaterra;MED;0;Leeds United|Newcastle United|Aston Villa|Manchester City|Liverpool|Brighton
+Adam Lallana;Inglaterra;MED;1;Southampton|Liverpool|Brighton|Southampton
+Divock Origi;Bélgica;DEL;0;Lille|Liverpool|Wolfsburg|Liverpool|AC Milan|Nottingham Forest
+Dejan Lovren;Croacia;DEF;1;Dinamo Zagreb|Lyon|Southampton|Liverpool|Zenit|Lyon|PAOK
+Simon Mignolet;Bélgica;POR;1;Sint-Truiden|Sunderland|Liverpool|Club Brujas
+Steve Finnan;Irlanda;DEF;1;Birmingham City|Notts County|Fulham|Liverpool|Espanyol|Portsmouth
+Milan Baroš;Chequia;DEL;1;Baník Ostrava|Liverpool|Aston Villa|Lyon|Portsmouth|Galatasaray|Antalyaspor|Baník Ostrava
+Vladimír Šmicer;Chequia;MED;1;Slavia Praga|Lens|Liverpool|Burdeos|Slavia Praga
+Dietmar Hamann;Alemania;MED;1;Bayern Múnich|Newcastle United|Liverpool|Bolton|Manchester City|MK Dons
+Emile Heskey;Inglaterra;DEL;1;Leicester City|Liverpool|Birmingham City|Wigan|Aston Villa|Newcastle Jets|Bolton
+Jamie Redknapp;Inglaterra;MED;1;Bournemouth|Liverpool|Tottenham|Southampton
+John Barnes;Inglaterra;DEL;1;Watford|Liverpool|Newcastle United|Charlton
+Alan Hansen;Escocia;DEF;1;Partick Thistle|Liverpool
+Bruce Grobbelaar;Zimbabue;POR;1;Vancouver Whitecaps|Crewe|Liverpool|Southampton|Plymouth
+Peter Beardsley;Inglaterra;DEL;1;Carlisle|Vancouver Whitecaps|Newcastle United|Liverpool|Everton|Newcastle United|Bolton
+Ray Clemence;Inglaterra;POR;1;Scunthorpe|Liverpool|Tottenham
+Phil Neal;Inglaterra;DEF;1;Northampton|Liverpool|Bolton
+Mark Lawrenson;Irlanda;DEF;1;Preston North End|Brighton|Liverpool
+Abdoulaye Doucouré;Malí;MED;0;Rennes|Granada|Watford|Everton
+James Tarkowski;Inglaterra;DEF;0;Oldham|Brentford|Burnley|Everton
+Dwight McNeil;Inglaterra;DEL;0;Burnley|Everton
+Iliman Ndiaye;Senegal;DEL;0;Sheffield United|Marsella|Everton
+Jarrad Branthwaite;Inglaterra;DEF;0;Carlisle|Everton|PSV|Everton
+Leighton Baines;Inglaterra;DEF;1;Wigan|Everton
+Phil Jagielka;Inglaterra;DEF;1;Sheffield United|Everton|Sheffield United|Derby County|Stoke City
+Steven Pienaar;Sudáfrica;MED;1;Ajax|Borussia Dortmund|Everton|Tottenham|Everton|Sunderland|Bidvest Wits
+Ross Barkley;Inglaterra;MED;0;Everton|Chelsea|Aston Villa|Niza|Luton Town|Aston Villa
+Gylfi Sigurðsson;Islandia;MED;1;Reading|Hoffenheim|Swansea|Tottenham|Swansea|Everton|Lyngby|Valur|Víkingur
+Neville Southall;Gales;POR;1;Bury|Everton|Stoke City|Bradford
+Duncan Ferguson;Escocia;DEL;1;Dundee United|Rangers|Everton|Newcastle United|Everton
+Thomas Gravesen;Dinamarca;MED;1;Vejle|Hamburgo|Everton|Real Madrid|Celtic|Everton
+Pape Matar Sarr;Senegal;MED;0;Metz|Tottenham
+Yves Bissouma;Malí;MED;0;Lille|Brighton|Tottenham
+Djed Spence;Inglaterra;DEF;0;Fulham|Middlesbrough|Nottingham Forest|Tottenham|Leeds United|Genoa|Tottenham
+Dominic Solanke;Inglaterra;DEL;0;Chelsea|Vitesse|Liverpool|Bournemouth|Tottenham
+Harry Winks;Inglaterra;MED;0;Tottenham|Sampdoria|Leicester City
+Moussa Sissoko;Francia;MED;0;Toulouse|Newcastle United|Tottenham|Watford|Nantes
+Erik Lamela;Argentina;DEL;1;River Plate|Roma|Tottenham|Sevilla|AEK Atenas
+Dele Alli;Inglaterra;MED;0;MK Dons|Tottenham|Everton|Beşiktaş|Como
+Danny Rose;Inglaterra;DEF;1;Leeds United|Tottenham|Watford|Bristol City|Sunderland|Tottenham|Newcastle United|Watford
+Mousa Dembélé;Bélgica;MED;1;Germinal Beerschot|Willem II|AZ Alkmaar|Fulham|Tottenham|Guangzhou R&F
+Aaron Lennon;Inglaterra;DEL;1;Leeds United|Tottenham|Everton|Burnley|Kayserispor|Burnley
+Ledley King;Inglaterra;DEF;1;Tottenham
+Ossie Ardiles;Argentina;MED;1;Huracán|Tottenham|PSG|Tottenham|Blackburn Rovers|QPR
+Ricardo Villa;Argentina;MED;1;Racing Club|Tottenham|Fort Lauderdale Strikers|Deportivo Cali
+Gary Mabbutt;Inglaterra;DEF;1;Bristol Rovers|Tottenham
+Chris Waddle;Inglaterra;DEL;1;Newcastle United|Tottenham|Marsella|Sheffield Wednesday
+Mason Greenwood;Inglaterra;DEL;0;Manchester United|Getafe|Marsella
+Luke Shaw;Inglaterra;DEF;0;Southampton|Manchester United
+Victor Lindelöf;Suecia;DEF;0;Västerås|Benfica|Manchester United|Aston Villa
+Patrick Dorgu;Dinamarca;DEF;0;Lecce|Manchester United
+Anthony Martial;Francia;DEL;0;Lyon|Monaco|Manchester United|Sevilla|Manchester United|AEK Atenas
+Chris Smalling;Inglaterra;DEF;0;Fulham|Manchester United|Roma|Al-Fayha
+Phil Jones;Inglaterra;DEF;1;Blackburn Rovers|Manchester United
+Darren Fletcher;Escocia;MED;1;Manchester United|West Brom|Stoke City
+Wes Brown;Inglaterra;DEF;1;Manchester United|Sunderland|Blackburn Rovers|Kerala Blasters
+Owen Hargreaves;Inglaterra;MED;1;Bayern Múnich|Manchester United|Manchester City
+Louis Saha;Francia;DEL;1;Metz|Newcastle United|Fulham|Manchester United|Everton|Tottenham|Sunderland|Lazio
+Mikaël Silvestre;Francia;DEF;1;Rennes|Inter|Manchester United|Arsenal|Werder Bremen
+Denis Irwin;Irlanda;DEF;1;Leeds United|Oldham|Manchester United|Wolves
+Nicky Butt;Inglaterra;MED;1;Manchester United|Newcastle United|Birmingham City|Newcastle United|South China
+Steve Bruce;Inglaterra;DEF;1;Gillingham|Norwich City|Manchester United|Birmingham City|Sheffield United
+Gary Pallister;Inglaterra;DEF;1;Middlesbrough|Manchester United|Middlesbrough
+Norman Whiteside;Irlanda del Norte;MED;1;Manchester United|Everton
+Lou Macari;Escocia;MED;1;Celtic|Manchester United|Swindon
+Matheus Nunes;Portugal;MED;0;Estoril|Sporting CP|Wolves|Manchester City
+Nico O'Reilly;Inglaterra;DEF;0;Manchester City
+Rico Lewis;Inglaterra;DEF;0;Manchester City
+Rayan Aït-Nouri;Argelia;DEF;0;Angers|Wolves|Manchester City
+Oleksandr Zinchenko;Ucrania;DEF;0;Ufá|Manchester City|PSV|Manchester City|Arsenal|Nottingham Forest
+Fernandinho;Brasil;MED;1;Athletico Paranaense|Shakhtar Donetsk|Manchester City|Athletico Paranaense
+Joe Hart;Inglaterra;POR;1;Shrewsbury|Manchester City|Torino|West Ham|Burnley|Tottenham|Celtic
+Aleksandar Kolarov;Serbia;DEF;1;Čukarički|OFK Belgrado|Lazio|Manchester City|Roma|Inter
+Shaun Wright-Phillips;Inglaterra;DEL;1;Manchester City|Chelsea|Manchester City|QPR|New York Red Bulls|Phoenix Rising
+Micah Richards;Inglaterra;DEF;1;Manchester City|Fiorentina|Aston Villa
+Elano;Brasil;MED;1;Guarani|Santos|Shakhtar Donetsk|Manchester City|Galatasaray|Santos|Grêmio|Flamengo|Chennaiyin
+Robinho;Brasil;DEL;1;Santos|Real Madrid|Manchester City|Santos|AC Milan|Santos|Guangzhou Evergrande|Atlético Mineiro|Sivasspor|İstanbul Başakşehir
+Georgi Kinkladze;Georgia;MED;1;Dinamo Tbilisi|Manchester City|Ajax|Derby County|Anorthosis|Rubin Kazán
+Harvey Barnes;Inglaterra;DEL;0;Leicester City|MK Dons|Barnsley|West Brom|Leicester City|Newcastle United
+Jacob Murphy;Inglaterra;DEL;0;Norwich City|Newcastle United
+Dan Burn;Inglaterra;DEF;0;Darlington|Fulham|Wigan|Brighton|Newcastle United
+Tino Livramento;Inglaterra;DEF;0;Southampton|Newcastle United
+Lewis Hall;Inglaterra;DEF;0;Chelsea|Newcastle United
+Allan Saint-Maximin;Francia;DEL;0;Saint-Étienne|Hannover|Monaco|Bastia|Niza|Newcastle United|Al-Ahli|Fenerbahçe|América
+Miguel Almirón;Paraguay;MED;0;Cerro Porteño|Lanús|Atlanta United|Newcastle United|Atlanta United
+Jonjo Shelvey;Inglaterra;MED;0;Charlton|Liverpool|Swansea|Newcastle United|Nottingham Forest|Çaykur Rizespor
+Yohan Cabaye;Francia;MED;1;Lille|Newcastle United|PSG|Crystal Palace|Al-Nasr|Saint-Étienne
+Hatem Ben Arfa;Francia;DEL;1;Lyon|Marsella|Newcastle United|Hull City|Niza|PSG|Rennes|Real Valladolid|Burdeos|Lille
+Papiss Cissé;Senegal;DEL;1;Metz|Friburgo|Newcastle United|Shandong Taishan|Alanyaspor|Fenerbahçe
+Fabricio Coloccini;Argentina;DEF;1;Boca Juniors|AC Milan|San Lorenzo|Alavés|Atlético Madrid|Villarreal|Deportivo La Coruña|Newcastle United|San Lorenzo
+Shay Given;Irlanda;POR;1;Blackburn Rovers|Swindon|Sunderland|Newcastle United|Manchester City|Aston Villa|Stoke City
+Gary Speed;Gales;MED;1;Leeds United|Everton|Newcastle United|Bolton|Sheffield United
+Laurent Robert;Francia;MED;1;Montpellier|PSG|Newcastle United|Portsmouth|Benfica|Levante|Derby County|Toronto FC
+Kieron Dyer;Inglaterra;MED;1;Ipswich Town|Newcastle United|West Ham|Ipswich Town|QPR|Middlesbrough
+David Ginola;Francia;DEL;1;Toulon|Racing París|Brest|PSG|Newcastle United|Tottenham|Aston Villa|Everton
+Philippe Albert;Bélgica;DEF;1;Charleroi|Mechelen|Anderlecht|Newcastle United|Fulham|Charleroi
+Warren Zaïre-Emery;Francia;MED;0;PSG
+Lucas Beraldo;Brasil;DEF;0;São Paulo|PSG
+Senny Mayulu;Francia;MED;0;PSG
+Lucas Chevalier;Francia;POR;0;Lille|Valenciennes|Lille|PSG
+Ilya Zabarnyi;Ucrania;DEF;0;Dynamo Kiev|Bournemouth|PSG
+Presnel Kimpembe;Francia;DEF;0;PSG|Qatar SC
+Thiago Motta;Italia;MED;1;Barcelona|Atlético Madrid|Genoa|Inter|PSG
+Maxwell;Brasil;DEF;1;Cruzeiro|Ajax|Empoli|Inter|Barcelona|PSG
+Mamadou Sakho;Francia;DEF;1;PSG|Liverpool|Crystal Palace|Montpellier
+Jérémy Ménez;Francia;DEL;1;Sochaux|Monaco|Roma|PSG|AC Milan|Burdeos|Antalyaspor|América|Reggina|Paris FC
+Pauleta;Portugal;DEL;1;Estoril|Salamanca|Deportivo La Coruña|Burdeos|PSG
+Raí;Brasil;MED;1;Botafogo-SP|Ponte Preta|São Paulo|PSG|São Paulo
+Safet Sušić;Bosnia;MED;1;Sarajevo|PSG|Red Star París
+Dominique Rocheteau;Francia;DEL;1;Saint-Étienne|PSG|Toulouse
+Luis Fernández;Francia;MED;1;PSG|Racing París|Cannes
+Jean Tigana;Francia;MED;1;Toulon|Lyon|Burdeos|Marsella
+Alain Giresse;Francia;MED;1;Burdeos|Marsella
+Manuel Amoros;Francia;DEF;1;Monaco|Marsella|Lyon|Marsella
+Maxime Bossis;Francia;DEF;1;Nantes|Racing París|Nantes
+Joël Bats;Francia;POR;1;Sochaux|Auxerre|PSG
+Basile Boli;Francia;DEF;1;Auxerre|Marsella|Rangers|Monaco|Urawa Reds
+Alen Bokšić;Croacia;DEL;1;Hajduk Split|Cannes|Marsella|Lazio|Juventus|Lazio|Middlesbrough
+Mamadou Niang;Senegal;DEL;1;Troyes|Metz|Estrasburgo|Marsella|Fenerbahçe|Al-Sadd|Arles-Avignon
+Steve Mandanda;Francia;POR;1;Le Havre|Marsella|Crystal Palace|Marsella|Rennes
+Mathieu Valbuena;Francia;MED;1;Libourne|Marsella|Dinamo Moscú|Lyon|Fenerbahçe|Olympiacos|Apollon
+André-Pierre Gignac;Francia;DEL;0;Lorient|Pau|Toulouse|Marsella|Tigres
+Florian Thauvin;Francia;DEL;0;Grenoble|Bastia|Lille|Marsella|Newcastle United|Marsella|Tigres|Udinese|Lens
+Benjamin Mendy;Francia;DEF;0;Le Havre|Marsella|Monaco|Manchester City|Lorient|Zürich
+Amine Harit;Marruecos;MED;0;Nantes|Schalke 04|Marsella
+Jonathan Clauss;Francia;DEF;0;Arminia Bielefeld|Lens|Marsella|Niza
+Corentin Tolisso;Francia;MED;0;Lyon|Bayern Múnich|Lyon
+Nabil Fekir;Francia;MED;0;Lyon|Real Betis|Al-Jazira
+Houssem Aouar;Argelia;MED;0;Lyon|Roma|Al-Ittihad
+Maxence Caqueret;Francia;MED;0;Lyon|Como
+Malick Fofana;Bélgica;DEL;0;Gent|Lyon
+Georges Mikautadze;Georgia;DEL;0;Metz|Seraing|Ajax|Metz|Lyon|Villarreal
+Anthony Lopes;Portugal;POR;0;Lyon|Nantes
+Sidney Govou;Francia;DEL;1;Lyon|Panathinaikos|Evian
+Grégory Coupet;Francia;POR;1;Saint-Étienne|Lyon|Atlético Madrid|PSG
+Cris;Brasil;DEF;1;Corinthians|Cruzeiro|Bayer Leverkusen|Lyon|Galatasaray|Grêmio|Vasco da Gama
+Kim Källström;Suecia;MED;1;Häcken|Djurgården|Rennes|Lyon|Spartak Moscú|Arsenal|Grasshoppers|Djurgården
+Miralem Pjanić;Bosnia;MED;1;Metz|Lyon|Roma|Juventus|Barcelona|Beşiktaş|Sharjah|CSKA Moscú
+Bafétimbi Gomis;Francia;DEL;1;Saint-Étienne|Troyes|Saint-Étienne|Lyon|Swansea|Marsella|Galatasaray|Al-Hilal|Galatasaray|Kawasaki Frontale
+Edon Zhegrova;Kosovo;DEL;0;Genk|Basilea|Lille|Juventus
+Benjamin André;Francia;MED;0;Ajaccio|Rennes|Lille
+Bafodé Diakité;Francia;DEF;0;Toulouse|Lille|Bournemouth
+Renato Sanches;Portugal;MED;0;Benfica|Bayern Múnich|Swansea|Lille|PSG|Roma|Benfica
+Gervinho;Costa de Marfil;DEL;1;ASEC Mimosas|Beveren|Le Mans|Lille|Arsenal|Roma|Hebei|Parma|Trabzonspor
+Moussa Sow;Senegal;DEL;1;Rennes|Sedan|Rennes|Lille|Fenerbahçe|Al-Ahli|Bursaspor
+Burak Yılmaz;Turquía;DEL;1;Antalyaspor|Beşiktaş|Manisaspor|Fenerbahçe|Eskişehirspor|Trabzonspor|Galatasaray|Beijing Guoan|Trabzonspor|Beşiktaş|Lille|Fortuna Sittard
+José Fonte;Portugal;DEF;1;Sporting CP|Benfica|Crystal Palace|Southampton|West Ham|Dalian|Lille|Braga|Casa Pia
+Wissam Ben Yedder;Francia;DEL;0;Toulouse|Sevilla|Monaco
+Aleksandr Golovin;Rusia;MED;0;CSKA Moscú|Monaco
+Denis Zakaria;Suiza;MED;0;Young Boys|Borussia Mönchengladbach|Juventus|Chelsea|Monaco
+Thilo Kehrer;Alemania;DEF;0;Schalke 04|PSG|West Ham|Monaco
+Maghnes Akliouche;Francia;MED;0;Monaco
+Thomas Lemar;Francia;MED;0;Caen|Monaco|Atlético Madrid|Girona
+Djibril Sidibé;Francia;DEF;0;Troyes|Lille|Monaco|Everton|Monaco|Toulouse
+Ludovic Giuly;Francia;DEL;1;Lyon|Monaco|Barcelona|Roma|PSG|Monaco|Lorient
+Jérôme Rothen;Francia;MED;1;Troyes|Caen|Monaco|PSG|Rangers|Ankaragücü|Bastia
+Dado Pršo;Croacia;DEL;1;Ajaccio|Monaco|Rangers
+Bruno Henrique;Brasil;DEL;0;Cruzeiro|Wolfsburg|Santos|Flamengo
+Gerson;Brasil;MED;0;Fluminense|Roma|Fiorentina|Flamengo|Marsella|Flamengo|Zenit
+Pedro Guilherme;Brasil;DEL;0;Fluminense|Fiorentina|Flamengo
+Everton Ribeiro;Brasil;MED;1;Coritiba|Cruzeiro|Shabab Al-Ahli|Flamengo|Bahia
+Diego Alves;Brasil;POR;1;Atlético Mineiro|Almería|Valencia|Flamengo
+Rodrigo Caio;Brasil;DEF;1;São Paulo|Flamengo|Grêmio
+Léo Pereira;Brasil;DEF;0;Athletico Paranaense|Flamengo
+Raphael Veiga;Brasil;MED;0;Coritiba|Palmeiras|Athletico Paranaense|Palmeiras|América
+Dudu;Brasil;DEL;0;Cruzeiro|Dynamo Kiev|Grêmio|Palmeiras|Al-Duhail|Palmeiras|Cruzeiro
+Weverton;Brasil;POR;0;Athletico Paranaense|Palmeiras
+Gustavo Gómez;Paraguay;DEF;0;Libertad|Lanús|AC Milan|Palmeiras
+Rony;Brasil;DEL;0;Remo|Cruzeiro|Albirex Niigata|Náutico|Athletico Paranaense|Palmeiras|Atlético Mineiro
+Vitor Roque;Brasil;DEL;0;Cruzeiro|Athletico Paranaense|Barcelona|Real Betis|Palmeiras
+Gabriel Menino;Brasil;MED;0;Palmeiras|Atlético Mineiro
+Paulinho;Brasil;MED;1;Corinthians|Tottenham|Guangzhou Evergrande|Barcelona|Guangzhou Evergrande|Al-Ahli|Corinthians
+Renato Augusto;Brasil;MED;1;Flamengo|Bayer Leverkusen|Corinthians|Beijing Guoan|Corinthians|Fluminense
+Cássio Ramos;Brasil;POR;1;Grêmio|PSV|Sparta Rotterdam|Corinthians|Cruzeiro
+Fágner;Brasil;DEF;1;Corinthians|PSV|Vitória|Vasco da Gama|Wolfsburg|Corinthians|Cruzeiro
+Ralf;Brasil;MED;1;Corinthians|Beijing Guoan|Corinthians
+Emerson Sheik;Brasil;DEL;1;São Paulo|Consadole Sapporo|Kawasaki Frontale|Al-Sadd|Fluminense|Corinthians|Botafogo|Flamengo|Ponte Preta|Corinthians
+Yuri Alberto;Brasil;DEL;0;Santos|Internacional|Zenit|Corinthians
+Lucas Moura;Brasil;DEL;0;São Paulo|PSG|Tottenham|São Paulo
+Luciano;Brasil;DEL;0;Grêmio|Fluminense|São Paulo|Fluminense
+Jonathan Calleri;Argentina;DEL;0;All Boys|Boca Juniors|Maldonado|São Paulo|West Ham|Las Palmas|Alavés|Espanyol|Osasuna|Mallorca|São Paulo
+Rogério Ceni;Brasil;POR;1;Sinop|São Paulo
+Miranda;Brasil;DEF;1;Coritiba|Sochaux|São Paulo|Atlético Madrid|Inter|Jiangsu|São Paulo
+Germán Cano;Argentina;DEL;0;Lanús|Chacarita|Colón|Sport Recife|Independiente Medellín|León|Pachuca|Vasco da Gama|Fluminense
+Paulo Henrique Ganso;Brasil;MED;0;Santos|São Paulo|Sevilla|Amiens|Fluminense
+Jhon Arias;Colombia;DEL;0;Patriotas|Independiente Santa Fe|Fluminense|Wolves|Palmeiras
+Conca;Argentina;MED;1;River Plate|Universidad Católica|Rosario Central|Vasco da Gama|Fluminense|Guangzhou Evergrande|Fluminense|Shanghai SIPG|Flamengo
+Thiago Neves;Brasil;MED;1;Paraná|Vegalta Sendai|Fluminense|Hamburgo|Al-Hilal|Flamengo|Fluminense|Al-Hilal|Al-Jazira|Cruzeiro|Grêmio|Sport Recife
+Luan Guilherme;Brasil;MED;0;Tombense|Grêmio|Corinthians|Santos
+Geromel;Brasil;DEF;0;Vitória Guimarães|1. FC Köln|Grêmio
+Kannemann;Argentina;DEF;0;San Lorenzo|Atlas|Grêmio
+Everton Soares;Brasil;DEL;0;Grêmio|Benfica|Flamengo
+Jô;Brasil;DEL;1;Corinthians|CSKA Moscú|Manchester City|Everton|Galatasaray|Internacional|Atlético Mineiro|Al-Shabab|Corinthians|Nagoya Grampus|Corinthians
+Fernandão;Brasil;DEL;1;Goiás|Marsella|Toulouse|Internacional|Al-Gharafa|Goiás|São Paulo
+Iarley;Brasil;DEL;1;Ferroviário|Boca Juniors|Dorados|Paysandu|Internacional|Goiás|Corinthians
+Leandro Damião;Brasil;DEL;1;Internacional|Santos|Cruzeiro|Real Betis|Flamengo|Internacional|Kawasaki Frontale
+Enner Valencia;Ecuador;DEL;0;Emelec|Pachuca|West Ham|Everton|Tigres|Fenerbahçe|Internacional|Pachuca
+Alan Patrick;Brasil;MED;0;Santos|Shakhtar Donetsk|Internacional|Flamengo|Internacional
+Pablo Vegetti;Argentina;DEL;0;Belgrano|Gimnasia La Plata|Colón|Vasco da Gama
+Felipe Melo;Brasil;MED;1;Flamengo|Cruzeiro|Grêmio|Mallorca|Racing de Santander|Almería|Fiorentina|Juventus|Galatasaray|Inter|Palmeiras|Fluminense
+Igor Jesus;Brasil;DEL;0;Shabab Al-Ahli|Botafogo|Nottingham Forest
+Luiz Henrique;Brasil;DEL;0;Fluminense|Real Betis|Botafogo|Zenit
+Jefferson;Brasil;POR;1;Botafogo|Cruzeiro|Trabzonspor|Konyaspor|Botafogo
+Sebastián Abreu;Uruguay;DEL;1;Defensor Sporting|San Lorenzo|Deportivo La Coruña|Grêmio|Cruz Azul|Nacional|Real Sociedad|River Plate|Aris Salónica|Zaragoza|Botafogo|Figueirense|Rosario Central
+Marcos Assunção;Brasil;MED;1;Santos|Flamengo|Roma|Real Betis|Al-Ahli|Palmeiras|Santos
+Ricardo Oliveira;Brasil;DEL;1;Portuguesa|Santos|Valencia|Real Betis|São Paulo|AC Milan|Zaragoza|Real Betis|Al-Jazira|Al-Wasl|Santos|Atlético Mineiro|São Paulo
+Fábio Santos;Brasil;DEF;1;São Paulo|Monaco|Kashima Antlers|Grêmio|Corinthians|Cruz Azul|Atlético Mineiro|Corinthians
+Victor Ferraz;Brasil;DEF;1;Coritiba|Santos|Internacional|Grêmio
+Thiago Ribeiro;Brasil;DEL;1;Cruzeiro|Al-Rayyan|Cagliari|Santos|Bahia
+Everton Cebolinha;Brasil;DEL;0;Grêmio|Benfica|Flamengo|Bahia
+Ricardinho;Brasil;MED;1;Paraná|Corinthians|Middlesbrough|Santos|São Paulo|Beşiktaş|Corinthians|Al-Rayyan|Atlético Mineiro
+Kléberson;Brasil;MED;1;Athletico Paranaense|Manchester United|Beşiktaş|Flamengo|Philadelphia Union
+Edílson;Brasil;DEL;1;Guarani|Palmeiras|Benfica|Kashiwa Reysol|Corinthians|Flamengo|Cruzeiro|Vitória|Kashiwa Reysol
+Anderson Polga;Brasil;DEF;1;Grêmio|Sporting CP|Corinthians
+Vampeta;Brasil;MED;1;Vitória|PSV|Fluminense|Corinthians|Inter|PSG|Flamengo|Corinthians
+Juninho Paulista;Brasil;MED;1;Ituano|São Paulo|Middlesbrough|Atlético Madrid|Vasco da Gama|Flamengo|Celtic|Palmeiras|Sydney FC
+Belletti;Brasil;DEF;1;Cruzeiro|São Paulo|Atlético Mineiro|Villarreal|Barcelona|Chelsea|Fluminense
+Gilberto;Brasil;DEF;1;Flamengo|Cruzeiro|Grêmio|Hertha Berlín|Tottenham|Cruzeiro
+Júlio Baptista;Brasil;MED;1;São Paulo|Sevilla|Real Madrid|Arsenal|Roma|Málaga|Cruzeiro|Orlando City|Cluj
+Pote;Portugal;DEL;0;Famalicão|Sporting CP
+Pedro Gonçalves;Portugal;MED;0;Braga|Wolves|Famalicão|Sporting CP
+Francisco Trincão;Portugal;DEL;0;Braga|Barcelona|Wolves|Sporting CP
+Gonçalo Inácio;Portugal;DEF;0;Sporting CP
+Geovany Quenda;Portugal;DEL;0;Sporting CP|Chelsea
+Morten Hjulmand;Dinamarca;MED;0;Admira|Lecce|Sporting CP
+Sebastián Coates;Uruguay;DEF;1;Nacional|Liverpool|Sunderland|Sporting CP|Nacional
+William Carvalho;Portugal;MED;0;Sporting CP|Real Betis
+Adrien Silva;Portugal;MED;1;Sporting CP|Leicester City|Monaco|Sampdoria|Rio Ave
+Rui Patrício;Portugal;POR;0;Sporting CP|Wolves|Roma|Atalanta
+Cédric Soares;Portugal;DEF;0;Sporting CP|Southampton|Inter|Arsenal|Fulham
+André Silva;Portugal;DEL;0;Porto|AC Milan|Sevilla|Eintracht Fráncfort|RB Leipzig|Real Sociedad|Werder Bremen
+Otávio;Portugal;MED;0;Internacional|Porto|Al-Nassr
+Galeno;Brasil;DEL;0;Grêmio|Porto|Braga|Porto|Al-Ahli
+Samu Aghehowa;España;DEL;0;Atlético Madrid|Alavés|Porto
+Moussa Marega;Malí;DEL;1;Le Poiré|Espérance|Marítimo|Porto|Vitória Guimarães|Porto|Al-Hilal|Al-Ahli
+Yacine Brahimi;Argelia;DEL;1;Rennes|Clermont|Granada|Porto|Al-Rayyan
+Héctor Herrera;México;MED;0;Pachuca|Porto|Atlético Madrid|Houston Dynamo|Toluca
+Jackson Martínez;Colombia;DEL;1;Independiente Medellín|Chiapas|Porto|Atlético Madrid|Guangzhou Evergrande|Portimonense
+Helton;Brasil;POR;1;Vasco da Gama|Leiria|Porto
+Bruno Alves;Portugal;DEF;1;Porto|Zenit|Fenerbahçe|Cagliari|Rangers|Parma|Famalicão
+Jorge Costa;Portugal;DEF;1;Porto|Charlton|Porto|Standard Lieja
+Costinha;Portugal;MED;1;Nacional|Monaco|Porto|Dinamo Moscú|Atalanta
+Maniche;Portugal;MED;1;Benfica|Alverca|Porto|Dinamo Moscú|Chelsea|Atlético Madrid|Inter|1. FC Köln|Sporting CP
+Derlei;Brasil;DEL;1;Madureira|Leiria|Porto|Dinamo Moscú|Benfica|Sporting CP
+Benni McCarthy;Sudáfrica;DEL;1;Ajax|Celta de Vigo|Porto|Blackburn Rovers|West Ham|Orlando Pirates
+Fernando Gomes;Portugal;DEL;1;Porto|Sporting Gijón|Porto|Sporting CP
+João Pinto;Portugal;DEL;1;Boavista|Benfica|Sporting CP|Boavista|Braga
+Rui Barros;Portugal;MED;1;Porto|Juventus|Monaco|Marsella|Porto
+Orkun Kökçü;Turquía;MED;0;Feyenoord|Benfica|Beşiktaş
+Kerem Aktürkoğlu;Turquía;DEL;0;Galatasaray|Benfica|Fenerbahçe
+Vangelis Pavlidis;Grecia;DEL;0;Bochum|Willem II|AZ Alkmaar|Benfica
+Fredrik Aursnes;Noruega;MED;0;Molde|Feyenoord|Benfica
+Anatoliy Trubin;Ucrania;POR;0;Shakhtar Donetsk|Benfica
+António Silva;Portugal;DEF;0;Benfica
+Florentino Luís;Portugal;MED;0;Benfica|Monaco|Getafe|Benfica|Burnley
+Rafa Silva;Portugal;DEL;0;Feirense|Braga|Benfica|Beşiktaş|Benfica
+Pizzi;Portugal;MED;1;Braga|Atlético Madrid|Espanyol|Benfica|İstanbul Başakşehir|Al-Wahda
+Jonas;Brasil;DEL;1;Guarani|Santos|Grêmio|Valencia|Benfica
+Luisão;Brasil;DEF;1;Juventus-SP|Cruzeiro|Benfica
+Nuno Gomes;Portugal;DEL;1;Boavista|Benfica|Fiorentina|Benfica|Braga|Blackburn Rovers
+Javi García;España;MED;1;Real Madrid|Osasuna|Real Madrid|Benfica|Manchester City|Zenit|Real Betis|Boavista
+Nicolás Gaitán;Argentina;DEL;1;Boca Juniors|Benfica|Atlético Madrid|Dalian|Chicago Fire|Lille|Braga
+Lima;Brasil;DEL;1;Braga|Benfica|Al-Ahli
+Hugo Viana;Portugal;MED;1;Sporting CP|Newcastle United|Sporting CP|Valencia|Osasuna|Braga|Al-Ahli
+Ricardo Horta;Portugal;DEL;0;Vitória Setúbal|Málaga|Braga
+Ivan Fresneda;España;DEF;0;Real Valladolid|Sporting CP
+Dávid Hancko;Eslovaquia;DEF;0;Žilina|Fiorentina|Sparta Praga|Feyenoord|Atlético Madrid
+Jordy Clasie;Países Bajos;MED;0;Feyenoord|Excelsior|Feyenoord|Southampton|Club Brujas|Feyenoord|AZ Alkmaar
+Pierre van Hooijdonk;Países Bajos;DEL;1;RBC Roosendaal|NAC Breda|Celtic|Nottingham Forest|Vitesse|Benfica|Feyenoord|Fenerbahçe|NAC Breda|Feyenoord
+Jon Dahl Tomasson;Dinamarca;DEL;1;Heerenveen|Newcastle United|Feyenoord|AC Milan|Stuttgart|Villarreal|Feyenoord
+Steven Berghuis;Países Bajos;DEL;0;Twente|VVV-Venlo|AZ Alkmaar|Watford|Feyenoord|Ajax
+Dušan Tadić;Serbia;MED;0;Vojvodina|Groningen|Twente|Southampton|Ajax|Fenerbahçe
+Davy Klaassen;Países Bajos;MED;0;Ajax|Everton|Werder Bremen|Ajax|Inter|Ajax
+Daley Blind;Países Bajos;DEF;0;Ajax|Groningen|Ajax|Manchester United|Ajax|Bayern Múnich|Girona
+Steven Bergwijn;Países Bajos;DEL;0;PSV|Tottenham|Ajax|Al-Ittihad
+Kenneth Taylor;Países Bajos;MED;0;Ajax|Lazio
+Brian Brobbey;Países Bajos;DEL;0;Ajax|RB Leipzig|Ajax|Sunderland
+Jorrel Hato;Países Bajos;DEF;0;Ajax|Chelsea
+Gabri;España;MED;1;Barcelona|Ajax|Umm-Salal|Sion
+Nicolás Lodeiro;Uruguay;MED;0;Nacional|Ajax|Botafogo|Corinthians|Boca Juniors|Seattle Sounders|Orlando City
+Finidi George;Nigeria;DEL;1;Calabar Rovers|Iwuanyanwu|Ajax|Real Betis|Mallorca|Ipswich Town|Mallorca
+Sunday Oliseh;Nigeria;MED;1;Julius Berger|Liège|Reggiana|1. FC Köln|Ajax|Juventus|Borussia Dortmund|Bochum|Genk
+Tijani Babangida;Nigeria;DEL;1;Roda JC|VVV-Venlo|Ajax|Vitesse|Genk
+Luuk de Jong;Países Bajos;DEL;0;De Graafschap|Twente|Borussia Mönchengladbach|Newcastle United|PSV|Sevilla|Barcelona|PSV
+Joey Veerman;Países Bajos;MED;0;Volendam|Heerenveen|PSV
+Ibrahim Sangaré;Costa de Marfil;MED;0;Toulouse|PSV|Nottingham Forest
+Malik Tillman;Estados Unidos;MED;0;Bayern Múnich|Rangers|PSV|Bayer Leverkusen
+Ricardo Pepi;Estados Unidos;DEL;0;FC Dallas|Augsburg|Groningen|PSV
+Philipp Cocu;Países Bajos;MED;1;AZ Alkmaar|Vitesse|PSV|Barcelona|PSV|Al-Jazira
+Heurelho Gomes;Brasil;POR;1;Cruzeiro|PSV|Tottenham|Watford
+Mateja Kežman;Serbia;DEL;1;Partizan|PSV|Chelsea|Atlético Madrid|Fenerbahçe|PSG|Zenit|BATE
+Ibrahim Afellay;Países Bajos;MED;1;PSV|Barcelona|Schalke 04|Olympiacos|Stoke City|PSV
+Wim Kieft;Países Bajos;DEL;1;Ajax|Pisa|Torino|PSV|Burdeos|PSV
+Hans van Breukelen;Países Bajos;POR;1;Utrecht|Nottingham Forest|PSV
+Gerald Vanenburg;Países Bajos;MED;1;Ajax|PSV|Júbilo Iwata|Cannes|1860 Múnich
+Erwin Koeman;Países Bajos;MED;1;Groningen|Oostende|Mechelen|PSV|Groningen
+Berry van Aerle;Países Bajos;DEF;1;PSV|Helmond Sport
+Adri van Tiggelen;Países Bajos;DEF;1;Sparta Rotterdam|Groningen|Anderlecht|PSV|Dordrecht
+Óscar Cardozo;Paraguay;DEL;1;Newell's|Benfica|Trabzonspor|Olympiacos|Libertad`;
 // Jugadores poco conocidos: siguen en la base, pero no salen en los juegos de adivinar.
-const LOW=new Set(["Joan García", "Yoane Wissa", "Chris Wood", "Jean-Philippe Mateta", "Stanislav Lobotka", "John McGinn", "Guglielmo Vicario", "Gregor Kobel", "Exequiel Palacios", "Tim Weah", "Folarin Balogun", "Wataru Endo", "Tomáš Souček", "Santillana", "Giuseppe Bergomi", "Giuseppe Signori", "Jürgen Kohler", "Tore André Flo", "Brad Friedel", "Michael Bradley", "Claudio Reyna", "Konrad Laimer", "Aleksandar Pavlović", "Josip Stanišić", "Hiroki Itō", "Waldemar Anton", "Felix Nmecha", "Julian Ryerson", "Maximilian Beier", "Edmond Tapsoba", "Lukáš Hrádecký", "Robert Andrich", "Willi Orbán", "Péter Gulácsi", "Christoph Baumgartner", "Deniz Undav", "Alexander Nübel", "Vincenzo Grifo", "Christian Günter", "Jonas Hofmann", "Oliver Baumann", "Bernd Schneider", "Roman Weidenfeller", "Lars Ricken", "Karl-Heinz Riedle", "Stéphane Chapuisat", "Milos Kerkez", "Levi Colwill", "Wesley Fofana", "Malo Gusto", "Liam Delap", "Romeo Lavia", "Brennan Johnson", "Destiny Udogie", "Nick Pope", "Sven Botman", "Fabian Schär", "Callum Wilson", "Leon Bailey", "Boubacar Kamara", "Seamus Coleman", "Aaron Wan-Bissaka", "Andreas Pereira", "Morgan Gibbs-White", "Elliot Anderson", "Les Ferdinand", "Fran García", "Vedat Muriqi", "Rafael Martín Vázquez", "Txiki Begiristain", "José Mari Bakero", "Julio Salinas", "Fran González", "Noureddine Naybet", "Joseba Etxeberria", "Youssouf Fofana", "Alexis Saelemaekers", "Andrea Cambiaso", "Khéphren Thuram", "Alessandro Buongiorno", "Amir Rrahmani", "André-Frank Zambo Anguissa", "Marten de Roon", "Bryan Cristante", "Gianluca Mancini", "Mattia Zaccagni", "Giancarlo Antognoni", "Enrico Chiesa", "Sebastián Driussi", "Agustín Marchesín", "Valentín Barco", "Emiliano Buendía", "Marcos Senesi", "Daniel Bertoni"]);
+const LOW=new Set(["Joan García", "Yoane Wissa", "Chris Wood", "Jean-Philippe Mateta", "Stanislav Lobotka", "John McGinn", "Guglielmo Vicario", "Gregor Kobel", "Exequiel Palacios", "Tim Weah", "Folarin Balogun", "Wataru Endo", "Tomáš Souček", "Santillana", "Giuseppe Bergomi", "Giuseppe Signori", "Jürgen Kohler", "Tore André Flo", "Brad Friedel", "Michael Bradley", "Claudio Reyna", "Konrad Laimer", "Aleksandar Pavlović", "Josip Stanišić", "Hiroki Itō", "Waldemar Anton", "Felix Nmecha", "Julian Ryerson", "Maximilian Beier", "Edmond Tapsoba", "Lukáš Hrádecký", "Robert Andrich", "Willi Orbán", "Péter Gulácsi", "Christoph Baumgartner", "Deniz Undav", "Alexander Nübel", "Vincenzo Grifo", "Christian Günter", "Jonas Hofmann", "Oliver Baumann", "Bernd Schneider", "Roman Weidenfeller", "Lars Ricken", "Karl-Heinz Riedle", "Stéphane Chapuisat", "Milos Kerkez", "Levi Colwill", "Wesley Fofana", "Malo Gusto", "Liam Delap", "Romeo Lavia", "Brennan Johnson", "Destiny Udogie", "Nick Pope", "Sven Botman", "Fabian Schär", "Callum Wilson", "Leon Bailey", "Boubacar Kamara", "Seamus Coleman", "Aaron Wan-Bissaka", "Andreas Pereira", "Morgan Gibbs-White", "Elliot Anderson", "Les Ferdinand", "Fran García", "Vedat Muriqi", "Rafael Martín Vázquez", "Txiki Begiristain", "José Mari Bakero", "Julio Salinas", "Fran González", "Noureddine Naybet", "Joseba Etxeberria", "Youssouf Fofana", "Alexis Saelemaekers", "Andrea Cambiaso", "Khéphren Thuram", "Alessandro Buongiorno", "Amir Rrahmani", "André-Frank Zambo Anguissa", "Marten de Roon", "Bryan Cristante", "Gianluca Mancini", "Mattia Zaccagni", "Giancarlo Antognoni", "Enrico Chiesa", "Sebastián Driussi", "Agustín Marchesín", "Valentín Barco", "Emiliano Buendía", "Marcos Senesi", "Daniel Bertoni", "Pedro Guilherme", "Rony", "Gabriel Menino", "Ralf", "Luciano", "Luan Guilherme", "Kannemann", "Iarley", "Alan Patrick", "Pablo Vegetti", "Igor Jesus", "Victor Ferraz", "Thiago Ribeiro", "Anderson Polga", "Pote", "Geovany Quenda", "Samu Aghehowa", "Derlei", "Rui Barros", "Fernando Gomes", "Anatoliy Trubin", "António Silva", "Florentino Luís", "Pizzi", "Lima", "Hugo Viana", "Ricardo Horta", "Ivan Fresneda", "Kenneth Taylor", "Jorrel Hato", "Tijani Babangida", "Joey Veerman", "Wim Kieft", "Gerald Vanenburg", "Erwin Koeman", "Berry van Aerle", "Adri van Tiggelen", "Mikel Jauregizar", "Aitor Paredes", "Ander Iturraspe", "Markel Susaeta", "Gaizka Toquero", "Antonio López", "Luis Milla", "Jaime Mata", "Kike García", "Iñigo Pérez", "Fran Beltrán", "Isaac Palazón", "Óscar Trejo", "Joseba Llorente", "Gonzalo Colsa", "Diego López", "Javi Guerra", "Albert Ferrer", "Unai Núñez", "Dani Vivian", "Hugo Duro", "Carlos Alcaraz", "Facundo Buonanotte", "Alan Varela", "Santiago Castro", "Lucas Beltrán", "Luka Romero", "Franco Carboni", "Máximo Perrone", "Tomás Avilés", "Kevin Zenón", "Miguel Merentiel", "Exequiel Zeballos", "Cristian Medina", "Carlos Izquierdoz", "Agustín Rossi", "Esteban Andrada", "Facundo Colidio", "Paulo Díaz", "Milton Casco", "Ignacio Fernández", "Ariel Garcé", "Hernán Díaz", "Ramón Medina Bello", "Ricardo Giusti", "Jorge Olguín", "Américo Gallego", "Federico Insúa", "Gustavo Bou", "Darío Cvitanich", "Maximiliano Salas", "Adrián Martínez", "Gabriel Arias", "Leonardo Sigali", "Agustín Almendra", "Roger Martínez", "Lautaro Acosta", "José Sand", "Walter Erviti", "Nicolás Blandi", "Ignacio Malcorra", "Lucas Bernardi", "Mariano Pavone", "Rodrigo Braña", "Fernando Gamboa", "Pablo Ledesma", "Diego Cagna", "Antonio Barijho", "Gianluca Caprari", "Samuele Ricci", "Michael Folorunsho", "Francesco Caputo", "Antonio Floro Flores", "Simone Barone", "Cristian Zaccardo", "Angelo Di Livio", "Moreno Torricelli", "Attilio Lombardo", "Aldo Serena", "Luca Marchegiani", "Stefano Fiore", "Fulvio Collovati", "Gabriele Oriali", "Ivan Provedel", "Thomas Strakosha", "Stefan Radu", "Federico Gatti", "Manuel Lazzari", "Rade Krunić", "Amine Adli", "Nathan Tella", "Odilon Kossounou", "Simon Rolfes", "Carsten Ramelow", "Yıldıray Baştürk", "Thomas Berthold", "Chris Führich", "Angelo Stiller", "Ermedin Demirović", "Maximilian Mittelstädt", "Lukas Klostermann", "Xaver Schlager", "Grischa Prömel", "Kevin Vogt", "Ralf Fährmann", "Aaron Hunt", "Milot Rashica", "Marvin Ducksch", "Mitchell Weiser", "Pal Dardai", "Zecke Neuendorf", "Marc Guiu", "Filip Jörgensen", "Trevoh Chalobah", "Victor Lindelöf", "Patrick Dorgu", "Rico Lewis", "Nico O'Reilly", "Jacob Murphy", "Dan Burn", "Lewis Hall", "Philippe Albert", "Lee Dixon", "Gary Mabbutt", "Mark Lawrenson", "Phil Neal", "Lou Macari", "Norman Whiteside", "Steve Bruce", "Gary Pallister", "Djed Spence", "Pape Matar Sarr", "Harry Winks", "Jarrad Branthwaite", "Iliman Ndiaye", "Senny Mayulu", "Lucas Chevalier", "Ilya Zabarnyi", "Maxence Caqueret", "Malick Fofana", "Georges Mikautadze", "Benjamin André", "Bafodé Diakité", "Edon Zhegrova", "Maghnes Akliouche", "Thilo Kehrer", "Jonathan Clauss", "Amine Harit", "Joël Bats", "Manuel Amoros", "Maxime Bossis", "Sidney Govou", "Cris", "Dado Pršo", "Jérôme Rothen", "Mamadou Niang", "Bafétimbi Gomis", "Kim Källström", "Moussa Sow", "Hans van Breukelen", "Sebastián Villa", "Leonardo Ponzio"]);
 const KNOWN=p=>!LOW.has(p.n);

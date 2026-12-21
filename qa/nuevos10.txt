@@ -1,0 +1,62 @@
+Bruno Henrique;Brasil;DEL;0;Cruzeiro|Wolfsburg|Santos|Flamengo;1990;L
+Gerson;Brasil;MED;0;Fluminense|Roma|Fiorentina|Flamengo|Marsella|Flamengo|Zenit;1997;ZL
+Pedro Guilherme;Brasil;DEL;0;Fluminense|Fiorentina|Flamengo;1997;L
+Everton Ribeiro;Brasil;MED;1;Coritiba|Cruzeiro|Shabab Al-Ahli|Flamengo|Bahia;1989;ZAL
+Diego Alves;Brasil;POR;1;Atlético Mineiro|Almería|Valencia|Flamengo;1985;L
+Rodrigo Caio;Brasil;DEF;1;São Paulo|Flamengo|Grêmio;1993;L
+Léo Pereira;Brasil;DEF;0;Athletico Paranaense|Flamengo;1996;Z
+Raphael Veiga;Brasil;MED;0;Coritiba|Palmeiras|Athletico Paranaense|Palmeiras|América;1995;ZL
+Dudu;Brasil;DEL;0;Cruzeiro|Dynamo Kiev|Grêmio|Palmeiras|Al-Duhail|Palmeiras|Cruzeiro;1992;L
+Weverton;Brasil;POR;0;Athletico Paranaense|Palmeiras;1987;L
+Gustavo Gómez;Paraguay;DEF;0;Libertad|Lanús|AC Milan|Palmeiras;1993;L
+Rony;Brasil;DEL;0;Remo|Cruzeiro|Albirex Niigata|Náutico|Athletico Paranaense|Palmeiras|Atlético Mineiro;1995;L
+Vitor Roque;Brasil;DEL;0;Cruzeiro|Athletico Paranaense|Barcelona|Real Betis|Palmeiras;2005;
+Gabriel Menino;Brasil;MED;0;Palmeiras|Atlético Mineiro;2000;L
+Paulinho;Brasil;MED;1;Corinthians|Tottenham|Guangzhou Evergrande|Barcelona|Guangzhou Evergrande|Al-Ahli|Corinthians;1988;AL
+Renato Augusto;Brasil;MED;1;Flamengo|Bayer Leverkusen|Corinthians|Beijing Guoan|Corinthians|Fluminense;1988;A
+Cássio Ramos;Brasil;POR;1;Grêmio|PSV|Sparta Rotterdam|Corinthians|Cruzeiro;1987;L
+Fágner;Brasil;DEF;1;Corinthians|PSV|Vitória|Vasco da Gama|Wolfsburg|Corinthians|Cruzeiro;1989;L
+Ralf;Brasil;MED;1;Corinthians|Beijing Guoan|Corinthians;1984;L
+Emerson Sheik;Brasil;DEL;1;São Paulo|Consadole Sapporo|Kawasaki Frontale|Al-Sadd|Fluminense|Corinthians|Botafogo|Flamengo|Ponte Preta|Corinthians;1978;L
+Yuri Alberto;Brasil;DEL;0;Santos|Internacional|Zenit|Corinthians;2001;
+Lucas Moura;Brasil;DEL;0;São Paulo|PSG|Tottenham|São Paulo;1992;
+Luciano;Brasil;DEL;0;Grêmio|Fluminense|São Paulo|Fluminense;1993;
+Jonathan Calleri;Argentina;DEL;0;All Boys|Boca Juniors|Maldonado|São Paulo|West Ham|Las Palmas|Alavés|Espanyol|Osasuna|Mallorca|São Paulo;1993;
+Rogério Ceni;Brasil;POR;1;Sinop|São Paulo;1973;ML
+Miranda;Brasil;DEF;1;Coritiba|Sochaux|São Paulo|Atlético Madrid|Inter|Jiangsu|São Paulo;1984;A
+Germán Cano;Argentina;DEL;0;Lanús|Chacarita|Colón|Sport Recife|Independiente Medellín|León|Pachuca|Vasco da Gama|Fluminense;1988;L
+Paulo Henrique Ganso;Brasil;MED;0;Santos|São Paulo|Sevilla|Amiens|Fluminense;1989;L
+Jhon Arias;Colombia;DEL;0;Patriotas|Independiente Santa Fe|Fluminense|Wolves|Palmeiras;1997;L
+Conca;Argentina;MED;1;River Plate|Universidad Católica|Rosario Central|Vasco da Gama|Fluminense|Guangzhou Evergrande|Fluminense|Shanghai SIPG|Flamengo;1983;
+Thiago Neves;Brasil;MED;1;Paraná|Vegalta Sendai|Fluminense|Hamburgo|Al-Hilal|Flamengo|Fluminense|Al-Hilal|Al-Jazira|Cruzeiro|Grêmio|Sport Recife;1985;
+Luan Guilherme;Brasil;MED;0;Tombense|Grêmio|Corinthians|Santos;1993;L
+Geromel;Brasil;DEF;0;Vitória Guimarães|1. FC Köln|Grêmio;1985;L
+Kannemann;Argentina;DEF;0;San Lorenzo|Atlas|Grêmio;1991;L
+Everton Soares;Brasil;DEL;0;Grêmio|Benfica|Flamengo;1996;A
+Jô;Brasil;DEL;1;Corinthians|CSKA Moscú|Manchester City|Everton|Galatasaray|Internacional|Atlético Mineiro|Al-Shabab|Corinthians|Nagoya Grampus|Corinthians;1987;L
+Fernandão;Brasil;DEL;1;Goiás|Marsella|Toulouse|Internacional|Al-Gharafa|Goiás|São Paulo;1978;L
+Iarley;Brasil;DEL;1;Ferroviário|Boca Juniors|Dorados|Paysandu|Internacional|Goiás|Corinthians;1974;L
+Leandro Damião;Brasil;DEL;1;Internacional|Santos|Cruzeiro|Real Betis|Flamengo|Internacional|Kawasaki Frontale;1989;L
+Enner Valencia;Ecuador;DEL;0;Emelec|Pachuca|West Ham|Everton|Tigres|Fenerbahçe|Internacional|Pachuca;1989;
+Alan Patrick;Brasil;MED;0;Santos|Shakhtar Donetsk|Internacional|Flamengo|Internacional;1991;
+Pablo Vegetti;Argentina;DEL;0;Belgrano|Gimnasia La Plata|Colón|Vasco da Gama;1988;
+Felipe Melo;Brasil;MED;1;Flamengo|Cruzeiro|Grêmio|Mallorca|Racing de Santander|Almería|Fiorentina|Juventus|Galatasaray|Inter|Palmeiras|Fluminense;1983;L
+Igor Jesus;Brasil;DEL;0;Shabab Al-Ahli|Botafogo|Nottingham Forest;2001;L
+Luiz Henrique;Brasil;DEL;0;Fluminense|Real Betis|Botafogo|Zenit;2001;L
+Jefferson;Brasil;POR;1;Botafogo|Cruzeiro|Trabzonspor|Konyaspor|Botafogo;1983;A
+Sebastián Abreu;Uruguay;DEL;1;Defensor Sporting|San Lorenzo|Deportivo La Coruña|Grêmio|Cruz Azul|Nacional|Real Sociedad|River Plate|Aris Salónica|Zaragoza|Botafogo|Figueirense|Rosario Central;1976;
+Marcos Assunção;Brasil;MED;1;Santos|Flamengo|Roma|Real Betis|Al-Ahli|Palmeiras|Santos;1976;
+Ricardo Oliveira;Brasil;DEL;1;Portuguesa|Santos|Valencia|Real Betis|São Paulo|AC Milan|Zaragoza|Real Betis|Al-Jazira|Al-Wasl|Santos|Atlético Mineiro|São Paulo;1980;
+Fábio Santos;Brasil;DEF;1;São Paulo|Monaco|Kashima Antlers|Grêmio|Corinthians|Cruz Azul|Atlético Mineiro|Corinthians;1985;Z
+Victor Ferraz;Brasil;DEF;1;Coritiba|Santos|Internacional|Grêmio;1987;
+Thiago Ribeiro;Brasil;DEL;1;Cruzeiro|Al-Rayyan|Cagliari|Santos|Bahia;1986;
+Everton Cebolinha;Brasil;DEL;0;Grêmio|Benfica|Flamengo|Bahia;1996;
+Ricardinho;Brasil;MED;1;Paraná|Corinthians|Middlesbrough|Santos|São Paulo|Beşiktaş|Corinthians|Al-Rayyan|Atlético Mineiro;1976;M
+Kléberson;Brasil;MED;1;Athletico Paranaense|Manchester United|Beşiktaş|Flamengo|Philadelphia Union;1979;M
+Edílson;Brasil;DEL;1;Guarani|Palmeiras|Benfica|Kashiwa Reysol|Corinthians|Flamengo|Cruzeiro|Vitória|Kashiwa Reysol;1971;M
+Anderson Polga;Brasil;DEF;1;Grêmio|Sporting CP|Corinthians;1979;M
+Vampeta;Brasil;MED;1;Vitória|PSV|Fluminense|Corinthians|Inter|PSG|Flamengo|Corinthians;1974;M
+Juninho Paulista;Brasil;MED;1;Ituano|São Paulo|Middlesbrough|Atlético Madrid|Vasco da Gama|Flamengo|Celtic|Palmeiras|Sydney FC;1973;M
+Belletti;Brasil;DEF;1;Cruzeiro|São Paulo|Atlético Mineiro|Villarreal|Barcelona|Chelsea|Fluminense;1976;MC
+Gilberto;Brasil;DEF;1;Flamengo|Cruzeiro|Grêmio|Hertha Berlín|Tottenham|Cruzeiro;1976;ZA
+Júlio Baptista;Brasil;MED;1;São Paulo|Sevilla|Real Madrid|Arsenal|Roma|Málaga|Cruzeiro|Orlando City|Cluj;1981;A

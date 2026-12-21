@@ -7,9 +7,9 @@
       "issues": {},
       "metrics": {
         "rounds": 500,
+        "ties_resolved": 26,
         "rejoins_ok": 100,
-        "double": 185,
-        "ties_resolved": 18
+        "double": 185
       }
     },
     "Intruso": {
@@ -30,7 +30,7 @@
       "issues": {},
       "metrics": {
         "questions": 1000,
-        "ties_resolved": 11
+        "ties_resolved": 15
       }
     },
     "Reto": {
@@ -51,17 +51,17 @@
       "errors": {},
       "issues": {},
       "metrics": {
-        "decisions": 4109,
+        "decisions": 4075,
         "player_seasons": 1400,
         "finished": 100,
-        "grade_A": 17,
+        "grade_A": 21,
         "phase_start": 100,
         "phase_story": 2100,
         "phase_result": 700,
         "phase_event": 600,
-        "phase_match": 609,
-        "grade_B": 67,
-        "grade_C": 16
+        "phase_match": 575,
+        "grade_B": 70,
+        "grade_C": 9
       }
     },
     "Sala_Intruso": {

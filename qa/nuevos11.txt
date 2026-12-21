@@ -1,0 +1,81 @@
+Pote;Portugal;DEL;0;Famalicão|Sporting CP;1998;
+Pedro Gonçalves;Portugal;MED;0;Braga|Wolves|Famalicão|Sporting CP;1998;
+Francisco Trincão;Portugal;DEL;0;Braga|Barcelona|Wolves|Sporting CP;1999;Z
+Gonçalo Inácio;Portugal;DEF;0;Sporting CP;2001;Z
+Geovany Quenda;Portugal;DEL;0;Sporting CP|Chelsea;2007;Z
+Morten Hjulmand;Dinamarca;MED;0;Admira|Lecce|Sporting CP;1999;
+Sebastián Coates;Uruguay;DEF;1;Nacional|Liverpool|Sunderland|Sporting CP|Nacional;1990;A
+William Carvalho;Portugal;MED;0;Sporting CP|Real Betis;1992;E
+Adrien Silva;Portugal;MED;1;Sporting CP|Leicester City|Monaco|Sampdoria|Rio Ave;1989;E
+Rui Patrício;Portugal;POR;0;Sporting CP|Wolves|Roma|Atalanta;1988;E
+Cédric Soares;Portugal;DEF;0;Sporting CP|Southampton|Inter|Arsenal|Fulham;1991;E
+André Silva;Portugal;DEL;0;Porto|AC Milan|Sevilla|Eintracht Fráncfort|RB Leipzig|Real Sociedad|Werder Bremen;1995;
+Otávio;Portugal;MED;0;Internacional|Porto|Al-Nassr;1995;
+Pepê;Brasil;DEL;0;Grêmio|Porto;1997;
+Galeno;Brasil;DEL;0;Grêmio|Porto|Braga|Porto|Al-Ahli;1997;
+Samu Aghehowa;España;DEL;0;Atlético Madrid|Alavés|Porto;2004;
+Moussa Marega;Malí;DEL;1;Le Poiré|Espérance|Marítimo|Porto|Vitória Guimarães|Porto|Al-Hilal|Al-Ahli;1991;
+Yacine Brahimi;Argelia;DEL;1;Rennes|Clermont|Granada|Porto|Al-Rayyan;1990;
+Héctor Herrera;México;MED;0;Pachuca|Porto|Atlético Madrid|Houston Dynamo|Toluca;1990;
+Jackson Martínez;Colombia;DEL;1;Independiente Medellín|Chiapas|Porto|Atlético Madrid|Guangzhou Evergrande|Portimonense;1986;
+Helton;Brasil;POR;1;Vasco da Gama|Leiria|Porto;1978;
+Bruno Alves;Portugal;DEF;1;Porto|Zenit|Fenerbahçe|Cagliari|Rangers|Parma|Famalicão;1981;E
+Jorge Costa;Portugal;DEF;1;Porto|Charlton|Porto|Standard Lieja;1971;C
+Costinha;Portugal;MED;1;Nacional|Monaco|Porto|Dinamo Moscú|Atalanta;1974;C
+Maniche;Portugal;MED;1;Benfica|Alverca|Porto|Dinamo Moscú|Chelsea|Atlético Madrid|Inter|1. FC Köln|Sporting CP;1977;C
+Derlei;Brasil;DEL;1;Madureira|Leiria|Porto|Dinamo Moscú|Benfica|Sporting CP;1975;C
+Benni McCarthy;Sudáfrica;DEL;1;Ajax|Celta de Vigo|Porto|Blackburn Rovers|West Ham|Orlando Pirates;1977;C
+Fernando Gomes;Portugal;DEL;1;Porto|Sporting Gijón|Porto|Sporting CP;1956;C
+João Pinto;Portugal;DEL;1;Boavista|Benfica|Sporting CP|Boavista|Braga;1971;
+Rui Barros;Portugal;MED;1;Porto|Juventus|Monaco|Marsella|Porto;1965;
+Orkun Kökçü;Turquía;MED;0;Feyenoord|Benfica|Beşiktaş;2000;
+Kerem Aktürkoğlu;Turquía;DEL;0;Galatasaray|Benfica|Fenerbahçe;1998;
+Vangelis Pavlidis;Grecia;DEL;0;Bochum|Willem II|AZ Alkmaar|Benfica;1998;
+Fredrik Aursnes;Noruega;MED;0;Molde|Feyenoord|Benfica;1995;
+Anatoliy Trubin;Ucrania;POR;0;Shakhtar Donetsk|Benfica;2001;
+António Silva;Portugal;DEF;0;Benfica;2003;
+Florentino Luís;Portugal;MED;0;Benfica|Monaco|Getafe|Benfica|Burnley;1999;
+Rafa Silva;Portugal;DEL;0;Feirense|Braga|Benfica|Beşiktaş|Benfica;1993;E
+Pizzi;Portugal;MED;1;Braga|Atlético Madrid|Espanyol|Benfica|İstanbul Başakşehir|Al-Wahda;1989;
+Jonas;Brasil;DEL;1;Guarani|Santos|Grêmio|Valencia|Benfica;1984;
+Luisão;Brasil;DEF;1;Juventus-SP|Cruzeiro|Benfica;1981;A
+Nuno Gomes;Portugal;DEL;1;Boavista|Benfica|Fiorentina|Benfica|Braga|Blackburn Rovers;1976;
+Javi García;España;MED;1;Real Madrid|Osasuna|Real Madrid|Benfica|Manchester City|Zenit|Real Betis|Boavista;1987;
+Nicolás Gaitán;Argentina;DEL;1;Boca Juniors|Benfica|Atlético Madrid|Dalian|Chicago Fire|Lille|Braga;1988;
+Lima;Brasil;DEL;1;Braga|Benfica|Al-Ahli;1983;
+Hugo Viana;Portugal;MED;1;Sporting CP|Newcastle United|Sporting CP|Valencia|Osasuna|Braga|Al-Ahli;1983;Z
+Ricardo Horta;Portugal;DEL;0;Vitória Setúbal|Málaga|Braga;1994;
+Ivan Fresneda;España;DEF;0;Real Valladolid|Sporting CP;2004;
+Dávid Hancko;Eslovaquia;DEF;0;Žilina|Fiorentina|Sparta Praga|Feyenoord|Atlético Madrid;1997;Z
+Jordy Clasie;Países Bajos;MED;0;Feyenoord|Excelsior|Feyenoord|Southampton|Club Brujas|Feyenoord|AZ Alkmaar;1991;
+Pierre van Hooijdonk;Países Bajos;DEL;1;RBC Roosendaal|NAC Breda|Celtic|Nottingham Forest|Vitesse|Benfica|Feyenoord|Fenerbahçe|NAC Breda|Feyenoord;1969;
+Jon Dahl Tomasson;Dinamarca;DEL;1;Heerenveen|Newcastle United|Feyenoord|AC Milan|Stuttgart|Villarreal|Feyenoord;1976;C
+Steven Berghuis;Países Bajos;DEL;0;Twente|VVV-Venlo|AZ Alkmaar|Watford|Feyenoord|Ajax;1991;Z
+Dušan Tadić;Serbia;MED;0;Vojvodina|Groningen|Twente|Southampton|Ajax|Fenerbahçe;1988;Z
+Davy Klaassen;Países Bajos;MED;0;Ajax|Everton|Werder Bremen|Ajax|Inter|Ajax;1993;
+Daley Blind;Países Bajos;DEF;0;Ajax|Groningen|Ajax|Manchester United|Ajax|Bayern Múnich|Girona;1990;Z
+Steven Bergwijn;Países Bajos;DEL;0;PSV|Tottenham|Ajax|Al-Ittihad;1997;
+Kenneth Taylor;Países Bajos;MED;0;Ajax|Lazio;2002;
+Brian Brobbey;Países Bajos;DEL;0;Ajax|RB Leipzig|Ajax|Sunderland;2002;
+Jorrel Hato;Países Bajos;DEF;0;Ajax|Chelsea;2006;Z
+Gabri;España;MED;1;Barcelona|Ajax|Umm-Salal|Sion;1979;C
+Nicolás Lodeiro;Uruguay;MED;0;Nacional|Ajax|Botafogo|Corinthians|Boca Juniors|Seattle Sounders|Orlando City;1989;A
+Finidi George;Nigeria;DEL;1;Calabar Rovers|Iwuanyanwu|Ajax|Real Betis|Mallorca|Ipswich Town|Mallorca;1971;C
+Sunday Oliseh;Nigeria;MED;1;Julius Berger|Liège|Reggiana|1. FC Köln|Ajax|Juventus|Borussia Dortmund|Bochum|Genk;1974;
+Tijani Babangida;Nigeria;DEL;1;Roda JC|VVV-Venlo|Ajax|Vitesse|Genk;1973;
+Luuk de Jong;Países Bajos;DEL;0;De Graafschap|Twente|Borussia Mönchengladbach|Newcastle United|PSV|Sevilla|Barcelona|PSV;1990;
+Joey Veerman;Países Bajos;MED;0;Volendam|Heerenveen|PSV;1998;
+Ibrahim Sangaré;Costa de Marfil;MED;0;Toulouse|PSV|Nottingham Forest;1997;
+Malik Tillman;Estados Unidos;MED;0;Bayern Múnich|Rangers|PSV|Bayer Leverkusen;2002;
+Ricardo Pepi;Estados Unidos;DEL;0;FC Dallas|Augsburg|Groningen|PSV;2003;
+Philipp Cocu;Países Bajos;MED;1;AZ Alkmaar|Vitesse|PSV|Barcelona|PSV|Al-Jazira;1970;
+Heurelho Gomes;Brasil;POR;1;Cruzeiro|PSV|Tottenham|Watford;1981;
+Mateja Kežman;Serbia;DEL;1;Partizan|PSV|Chelsea|Atlético Madrid|Fenerbahçe|PSG|Zenit|BATE;1979;
+Ibrahim Afellay;Países Bajos;MED;1;PSV|Barcelona|Schalke 04|Olympiacos|Stoke City|PSV;1986;
+Wim Kieft;Países Bajos;DEL;1;Ajax|Pisa|Torino|PSV|Burdeos|PSV;1962;E
+Hans van Breukelen;Países Bajos;POR;1;Utrecht|Nottingham Forest|PSV;1956;E
+Gerald Vanenburg;Países Bajos;MED;1;Ajax|PSV|Júbilo Iwata|Cannes|1860 Múnich;1964;E
+Erwin Koeman;Países Bajos;MED;1;Groningen|Oostende|Mechelen|PSV|Groningen;1961;E
+Berry van Aerle;Países Bajos;DEF;1;PSV|Helmond Sport;1962;E
+Adri van Tiggelen;Países Bajos;DEF;1;Sparta Rotterdam|Groningen|Anderlecht|PSV|Dordrecht;1957;E
+Óscar Cardozo;Paraguay;DEL;1;Newell's|Benfica|Trabzonspor|Olympiacos|Libertad;1983;
