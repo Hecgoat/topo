@@ -1,0 +1,115 @@
+/* Figuras de futbolistas (carrera/figuras.js) */
+.tf{display:block;width:100%;height:100%;overflow:visible}
+.tf :is(.arm,.leg,.tr,.hd){transform-box:fill-box;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+.tf .arm,.tf .leg{transform-origin:50% 6%}
+.tf .hd{transform-origin:50% 90%}
+.tf .tr{transform-origin:50% 100%}
+.tf.idle,.tf.ready,.tf.guard{animation:tf-bob 1.6s ease-in-out infinite}
+.tf.ready .al{transform:rotate(16deg)}.tf.ready .ar{transform:rotate(-16deg)}
+.tf.ready .ll{transform:rotate(7deg)}.tf.ready .lr{transform:rotate(-7deg)}
+.tf.gk.ready .al{transform:rotate(38deg)}.tf.gk.ready .ar{transform:rotate(-38deg)}
+.tf.guard .al{transform:rotate(30deg)}.tf.guard .ar{transform:rotate(-30deg)}
+.tf.guard .ll{transform:rotate(12deg)}.tf.guard .lr{transform:rotate(-12deg)}
+.tf.call .ar{transform:rotate(-160deg)}.tf.call .al{transform:rotate(12deg)}
+.tf.call{animation:tf-bob 1s ease-in-out infinite}
+.tf.run .ll,.tf.run .ar{animation:tf-swing .42s ease-in-out infinite alternate}
+.tf.run .lr,.tf.run .al{animation:tf-swing .42s ease-in-out infinite alternate-reverse}
+.tf.run{animation:tf-bob .21s ease-in-out infinite}
+.tf.kick{animation:none}
+.tf.kick .lr{transform:rotate(-58deg)}.tf.back.kick .lr{transform:rotate(-12deg) scaleY(.78)}
+.tf.kick .ll{transform:rotate(6deg)}.tf.kick .al{transform:rotate(50deg)}.tf.kick .ar{transform:rotate(-34deg)}
+.tf.kick .tr,.tf.kick .hd{transform:rotate(-5deg)}
+.tf.jump{animation:tf-up .5s cubic-bezier(.3,1.4,.5,1) both}
+.tf.jump .al{transform:rotate(150deg)}.tf.jump .ar{transform:rotate(-150deg)}
+.tf.jump .ll{transform:rotate(-14deg)}.tf.jump .lr{transform:rotate(24deg)}
+.tf.wall .al{transform:rotate(-28deg)}.tf.wall .ar{transform:rotate(28deg)}
+.tf.slide{animation:none;transform:rotate(-24deg) translateY(10px)}
+.tf.slide .lr{transform:rotate(-60deg)}.tf.slide .al{transform:rotate(90deg)}
+.tf.divel{animation:tf-divel .42s cubic-bezier(.3,1.2,.5,1) both}.tf.diver{animation:tf-diver .42s cubic-bezier(.3,1.2,.5,1) both}
+.tf:is(.divel,.diver) .al{transform:rotate(165deg)}.tf:is(.divel,.diver) .ar{transform:rotate(-165deg)}
+.tf:is(.divel,.diver) .ll{transform:rotate(-10deg)}.tf:is(.divel,.diver) .lr{transform:rotate(18deg)}
+.tf.celebrate{animation:tf-up .45s ease-in-out infinite alternate}
+.tf.celebrate .al{transform:rotate(155deg)}.tf.celebrate .ar{transform:rotate(-155deg)}
+@keyframes tf-bob{50%{transform:translateY(1.5px)}}
+@keyframes tf-swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes tf-up{50%{transform:translateY(-12%)}to{transform:translateY(-8%)}}
+@keyframes tf-divel{to{transform:translate(-55%,6%) rotate(-74deg)}}
+@keyframes tf-diver{to{transform:translate(55%,6%) rotate(74deg)}}
+
+/* Arco: arquero y pateador */
+.arco .kp{top:52px;width:44px;height:74px;margin-left:-22px}
+.arco .kp .tf{filter:drop-shadow(0 4px 6px #0007)}
+.arco .kp:is(.dl,.dr) .arm.al{transform:rotate(160deg)}.arco .kp:is(.dl,.dr) .arm.ar{transform:rotate(-160deg)}
+.arco .kp.up .arm.al{transform:rotate(150deg)}.arco .kp.up .arm.ar{transform:rotate(-150deg)}
+.arco .kp:is(.dl,.dr,.up) .tf{animation:none}
+.arco .ball{z-index:3}
+.arco .ball.fly{animation:tf-spin .55s linear}
+.arco .ball.fly::after{content:'';position:absolute;inset:6px;border-radius:50%;box-shadow:0 0 0 2px #fff4,0 0 14px 6px #fff3}
+.arco .shooter{position:absolute;bottom:-22px;left:calc(50% - 58px);width:52px;height:88px;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 8px #0008);transition:transform .5s ease .35s,opacity .5s ease .35s}
+.arco .shooter:has(.kick){transform:translate(10px,6px)}
+.arco.golazo .shooter .tf{animation:tf-up .4s ease-in-out .7s 3 alternate}
+.arco.golazo .shooter .arm.al{transform:rotate(155deg);transition-delay:.6s}.arco.golazo .shooter .arm.ar{transform:rotate(-155deg);transition-delay:.6s}
+.arco .shout{z-index:4;top:auto;bottom:62px;translate:0 0;font-size:30px}
+@keyframes tf-spin{to{rotate:540deg}}
+
+/* Carriles: regate, pase, cierre, atajada */
+#challenge button .lf{position:absolute;left:50%;top:6px;width:50px;height:84px;margin-left:-25px;pointer-events:none;animation:tf-pop .28s cubic-bezier(.3,1.5,.5,1)}
+#challenge button[data-fig] span{opacity:0}
+#challenge button .lf:empty{display:none}
+#challenge .pair{position:relative;width:100%;height:100%}
+#challenge .pair.marked .marker{position:absolute;left:20px;top:12px;width:44px;height:74px}
+#challenge .striker{position:relative;width:100%;height:100%;animation:tf-come .6s ease-out both}
+#challenge .striker .hero-ball{left:62%;top:62px}
+#challenge .hero{position:absolute;bottom:-6px;width:calc(100%/3);left:calc(100%/3);height:92px;pointer-events:none;transition:left .26s cubic-bezier(.3,1.2,.5,1),transform .4s ease;display:flex;justify-content:center;z-index:1}
+#challenge .hero .tf{width:54px}
+#challenge .hero.lane0{left:0}#challenge .hero.lane2{left:calc(200%/3)}
+#challenge .hero.save{bottom:auto;top:58px}
+#challenge .hero.through{transform:translateY(-70px) scale(.8);transition-duration:.6s}
+#challenge.dribble .hero.go{transform:translateY(-14px)}
+.hero-ball{position:absolute;width:14px;height:14px;border-radius:50%;left:56%;bottom:6px;background:radial-gradient(circle at 48% 40%,#182025 0 22%,#fff 24% 55%,#b9c6d0 75%);box-shadow:0 2px 3px #0007}
+#challenge .hero.pass .hero-ball{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+#challenge .hero.pass.go .hero-ball{transform:translate(calc(var(--to,0%)*2.6),-96px) scale(.7)}
+#challenge.missed .hero .tf{filter:saturate(.5) brightness(.85)}
+@keyframes tf-pop{from{transform:scale(.5) translateY(10px);opacity:0}}
+@keyframes tf-come{from{transform:translateY(-30px) scale(.75);opacity:.4}}
+
+/* Falta: lanzador y barrera que salta */
+#challenge.free .fk-taker{position:absolute;bottom:-16px;left:calc(50% - 64px);width:44px;height:76px;pointer-events:none;filter:drop-shadow(0 4px 6px #0008)}
+#challenge.free:is(.win,.missed) use[y="81"]{animation:tf-hop .45s ease-out}
+@keyframes tf-hop{40%{transform:translateY(-14px)}}
+
+/* Remate y palo */
+.rm-shooter{position:absolute;bottom:-14px;left:calc(50% - 46px);width:40px;height:70px;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px #0008)}
+.rm-keeper{position:absolute;bottom:62px;left:50%;width:30px;height:52px;margin-left:-15px;pointer-events:none;transition:left .4s ease}
+.post .rm-keeper{left:38%}
+#challenge.hit.missed .rm-keeper{left:60%}
+.jumper .body{transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+
+/* Gol: texto y papelitos */
+.gol-burst{position:fixed;left:50%;top:40%;z-index:60;pointer-events:none;width:0;height:0}
+.gol-burst strong{position:absolute;left:0;top:0;translate:-50% -50%;font:900 64px/1 Archivo,system-ui,sans-serif;color:#fff;white-space:nowrap;letter-spacing:-.02em;text-shadow:0 0 0 #0000,0 6px 0 #0c3a26,0 14px 30px #000a;animation:gb-text 1.5s cubic-bezier(.2,1.5,.4,1) both}
+.gol-burst i{position:absolute;left:0;top:0;width:9px;height:14px;border-radius:2px;animation:gb-bit 1.4s cubic-bezier(.15,.7,.4,1) var(--d) both}
+@keyframes gb-text{0%{transform:scale(.3) rotate(-8deg);opacity:0}18%{transform:scale(1.12) rotate(-3deg);opacity:1}30%{transform:scale(1) rotate(-3deg)}80%{opacity:1}to{transform:scale(1.05) rotate(-3deg) translateY(-20px);opacity:0}}
+@keyframes gb-bit{from{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}to{transform:translate(var(--x),calc(var(--y) + 260px)) rotate(var(--r));opacity:0}}
+
+/* Transiciones entre pantallas */
+.fx-in{animation:fx-in .38s cubic-bezier(.2,.9,.3,1) both}
+.fx-in > *{animation:fx-in .42s cubic-bezier(.2,.9,.3,1) both}
+.fx-in > :nth-child(2){animation-delay:.05s}.fx-in > :nth-child(3){animation-delay:.1s}.fx-in > :nth-child(4){animation-delay:.15s}.fx-in > :nth-child(n+5){animation-delay:.2s}
+.fx-zoom{animation:fx-zoom .45s cubic-bezier(.2,1.2,.4,1) both}
+.fx-match{animation:fx-match .6s cubic-bezier(.2,1.3,.4,1) both}
+.fx-flip{display:inline-block;animation:fx-flip .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fx-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes fx-zoom{from{opacity:0;transform:scale(.94)}}
+@keyframes fx-match{from{opacity:0;transform:translateY(-16px) scale(.9)}}
+@keyframes fx-flip{0%{transform:rotateX(90deg)}60%{transform:rotateX(-15deg) scale(1.2)}to{transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+ .tf,.tf *,.fx-in,.fx-in > *,.fx-zoom,.fx-match,.fx-flip,#challenge button .lf,#challenge .striker{animation:none!important;transition-duration:.01s!important}
+}
+
+/* Mascota: en Carrera se asoma por el borde para no tapar botones */
+#ta-btn:not([style*="left"]){right:-22px;transition:right .25s ease,transform .25s ease}
+#ta-btn:not([style*="left"]):is(:hover,:focus-visible,:active){right:10px}
+
+.play:has(.gol-burst) .shout.ok{visibility:hidden}
