@@ -201,6 +201,7 @@ a{color:inherit}
 <script src="carrera/portada.js"></script>
 <script src="carrera/vida.js"></script>
 <script src="carrera/futbol.js"></script>
+<script src="carrera/remates.js"></script>
 <script src="carrera/partido.js"></script>
 <script src="carrera/mundo.js"></script>
 <script src="carrera/temporada.js"></script>
@@ -591,12 +592,10 @@ const SCN={
       ['Mano a mano','El delantero se planta solo delante de ti.',[['Salir a los pies','Valentía',.2,1.5],['Aguantar de pie','Seguro',.26,1],['Hacerte grande','Imponer',.22,1.2]]]]};
 const CTX={liga:['Partido de liga','#0a84ff'],clasico:['El clásico','#ff3b30'],debut:['Tu debut','#30d158'],final:['Final','#ffd60a'],nat:['Con la selección','#bf5af2']};
 let anim=0;
-// ¿La acción es un remate (o una atajada)? Entonces se juega sobre un arco; si no, sobre la barra.
-const isShot=(p,o)=>p.pos==='POR'||/Disparo|Volea|colocar|solo|Cabezazo|Chilena|Picarla|Definir|Regatear|barrera|Potencia|remate/i.test(o[0]);
-const isPass=(p,o)=>!isShot(p,o)&&(p.pos==="MED"||p.pos==="DEL");
+const isShot=(p,o)=>['shot','power','header','post','free','dribble'].includes(o[4]);
+const isPass=(p,o)=>o[4]==='pass';
 STEPS.km=st=>{const p=P();
  ui.emit('fixture',st);
- if(st.sc==null)st.sc=Math.floor(R()*3);
  const [nm,tx,opts]=SCN[p.pos][st.sc];const [cl,col]=CTX[st.ctx]||CTX.liga;
  const title=st.title||cl;const sub=st.sub||'';
  if(st.min==null){
@@ -641,6 +640,7 @@ STEPS.km.after=st=>{
   const sh=$('shout');sh.textContent=ok?(perfect?(gk?'¡PARADÓN!':shot?'¡GOLAZO!':'¡PERFECTO!'):(gk?'¡ATAJADA!':shot?'¡GOL!':'¡BIEN!')):(gk?'GOL EN CONTRA':shot?(d>w?'¡AFUERA!':'¡LA ATAJÓ!'):'NO SALIÓ');sh.className='shout '+(ok?'ok':'ko');
   if(shot){const ar=$('arco'),ball=$('ball'),kp=$('kp'),AW=ar.clientWidth,mx=m.offsetLeft+x*W;
    const out=!ok&&!gk&&d>w;const ty=out?-(ar.clientHeight-40):-ar.clientHeight*.55+(perfect?-10:0);
+   if(!ok)st.miss=out?'La mandas fuera.':'El portero evita el gol con la punta de los dedos.';
    ball.style.transform=`translate3d(${mx-AW/2}px,${ty}px,0) scale(.55)`;
    const kx=gk?(ok?x:(x<.5?Math.min(.9,x+.35):Math.max(.1,x-.35))):(ok?(st.zc<.5?.8:.2):x);
    if(!out){kp.style.left=(m.offsetLeft+kx*W)/AW*100+'%';kp.classList.add(kx<.5?'dl':'dr')}else kp.classList.add('up');
@@ -650,11 +650,24 @@ STEPS.km.after=st=>{
   st.pending=[ok,perfect];save();setTimeout(()=>{if(m.isConnected)finishKM(st,o,ok,perfect)},RM?500:1300)};
  $('shoot').onclick=fire;
  (shot?$('arco'):m).addEventListener('pointerdown',fire,{once:true})};
-function kmText(ok,perfect,o){const p=P(),pos=p.pos;
- if(isShot(p,o)&&pos!=='POR'){return ok?(perfect?'¡Golazo! El estadio se viene abajo.':'¡Gol! Lo celebras con la grada.'):pick(['El balón se va rozando el palo.','El portero la saca con la punta de los dedos.','Se te va alta. La grada se agarra la cabeza.'])}
- if(pos==='POR')return ok?(perfect?'¡Paradón! Atajas el balón sin dar rebote.':'¡Atajada! Mandas el balón al córner.'):pick(['Llegas a tocarla, pero entra.','Te engaña con la mirada. Gol en contra.']);
- if(pos==='DEF')return ok?(perfect?'Robo limpio y salida jugando. Te aplaude hasta el rival.':'Cortas la jugada a tiempo.'):pick(['Llegas tarde y te ven la amarilla.','Te gana la espalda y casi es gol.']);
- return ok?(perfect?'¡Asistencia de gol! Pase perfecto.':'Jugada de peligro creada por ti.'):pick(['El pase se va largo.','Te roban el balón en la salida.'])}
+function kmText(st,ok,perfect,o){
+ if(st.wood==='out')return '¡Al palo! El balón rebota fuera y se salva el rival.';
+ if(st.wood==='in')return '¡Palo y gol! La pelota toca la cara interna del poste y cruza la línea.';
+ if(isPass(P(),o))return ok?(perfect?'¡Asistencia! Tu compañero define tras recibir tu pase.':'El pase rompe la presión y crea peligro.'):pick(['El pase se va largo.','Interceptan tu envío.']);
+ if(o[4]==='claim')return ok?(st.ch===1?'Sales de puños y alejas el peligro.':'Atrapas el centro en el aire. El área es tuya.'):'Calculas mal la salida y el delantero cabecea a gol.';
+ if(o[4]==='save')return ok?(perfect?'¡Paradón! Atajas el balón sin dar rebote.':'¡Atajada! Mandas el balón al córner.'):pick(['Llegas a tocarla, pero entra.','Te engaña con la mirada. Gol en contra.']);
+ if(o[4]==='block')return ok?(perfect?'Robo limpio y salida jugando. Te aplaude hasta el rival.':'Cortas la jugada a tiempo.'):pick(['Llegas tarde y te ven la amarilla.','Te gana la espalda y casi es gol.']);
+ if(o[4]==='header')return ok?(perfect?'¡Gol de cabeza! Te elevas por encima del central y la clavas en la escuadra.':'¡Gol! Ganas el salto y cabeceas a la red.'):'Saltas a destiempo. El centro pasa de largo.';
+ if(o[4]==='power')return ok?'¡Gol! Tu remate sale como un misil y dobla las manos del portero.':st.short?'El remate se queda corto y el portero atrapa el balón.':'Demasiada potencia. El balón se va por encima del larguero.';
+ if(o[4]==='post'&&!ok)return 'La pelota se marcha junto al poste derecho.';
+ if(!ok)return st.miss||'La defensa consigue evitar el gol.';
+ if(o[4]==='post')return '¡Gol! El balón entra pegado al poste.';
+ if(o[4]==='free')return '¡Gol de falta! El balón supera la barrera y se cuela en la red.';
+ if(o[4]==='dribble')return '¡Gol! Dejas atrás al último rival y empujas el balón a la red.';
+ if(o[0]==='Chilena')return '¡Gol de chilena! El estadio se viene abajo.';
+ if(o[0]==='Picarla')return '¡Gol! La vaselina supera al portero.';
+ return perfect?'¡Golazo! El estadio se viene abajo.':'¡Gol! Lo celebras con la grada.';
+}
 function finishKM(st,o,ok,perfect){
  const p=P(),cur=S.cur,isGoal=ok&&isShot(p,o)&&p.pos!=='POR',assist=ok&&perfect&&isPass(p,o);
  cur.km++;if(ok)cur.kmOk++;
@@ -667,9 +680,9 @@ function finishKM(st,o,ok,perfect){
  cur.bonus+=ok?.03*mul:-.02;
  st.res={ok,perfect};
  ui.emit('play',st,o,ok,perfect);
- if(st.onDone){RESOLVE[st.onDone](st,ok);S.q.splice(1,0,{t:'msg',k:st.kick||kicker(),h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:ui.emit('report',st,o,ok,perfect)+kmText(ok,perfect,o),tone:ok?'ok':'ko',fx});advance();return}
+ if(st.onDone){RESOLVE[st.onDone](st,ok);S.q.splice(1,0,{t:'msg',k:st.kick||kicker(),h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:ui.emit('report',st,o,ok,perfect)+kmText(st,ok,perfect,o),tone:ok?'ok':'ko',fx});advance();return}
  if(st.ctx==='debut'&&ok)addHL('Debuta con el primer equipo y deja huella');
- resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',ui.emit('report',st,o,ok,perfect)+kmText(ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
+ resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',ui.emit('report',st,o,ok,perfect)+kmText(st,ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
 
 // ================= Tanda de penales =================
 // Se tira penal por penal. Si eres de campo, eliges dónde patea tu equipo (el 3.º lo tiras tú);
@@ -934,7 +947,7 @@ STEPS.end.after=()=>{
  $('same').onclick=()=>{draft={origin:S.life?.originId,name:p.name,nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-const ui=careerUI({get s(){return S},STEPS,advance,BEST,P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,transfer,card,resultStep,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
+const ui=careerUI({get s(){return S},SCN,STEPS,advance,BEST,P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,transfer,card,resultStep,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
  restart(){S=blank();draft=null;render()}});
 // Exponer para pruebas automáticas
 window.__car={get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance};

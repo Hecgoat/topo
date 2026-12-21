@@ -25,7 +25,7 @@
     if($('#challenge')){
       const mode=$('#challenge').className;count(mode);
       $('#ready').click();
-      if(mode==='free')$('#ready').click();
+      if(['free','claim','header','post','power'].includes(mode))$('#ready').click();
       else for(let j=0;j<(mode==='dribble'?3:1);j++){
         fireNext();
         $('#challenge button:is(.incoming,.mate:not(.marked),[class=""])').click();

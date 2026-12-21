@@ -12,9 +12,9 @@
   });
   on('report',(st,o,ok,perfect)=>{
     const score=st.mk.slice(),s=game.s,p=P();
-    let comment=st.min+'′ · '+o[0];
+    let comment=st.min+'′ · '+o[0]+(st.wood==='in'?' · Palo y gol':st.wood==='out'?' · Al palo':'');
     if(ok&&((game.isShot(p,o)&&p.pos!=='POR')||(perfect&&game.isPass(p,o))))score[0]++;
-    else if(!ok&&p.pos==='POR')score[1]++;
+    else if(!ok&&['save','claim'].includes(o[4]))score[1]++;
     if(st.onDone){
       const pens=st.onDone==='natFinal'&&!ok;
       const won=st.onDone==='contFinal'?s.last.cont.won:st.onDone==='natSemi'?s.tour.semiOk:s.tour.win;
@@ -38,11 +38,7 @@
   });
 
   function type(st,o){
-    if(P().pos==='POR')return 'save';
-    if(o[0].startsWith('Regatear'))return 'dribble';
-    if(P().pos==='DEL'&&st.sc===2&&game.isShot(P(),o))return 'free';
-    if(game.isPass(P(),o))return 'pass';
-    if(P().pos==='DEF'&&st.sc!==1)return 'block';
+    return Object.hasOwn(rules,o[4])?o[4]:null;
   }
   const rules={
     save:'Pulsa Preparado. Cuando veas el balón, toca su zona antes de que entre.',
@@ -80,6 +76,7 @@
       <button id="ready" class="big">Preparado</button></div>`;
   });
   on('startGame',(st,o,finish)=>{
+    if(!type(st,o))return;
     const el=document.getElementById('challenge'),ready=document.getElementById('ready'),call=document.getElementById('call');
     const mode=type(st,o),lanes=[...el.querySelectorAll('button')],p=P();
     const limit=(650+(game.s.cur.reaction||0)+o[2]*1900+(p.ovr-60)*6+p.form*2+p.moral+(st.ctx==='debut'?400:0))*(RM?2:1);
