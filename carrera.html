@@ -199,6 +199,7 @@ a{color:inherit}
 <script src="carrera/interfaz.js"></script>
 <script src="carrera/vida.js"></script>
 <script src="carrera/partido.js"></script>
+<script src="carrera/mundo.js"></script>
 <script>
 {
 // ================= Utilidades =================
@@ -937,7 +938,7 @@ STEPS.end.after=()=>{
  $('same').onclick=()=>{draft={name:p.name,nat:S.hist.length?p.nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
+const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,req,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
  restart(){S=blank();draft=null;render()}});
 // Exponer para pruebas automáticas
 window.__car={get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance};

@@ -165,3 +165,7 @@ dialog h2{font-size:21px;color:white;margin-right:auto}
  @keyframes ballin{from{transform:translateY(-40px) scale(.45)}to{transform:translateY(12px) scale(1.35)}}
 }
 body:has(#app:is([data-step=km],[data-step=pens])) :is(#ta-tip,#ta-btn){display:none!important}
+.rank div{flex:1}
+.rank small{display:block;color:var(--soft);margin-top:2px}
+.rank.you,.rival{color:var(--lime);font-weight:700}
+.rival{margin-bottom:12px;text-align:center;font-size:14px}

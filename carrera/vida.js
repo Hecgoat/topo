@@ -8,6 +8,7 @@
     if(list.length>35)list.pop();
   }
   const press=(title,text)=>add('press',{title,text});
+  on("press",(title,text)=>{press(title,text)});
   const pending=m=>!m.answer&&m.year===P().year&&!game.s.fin;
   const unread=()=>phone().inbox.filter(pending).length;
   const count=n=>Math.round(n).toLocaleString('es-ES');
