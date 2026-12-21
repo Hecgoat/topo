@@ -213,3 +213,10 @@ body:has(#app:is([data-step=km],[data-step=pens])) :is(#ta-tip,#ta-btn){display:
  .reveal{gap:12px;padding:14px}
  .reveal h2{font-size:20px}
 }
+.plans .opt{padding:11px 14px}
+.plans .opt small{font-size:13px;margin-top:3px}
+.plans details{margin-top:12px}
+.plans summary{cursor:pointer;color:var(--lime);font-weight:700;padding:12px 0}
+.plans:has(details[open]) .opts{display:none}
+.plans h3{margin:20px 0 10px}
+.plans details button{margin-bottom:8px}

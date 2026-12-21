@@ -91,7 +91,7 @@
   on('startGame',(st,o,finish)=>{
     const el=document.getElementById('challenge'),ready=document.getElementById('ready'),call=document.getElementById('call');
     const mode=type(st,o),lanes=[...el.querySelectorAll('button')],p=P();
-    const limit=(650+o[2]*1900+(p.ovr-60)*6+p.form*2+p.moral+(st.ctx==='debut'?400:0))*(RM?2:1);
+    const limit=(650+(game.s.cur.reaction||0)+o[2]*1900+(p.ovr-60)*6+p.form*2+p.moral+(st.ctx==='debut'?400:0))*(RM?2:1);
     let step=0,target,start,ended=false,perfect=true,timer,frame;
     function end(ok){
       if(ended||!el.isConnected)return;
@@ -132,7 +132,7 @@
       const axis=el.querySelector('.aim');
       el.classList.toggle('horizontal',step===1);
       goal=step?(seed(st,'bend')%2?.78:.22):.72;
-      width=Math.min(.4,o[2]+p.ovr/630);
+      width=Math.min(.45,(o[2]+p.ovr/630)*(1+(game.s.cur.accuracy||0)/100));
       axis.style.setProperty('--start',(goal-width/2)*100+'%');
       axis.style.setProperty('--end',(goal+width/2)*100+'%');
       call.textContent=step?'2 / 2 · Efecto':'1 / 2 · Altura';
