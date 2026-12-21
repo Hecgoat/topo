@@ -3338,9 +3338,10 @@ window.replayIntro=playIntro;
 audioButton.addEventListener('click',()=>introAudio?introSoundOff():introSoundOn());
 skip.addEventListener('click',()=>finishIntro());
 it.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finishIntro()}else if(e.key==='Tab'){if(e.shiftKey&&document.activeElement===audioButton){e.preventDefault();skip.focus()}else if(!e.shiftKey&&document.activeElement===skip){e.preventDefault();audioButton.focus()}}});
-// La cinemática sale cada vez que abres Topo (una vez por visita); con «Saltar intro» la pasas.
-// Si en esta misma visita ya la viste (por ejemplo, vuelves desde Adivina o Precio XI), no se repite.
-let seenIntro=false;try{seenIntro=sessionStorage.getItem('topo2:intro-s')==='1';sessionStorage.setItem('topo2:intro-s','1')}catch(e){}
+// La cinemática sale siempre que abres o recargas Topo. Solo se salta si vuelves desde otro juego
+// de la misma web (Adivina, Precio XI, Carrera), para no verla cada vez que cambias de juego.
+let seenIntro=false;try{const r=document.referrer?new URL(document.referrer):null;seenIntro=!!(r&&r.origin===location.origin&&/(adivina|precio-xi|carrera)\.html$/.test(r.pathname))}catch(e){}
+if(window.__noIntro)seenIntro=true; // solo para las pruebas automáticas
 if(seenIntro){it.hidden=true;it.classList.add('out');it.setAttribute('aria-hidden','true')}else playIntro();
 }
 </script>

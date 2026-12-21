@@ -108,3 +108,6 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Algunos dependen de tu posición, edad, fama, dinero, club o temporada anterior, y varios tienen continuación.
 - No se repite un evento de un año al siguiente y los ya vistos salen menos. El reto viral sale como mucho una vez. En modo intensa hay de 1 a 3 eventos por temporada.
 - Prueba `qa/sala/t_eventos.py`: juega carreras completas y cuenta qué eventos salieron.
+
+## La cinemática sale siempre
+- Sale cada vez que abres o recargas Topo (también en la vista previa). Solo se salta al volver desde Adivina, Precio XI o Carrera. Antes se guardaba «ya la viste» mientras la pestaña siguiera abierta y en la vista previa casi nunca salía.

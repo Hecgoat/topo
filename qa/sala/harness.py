@@ -44,7 +44,7 @@ async def player(browser,store,name,url,errs,extra_ls=None,skew=0):
     ls={'topo2:intro':'1','topo2:obdone':'true'}
     for m in ['inicio','topo','tray','sala','precio','carrera','adivina']: ls['topo2:ayuda:'+m]='1'
     ls.update(extra_ls or {})
-    await ctx.add_init_script('(()=>{const o=%s;for(const k in o)if(localStorage.getItem(k)==null)localStorage.setItem(k,o[k]);try{sessionStorage.setItem("topo2:intro-s","1")}catch(e){}})()'%json.dumps(ls))
+    await ctx.add_init_script('(()=>{const o=%s;for(const k in o)if(localStorage.getItem(k)==null)localStorage.setItem(k,o[k]);window.__noIntro=true;})()'%json.dumps(ls))
     if skew: await ctx.add_init_script('(()=>{const k=%d,D=Date,N=D.now.bind(D);class S extends D{constructor(...a){super(...(a.length?a:[N()+k]))}static now(){return N()+k}};window.Date=S})()'%skew)
     pg=await ctx.new_page(); pg.name=name
     pg.on('pageerror',lambda e:errs.append(f'{name}: {e}'))
