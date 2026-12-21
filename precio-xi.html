@@ -73,6 +73,21 @@
  #v-precio{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 @media(max-width:760px){main,header{padding-inline:12px}#v-precio{padding-bottom:32px}.xi-config .xi-source{font-size:12px}}#xi-head .rbtn{font-size:14px}#precio .xi-count .on{color:#092413}
+
+/* Presupuesto y liga final */
+.xi-cash{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}
+.xi-cash>div{background:#ffffff0d;border-radius:12px;padding:8px 10px}.xi-cash small{display:block;font-size:11px;opacity:.7}.xi-cash b{font-size:16px}
+.xi-bar{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-bottom:10px}.xi-bar i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .4s}
+.xi-skip{background:#ffffff0d;border-radius:12px;padding:12px;margin:10px 0}
+.xi-out{background:#ff3b3022;border:1px solid #ff3b3055;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.xi-liga{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.xi-liga th{font-size:11px;font-weight:600;opacity:.6;text-align:center;padding:4px}.xi-liga td{padding:8px 4px;text-align:center;border-top:1px solid #ffffff14}
+.xi-liga td:nth-child(2){text-align:left;font-weight:600}.xi-liga td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.xi-liga tr.xi-champ td{background:#d2fc6122}.xi-liga tr.xi-champ td:first-child{border-radius:10px 0 0 10px}.xi-liga tr.xi-champ td:last-child{border-radius:0 10px 10px 0}
+.xi-match{background:#ffffff0a;border-radius:12px;padding:10px 12px;margin:6px 0}.xi-sc{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.xi-sc span:first-child{text-align:right}.xi-sc b{font-size:20px;min-width:62px;text-align:center}.xi-match small{display:block;text-align:center;opacity:.7;margin-top:4px;font-size:12px}
+.xi-gol{list-style:none;padding:0;margin:8px 0}.xi-gol li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:7px 0;border-top:1px solid #ffffff14}.xi-gol small{opacity:.65}
+.xi-sq{background:#ffffff0a;border-radius:12px;padding:10px 12px;margin:6px 0}.xi-sq summary{cursor:pointer;font-weight:600}.xi-sq p{font-size:13px;line-height:1.6;opacity:.85}
+.xi-note{font-size:13px;opacity:.7}
 </style><script>
 /* Topo · configuración pública de Firebase para las salas en vivo.
    Las reglas de Firestore controlan el acceso; no incluir credenciales privadas. */
@@ -88,7 +103,7 @@ window.TOPO_FIREBASE = {
 </head><body>
 <header><a href="index.html#inicio">← TOPO</a><button id="help" aria-expanded="false" aria-controls="reglas">Cómo se juega</button></header>
 <main id="v-precio"><div id="xi-head"><h1>Precio <em>XI</em></h1></div>
-<div hidden id="reglas"><p>Elige un celular para jugar por turnos o crea una sala y comparte el código.</p><p>Escribe el valor en millones de euros. Quien más se acerque con el puesto libre ficha al jugador. Si hay empate, se sortea el fichaje.</p><p>Gana el once más valioso. La precisión acumulada desempata.</p></div>
+<div hidden id="reglas"><p>Elige un celular para jugar por turnos o crea una sala y comparte el código.</p><p>Cada equipo tiene <b>500 M€</b>. Sale un futbolista y los que necesitan ese puesto escriben cuánto vale: el que más se acerca lo ficha y se le descuenta del presupuesto. Si no te conviene, pasa y guarda el dinero.</p><p>Los que ya tienen ese puesto no juegan esa ronda. Reparte bien: uno caro y dos baratos… Si no completas los 11, quedas descalificado.</p><p>Al final, los onces juegan una liga todos contra todos con goleadores. El campeón gana la partida.</p></div>
 <div id="precio"><p>Preparando la partida…</p></div></main>
 <script src="precio-mercado.js"></script>
 <script>
@@ -135,50 +150,101 @@ const pool=MARKET.map((p,i)=>({...p,i,v:Math.round(p.v*100),role:Object.keys(spe
 const money=v=>(v/100).toLocaleString('es-ES',{maximumFractionDigits:2})+' M€';
 const read=s=>{s=String(s).trim().replace(',','.');return /^(?:\d{1,3}(?:\.\d{1,2})?|\.\d{1,2})$/.test(s)&&+s<=500?Math.round(+s*100):null};
 const token=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('');
+// Cada equipo empieza con 500 M€ y solo gasta cuando ficha. Quien no completa su once por quedarse sin dinero, queda descalificado.
+const BUDGET=50000;
+const left=t=>t.budget??(BUDGET-t.total);
 function create(names,seed=token()){
  if(names.length<2||names.length>8||new Set(names.map(n=>n.trim().toLowerCase())).size!==names.length||names.some(n=>!n.trim()||n.length>18))throw Error('Usa entre 2 y 8 nombres diferentes.');
- const deck=[],n=names.length;
+ const deck=[],ds=[],n=names.length;
  for(const [s,role] of slots.entries()){
   const free=pool.filter(p=>p.role===role&&!deck.includes(p.i)),known=p=>!(typeof MARKET_LOW!=='undefined'&&MARKET_LOW.has(p.n));
   const list=[...shuffle(free.filter(known),seed+s),...shuffle(free.filter(p=>!known(p)),seed+s+'b')];
   if(list.length<n)throw Error('Faltan jugadores para '+role);
-  deck.push(...list.slice(0,n).map(p=>p.i));
+  // Más opciones que equipos (hasta 2 extra) y al menos una barata, para poder administrar el dinero
+  const later=slots.slice(s+1).filter(r=>r===role).length,k=Math.max(n,Math.min(n+2,list.length-later*n));let pickd=list.slice(0,k);
+  if(!pickd.some(p=>p.v<=1500)){const c=list.slice(k).find(p=>p.v<=1500);if(c)pickd[k-1]=c}
+  pickd=shuffle(pickd,seed+s+'o');deck.push(...pickd.map(p=>p.i));ds.push(...pickd.map(()=>s));
  }
- return {seed,names,deck,round:0,stage:'bid',teams:names.map(name=>({name,total:0,points:0,exact:0,xi:{}})),log:[]}
+ return {seed,names,deck,ds,round:0,stage:'bid',budget:BUDGET,teams:names.map(name=>({name,total:0,points:0,exact:0,budget:BUDGET,xi:{}})),log:[]}
 }
-const slot=g=>Math.floor(g.round/g.names.length);
+const slotOf=(g,r)=>g.ds?g.ds[r]:Math.floor(r/g.names.length);
+const slot=g=>slotOf(g,g.round);
 const eligible=(g,i)=>g.teams[i].xi[slot(g)]==null;
 const rank=g=>g.teams.map((_,i)=>i).sort((i,j)=>g.teams[j].total-g.teams[i].total||g.teams[j].points-g.teams[i].points);
 function resolve(g,bids){
  if(g.stage!=='bid')throw Error('Ronda ya cerrada.');
  const s=slot(g),p=pool[g.deck[g.round]],lot=shuffle(g.names.map((_,i)=>i),g.seed+'-tie-'+g.round);
- const rows=g.names.map((_,i)=>{const b=bids[i],valid=Number.isInteger(b)&&b>=0&&b<=50000,d=valid?Math.abs(p.v-b):null;return {i,b:valid?b:null,d,can:eligible(g,i),pts:valid?Math.max(0,Math.round(100*(1-d/p.v))):0}});
+ // Solo juegan los que tienen ese puesto libre. «P» = pasó (no lo quiere y guarda el dinero).
+ const rows=g.names.map((_,i)=>{const can=eligible(g,i),b=bids[i],pass=b==='P',valid=can&&!pass&&Number.isInteger(b)&&b>=0&&b<=50000,d=valid?Math.abs(p.v-b):null;
+  return {i,b:valid?b:null,pass,d,can,money:left(g.teams[i])>=p.v,pts:valid?Math.max(0,Math.round(100*(1-d/p.v))):0}});
  rows.sort((a,b)=>(a.d??1e8)-(b.d??1e8)||lot.indexOf(a.i)-lot.indexOf(b.i));
- const free=rows.filter(r=>r.can),w=free[0],t=g.teams[w.i];
- t.xi[s]=p.i;t.total+=p.v;
- for(const r of rows){g.teams[r.i].points+=r.pts;if(r.d===0)g.teams[r.i].exact++}
- // Regla del malo: el 60 % de las veces, al peor estimador con la plaza libre le toca automáticamente un jugador flojo del mismo puesto.
- let auto=null;const others=free.slice(1);
+ const bidders=rows.filter(r=>r.can&&r.b!=null),broke=bidders.filter(r=>!r.money).map(r=>r.i),w=bidders.find(r=>r.money);
+ if(w){const t=g.teams[w.i];t.xi[s]=p.i;t.total+=p.v;t.budget=left(t)-p.v}
+ for(const r of rows){if(!r.can)continue;g.teams[r.i].points+=r.pts;if(r.d===0)g.teams[r.i].exact++}
+ // Regla del malo: el 60 % de las veces, al peor estimador (que no pasó) le toca un jugador flojo del mismo puesto, y lo paga.
+ let auto=null;const others=w?bidders.filter(r=>r.i!==w.i&&!broke.includes(r.i)):[];
  if(others.length&&rng(g.seed+'-malo-'+g.round)()<.6){
-  const loser=others[others.length-1],used=new Set([...g.deck,...g.teams.flatMap(t=>Object.values(t.xi))]);
-  const fit=q=>q.role===slots[s]&&!used.has(q.i)&&q.a<=31,known=q=>!(typeof MARKET_LOW!=='undefined'&&MARKET_LOW.has(q.n));
+  const loser=others[others.length-1],lt=g.teams[loser.i],used=new Set([...g.deck,...g.teams.flatMap(t=>Object.values(t.xi))]);
+  const fit=q=>q.role===slots[s]&&!used.has(q.i)&&q.a<=31&&q.v<=left(lt),known=q=>!(typeof MARKET_LOW!=='undefined'&&MARKET_LOW.has(q.n));
   let c=pool.filter(q=>fit(q)&&known(q));if(!c.length)c=pool.filter(fit);c.sort((a,b)=>a.v-b.v);
   const m=c.length?c[Math.floor(rng(g.seed+'-malo2-'+g.round)()*Math.min(3,c.length))]:null;
-  if(m){g.teams[loser.i].xi[s]=m.i;g.teams[loser.i].total+=m.v;auto={w:loser.i,id:m.i}}
+  if(m){lt.xi[s]=m.i;lt.total+=m.v;lt.budget=left(lt)-m.v;auto={w:loser.i,id:m.i}}
  }
- g.log.push({s,id:p.i,w:w.i,draw:free.length>1&&w.d===free[1].d,rows,auto});g.stage='reveal';
+ g.log.push({s,id:p.i,w:w?w.i:-1,draw:!!w&&bidders.length>1&&bidders[1].d===w.d,rows,auto,broke});g.stage='reveal';
+}
+
+// ================= Liga final: todos contra todos con los onces fichados =================
+// Todo sale de la semilla de la partida: en todos los celulares da el mismo resultado.
+const rate=v=>Math.max(60,Math.min(95,Math.round(60+7.2*Math.log(1+v/100)))); // media según valor de mercado
+const SW={POR:0,LD:.7,DFC:.5,LI:.7,MCD:1,MC:2,ED:4,DC:6,EI:4};
+function squad(g,i){const t=g.teams[i];return slots.map((r,k)=>{const p=pool[t.xi[k]];return p?{n:p.n,r:rate(p.v),pos:r}:{n:'Canterano ('+r+')',r:54,pos:r,kid:1}})}
+function liga(g){
+ // Quien no completó los 11 (se quedó sin dinero o pasó de más) queda descalificado y no juega la liga
+ const out=g.teams.map((_,i)=>i).filter(i=>Object.keys(g.teams[i].xi).length<11),teams=g.teams.map((_,i)=>i).filter(i=>!out.includes(i));
+ const n=teams.length,R=rng(g.seed+'-liga'),sq=g.names.map((_,i)=>squad(g,i));
+ const avg=(i,ks)=>ks.reduce((s,k)=>s+sq[i][k].r,0)/ks.length;
+ const att=i=>avg(i,[6,7,8,9,10]),def=i=>(sq[i][0].r*2+avg(i,[1,2,3,4,5])*5)/7;
+ const pois=l=>{let k=0,p=Math.exp(-l),c=p;const u=R();while(u>c&&k<9){k++;p*=l/k;c+=p}return k};
+ // Calendario: método del círculo (con descanso si son impares). Con 4 o menos, ida y vuelta.
+ const ids=[...teams];if(n%2)ids.push(-1);const m=ids.length,days=[];
+ for(let d=0;n>=2&&d<m-1;d++){const day=[];for(let k=0;k<m/2;k++){const a=ids[k],b=ids[m-1-k];if(a<0||b<0)continue;day.push(d%2?[b,a]:[a,b])}days.push(day);ids.splice(1,0,ids.pop())}
+ if(n<=4)days.push(...days.map(d=>d.map(([a,b])=>[b,a])));
+ const tab=teams.map(i=>({i,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0})),gol={};
+ const scorer=i=>{const c=sq[i].map(x=>({x,w:SW[x.pos]*Math.max(1,x.r-50)}));const tot=c.reduce((s,y)=>s+y.w,0);let u=R()*tot;for(const y of c){if((u-=y.w)<=0)return y.x}return c[c.length-1].x};
+ const jornadas=days.map(day=>day.map(([h,a])=>{
+  const lh=Math.max(.2,1.45*Math.exp((att(h)-def(a))/11)+.15),la=Math.max(.2,1.2*Math.exp((att(a)-def(h))/11));
+  const gh=pois(lh),ga=pois(la),sc=[];
+  for(let k=0;k<gh;k++){const x=scorer(h);sc.push({t:h,n:x.n,min:1+Math.floor(R()*90)})}
+  for(let k=0;k<ga;k++){const x=scorer(a);sc.push({t:a,n:x.n,min:1+Math.floor(R()*90)})}
+  sc.sort((x,y)=>x.min-y.min);
+  return {h,a,gh,ga,sc}}));
+ return {jornadas,sq,att,def,out,teams,tabla:upto=>{const T=tab.map(r=>({...r})),G={},at=i=>T.find(r=>r.i===i);
+   jornadas.slice(0,upto).forEach(d=>d.forEach(m=>{const H=at(m.h),A=at(m.a);H.pj++;A.pj++;H.gf+=m.gh;H.gc+=m.ga;A.gf+=m.ga;A.gc+=m.gh;
+    if(m.gh>m.ga){H.g++;A.p++;H.pts+=3}else if(m.gh<m.ga){A.g++;H.p++;A.pts+=3}else{H.e++;A.e++;H.pts++;A.pts++}
+    m.sc.forEach(x=>{const k=x.t+'|'+x.n;G[k]=(G[k]||0)+1})}));
+   T.sort((x,y)=>y.pts-x.pts||(y.gf-y.gc)-(x.gf-x.gc)||y.gf-x.gf||g.teams[y.i].points-g.teams[x.i].points);
+   const goleadores=Object.entries(G).map(([k,v])=>{const [t,n]=k.split('|');return {t:+t,n,v}}).sort((x,y)=>y.v-x.v||x.n.localeCompare(y.n));
+   return {T,goleadores}}}
 }
 // Siguiente ronda jugable: se saltan los puestos que ya están completos.
-function nextRound(g){let r=g.round+1;while(r<g.deck.length&&g.teams.every(t=>t.xi[Math.floor(r/g.names.length)]!=null))r++;return r}
-function next(g){if(g.stage!=='reveal')return;const r=nextRound(g);if(r>=g.deck.length)g.stage='end';else{g.round=r;g.stage='bid'}}
-let mode='localSetup',g=null,tab=0,local=[],names=[],count=2,code='',room=null,players={},unsub=[],busy=false,err='',lock=false,ask=false,viewLog=false,watchKey='',pulse=null;
+function nextRound(g){let r=g.round+1;while(r<g.deck.length&&g.teams.every(t=>t.xi[slotOf(g,r)]!=null))r++;return r}
+// Al cerrar el mercado: a quien le falte un puesto se le hace un fichaje de emergencia con el más barato que pueda pagar.
+// Si ni así le alcanza, el puesto queda vacío y ese equipo queda descalificado.
+function emergency(g){const used=new Set(g.teams.flatMap(t=>Object.values(t.xi))),line={POR:'POR',LD:'DEF',DFC:'DEF',LI:'DEF',MCD:'MED',MC:'MED',ED:'DEL',DC:'DEL',EI:'DEL'};g.emer=[];
+ g.teams.forEach((t,i)=>slots.forEach((r,k)=>{if(t.xi[k]!=null)return;
+  const c=pool.filter(q=>!used.has(q.i)&&(q.role===r||q.p===line[r])).sort((a,b)=>(a.role===r?0:1)-(b.role===r?0:1)||a.v-b.v);const q=c.find(q=>q.v<=left(t));
+  if(q){t.xi[k]=q.i;t.total+=q.v;t.budget=left(t)-q.v;used.add(q.i);g.emer.push({i,k,id:q.i})}else g.emer.push({i,k,id:-1})}))}
+function next(g){if(g.stage!=='reveal')return;const r=nextRound(g);if(r>=g.deck.length){emergency(g);g.stage='end'}else{g.round=r;g.stage='bid'}}
+let ligaJ=0,mode='localSetup',g=null,tab=0,local=[],names=[],count=2,code='',room=null,players={},unsub=[],busy=false,err='',lock=false,ask=false,viewLog=false,watchKey='',pulse=null;
 const root=$('precio'),title=$('xi-head');
 const btn=(a,l,c='',more='')=>'<button type="button" class="'+c+'" data-xi="'+a+'" '+more+'>'+l+'</button>';
 const by=i=>esc(g.names[i]),ref=(id='')=>DB.doc('rooms/'+code+(id?'/players/'+id:''));
 const host=()=>room?.host===cid;
 const saveLocal=()=>scopedSet('xi-v1',{g,local});
 const turn=()=>g.seed+':'+g.round;
-const getBids=()=>room.order.map(id=>{const p=players[id];return p?.gr===turn()?read(p.guess):null});
+const getBids=()=>room.order.map(id=>{const p=players[id];return p?.gr===turn()?(p.guess==='pasa'?'P':read(p.guess)):null});
+// Turno en un celular: el siguiente equipo con el puesto libre que todavía no respondió
+const localTurn=()=>g.names.findIndex((_,k)=>eligible(g,k)&&local[k]===undefined);
 const liveList=()=>Object.values(players).filter(p=>fresh(p,50000)).sort((a,b)=>a.j-b.j);
 const dateLine='<p class="xi-source">Valores de Transfermarkt · mayo–junio de 2026 · millones de euros</p>';
 const tones=['#d2fc61','#9ed9ff','#ffb594','#ddafff','#8ff3dc','#ffcaea','#ffd979','#c0caff'];
@@ -188,7 +254,7 @@ function pitch(team,s=-1){
  return '<div class="xi-field" aria-label="Formación 4-3-3">'+[[10,9,8],[7,5,6],[4,3,2,1],[0]].map(row=>'<div>'+row.map(marker).join('')+'</div>').join('')+'</div>'
 }
 function table(){
- return '<div class="xi-board">'+rank(g).map((i,j)=>{const t=g.teams[i];return btn('tab',`<small>${j+1}</small><i style="background:${tones[i]}"></i><strong>${by(i)}</strong><small>${Object.keys(t.xi).length}/11</small><b>${money(t.total)}</b><small>${t.points} pts</small>`,tab===i?'chosen':'','data-i="'+i+'"')}).join('')+'</div>';
+ return '<div class="xi-board">'+rank(g).map((i,j)=>{const t=g.teams[i];return btn('tab',`<small>${j+1}</small><i style="background:${tones[i]}"></i><strong>${by(i)}</strong><small>${Object.keys(t.xi).length}/11</small><b>${money(left(t))}</b><small>quedan</small>`,tab===i?'chosen':'','data-i="'+i+'"')}).join('')+'</div>';
 }
 function setup(){
  const last=store.get('xi-room',''),sav=scopedGet('xi-v1',null);
@@ -203,28 +269,54 @@ function setup(){
  ${dateLine}</div><div class="xi-preview">${pitch()}</div></div>`
 }
 function reveal(){
- const h=g.log[g.log.length-1],p=pool[h.id],free=h.rows.filter(r=>r.can);
- return `<div class="xi-box xi-reveal"><div class="xi-kicker">Valor de mercado</div><h2>${esc(p.n)}</h2><div class="xi-price">${money(p.v)}</div><h3>${by(h.w)} ficha a ${esc(p.n)}</h3>
- <p>${free.every(r=>r.b===null)?'Sin ofertas válidas para la plaza. Asignación por sorteo.':free.length===1?'Era el único equipo con esa plaza libre.':h.draw?'Igual distancia. Desempate por sorteo.':'Mejor estimación con la plaza libre.'}</p>
- <div class="xi-bids"><div><span>Equipo</span><span>Oferta</span><span>Error</span><span>Puntos</span></div>${h.rows.map(r=>`<div class="${r.i===h.w?'xi-win':''}"><strong>${r.i===h.w?'★ ':''}${by(r.i)}${!r.can?' · ✓':''}</strong><span>${r.b==null?'Pasó':money(r.b)}</span><span>${r.d==null?'—':money(r.d)}</span><b>+${r.pts}</b></div>`).join('')}</div>
- ${free.length<g.names.length?'<small>✓ Ya tenía cubierta esta plaza.</small>':''}
- ${h.auto?`<p class="xi-auto"><b>${by(h.auto.w)}</b> se queda sin oferta ganadora y le toca automáticamente <b>${esc(pool[h.auto.id].n)}</b> (${money(pool[h.auto.id].v)}).</p>`:''}
- ${mode==='local'||host()?btn('next',nextRound(g)>=g.deck.length?'Ver clasificación final':'Siguiente futbolista →','xi-main'):'<p>Esperando al anfitrión…</p>'}</div>`
+ const h=g.log[g.log.length-1],p=pool[h.id],pl=h.rows.filter(r=>r.can);
+ const why=h.w<0?(pl.every(r=>r.pass)?'Todos pasaron. Nadie lo ficha.':h.broke?.length?'A nadie le alcanzaba el presupuesto.':'Nadie hizo una oferta válida.')
+  :h.broke?.length?`${h.broke.map(by).join(' y ')} se ${h.broke.length>1?'acercaron':'acercó'} más, pero no le alcanzaba el presupuesto.`
+  :pl.length===1?'Era el único equipo con ese puesto libre.':h.draw?'Igual distancia. Desempate por sorteo.':'La mejor estimación se lo lleva.';
+ return `<div class="xi-box xi-reveal"><div class="xi-kicker">Valor de mercado</div><h2>${esc(p.n)}</h2><div class="xi-price">${money(p.v)}</div>
+ <h3>${h.w<0?'Queda libre':by(h.w)+' ficha a '+esc(p.n)}</h3><p>${why}</p>
+ <div class="xi-bids"><div><span>Equipo</span><span>Oferta</span><span>Error</span><span>Le queda</span></div>${pl.map(r=>`<div class="${r.i===h.w?'xi-win':''}"><strong>${r.i===h.w?'★ ':''}${by(r.i)}</strong><span>${r.pass?'Pasó':r.b==null?'—':money(r.b)}</span><span>${r.d==null?'—':money(r.d)}</span><b>${money(left(g.teams[r.i]))}</b></div>`).join('')}</div>
+ ${h.auto?`<p class="xi-auto"><b>${by(h.auto.w)}</b> se queda sin la oferta ganadora y le toca <b>${esc(pool[h.auto.id].n)}</b> (${money(pool[h.auto.id].v)}), que se descuenta de su presupuesto.</p>`:''}
+ ${mode==='local'||host()?btn('next',nextRound(g)>=g.deck.length?'Cerrar el mercado →':'Siguiente futbolista →','xi-main'):'<p>Esperando al anfitrión…</p>'}</div>`
 }
 function bid(){
- const s=slot(g),p=pool[g.deck[g.round]],online=mode==='live',i=online?room.order.indexOf(cid):local.length,bids=online?getBids():local,done=bids.filter(v=>v!=null).length,locked=online&&bids[i]!=null;
+ const s=slot(g),p=pool[g.deck[g.round]],online=mode==='live',i=online?room.order.indexOf(cid):localTurn(),bids=online?getBids():local,
+  el=g.names.map((_,k)=>k).filter(k=>eligible(g,k)),done=el.filter(k=>bids[k]!=null).length,locked=online&&bids[i]!=null,can=i>=0&&eligible(g,i),t=g.teams[i];
+ const faltan=t?11-Object.keys(t.xi).length:0,porPuesto=t&&faltan?left(t)/faltan:0;
  return `<div class="xi-box"><div class="xi-kicker">${labels[s]} · ${slots[s]}</div><h2>${esc(p.n)}</h2><p>${esc(p.lg)} · ${p.a} años en la edición de referencia</p>
- <div class="xi-turn" style="--team:${tones[i]}">${online?by(i):'Turno de '+by(i)}</div>
- <p>${eligible(g,i)?'Puedes ficharlo. ¿Cuánto vale?':'Plaza cubierta. Juegas por puntos de precisión.'}</p>
- ${locked?'<h3>Oferta enviada · '+money(bids[i])+'</h3>':`<form id="xi-form" autocomplete="off"><div class="xi-amount"><input required aria-label="Valor en millones de euros" inputmode="decimal" maxlength="6" id="xi-value" placeholder="0,00"><b>M€</b></div><small>De 0 a 500 M€ · 1,5 equivale a 1 500 000 €</small><button class="xi-main" type="submit">${online?'Enviar estimación':i===g.names.length-1?'Enviar y revelar':'Guardar y pasar el dispositivo'}</button></form>`}
- <p>${done} de ${g.names.length} respuestas · ${g.names.filter((_,k)=>eligible(g,k)).length} plazas libres</p>
- ${online?'<div class="xi-status">'+bids.map((b,k)=>'<span>'+(b==null?'○ ':'✓ ')+by(k)+'</span>').join('')+'</div>':''}
- ${online&&host()&&locked&&done<g.names.length?btn('closeRound','Cerrar sin las respuestas pendientes','xi-wide'):''}
+ ${i>=0?`<div class="xi-turn" style="--team:${tones[i]}">${online?by(i):'Turno de '+by(i)}</div>
+  <div class="xi-cash"><div><small>Te quedan</small><b>${money(left(t))}</b></div><div><small>Puestos por cubrir</small><b>${faltan}</b></div><div><small>Para cada uno</small><b>${money(Math.round(porPuesto))}</b></div></div>
+  <div class="xi-bar"><i style="width:${Math.max(0,Math.min(100,left(t)/BUDGET*100))}%"></i></div>`:''}
+ ${!can?`<p class="xi-skip">Ya tienes ${labels[s].toLowerCase()}. Esta ronda la juegan ${el.map(by).join(', ')}.</p>`
+  :locked?'<h3>'+(bids[i]==='P'?'Pasaste este jugador':'Oferta enviada · '+money(bids[i]))+'</h3>'
+  :`<p>¿Cuánto vale? El que más se acerca lo ficha y se le descuenta del presupuesto. Si no te conviene, pasa y guarda el dinero para otro puesto. <b>Si te quedas sin dinero antes de completar los 11, quedas descalificado.</b></p>
+  <form id="xi-form" autocomplete="off"><div class="xi-amount"><input required aria-label="Valor en millones de euros" inputmode="decimal" maxlength="6" id="xi-value" placeholder="0,00"><b>M€</b></div><small>De 0 a 500 M€ · 1,5 equivale a 1 500 000 €</small><button class="xi-main" type="submit">${online?'Enviar estimación':done===el.length-1?'Enviar y revelar':'Guardar y pasar el celular'}</button></form>
+  ${btn('pass','Pasar: no lo quiero','xi-wide')}`}
+ <p>${done} de ${el.length} respuestas · juegan los que necesitan ${slots[s]}</p>
+ ${online?'<div class="xi-status">'+el.map(k=>'<span>'+(bids[k]==null?'○ ':'✓ ')+by(k)+'</span>').join('')+'</div>':''}
+ ${online&&host()&&done<el.length&&(locked||!can)?btn('closeRound','Cerrar sin las respuestas pendientes','xi-wide'):''}
  ${dateLine}</div>`
 }
 function results(){
- const a=rank(g),t=g.teams[a[0]],w=a.filter(i=>g.teams[i].total===t.total&&g.teams[i].points===t.points),best=Math.max(...g.teams.map(t=>t.points));
- return `<div class="xi-box"><div class="xi-kicker">Fin del mercado · ${g.deck.length} fichajes</div><h2>${w.length>1?'Empate · ': 'Campeón · '}${w.map(by).join(' y ')}</h2><div class="xi-price">${money(t.total)}</div><p>Mejor precisión · ${a.filter(i=>g.teams[i].points===best).map(by).join(' y ')} · ${best} pts</p>${table()}${btn('share','Copiar clasificación','xi-wide')}${mode==='local'||host()?btn('repeat','Revancha','xi-main'):''}</div>`
+ const L=liga(g),J=L.jornadas.length,{T,goleadores}=L.tabla(ligaJ),fin=ligaJ>=J,out=L.out;
+ const em=(g.emer||[]).filter(e=>e.id>=0),emer=em.length?`<div class="xi-note"><b>Fichajes de emergencia:</b> ${em.map(e=>`${by(e.i)} → ${esc(pool[e.id].n)} (${money(pool[e.id].v)})`).join(' · ')}</div>`:'';
+ const fuera=out.length?`<div class="xi-out"><b>Descalificado${out.length>1?'s':''}:</b> ${out.map(i=>`${by(i)} (${11-Object.keys(g.teams[i].xi).length} puesto${11-Object.keys(g.teams[i].xi).length>1?'s':''} sin cubrir, le quedaron ${money(left(g.teams[i]))})`).join(' · ')}. No completó su once y pierde la partida.</div>`:'';
+ const once=i=>`<details class="xi-sq"><summary>${by(i)} · gastó ${money(g.teams[i].total)} · ataque ${Math.round(L.att(i))} / defensa ${Math.round(L.def(i))}</summary><p>${L.sq[i].map(x=>`${x.pos} ${esc(x.n)} <b>${x.r}</b>`).join(' · ')}</p></details>`;
+ if(L.teams.length<2){const w=L.teams[0];
+  return `<div class="xi-box"><div class="xi-kicker">Fin del mercado</div><h2>${w==null?'Nadie completó su once':'🏆 Gana '+by(w)}</h2>${fuera}<p>${w==null?'Todos se quedaron sin dinero o sin jugadores. No hay campeón.':'Es el único equipo que completó su once dentro del presupuesto.'}</p>${w!=null?once(w):''}
+  ${btn('share','Copiar resultado','xi-wide')}${mode==='local'||host()?btn('repeat','Revancha','xi-main'):''}</div>`}
+ const tabla=`<table class="xi-liga"><thead><tr><th></th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${T.map((r,k)=>`<tr class="${fin&&k===0?'xi-champ':''}"><td>${k+1}</td><td><i style="background:${tones[r.i]}"></i>${by(r.i)}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.gf-r.gc>0?'+':''}${r.gf-r.gc}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table>`;
+ const last=ligaJ>0?L.jornadas[ligaJ-1]:null;
+ const partidos=last?`<div class="xi-kicker">Jornada ${ligaJ} de ${J}</div>${last.map(m=>`<div class="xi-match"><div class="xi-sc"><span>${by(m.h)}</span><b>${m.gh} - ${m.ga}</b><span>${by(m.a)}</span></div><small>${m.sc.length?m.sc.map(x=>`${x.min}' ${esc(x.n.split(' ').slice(-1)[0])}`).join(' · '):'Sin goles'}</small></div>`).join('')}`:'';
+ const top=goleadores.slice(0,5);
+ if(ligaJ===0)return `<div class="xi-box"><div class="xi-kicker">Fin del mercado</div><h2>Ahora, a la cancha</h2>${fuera}${emer}<p>${L.teams.length} equipos juegan una liga todos contra todos${L.teams.length<=4?' a ida y vuelta':''}. El campeón de la liga gana la partida.</p>
+  ${L.teams.map(once).join('')}<p class="xi-note">Cuanto más valen tus jugadores, mejor rinden. Los puestos sin cubrir los ocupa un canterano.</p>
+  ${btn('lnext','Jugar la jornada 1 →','xi-main')}${btn('lall','Simular toda la liga','xi-wide')}</div>`;
+ const champ=T[0];
+ return `<div class="xi-box">${fin?`<div class="xi-kicker">Liga terminada</div><h2>🏆 Campeón · ${by(champ.i)}</h2><p>${champ.pts} puntos · ${champ.g} victorias · ${champ.gf} goles a favor</p>`:'<h2>Liga de Precio XI</h2>'}
+  ${fuera}${partidos}${tabla}
+  ${top.length?`<div class="xi-kicker">Goleadores</div><ol class="xi-gol">${top.map(x=>`<li><span>${esc(x.n)}</span><small>${by(x.t)}</small><b>${x.v}</b></li>`).join('')}</ol>`:''}
+  ${fin?btn('share','Copiar resultado','xi-wide')+(mode==='local'||host()?btn('repeat','Revancha','xi-main'):''):btn('lnext',`Jornada ${ligaJ+1} →`,'xi-main')+btn('lall','Simular el resto','xi-wide')}</div>`
 }
 function draw(){
  if(cur!=='precio')return;
@@ -259,7 +351,7 @@ function publish(board,ids=room.order){
 async function autoResolve(force=false){
  if(lock||!host()||g?.stage!=='bid')return;
  // Quien se fue o perdió la conexión no bloquea la ronda: cuenta como que pasó
- const bids=getBids(),act=new Set(liveList().map(p=>p.id));if(!force&&room.order.some((id,k)=>bids[k]==null&&act.has(id)))return;
+ const bids=getBids(),act=new Set(liveList().map(p=>p.id));if(!force&&room.order.some((id,k)=>bids[k]==null&&act.has(id)&&eligible(g,k)))return;
  lock=true;try{const clone=JSON.parse(JSON.stringify(g));resolve(clone,bids);await publish(clone)}catch(e){fail(e)}finally{lock=false}
 }
 function refresh(){
@@ -274,13 +366,13 @@ function refresh(){
  // Relevo: si el anfitrión se va, el siguiente jugador conectado sigue la partida
  if(!host()){const act=liveList().filter(p=>room.order.includes(p.id));if(act.length&&!act.some(p=>p.id===room.host)&&act[0].id===cid)ref().update({host:cid}).catch(()=>{})}
  const key=stamp()+'-'+room.over+'-'+room.host,change=key!==watchKey;
- if(change){watchKey=key;g=room.score.xi;if(!g)return;tab=g.stage==='end'?rank(g)[0]:room.order.indexOf(cid);err='';if($('xi-value'))$('xi-value').value='';if(cur==='precio')window.scrollTo({top:0,behavior:'instant'})}
+ if(change){watchKey=key;const ng=room.score.xi;if(ng&&(!g||ng.seed!==g.seed||ng.stage!=='end'))ligaJ=0;g=ng;if(!g)return;tab=g.stage==='end'?rank(g)[0]:room.order.indexOf(cid);err='';if($('xi-value'))$('xi-value').value='';if(cur==='precio')window.scrollTo({top:0,behavior:'instant'})}
  if(!g)return;
  const state=g.stage==='bid'?JSON.stringify(getBids()):'';
  if(change||state!==lastState){
  lastState=state;
  if(!change&&g.stage==='bid'&&$('xi-value')&&getBids()[room.order.indexOf(cid)]==null){
- const values=getBids(),st=root.querySelector('.xi-status');if(st){st.innerHTML=values.map((b,k)=>'<span>'+(b==null?'○ ':'✓ ')+by(k)+'</span>').join('');st.previousElementSibling.textContent=values.filter(x=>x!=null).length+' de '+g.names.length+' respuestas · '+g.names.filter((_,k)=>eligible(g,k)).length+' plazas libres'}
+ const values=getBids(),st=root.querySelector('.xi-status');if(st){st.innerHTML=values.map((b,k)=>'<span>'+(b==null?'○ ':'✓ ')+by(k)+'</span>').join('');draw()}
  }else draw()
  }
  autoResolve()
@@ -309,7 +401,7 @@ async function run(a,i){
  if(busy)return;busy=true;tell('');
  try{
  if(a==='count'||a==='shared'||a==='online'){if(mode==='localSetup')for(let k=0;k<count;k++)names[k]=$('xin'+k)?.value??names[k]??'';mode=a==='online'?'menu':'localSetup';if(a==='count')count=i;draw()}
- if(a==='start'){names=Array.from({length:count},(_,k)=>$('xin'+k).value.trim()||'Equipo '+(k+1));take(create(names))}
+ if(a==='start'){names=Array.from({length:count},(_,k)=>$('xin'+k).value.trim()||'Equipo '+(k+1));ligaJ=0;take(create(names))}
  if(a==='resume'){const saved=scopedGet('xi-v1',null);local=saved.local;g=saved.g;mode='local';tab=g.stage==='end'?rank(g)[0]:0;draw()}
  if(a==='create'||a==='join'){
  const b=root.querySelector('[data-xi="'+a+'"]');
@@ -322,23 +414,24 @@ async function run(a,i){
  }
  if(a==='launch'&&host()){const l=liveList();check(l.some(x=>x.id===cid),'Espera a que cargue tu equipo.');await publish(create(l.map(p=>p.name)),l.map(p=>p.id))}
  if(a==='field'){tab=mode==='live'?room.order.indexOf(cid):g.stage==='bid'?local.length:tab;draw();root.querySelector('.xi-preview')?.scrollIntoView?.({block:'start',behavior:RM?'auto':'smooth'})}if(a==='backTop')window.scrollTo({top:0,behavior:'instant'});if(a==='tab'){tab=i;viewLog=!!$('xi-history')?.open;draw();root.querySelector('.xi-preview')?.scrollIntoView?.({block:'nearest',behavior:RM?'auto':'smooth'})}
- if(a==='send'&&g?.stage==='bid'){
- const v=read($('xi-value').value);check(v!==null,'Escribe un valor entre 0 y 500 con hasta dos decimales.');
+ if((a==='send'||a==='pass')&&g?.stage==='bid'){
+ const v=a==='pass'?'P':read($('xi-value').value);check(v!==null,'Escribe un valor entre 0 y 500 con hasta dos decimales.');
  if(mode==='local'){
- $('xi-value').value='';local.push(v);
- if(local.length===g.names.length){resolve(g,local);tab=g.log[g.log.length-1].w}else tab=local.length;
+ const k=localTurn();if(k<0)return;if($('xi-value'))$('xi-value').value='';local[k]=v;
+ if(localTurn()<0){resolve(g,g.names.map((_,j)=>local[j]??null));const w=g.log[g.log.length-1].w;tab=w>=0?w:0}else tab=localTurn();
  saveLocal();draw()
  }else{
- const id=turn();check(players[cid]?.gr!==id,'Tu oferta ya está registrada.');await ref(cid).update({gr:id,guess:String(v/100),t:Date.now()})
+ const id=turn();check(players[cid]?.gr!==id,'Tu oferta ya está registrada.');await ref(cid).update({gr:id,guess:v==='P'?'pasa':String(v/100),t:Date.now()})
  }}
+ if(a==='lnext'||a==='lall'){const J=liga(g).jornadas.length;ligaJ=a==='lall'?J:Math.min(J,ligaJ+1);draw()}
  if(a==='closeRound'&&host()&&confirm('¿Cerrar esta ronda? Los que falten recibirán cero puntos. Si nadie con plaza libre respondió, se sorteará el fichaje.'))await autoResolve(true);
  if(a==='next'&&g.stage==='reveal'){
- if(mode==='local'){next(g);local=[];tab=g.stage==='end'?rank(g)[0]:0;saveLocal();draw()}
+ if(mode==='local'){next(g);local=[];ligaJ=0;tab=g.stage==='end'?0:Math.max(0,localTurn());saveLocal();draw()}
  else if(host()){const clone=JSON.parse(JSON.stringify(g));next(clone);await publish(clone)}
  }
- if(a==='repeat'&&g.stage==='end'){if(mode==='local')take(create(g.names));else if(host())await publish(create(g.names))}
+ if(a==='repeat'&&g.stage==='end'){ligaJ=0;if(mode==='local')take(create(g.names));else if(host())await publish(create(g.names))}
  if(a==='leave'){if(mode==='live'){store.set('xi-room','');if(host()&&!g){await ref().update({over:true})}else await ref(cid).update({gone:true,t:Date.now()}).catch(()=>{})}clear();draw()}
- if(a==='share'||a==='copy'){await navigator.clipboard.writeText(a==='copy'?code:'Precio XI · TOPO\n'+rank(g).map((j,k)=>(k+1)+'. '+g.names[j]+' · '+money(g.teams[j].total)+' · '+g.teams[j].points+' pts').join('\n'));tell('Copiado')}
+ if(a==='share'||a==='copy'){await navigator.clipboard.writeText(a==='copy'?code:(()=>{const L=liga(g),{T,goleadores}=L.tabla(L.jornadas.length);return 'Precio XI · TOPO · Liga final\n'+(L.out.length?'Descalificados: '+L.out.map(i=>g.names[i]).join(', ')+'\n':'')+T.map((r,k)=>(k+1)+'. '+g.names[r.i]+' · '+r.pts+' pts ('+r.gf+'-'+r.gc+')').join('\n')+(goleadores[0]?'\nPichichi: '+goleadores[0].n+' ('+goleadores[0].v+')':'')})());tell('Copiado')}
  if(['start','resume','next','repeat','send','leave','create','join','launch'].includes(a))window.scrollTo({top:0,behavior:'instant'})
  }catch(e){if(e.message.startsWith('Usa entre'))tell(e.message);else fail(e)}finally{busy=false}
 }

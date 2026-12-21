@@ -32,8 +32,8 @@ async def run(n=3,leave_host=False):
                 await until(active[0],"()=>XI.isHost()",t=15000,what='relevo de anfitrión');host=active[0]
             st=await host.evaluate("XI.state().stage")
             if st=='reveal':
-                await until(host,"()=>document.querySelector('[data-xi=next]')",what='botón siguiente');await host.click('[data-xi=next]')
-                await until(host,"r=>XI.state().stage!=='reveal'||XI.state().round!==r",await host.evaluate("XI.state().round"),what='avanza')
+                await until(host,"()=>document.querySelector('[data-xi=next]')",what='botón siguiente');r0=await host.evaluate("XI.state().round");await host.click('[data-xi=next]')
+                await until(host,"r=>XI.state().stage!=='reveal'||XI.state().round!==r",r0,what='avanza')
             if rounds>60: raise AssertionError('no termina')
         finals=[await pg.evaluate("JSON.stringify(XI.state().teams.map(t=>[t.total,t.points]))") for pg in active]
         assert len(set(finals))==1,f'resultados distintos {finals}'

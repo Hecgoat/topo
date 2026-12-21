@@ -115,3 +115,14 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 ## Web publicada y reglas de Firebase
 - La web está publicada con GitHub Pages en https://hecgoat.github.io/topo/ (rama gh-pages).
 - firestore.rules v17: las salas en vivo aceptan Muerte súbita (g = ms, campos goal, cn, co y hasta 30 rondas). Hay que publicarlas en la consola de Firebase para que funcionen.
+
+## Precio XI: presupuesto de 500 M€ y liga final
+- Cada equipo empieza con 500 M€. Solo se descuenta cuando fichas. En cada ronda ves cuánto te queda, cuántos puestos te faltan y cuánto tienes para cada uno.
+- Si no te conviene un jugador puedes «Pasar» y guardar el dinero.
+- Los que ya tienen ese puesto no juegan esa ronda (si ya tienes portero, no te toca el siguiente portero).
+- Si el que más se acercó no puede pagarlo, se lo lleva el siguiente que sí pueda.
+- En cada puesto salen hasta dos opciones más que equipos, con al menos una barata.
+- Al cerrar el mercado, a quien le falte un puesto se le hace un fichaje de emergencia con el más barato que pueda pagar. Si no le alcanza, queda descalificado.
+- Al final, los onces juegan una liga todos contra todos (ida y vuelta si son 4 o menos): partidos jornada a jornada o simulados de golpe, goles con minuto y autor, tabla y goleadores. El campeón de la liga gana la partida. La media de cada jugador sale de su valor de mercado.
+- Desde el inicio de Topo, Precio XI abre siempre precio-xi.html (una sola versión del juego).
+- Pruebas: qa/test-standalone.cjs reescrito para las reglas nuevas; qa/sala/t_xi_local.py (partidas en un celular con pases al azar).

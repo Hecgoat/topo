@@ -26,19 +26,22 @@ for(let n=2;n<=8;n++){
 const names=Array.from({length:n},(_,i)=>'Team '+i);
 for(let seed=0;seed<100;seed++){
 const g=x.create(names,'test'+seed);
-checkXI.equal(new Set(g.deck.map(i=>x.pool[i].n)).size,11*n);
+checkXI.equal(new Set(g.deck.map(i=>x.pool[i].n)).size,g.deck.length);checkXI(g.deck.length>=11*n&&g.deck.length<=11*(n+2));
 while(g.stage!=='end'){const j=g.round;
-let p=x.pool[g.deck[j]],s=Math.floor(j/n);
-checkXI.equal(p.role,x.slots[s]);let b=names.map((_,i)=>seed===0?p.v:seed===1?null:(i*1111+j*223+seed*323)%25000);
-let d=b.map((v,i)=>x.eligible(g,i)?v==null?1e8:Math.abs(v-p.v):Infinity);
-x.resolve(g,b);let h=g.log.at(-1),w=h.w;checkXI.equal(d[w],Math.min(...d));checkXI.equal(g.teams[w].xi[s],p.i);
+let p=x.pool[g.deck[j]],s=g.ds[j];
+checkXI.equal(p.role,x.slots[s]);let b=names.map((_,i)=>seed===0?p.v:seed===1?null:seed%7===0&&i===0?'P':(i*1111+j*223+seed*323)%25000);
+const before=g.teams.map(t=>t.budget);
+let d=b.map((v,i)=>x.eligible(g,i)&&v!=='P'&&v!=null&&before[i]>=p.v?Math.abs(v-p.v):Infinity);
+x.resolve(g,b);let h=g.log.at(-1),w=h.w;
+if(w>=0){checkXI.equal(d[w],Math.min(...d));checkXI.equal(g.teams[w].xi[s],p.i);checkXI.equal(g.teams[w].budget,before[w]-p.v)}else checkXI(d.every(v=>v===Infinity),'nadie podía o quiso ficharlo');
 if(h.auto){autos++;const m=x.pool[h.auto.id];checkXI.equal(m.role,x.slots[s]);checkXI.equal(g.teams[h.auto.w].xi[s],m.i);checkXI.notEqual(h.auto.w,w);checkXI(!g.deck.includes(m.i))}
+for(const t of g.teams){checkXI(t.budget>=0,'presupuesto negativo');checkXI.equal(t.budget+t.total,50000)}
 rounds++;bids+=n;x.next(g)
 }
-checkXI.equal(g.stage,'end');for(let t of g.teams){checkXI.equal(Object.keys(t.xi).length,11);checkXI.equal(t.total,Object.values(t.xi).reduce((v,i)=>v+x.pool[i].v,0))}
-checkXI.equal(g.teams[x.rank(g)[0]].total,Math.max(...g.teams.map(t=>t.total)))
+checkXI.equal(g.stage,'end');for(let t of g.teams){checkXI.equal(t.total,Object.values(t.xi).reduce((v,i)=>v+x.pool[i].v,0));checkXI(t.budget>=0)}
+for(const e of g.emer||[])if(e.id<0)checkXI(Object.keys(g.teams[e.i].xi).length<11)
 }
-if(n===2){checkXI(autos/1100>.5&&autos/1100<.7,'La regla del malo debe salir en torno al 60 % de los puestos: '+autos/1100)}
+if(n===2){checkXI(autos>50,'La regla del malo debe salir a menudo: '+autos)}
 console.log(n,'participants, 100 completed')
 }
 console.log({rounds,bids});
