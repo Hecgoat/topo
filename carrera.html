@@ -205,6 +205,7 @@ a{color:inherit}
 <script src="carrera/remates.js"></script>
 <script src="carrera/partido.js"></script>
 <script src="carrera/mundo.js"></script>
+<script src="carrera/ritmo.js"></script>
 <script src="carrera/temporada.js"></script>
 <script src="carrera/finanzas.js"></script>
 <script src="carrera/legado.js"></script>
@@ -345,7 +346,13 @@ function apply(fx){const p=P(),out=[];
  return out}
 
 // Paso con resultado y botón continuar
-function resultStep(kick,title,msg,tone,fx,kc){S.q.splice(1,0,{t:'msg',k:kick,h:title,m:msg,tone,fx,kc});advance()}
+function resultStep(kick,title,msg,tone,fx,kc){
+ const result={t:'msg',k:kick,h:title,m:msg,tone,fx,kc};
+ const compact=S.mode==='express'||S.cur.gamesPlanned===2;
+ if(compact&&S.q[1]?.t==='sim')S.cur.recap=result;
+ else S.q.splice(1,0,result);
+ advance();
+}
 
 // ================= Pasos =================
 const STEPS={};
@@ -364,10 +371,10 @@ STEPS.create=()=>{
  <div class="field"><span class="lab">Posición</span>${seg('fpos',[['POR','Portero'],['DEF','Defensa'],['MED','Medio'],['DEL','Delantero']],draft.pos)}</div>
  <div class="field"><span class="lab">Estilo de juego</span>${seg('fsty',STYLE[draft.pos].map((s,i)=>[i,s[0]]),draft.style,3)}
  <p class="note" id="style-note">${STYLE[draft.pos][draft.style][1]}</p></div>
- <details class="advanced" ${draft.open?'open':''}><summary>Personalizar <span id="setup-desc">${draft.foot} · ${draft.mode==='express'?'Exprés':'Intensa'}</span></summary>
+ <div class="field pace"><span class="lab">Duración aproximada</span>${seg('fmode',[['intensa','Normal','10 min'],['express','Exprés','5 min']],draft.mode,2)}</div>
+ <details class="advanced" ${draft.open?'open':''}><summary>Personalizar <span id="setup-desc">${draft.foot}</span></summary>
  ${ui.emit("origins",draft)}
  <div class="field"><span class="lab">Pierna hábil</span>${seg('ffoot',[['Diestro','Diestro'],['Zurdo','Zurdo'],['Ambidiestro','Ambidiestro']],draft.foot,3)}<p class="note">Ambidiestro amplía la zona de acierto a cambio de dos puntos de media inicial.</p></div>
- <div class="field"><span class="lab">Ritmo</span>${seg('fmode',[['intensa','Intensa','Decide cada año'],['express','Exprés','Solo lo esencial']],draft.mode,2)}</div>
  <div class="field"><label for="fcode">Código de un amigo (opcional)</label><input id="fcode" maxlength="5" autocomplete="off" placeholder="5 caracteres" value="${esc(draft.code)}" style="text-transform:uppercase"><p class="note">El mismo perfil y código dan el mismo punto de partida. Tus decisiones cambian el resto.</p></div>
  </details>
  <button class="cta" id="start">Empezar carrera ${ui.icon('arrow')}</button>
@@ -377,7 +384,7 @@ STEPS.create.after=()=>{
  const bindSeg=(id,key,re)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;rd();draft[key]=key==='style'?+b.dataset.v:b.dataset.v;if(re){draft.style=0;const y=scrollY;render();scrollTo(0,y);$('fpos').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  $('style-note').textContent=STYLE[draft.pos][draft.style][1];
- $('setup-desc').textContent=draft.foot+' · '+(draft.mode==='express'?'Exprés':'Intensa')});
+ $('setup-desc').textContent=draft.foot});
  bindSeg('fpos','pos',true);bindSeg('fsty','style');bindSeg('ffoot','foot');bindSeg('fmode','mode');
  $('start').onclick=()=>{rd();if(!draft.name.trim()){$('fname').focus();$('fname').placeholder='Escribe un nombre para empezar';return}begin(draft)}};
 
@@ -413,19 +420,8 @@ function nextSeason(){
  const p=P();if(S.fin)return;
  p.year++;p.age++;p.yearsClub++;
  S.cur={focus:'eq',km:0,kmOk:0,kmG:0,kmBig:0,inj:0,bonus:0,extraRisk:0,noNat:false};
- const q=[];
- q.push({t:'pre'});
- if(p.age===17)q.push({t:'ev',id:'debut'});
- // Eventos especiales: según lo que pase en tu carrera
- const n=S.mode==='intensa'?1+(ch(.6)?1:0)+(ch(.2)?1:0):(ch(.6)?1:0)+(ch(.15)?1:0);
- const used=new Set(),prev=new Set(S.flags.evPrev||[]);
- // No se repite lo del año pasado, y lo ya visto pesa menos: así salen eventos distintos cada temporada
- for(let i=0;i<n;i++){const el=EVS.filter(e=>!used.has(e.id)&&!prev.has(e.id)&&e.ok()&&!(S.flags['ev_'+e.id]>=(e.max||1)));if(!el.length)break;const e=wpick(el.map(x=>({...x,w:(x.w||1)/(1+(S.flags['ev_'+x.id]||0)*1.5)})));used.add(e.id);q.push({t:'ev',id:e.id})}
- S.flags.evPrev=[...used];
- // Momentos clave jugables
- const kms=S.mode==='intensa'?2:1;for(let i=0;i<kms;i++)q.push({t:'km',ctx:'liga'});
- q.push({t:'sim'});
- S.q=q;render()}
+ S.q=careerSchedule(S,EVS,wpick,hashStr,Number(ui.emit('storyCount')),isWC(p.year+1));
+ render()}
 
 // ================= Eventos especiales =================
 // Cada evento tiene condición (ok), texto y opciones con consecuencias lógicas.
@@ -599,6 +595,7 @@ const isPass=(p,o)=>o[4]==='pass';
 STEPS.km=st=>{const p=P();
  ui.emit('fixture',st);
  const [nm,tx,opts]=SCN[p.pos][st.sc];const [cl,col]=CTX[st.ctx]||CTX.liga;
+ careerSuggestion(S,st,opts,hashStr);
  const title=st.title||cl;const sub=st.sub||'';
  if(st.min==null){
    st.min=p.pos==='POR'&&st.sc===0?88:p.pos==='DEF'&&st.sc===1?90:st.onDone==='natFinal'?85:st.ctx==='final'?85+Math.floor(R()*6):st.ctx==='debut'?75+Math.floor(R()*15):55+Math.floor(R()*35);
@@ -606,18 +603,24 @@ STEPS.km=st=>{const p=P();
  }
  if(st.ch==null)return card(st.kick||kicker(),title,`${sub?esc(sub)+' ':''}<b>${esc(nm)}.</b> ${esc(tx)}`,`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])} · dificultad ${o[2]>=.26?'baja':o[2]>=.18?'media':'alta'}</small></button>`).join('')}</div>`,col);
  const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
+ const switcher=st.guided?'<button class="change-play" id="change-play">Elegir otra jugada</button>':'';
  const special=ui.emit('challenge',st,o);
- if(special)return card(st.kick||kicker(),o[0],'',special,col);
+ if(special)return card(st.kick||kicker(),o[0],'',special+switcher,col);
 
  const help=shot?(gk?'La mira recorre el arco. Toca cuando esté sobre la zona verde para lanzarte; en el centro dorado, atajada perfecta.':'La mira recorre el arco. Toca cuando pase por el hueco verde; en el centro dorado, golazo.'):'Toca cuando la línea blanca pase por la zona verde. En el centro dorado sale perfecto.';
  const meter=`<div class="meter${shot?' inarco':''}" id="meter"><div class="zone" id="zone"></div><div class="zone perfect" id="pz"></div><div class="ndl" id="ndl"></div></div>`;
  const scene=shot?`<div class="arco" id="arco"><div class="poste"></div><div class="red-net"></div>${meter}<div class="kp" id="kp"><i></i></div><div class="ball" id="ball"></div><div class="shout" id="shout"></div></div>`:`<div class="barw">${meter}<div class="shout" id="shout"></div></div>`;
- return card(st.kick||kicker(),o[0],help,`${scene}<button class="big" id="shoot" data-focus>${gk?'¡Lánzate!':shot?'¡Dispara!':'¡Ahora!'}</button>`,col)};
+ return card(st.kick||kicker(),o[0],help,`${scene}<button class="big" id="shoot" data-focus>${gk?'¡Lánzate!':shot?'¡Dispara!':'¡Ahora!'}</button>${switcher}`,col)};
 STEPS.km.after=st=>{
  const p=P(),opts=SCN[p.pos][st.sc][2];
  if(st.ch==null){$('app').querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;st.ch=+b.dataset.i;render()});return}
  const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
  if(st.pending){finishKM(st,o,...st.pending);return}
+ const change=$('change-play');
+ if(change){
+  change.onclick=()=>{cancelAnimationFrame(anim);st.guided=false;delete st.ch;delete st.zc;render()};
+  $('ready')?.addEventListener('click',()=>change.hidden=true,{once:true});
+ }
  if($('challenge')){ui.emit('startGame',st,o,(ok,perfect)=>finishKM(st,o,ok,perfect));return}
  // El ancho de la zona depende de tu media, forma, moral, pierna y la presión
  const pressure=st.ctx==='final'?.82:st.ctx==='nat'||st.ctx==='clasico'?.9:1;
@@ -635,9 +638,10 @@ STEPS.km.after=st=>{
  const ease=u=>.5-.5*Math.cos(Math.PI*u); // va y viene como un péndulo: sin tirones al dar la vuelta
  const t0=performance.now();let x=0,W=m.clientWidth;cancelAnimationFrame(anim);
  const onR=()=>{W=m.clientWidth};addEventListener('resize',onR);
+ if(change)change.addEventListener('click',()=>removeEventListener('resize',onR),{once:true});
  const tick=t=>{const ph=((t-t0)/1000/period)%1,tri=ph<.5?ph*2:2-ph*2;x=ease(tri);n.style.transform=`translate3d(${x*W}px,0,0)`;anim=requestAnimationFrame(tick)};anim=requestAnimationFrame(tick);
  let fired=false;
- const fire=e=>{if(fired)return;fired=true;if(e&&e.preventDefault)e.preventDefault();cancelAnimationFrame(anim);removeEventListener('resize',onR);$('shoot').disabled=true;
+ const fire=e=>{if(fired)return;fired=true;if(change)change.hidden=true;if(e&&e.preventDefault)e.preventDefault();cancelAnimationFrame(anim);removeEventListener('resize',onR);$('shoot').disabled=true;
   const d=Math.abs(x-st.zc),ok=d<=w/2,perfect=d<=w/8;n.classList.add(ok?'okn':'kon');
   const sh=$('shout');sh.textContent=ok?(perfect?(gk?'¡PARADÓN!':shot?'¡GOLAZO!':'¡PERFECTO!'):(gk?'¡ATAJADA!':shot?'¡GOL!':'¡BIEN!')):(gk?'GOL EN CONTRA':shot?(d>w?'¡AFUERA!':'¡LA ATAJÓ!'):'NO SALIÓ');sh.className='shout '+(ok?'ok':'ko');
   if(shot){const ar=$('arco'),ball=$('ball'),kp=$('kp'),AW=ar.clientWidth,mx=m.offsetLeft+x*W;
@@ -681,10 +685,12 @@ function finishKM(st,o,ok,perfect){
  if(ok&&o[3]>=2.2&&perfect){cur.kmBig++;addHL(`${o[0]}: una jugada para la historia (${CTX[st.ctx]?.[0]||'partido'})`)}
  cur.bonus+=ok?.03*mul:-.02;
  st.res={ok,perfect};
+ S.flags.recentActions=[o[4],...(S.flags.recentActions||[])].slice(0,2);
  ui.emit('play',st,o,ok,perfect);
  if(st.onDone){RESOLVE[st.onDone](st,ok);S.q.splice(1,0,{t:'msg',k:st.kick||kicker(),h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:ui.emit('report',st,o,ok,perfect)+kmText(st,ok,perfect,o),tone:ok?'ok':'ko',fx});advance();return}
  if(st.ctx==='debut'&&ok)addHL('Debuta con el primer equipo y deja huella');
- resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',ui.emit('report',st,o,ok,perfect)+kmText(st,ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
+ const report=ui.emit('report',st,o,ok,perfect)+kmText(st,ok,perfect,o);
+ resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',report,ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
 
 // ================= Tanda de penales =================
 // Se tira penal por penal. Si eres de campo, eliges dónde patea tu equipo (el 3.º lo tiras tú);
@@ -774,6 +780,7 @@ STEPS.sim=()=>{const sum=simSeason(),p=P();
  // Si llegas a la final continental, se juega
  const after=[{t:'sum'}];
  if(sum.cont&&sum.cont.r===4)after.unshift({t:'km',ctx:'final',kick:`Final de la ${sum.cont.name}`,title:`Final de la ${sum.cont.name}`,sub:'Estadio lleno, todo el continente mirando.',onDone:'contFinal'});
+ if(after[0].t==='km'&&S.cur.recap){after.unshift(S.cur.recap);delete S.cur.recap}
  S.q.splice(1,0,...after);return null};
 const RESOLVE={
  contFinal:(st,ok)=>{const sum=S.last;if(ok||ch(.35)){sum.titles.push(sum.cont.name);addTro(sum.cont.name,'cont');addHL(`Campeón de la ${sum.cont.name} con ${P().club}`);sum.cont.won=1}else sum.cont.lost=1},
@@ -784,6 +791,16 @@ const RESOLVE={
 STEPS.sum=()=>{const s=S.last,p=P();
  const head=headline(s);
  const st=p.pos==='POR'?[['Partidos',s.games],['Vallas invictas',s.cs],['Nota',s.rt.toString().replace('.',',')],['Puesto',s.pos+'.º']]:[['Partidos',s.games],['Goles',s.goals],['Asistencias',s.ast],['Nota',s.rt.toString().replace('.',',')]];
+ if(S.cur.recap){
+   const r=S.cur.recap;
+   return `<article class="card brief"><div class="kick">${seasonLabel(s.y)} · ${S.mode==="express"?"Exprés":"Normal"}</div>
+     <h2>${esc(r.h)}</h2><div class="play-recap">${r.m}</div>${fxChips(r.fx)}
+     <div class="season-total"><b>${esc(head)}</b><p>${esc(s.lg)} · ${s.pos}.º · ${s.games} partidos</p>
+     <p>${p.pos==='POR'?s.cs+(s.cs===1?' portería a cero':' porterías a cero'):s.goals+(s.goals===1?' gol':' goles')+' · '+s.ast+(s.ast===1?' asistencia':' asistencias')} · Nota ${String(s.rt).replace('.',',')}</p>
+     ${s.injTxt?'<p>Lesión · '+esc(s.injTxt)+'</p>':''}
+     ${s.titles.length?'<strong>'+s.titles.map(esc).join(' · ')+'</strong>':''}</div>
+     <button class="cta" data-focus>Seguir</button></article>`;
+ }
  const contTxt=s.cont?`${s.cont.name}: ${s.cont.won?'campeón':s.cont.r===4?'subcampeón':'llegó a '+s.cont.round.toLowerCase()}.`:'';
  return `<article class="np"><div class="mast"><b>El Balón</b><span>${seasonLabel(s.y)}</span></div><h3>${esc(head)}</h3><p>${esc(p.name)} jugó ${s.games} partidos con ${esc(s.club)} (${esc(s.role.toLowerCase())}). Terminaron en el puesto ${s.pos} de ${esc(s.lg)}. ${esc(contTxt)} ${s.injTxt?esc('Se perdió partidos por '+s.injTxt+'.'):''}</p></article>
  <div class="stats">${st.map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
@@ -830,7 +847,9 @@ function endSeason(){
  // Premios
  q.push({t:'gala'});
  // Mercado y contrato
- q.push({t:'market'});
+ // Incluso en Exprés el jugador elige si renueva, vuelve de cesión o se marcha.
+ if(p.ctr<=0||S.flags.loanFrom||S.flags.wantOut||p.yearsClub%(S.mode==='express'?3:2)===0||p.age===17)
+   q.push({t:'market'});
  // Retiro
  if(p.age>=41||(p.age>=33&&p.ovr<60))q.push({t:'retire',forced:1});
  else if(p.age>=34)q.push({t:'retire'});
@@ -842,13 +861,17 @@ STEPS.tour=()=>{const p=P(),ny=p.year+1,wc=isWC(ny),cf=NAT[p.nat][1];
  const rivals=Object.keys(NAT).filter(n=>n!==p.nat&&(wc||NAT[n][1]===cf));
  const str=NAT[p.nat][0]+(p.ovr-80)/9;
  if(!S.tour||S.tour.ny!==ny||S.tour.done)S.tour={name,ny,wc,rival:pick(rivals.length?rivals:['Japón']),str};const T=S.tour;
+ if(S.mode==='express'){playGroupStage();return null}
  return card(`Verano ${ny}`,name,`Te convocaron para ${esc(name)}. ${esc(p.nat)} llega como ${str>=5?'favorita':str>=4?'aspirante':'tapada'}.`,`<button class="cta" data-focus>Viajar con la selección</button>`,'#bf5af2')};
-STEPS.tour.after=()=>$('app').querySelector('.cta').onclick=()=>{const T=S.tour,p=P();
+STEPS.tour.after=()=>$('app').querySelector('.cta').onclick=()=>{playGroupStage();advance()};
+function playGroupStage(){
+ const T=S.tour,p=P();
  const stages=['Fase de grupos','Octavos','Cuartos'];let out=null;
  for(const sg of stages){if(!ch(clamp(.5+(T.str-3.6)*.18,.15,.9))){out=sg;break}}
- if(out){T.done=1;const fx=apply({moral:-5});addHL(`${T.name}: eliminados en ${out.toLowerCase()}`);S.q.splice(1,0,{t:'msg',k:T.name,h:`Eliminados en ${out.toLowerCase()}`,m:esc(`${p.nat} se despide del torneo. Volverás a intentarlo.`),tone:'ko',fx,kc:'#bf5af2'});advance();return}
+ if(out){T.done=1;const fx=apply({moral:-5});addHL(`${T.name}: eliminados en ${out.toLowerCase()}`);S.q.splice(1,0,{t:'msg',k:T.name,h:`Eliminados en ${out.toLowerCase()}`,m:esc(`${p.nat} se despide del torneo. Volverás a intentarlo.`),tone:'ko',fx,kc:'#bf5af2'});return}
  T.semiRival=pick(Object.keys(NAT).filter(n=>n!==p.nat&&n!==T.rival));
- S.q.splice(1,0,{t:'km',ctx:'nat',kick:T.name,title:`Semifinal contra ${T.semiRival}`,sub:'Llegaron invictos. Un paso más para la final.',onDone:'natSemi'},{t:'tour2'});advance()};
+ S.q.splice(1,0,{t:'km',ctx:'nat',kick:T.name,title:`Semifinal contra ${T.semiRival}`,sub:'Llegaron invictos. Un paso más para la final.',onDone:'natSemi'},{t:'tour2'});
+}
 STEPS.tour2=()=>{const T=S.tour,p=P();
  if(T.out){if(T.shown2)return T.shown2;const fx=apply({moral:-6});addHL(`${T.name}: eliminados en semifinales`);return T.shown2=card(T.name,'Eliminados en semifinales',`${esc(T.semiRival)} les cierra el camino a la final.`,fxChips(fx)+`<button class="cta" data-focus>Continuar</button>`,'#bf5af2')}
  return card(T.name,`¡A la final contra ${esc(T.rival)}!`,'Todo un país está mirando. Este momento lo recordarás toda la vida.',`<button class="cta" data-focus>Saltar a la cancha</button>`,'#ffd60a')};
@@ -895,13 +918,18 @@ STEPS.market=st=>{const p=P(),c=club(),s=S.last,[role]=roleOf();
  if(st.loanBack){return card('Mercado de verano','Fin de la cesión',`Vuelves a ${esc(st.loanBack)} después de un año en ${esc(c.n)}.`,`<div class="opts"><button class="opt pri" data-a="back"><b>Volver a ${esc(st.loanBack)}</b><small>Con más experiencia</small></button>${p.ovr>=req(c.p)+1?`<button class="opt" data-a="stayloan"><b>Fichar en propiedad por ${esc(c.n)}</b><small>Aquí ya eres importante</small></button>`:''}</div>`)}
  if(!st.o.length&&!st.loan&&!renew)return null;
  const offers=st.o.map((n,i)=>{const x=CLUB(n),r=req(x.p),d=p.ovr-r,rl=d>=3?'serías titular indiscutible':d>=-2?'pelearías el puesto':'empezarías desde el banco';
-  return `<button class="opt" data-o="${i}"><b><span class="badge" style="--c:${x.c}">${esc(x.n.slice(0,2).toUpperCase())}</span>${esc(x.n)}</b><small>${esc(LG[x.l][0])} · ${rl}${x.l==='ksa'?' · sueldo enorme':''}</small></button>`}).join('');
+  return `<button class="opt" data-o="${i}"><b><span class="badge" style="--c:${x.c}">${esc(x.n.slice(0,2).toUpperCase())}</span>${S.mode==='express'?'Firmar con ':''}${esc(x.n)}</b><small>${S.mode==='express'?ui.emit('terms',x):''}${esc(LG[x.l][0])} · ${rl}${x.l==='ksa'?' · sueldo enorme':''}</small></button>`}).join('');
  const loan=st.loan?`<button class="opt" data-a="loan"><b>Cesión a ${esc(st.loan)}</b><small>Un año para sumar minutos y volver</small></button>`:'';
  const stay=renew?(p.ovr>=req(c.p)-6?`<button class="opt pri" data-a="renew"><b>Renovar con ${esc(c.n)}</b><small>Tu contrato termina. Te ofrecen ${p.age>=31?'un año más':'tres años más'}</small></button>`:`<button class="opt" data-a="free"><b>Quedarte libre</b><small>${esc(c.n)} no te renueva. Buscarás equipo</small></button>`):`<button class="opt pri" data-a="stay"><b>Quedarte en ${esc(c.n)}</b><small>${S.flags.captain===c.n?'Eres el capitán: la afición te adora':'Te quedan '+p.ctr+(p.ctr===1?' año':' años')+' de contrato'}</small></button>`;
  const why=S.flags.wantOut?'Pediste salir y tu agente trae opciones.':s.rt>=7.5?'Tu temporada no pasó desapercibida.':renew?'Se acaba tu contrato.':'Hay movimientos en el mercado.';
  return card('Mercado de verano',st.o.length?'Llegan ofertas':'Tu futuro',why,`<div class="opts">${offers}${loan}${stay}</div>`)};
 STEPS.market.after=st=>{const box=$('app').querySelector('.opts');if(!box)return;box.addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-a]');if(!b)return;const p=P(),c=club();
- if(b.dataset.o!=null){st.neg=+b.dataset.o;render();return}
+ if(b.dataset.o!=null){
+   st.neg=+b.dataset.o;
+   if(S.mode==='express')ui.emit('offer',st,'sign');
+   else render();
+   return;
+ }
  if(st.neg!=null){ui.emit('offer',st,b.dataset.a);return}
  const a=b.dataset.a;
  if(a==='loan'){transfer(st.loan,'Cesión');resultStep('Mercado de verano','Cesión cerrada',esc(`Un año en ${st.loan} para demostrar que mereces más.`),'ne',[])}

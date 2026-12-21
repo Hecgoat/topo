@@ -128,6 +128,7 @@
         (x.brand?line(x.brand,x.bonus?fmt(x.bonus):'Sin prima'):'')).join(''):'');
   });
 
+  on('terms',c=>'3 años · '+fmt(pay(c,1))+'/año · ');
   on('negotiation',st=>{
     if(st.neg==null)return '';
     const n=st.o[st.neg],c=CLUB(n),base=pay(c,1);

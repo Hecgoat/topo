@@ -76,11 +76,6 @@
     const s=game.s,[name,fx]=plans[b.dataset.plan];
     s.cur.plan=name;s.cur.planEffect=describe(fx);
     effect(fx);
-    // Una historia entre partidos, sin desplazar el debut ni alargar el modo exprés.
-    if(s.mode==='intensa'){
-      const at=s.q.findLastIndex(step=>step.t==='km');
-      if(at>0)s.q.splice(at,0,{t:'story',id:(hashStr(s.code)+P().year)%stories.length});
-    }
     advance();
   };
   on('profile',()=>game.s.cur.plan?line('Plan del año',game.s.cur.plan)+'<p class="fine">'+esc(game.s.cur.planEffect)+'</p>':'');
@@ -134,6 +129,7 @@
       ['Ordenar al equipo','Tus indicaciones dan seguridad a la última línea.',{rating:.12,moral:2}],
       ['Animar a la grada','Las cuatro tribunas se levantan a la vez.',{fame:2,moral:3}]]
   ];
+  on('storyCount',()=>stories.length);
   STEPS.story=st=>{
     const [title,text,...options]=stories[st.id];
     return card(year()+' · Vestuario',title,text,'<div class="opts">'+options.map(([label,,fx],i)=>

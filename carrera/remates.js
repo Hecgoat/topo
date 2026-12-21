@@ -43,8 +43,9 @@
     if(regular)c.leaguePlays=slot+1;
     let choices=[0,1,2,3,4,5];
     if(p.pos==='DEF'&&regular){
-      // Un turno de defensa y otro a balón parado. En Exprés alternan por año.
-      const attack=s.mode==='intensa'?slot===1:p.age%2===1;
+      // En Normal se reserva una llegada a balón parado. En Exprés alternan por año.
+      const attack=s.mode==='intensa'?slot===(c.gamesPlanned??2)-1:!s.flags.lastAttack;
+      s.flags.lastAttack=attack;
       choices=attack?[1,3,4]:[0,2,5];
     }
     const seen=life().recentScenes??=[];

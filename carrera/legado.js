@@ -42,7 +42,8 @@
         ['Resuelve una jugada clave','kmOk',1],
         ['Gana un título con tu club','titles',1]
       ];
-      const [label,key,n]=options[p.age===17?2:(p.age+game.hashStr(game.s.code))%4];
+      if(!game.s.cur.gamesPlanned&&p.age!==17)options.splice(2,1);
+      const [label,key,n]=options[p.age===17?2:(p.age+game.hashStr(game.s.code))%options.length];
       life().goal={year:y,label,key,n};
     }
     const g=life().goal;
@@ -64,7 +65,11 @@
   }
   on('news',st=>st.t==='pre'?challenge():'');
   on('before',st=>{
-    if(st.t==='sum')return challenge();
+    if(st.t==='sum'){
+      if(!game.s.cur.recap)return challenge();
+      const g=life().goal;
+      return g?.done?'<p class="bonus-note">Reto conseguido · '+esc(g.reward||g.label)+'</p>':'';
+    }
     if(st.t!=='end')return '';
     const p=P(),s=game.s,t=game.totals();
     const highlight=[...s.hist].sort((a,b)=>b.rt-a.rt)[0];
