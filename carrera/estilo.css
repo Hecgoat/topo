@@ -220,3 +220,7 @@ body:has(#app:is([data-step=km],[data-step=pens])) :is(#ta-tip,#ta-btn){display:
 .plans:has(details[open]) .opts{display:none}
 .plans h3{margin:20px 0 10px}
 .plans details button{margin-bottom:8px}
+.shop-link{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:14px;padding:10px 14px;margin-bottom:10px}
+.shop-link b{color:var(--lime)}
+.receipt{border-left:2px solid var(--lime);margin-top:10px;padding-left:12px;font-size:14px}
+.receipt small{display:block;color:var(--soft);margin-top:3px}
