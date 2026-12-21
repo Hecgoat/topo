@@ -6,7 +6,7 @@
 <link rel="preload" as="image" href="estadio.webp" fetchpriority="high">
 <link rel="preload" as="image" href="tarjeta.webp" fetchpriority="high">
 <title>Topo · Juegos de fútbol con amigos</title>
-<meta name="description" content="Cinco juegos de fútbol, incluido Precio XI: descubre al topo, crea tu carrera, adivina trayectorias, pregúntale al Topo quién es el jugador y juega el reto diario.">
+<meta name="description" content="Cinco juegos de fútbol: descubre al topo, arma el Precio XI, crea tu carrera, pregúntale al Topo quién es el jugador y juega Muerte súbita con amigos.">
 <script>
 /* Topo · configuración pública de Firebase para las salas en vivo.
    Las reglas de Firestore controlan el acceso; no incluir credenciales privadas. */
@@ -20,7 +20,7 @@ window.TOPO_FIREBASE = {
 };
 </script>
 
-<meta name="claude:search" content="Topo es un juego de fútbol para jugar con amigos en llamada: todos reciben el mismo futbolista menos uno, el topo, que recibe tarjeta roja y debe disimular. Tiene pantalla de inicio, perfiles con álbum de cromos, modo Carrera con ligas, periódicos y carrera de entrenador, salas en vivo donde cada celular vota, salas por código, un modo Carrera para crear un futbolista y decidir su carrera temporada a temporada, un modo Adivina el jugador donde el Topo solo responde sí o no, un modo Trayectoria y un reto diario para compartir. Abre con una intro animada y escenas que se encadenan con el scroll: estadio de noche, vestuario, túnel, sala VAR y campo. Estética nocturna de estadio con acentos rojos, parecido a un juego de impostor.">
+<meta name="claude:search" content="Topo es un juego de fútbol para jugar con amigos en llamada: todos reciben el mismo futbolista menos uno, el topo, que recibe tarjeta roja y debe disimular. Tiene pantalla de inicio, perfiles con álbum de cromos, modo Carrera con ligas, periódicos y carrera de entrenador, salas en vivo donde cada celular vota, salas por código, un modo Carrera para crear un futbolista y decidir su carrera temporada a temporada, un modo Adivina el jugador donde el Topo solo responde sí o no, Muerte súbita y un reto diario para compartir. Abre con una intro animada y escenas que se encadenan con el scroll: estadio de noche, vestuario, túnel, sala VAR y campo. Estética nocturna de estadio con acentos rojos, parecido a un juego de impostor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -830,20 +830,7 @@ a.qc{color:inherit;text-decoration:none}
  <div class="row"><button class="play-mode" data-go="ms">Jugar <span aria-hidden="true">↗</span></button></div>
  </div></div></div>
 </section>
-<section data-scene class="scene showcase cover-tray" style="--tone:#ffda91">
- <div class="pin"><div class="cover-inner">
- <button class="cover-art" data-go="tray" aria-label="Abrir Trayectoria"><svg class="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-   <defs><radialGradient id="end"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#d8f2df" stop-opacity=".7"/><stop offset="1" stop-color="#0a120e" stop-opacity="0"/></radialGradient></defs>
-   <rect width="1600" height="900" fill="#070c09"/>
-   <circle cx="800" cy="430" r="520" fill="url(#end)" style="opacity:calc(.4 + var(--p,0))"/>
-   <g id="rings" fill="none" stroke="#c9d6cd" stroke-width="3"></g>
-   <g id="walls" font-family="Inter,sans-serif" font-weight="800" fill="#fff"></g>
-  </svg></button>
- <div class="cap"><div class="mode-meta"><i></i>2–8 jugadores · con amigos o práctica</div>
- <h2>Trayectoria</h2><p>Los clubes del futbolista salen uno a uno, cada 4 segundos. Escribe su nombre: cuanto antes aciertes, más puntos.</p>
- <div class="row"><button class="play-mode" data-go="tray">Jugar <span aria-hidden="true">↗</span></button></div>
- </div></div></div>
-</section>
+
 <div class="wrap" id="hub"></div></section>
 <style>#v-precio{--lime:#d2fc61;--edge:#ffffff1f;--mut:#afbec2;padding-bottom:54px;color:#f3f8f5}
 #xi-head{padding:32px 0 20px}#xi-head h1{font-size:clamp(46px,8vw,88px);line-height:1;margin:12px 0;letter-spacing:-.05em}#xi-head h1 em{color:var(--lime);font-style:normal}
@@ -1194,7 +1181,7 @@ const TAB={inicio:'inicio',topo:'topo',carrera:'carrera',minis:'minis',intruso:'
 let cur=null,pend=null;
 function show(v){views.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===TAB[v]));cur=v;document.body.dataset.view=v;
   if(MODES[v])rulesUpdate(v);if(v==='inicio')hub();if(v==='perfil')perfil();if(v==='minis')minis();if(v==='carrera')carrera();window.scrollTo?.({top:0,left:0,behavior:'instant'});window.storyOn?.(v==='inicio')}
-function go(v,anim){if(v==='historia')v='inicio';if(v==='minis')v='ms';if(v==='ms'||v==='tray'){A.hg=v;if(!A.code)A.g=v;v='sala'}if(v==='sala'&&!AG[A.hg])A.hg='ms';TAB.sala=A.hg==='tray'?'inicio':'ms';document.body.dataset.sub=A.hg;if(v==='carrera'&&!window.__oldCareer&&location.assign){location.assign('carrera.html');return}if((v==='intruso'||v==='reto')&&!window.__oldCareer&&location.assign){location.assign(v==='reto'?'adivina.html#diario':'adivina.html');return}if(!views.includes(v))v='inicio';if(v!=='precio'&&anim&&!RM&&MODES[v]&&v!==cur){pend=v;transition(v,()=>{show(v);pend=null})}else show(v)}
+function go(v,anim){if(v==='historia')v='inicio';if(v==='minis')v='ms';if(v==='tray')v='ms';if(v==='ms'){A.hg='ms';if(!A.code)A.g='ms';v='sala'}if(v==='sala')A.hg='ms';TAB.sala='ms';document.body.dataset.sub=A.hg;if(v==='carrera'&&!window.__oldCareer&&location.assign){location.assign('carrera.html');return}if((v==='intruso'||v==='reto')&&!window.__oldCareer&&location.assign){location.assign(v==='reto'?'adivina.html#diario':'adivina.html');return}if(!views.includes(v))v='inicio';if(v!=='precio'&&anim&&!RM&&MODES[v]&&v!==cur){pend=v;transition(v,()=>{show(v);pend=null})}else show(v)}
 const nav=(v,rules=false)=>{if(v==='precio'&&!rules){location.assign("precio-xi.html");return}if(v==='precio'){ruled.precio=!rules||!!XI.state();pend=null}go(v,true);if(location.hash!=='#'+v){try{history.pushState(null,'','#'+v)}catch(e){location.hash=v}}};window.navTo=nav;
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)nav(b.dataset.v)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();nav(b.dataset.go)}});
@@ -1718,7 +1705,7 @@ function hub(){const p=me(),s=gst(),cont=C.ph&&!['setup','end'].includes(C.ph),r
   const hh=$('hello');if(hh)hh.innerHTML=p?`Hola, ${esc(p.name.split(' ')[0])}. Esta noche <em>juegas tú</em>.`:'Se encienden los focos. Esta noche <em>juegas tú</em>.'}
 
 function minis(){$('minis').innerHTML=`<div class="mgrid2">${mcard('precio')}${mcard('intruso')}${mcard('tray')}</div>`}
-const OB=[{t:'Esto es Topo',x:'Juegos de fútbol en una sola web, sin descargas: Topo, Precio XI, Adivina el jugador (con su reto diario), Muerte súbita, Trayectoria y Carrera. Todos, menos Carrera, se pueden jugar con amigos.',a:'<div class="mrow5 st"><span style="--c:#d2fc61"><b>XI</b><small>Precio XI</small></span><span style="--c:#ff3b30"><b>T</b><small>Topo</small></span><span style="--c:#0a84ff"><b>C</b><small>Carrera</small></span><span style="--c:#30d158"><b>?</b><small>Adivina</small></span><span style="--c:#ff9f0a"><b>MS</b><small>Muerte súbita</small></span></div>'},
+const OB=[{t:'Esto es Topo',x:'Juegos de fútbol en una sola web, sin descargas: Topo, Precio XI, Adivina el jugador (con su reto diario), Muerte súbita y Carrera. Todos, menos Carrera, se pueden jugar con amigos.',a:'<div class="mrow5 st"><span style="--c:#d2fc61"><b>XI</b><small>Precio XI</small></span><span style="--c:#ff3b30"><b>T</b><small>Topo</small></span><span style="--c:#0a84ff"><b>C</b><small>Carrera</small></span><span style="--c:#30d158"><b>?</b><small>Adivina</small></span><span style="--c:#ff9f0a"><b>MS</b><small>Muerte súbita</small></span></div>'},
   {t:'Con amigos',x:'Cada juego (menos Carrera) tiene su opción «Con amigos»: uno crea la sala y los demás entran con un código de 4 letras, cada uno desde su celular.',a:'<div class="heads"><i></i><i></i><i class="r"></i><i></i></div>'},
   {t:'Tú solo',x:'Carrera, Adivina el jugador y el Reto diario. Antes de cada juego te explicamos las reglas con un ejemplo.',a:SIG},
   {t:'Crea tu perfil',x:'Así guardamos tus carreras, récords y rachas en este celular.',a:''}];
@@ -1740,7 +1727,7 @@ $('pbtn').addEventListener('click',()=>nav('perfil'));
 
 // ================= CON AMIGOS: sala en vivo (Trayectoria y Muerte súbita) + entrada única a todas las salas =================
 const AG={intruso:{n:'Intruso',c:'#30d158',s:'I',d:'Cuatro futbolistas, uno no jugó en el club.',q:15000,hide:true},
-  tray:{n:'Trayectoria',c:'#e9e9e9',s:'Tr',d:'Se revela un club cada 4 segundos. Escribe el nombre: cuanto antes, más puntos.',q:0},
+  tray:{n:'Trayectoria',c:'#e9e9e9',s:'Tr',d:'Se revela un club cada 4 segundos.',q:0,hide:true},
   ms:{n:'Muerte súbita',c:'#ff9f0a',s:'MS',d:'Cada uno recibe una condición. Elige en secreto un futbolista: un punto por cada condición que cumpla.',q:60000}};
 // ---------- Muerte súbita ----------
 // Cada jugador recibe una condición (selección, club, liga o título). Todos ven todas y eligen en secreto
@@ -1761,7 +1748,7 @@ function msConds(seed,r,n){const B=msBag(),g=rng(seed+':ms'+r);let best=null,bs=
     const sc=Math.max(0,...B.known.map(p=>out.filter(c=>msHit(p,c)).length));if(sc>bs){bs=sc;best=out}if(sc>=Math.min(n,3))break}
   return best}
 const msGoal=R=>R.goal||5;
-const A={scr:'home',code:'',room:null,players:{},unsub:[],err:'',busy:false,at:0,ck:'',g:'tray',hg:'topo',hb:null,loop:null,tick:null,pick:-1,msg:'',tries:0};
+const A={scr:'home',code:'',room:null,players:{},unsub:[],err:'',busy:false,at:0,ck:'',g:'ms',hg:'ms',hb:null,loop:null,tick:null,pick:-1,msg:'',tries:0};
 const ALIVE=30000;
 const AGV=()=>Object.keys(AG).filter(k=>!AG[k].hide);
 // Todos los juegos con sala, en un solo sitio
@@ -1869,7 +1856,7 @@ function aLoop(){const R=A.room;if(!R)return;
     else if(R.r>=R.n)aRoom({ph:'end'});else aRoom({ph:'q',r:R.r+1})}}
 function msNext(r,seed,extra){const R=A.room,sd=seed||R.seed,ids=aActive().sort((a,b)=>(a.j||0)-(b.j||0)).map(p=>p.id),cn=msConds(sd,r,Math.max(2,ids.length));
   aRoom({...(extra||{}),ph:'q',r,cn:cn.slice(0,Math.max(2,ids.length)),co:ids})}
-function aStart(){const R=A.room,seed=Math.random().toString(36).slice(2,9);if(R.g==='ms'){msNext(1,seed,{seed,g:'ms',goal:msGoal(R)});return}aRoom({ph:'q',r:1,seed,g:R.g,f:R.f||0,n:R.n||8})}
+function aStart(){const R=A.room;if(AG[R.g]?.hide)R.g='ms';const seed=Math.random().toString(36).slice(2,9);if(R.g==='ms'){msNext(1,seed,{seed,g:'ms',goal:msGoal(R)});return}aRoom({ph:'q',r:1,seed,g:R.g,f:R.f||0,n:R.n||8})}
 function aAnswerM(v){const R=A.room,m=aMine();if(R.ph!=='q'||Date.now()-A.at>aDur()||A.answerBusy)return;if(m.sd===R.seed&&m.ar===R.r)return;
   const f=findP(v);if(!f){A.msg='Elige un nombre de la lista.';arena();return}
   const hits=(R.cn||[]).filter(c=>msHit(f,c)).length;sfx('pop');A.msg='';
@@ -1912,7 +1899,7 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
     if(R.ph==='lobby'||R.ph==='end'){
       if(R.ph==='end'){const r=aRank();h+=r.length?`<div class="vit" style="margin-top:6px"><div>${trophy('cont',70)}<b>${esc(r.filter(p=>aPts(p)===aPts(r[0])).map(p=>p.name).join(' y '))}</b><span>${r.filter(p=>aPts(p)===aPts(r[0])).length>1?'Empate · ':''}${aPts(r[0])} puntos</span></div></div><div class="row c"><button data-a="aimg">Imagen para compartir</button></div>`:''}
       h+=`<div class="lab">${R.ph==='end'?'Clasificación final':'Alineación'}</div>${R.ph==='end'?aBoard(true):`<div class="lineup">${Object.values(A.players).filter(p=>!p.gone).sort((a,b)=>(a.j||0)-(b.j||0)).map(p=>{const off=!fresh(p,ALIVE),c=p.color||'#555';return `<div class="${off?'off':''}${p.id===cid?' me':''}"><span class="shirt" style="--sc:${c};color:${lum(c)>150?'#111':'#fff'}">${esc(p.dorsal??'')}</span><b>${esc(p.name)}</b><small>${p.id===R.host?'Anfitrión':off?'Desconectado':p.id===cid?'Tú':'Listo'}</small></div>`}).join('')}${Object.values(A.players).filter(p=>!p.gone).length<2?'<div class="empty"><span class="shirt"></span><b>Libre</b><small>Pasa el código</small></div>':''}</div>`}`;
-      if(host){h+=`<div class="lab">Juego</div>${seg('ag2',AGV().map(k=>AG[k].n),AGV().indexOf(R.g))}<div class="lab">Futbolistas</div>${seg('af',FILT,R.f||0)}${R.g==='ms'?`<div class="lab">Puntos para ganar</div>${seg('amg',['3','5','10'],[3,5,10].indexOf(msGoal(R)))}<p class="muted">Cada uno recibe una condición; todos ven las de todos. Elige en secreto un futbolista: <b>un punto por cada condición que cumpla</b>. Ej.: PSG + Barcelona + Champions → Messi suma 3. Gana el primero que llegue a la meta sin empate.</p>`:`<div class="lab">Rondas</div>${seg('an',['5','8','12'],[5,8,12].indexOf(R.n||8))}`}
+      if(host){h+=`${AGV().length>1?`<div class="lab">Juego</div>${seg('ag2',AGV().map(k=>AG[k].n),AGV().indexOf(R.g))}`:''}<div class="lab">Futbolistas</div>${seg('af',FILT,R.f||0)}${R.g==='ms'?`<div class="lab">Puntos para ganar</div>${seg('amg',['3','5','10'],[3,5,10].indexOf(msGoal(R)))}<p class="muted">Cada uno recibe una condición; todos ven las de todos. Elige en secreto un futbolista: <b>un punto por cada condición que cumpla</b>. Ej.: PSG + Barcelona + Champions → Messi suma 3. Gana el primero que llegue a la meta sin empate.</p>`:`<div class="lab">Rondas</div>${seg('an',['5','8','12'],[5,8,12].indexOf(R.n||8))}`}
         <div class="row c" style="margin-top:18px"><button class="red" data-a="astart" ${act<1?'disabled':''}>${R.ph==='end'?'Otra partida':'Empezar'}</button></div>${act<2?'<p class="muted" style="text-align:center">Puedes empezar solo, pero es mejor con alguien más: pásales el código.</p>':''}`}
       else h+=`<p class="muted" style="text-align:center;margin-top:16px">${esc(A.players[R.host]?.name||'El anfitrión')} elige el juego y empieza la partida.</p>`;
     }else{const rev=R.ph==='rev',m=aMine(),mine=m.sd===R.seed&&m.ar===R.r;
@@ -3401,7 +3388,7 @@ if(window.ResizeObserver){
  }});
  sc.slice(1).forEach(s=>sizePins.observe(s.querySelector('.pin')))
 }
-const SC_GO=[null,'precio','topo','carrera','intruso','ms','tray'],SC_N=['','Precio XI','Topo','Carrera','Adivina','Muerte súbita','Trayectoria'],SC_C=['','#d2fc61','#ff3b30','#0a84ff','#30d158','#ff9f0a','#e5e5ea'];let curSc=-1;
+const SC_GO=[null,'precio','topo','carrera','intruso','ms'],SC_N=['','Precio XI','Topo','Carrera','Adivina','Muerte súbita'],SC_C=['','#d2fc61','#ff3b30','#0a84ff','#30d158','#ff9f0a'];let curSc=-1;
 function scUpd(){const anchor=headerEl.offsetHeight+$('snav').offsetHeight+65;let k=sc.length;sc.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=anchor&&r.bottom>anchor)k=i});k=Math.min(k,sc.length-1);if(k===curSc)return;curSc=k;document.querySelectorAll('#snav [data-sc]').forEach(b=>b.setAttribute('aria-current',+b.dataset.sc===k));const cb=document.querySelector(`#snav [data-sc="${k}"]`);if(cb){const n=$('snav');n.scrollTo?.({left:cb.offsetLeft-n.clientWidth/2+cb.clientWidth/2,behavior:'smooth'})}const cta=$('scta'),g=SC_GO[k];if(g&&act){cta.hidden=false;cta.textContent='Jugar a '+SC_N[k];cta.dataset.go=g;cta.style.background=SC_C[k];cta.style.color=g==='carrera'?'#fff':'#000'}else cta.hidden=true}
 $('snav').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const i=+b.dataset.sc;if(b.hasAttribute('data-go')||b.hasAttribute('href'))return;if(i>=sc.length-1){$('hub').scrollIntoView({behavior:RM?'auto':'smooth'});return}const s=sc[i],top=i===0?0:s.getBoundingClientRect().top+scrollY-headerEl.offsetHeight-$('snav').offsetHeight;window.scrollTo({top,behavior:RM?'auto':'smooth'})});
 function upd(){

@@ -21,10 +21,4 @@ async def m():
             if r==0: await pg.wait_for_timeout(400);await pg.locator('#sala').screenshot(path='/tmp/b1.png')
             print('R',r+1,await pg.evaluate("[...document.querySelectorAll('#sala .msr>div')].map(d=>d.querySelector('b').textContent+':'+d.querySelector('em').textContent).join(' ')"))
         print('final',await pg.evaluate("document.querySelector('#sala .vit b')?.textContent"),errs)
-        # trayectoria tambien
-        await pg.click('#sala [data-a=aleave]');await pg.wait_for_timeout(500)
-        await pg.evaluate("location.hash='#tray'");await pg.wait_for_timeout(600);await pg.click('#sala [data-a=hmo][data-x="1"]');await pg.click('#sala [data-a=hbot]')
-        await pg.wait_for_function("()=>document.querySelector('#sala [data-a=astart]')",timeout=8000);await pg.click('#sala [data-a=astart]')
-        await pg.wait_for_function("()=>window.__arena.A.room.ph==='rev'",timeout=50000)
-        print('tray r1',await pg.evaluate("[...document.querySelectorAll('#sala .aboard b')].map(x=>x.textContent).join(',')"),errs)
 asyncio.run(m())

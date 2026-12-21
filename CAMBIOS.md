@@ -98,3 +98,7 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Tanda de penales penal por penal: si eres de campo eliges dónde patea tu equipo (el 3.º lo tiras tú); si eres portero eliges hacia dónde te lanzas en cada penal rival. Con muerte súbita si hay empate tras cinco.
 - Los números del resumen de temporada suben contando.
 - Prueba nueva `qa/sala/t_carrera.py`: 4 carreras completas (una por posición) jugadas desde la pantalla.
+
+## Fuera Trayectoria
+- Trayectoria desaparece de la web: inicio, salas, práctica, ayuda del Topo y textos. La dirección vieja #tray lleva a Muerte súbita. Una sala vieja de Trayectoria empieza como Muerte súbita.
+- La sala ya no muestra el selector de juego (solo queda Muerte súbita).
