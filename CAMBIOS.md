@@ -111,3 +111,7 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 
 ## La cinemática sale siempre
 - Sale cada vez que abres o recargas Topo (también en la vista previa). Solo se salta al volver desde Adivina, Precio XI o Carrera. Antes se guardaba «ya la viste» mientras la pestaña siguiera abierta y en la vista previa casi nunca salía.
+
+## Web publicada y reglas de Firebase
+- La web está publicada con GitHub Pages en https://hecgoat.github.io/topo/ (rama gh-pages).
+- firestore.rules v17: las salas en vivo aceptan Muerte súbita (g = ms, campos goal, cn, co y hasta 30 rondas). Hay que publicarlas en la consola de Firebase para que funcionen.

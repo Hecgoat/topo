@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Topo v16: acceso anónimo autenticado, no se permiten listados públicos
+    // Topo v17 (con Muerte súbita): acceso anónimo autenticado, no se permiten listados públicos
     // ni escribir en documentos de otros jugadores. El anfitrión dirige la sala.
     function signedIn() { return request.auth != null; }
     function uid() { return request.auth.uid; }
@@ -19,8 +19,9 @@ service cloud.firestore {
           d.keys().hasOnly(['host','f','hint','v','copa','phase','round','turn','pi','topo','topo2','order','alive','over','cont','score','res','win','champ','elim','t']) &&
           d.phase in ['lobby','play','vote','guess','reveal'] && d.round is int && d.round >= 0 && d.f in [0,1,2] && d.v in [0,1,2] &&
           d.order is list && d.order.size() <= 10 && d.alive is list && d.alive.size() <= 10 && d.score is map
-        : d.keys().hasOnly(['host','g','f','n','seed','r','ph','t','at']) && d.g in ['intruso','tray'] && d.f in [0,1,2] &&
-          d.n in [5,8,12] && d.ph in ['lobby','q','rev','end','closed'] && d.r is int && d.r >= 0 && d.r <= 12);
+        : d.keys().hasOnly(['host','g','f','n','seed','r','ph','t','at','goal','cn','co']) && d.g in ['intruso','tray','ms'] && d.f in [0,1,2] &&
+          d.n in [5,8,12] && d.ph in ['lobby','q','rev','end','closed'] && d.r is int && d.r >= 0 && d.r <= 30 &&
+          d.get('goal',5) in [3,5,10] && d.get('cn',[]) is list && d.get('cn',[]).size() <= 10 && d.get('co',[]) is list && d.get('co',[]).size() <= 10);
     }
     function departed(kind, room, host) {
       return exists(playerPath(kind, room, host)) &&
@@ -35,7 +36,7 @@ service cloud.firestore {
           d.keys().hasOnly(['id','name','color','dorsal','vote','vr','guess','gr','t','j','gone']) &&
           d.vote is string && d.guess is string && d.guess.size() <= 100 && (d.vr is int || d.vr is string) && (d.gr is int || d.gr is string)
           : d.keys().hasOnly(['id','name','color','dorsal','t','j','pts','sd','ar','a','ok','k','tries','gone']) &&
-          d.pts is int && d.pts >= 0 && d.pts <= 1500 && d.sd is string && d.ar is int && d.ar >= 0 && d.ar <= 12 && d.a is string && d.a.size() <= 100 && d.ok is bool && d.tries is int && d.tries >= 0 && d.tries <= 3);
+          d.pts is int && d.pts >= 0 && d.pts <= 1500 && d.sd is string && d.ar is int && d.ar >= 0 && d.ar <= 30 && d.a is string && d.a.size() <= 100 && d.ok is bool && d.tries is int && d.tries >= 0 && d.tries <= 3);
     }
     match /{kind}/{room} {
       allow get: if signedIn() && kindOk(kind) && validCode(room);
