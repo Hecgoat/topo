@@ -1,18 +1,37 @@
-# Pruebas de Carrera
+# Carrera 2.0 en pruebas
 
-La rama `pruebas-carrera` contiene una copia de Topo. Los cambios jugables se hacen en los archivos habituales de esta rama, incluido `carrera.html`. Esta carpeta guarda el registro de cada prueba.
+**Estado de la rama** · Lista para que Hecgoat la juegue y decida qué conservar. La base estable es `8164494`. Todo el trabajo se ha hecho en `pruebas-carrera`. La versión pública y los demás modos quedan fuera de esta prueba.
 
-**Estado inicial** · Misma versión jugable que en `main`. Aún no hay mejoras pendientes de decisión.
+## Primera partida
 
-## Cómo probar una actualización
+1. Abre la vista previa directa de Carrera 2.0. En la copia local, desde la raíz del repositorio, ejecuta `python3 -m http.server 8091 --bind 127.0.0.1` y abre [Carrera](http://127.0.0.1:8091/carrera.html).
+2. Prueba un medio en ritmo **Intensa**. En **Personalizar** puedes elegir sus inicios, pierna y ritmo. Prueba el código `TOPO2` para repetir el sorteo inicial.
+3. Elige cantera, abre el mensaje de tu familia y revisa **Finanzas** antes de acabar la temporada. Puedes firmar un patrocinio y comprar botas. El altavoz se activa con un toque.
+4. Juega el debut y consulta **Mundo** y **Museo** al terminar la temporada. Si llega una oferta, puedes pedir un 20 % más, con riesgo de perderla.
+5. Recarga la página y comprueba que sigues en el mismo punto. **Mi ficha** permite empezar de cero con confirmación. El navegador conserva una sola carrera de prueba por origen.
 
-1. Partir de la versión estable y guardar cada mejora en un commit separado. Anotar aquí su objetivo, el cambio visible y los pasos para reproducirlo.
-2. Abrir la vista previa de la rama en un origen distinto al de la versión publicada. En local, desde la raíz de la copia de pruebas, ejecutar `python3 -m http.server 8091 --bind 127.0.0.1` y abrir [Carrera](http://127.0.0.1:8091/carrera.html). Reservar ese puerto para las pruebas. Otra carpeta en el mismo dominio puede compartir las partidas guardadas.
-3. Probar en móvil, iniciar una carrera, avanzar una temporada, recargar y continuar. Comparar con la versión estable usando el mismo código de partida y las mismas decisiones. Registrar los errores y las pruebas realizadas.
-4. Esperar la decisión de Hecgoat. Si se aprueba, integrar solo los cambios elegidos en `main` y comprobarlos antes de publicar. Si se descarta, revertir el cambio en la rama de pruebas. Mantener `gh-pages` fuera de las pruebas.
+## Cambios que se pueden revisar
 
-## Registro
+| Fase y commit | Qué probar | Decisión |
+| --- | --- | --- |
+| Portada y ficha · `46d6c6e` | Cambiar nombre, dorsal y posición, comprobar la camiseta en móvil y elegir club. | Pendiente |
+| Vida · `9e0bade` | Responder y publicar una vez, recargar y ver la reacción a una polémica al año siguiente. | Pendiente |
+| Partidos · `32a305c` | Probar pase sin marca, regate, falta de dos toques, cierre defensivo, portero y tanda. Verificar el marcador y activar el sonido. | Pendiente |
+| Mundo · `ac043ff` | Comparar nota, goles y media con el rival y los otros once jugadores simulados. Revisar rumores y ofertas confirmadas. | Pendiente |
+| Finanzas · `e8e7f31` | Contrastar sueldo y prima, firmar una campaña, negociar un traspaso y comprobar ingresos al cierre. | Pendiente |
+| Legado · `a18c967` | Seguir retos, personalidad, registros, memorias, trofeos y despedida. | Pendiente |
+| Regresión · `e6f0879` | Revisar el diseño estrecho, las faltas y la advertencia si el navegador bloquea el guardado. | Pendiente |
 
-| Mejora | Qué comprobar | Resultado | Decisión |
-| --- | --- | --- | --- |
-| Versión base | Punto de partida sin cambios jugables | Sin evaluar | Pendiente de la primera mejora |
+## Pruebas y límites
+
+- En Chromium con Playwright se completaron 100 carreras hasta el retiro, con 1.855 temporadas. La simulación cubre las cuatro posiciones y ambos ritmos. Se aceleran las esperas y se alternan decisiones. Sirve para localizar bloqueos y estados inválidos. La dificultad y el ritmo requieren partidas humanas.
+- Se probó una partida de la versión estable y se compararon la cantera, la media, el potencial y la cola de eventos iniciales con el mismo código. La versión de prueba pudo continuar sin cambiar el contenido del guardado estable. Las temporadas posteriores pueden divergir por las reglas añadidas.
+- Otras comprobaciones incluyeron mensajes, redes, compras, prima, asistencia, recarga en pleno penal, falta con dos pulsaciones, contrato, audio y almacenamiento bloqueado. Se revisó el diseño en ventanas de 320, 390 y 1300 píxeles. Quedan pendientes Safari, Firefox y dispositivos físicos.
+- Para repetir las pruebas, usa una copia del repositorio que incluya el commit de base y el servidor indicado arriba. Con Python, Playwright y Chromium instalados ejecuta `python3 qa/carrera2.py 100`. Para una comprobación rápida usa `python3 qa/carrera2.py 8`. Las pruebas crean un perfil efímero.
+- Los mensajes, las redes, los jugadores de la generación, el dinero y la prensa se simulan en el navegador. Los partidos se juegan por momentos clave. El marcador muestra la situación de la jugada y las eliminatorias decisivas. El código reproduce el sorteo y no transfiere una partida.
+
+## Notas de integración para Claude
+
+`carrera.html` conserva el motor, la cola de pasos y la simulación de temporadas. Carga `carrera/interfaz.js` para los paneles y los módulos de vida, partido, mundo, finanzas y legado. Los datos nuevos se conservan en `S.life`. En esta rama la clave de partida es `topo2:car2-pruebas` y el récord usa `topo2:car2-pruebas-best`. Si existe un guardado estable en **el mismo origen** y aún no existe una beta, se toma una copia al iniciar. No hay sincronización entre dispositivos o dominios.
+
+La portada y las fuentes se sirven localmente desde `carrera/`, con las licencias de Archivo y Barlow Condensed. Mantener el directorio junto al HTML. El orden de los commits refleja las dependencias. Para retirar una fase, revisar sus llamadas desde el motor y los módulos posteriores, y repetir la batería de pruebas. Antes de publicar hay que decidir qué mejoras se aceptan y cómo tratar los guardados. Esperar la aprobación de Hecgoat para integrar en `main` o publicar.
