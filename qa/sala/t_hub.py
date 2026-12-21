@@ -1,3 +1,4 @@
+import shutil
 # El cuadro «¿Te pasaron un código?» de cualquier juego lleva a la sala que sea (Topo, Precio XI o Muerte súbita)
 import asyncio
 from harness import *
@@ -8,7 +9,7 @@ async def join_with(b,store,errs,code,name):
 async def run():
     errs=[];store=Store();out=[]
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b=await p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
         # Topo: creada desde Topo → Con amigos
         h=await player(b,store,'Hector','index.html#topo',errs);await until(h,"()=>document.getElementById('nmi')",what='sala Topo sin reglas previas')
         await until(h,"()=>document.getElementById('nmi')");await h.fill('#nmi','Hector');await h.click('#topo [data-a=lnew]')

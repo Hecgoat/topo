@@ -1,10 +1,11 @@
+import shutil
 import asyncio,sys,random
 from harness import *
 LIVE='window.__live'
 async def run(n=4,variant=0,rounds=2):
     errs=[];store=Store()
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b=await p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
         names=['Hector','Ana','Beto','Cris','Dani','Eva','Fran'][:n]
         pgs=[await player(b,store,nm,'index.html#topo',errs,skew=(-240000 if i==1 else 0)) for i,nm in enumerate(names)]
         for pg,nm in zip(pgs,names):

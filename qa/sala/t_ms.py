@@ -1,3 +1,4 @@
+import shutil
 import asyncio,sys
 from harness import *
 from t_arena import gate
@@ -15,7 +16,7 @@ def v16(store):
 async def run(n=3,goal_idx=0,tie=False):
     errs=[];store=Store()
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b=await p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
         names=['Hector','Ana','Beto','Cris'][:n]
         pgs=[await player(b,store,nm,'index.html#ms',errs,skew=(60000 if i==1 else 0)) for i,nm in enumerate(names)]
         for pg,nm in zip(pgs,names):

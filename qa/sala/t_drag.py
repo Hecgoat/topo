@@ -1,9 +1,10 @@
+import shutil
 import asyncio
 from harness import *
 async def m():
     errs=[];s=Store()
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b=await p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
         pg=await player(b,s,'A','adivina.html',errs,{'topo2:ayuda-tip':'0'})
         await pg.wait_for_timeout(2200);await pg.screenshot(path='/tmp/d0.png')
         bb=await pg.locator('#ta-btn').bounding_box();x,y=bb['x']+30,bb['y']+30

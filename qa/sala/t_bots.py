@@ -1,10 +1,12 @@
+import shutil
 import asyncio
 from playwright.async_api import async_playwright
 async def m():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');ctx=await b.new_context(viewport={'width':390,'height':844})
+        b=await p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'));ctx=await b.new_context(viewport={'width':390,'height':844})
         await ctx.add_init_script("localStorage.setItem('topo2:intro','1');localStorage.setItem('topo2:obdone','true');localStorage.setItem('topo2:ayuda-tip','1');['sala','inicio'].forEach(m=>localStorage.setItem('topo2:ayuda:'+m,'1'))")
         pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await ctx.route('https://**',lambda r:r.abort())
         await pg.goto('http://localhost:8091/index.html#ms');await pg.wait_for_timeout(9000)
         ok=await pg.query_selector('[data-ok=sala]')
         if ok and await ok.is_visible(): await ok.click()
