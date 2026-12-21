@@ -209,6 +209,7 @@ a{color:inherit}
 <script src="carrera/temporada.js"></script>
 <script src="carrera/finanzas.js"></script>
 <script src="carrera/legado.js"></script>
+<script src="carrera/entreno.js"></script>
 <script src="carrera/figuras.js"></script>
 <script>
 {
@@ -287,7 +288,9 @@ const isCN=y=>y>=2028&&(y-2028)%4===0;
 // La beta trabaja con una copia. Las partidas y el récord de la versión oficial quedan intactos.
 const BETA='car2-pruebas',BEST=BETA+'-best';
 let S=store.get(BETA,null)??store.get('car2',null);
+const practice=careerTraining();
 const save=()=>{
+ if(practice)return;
  const warning=$('save-warning');
  warning.hidden=store.set(BETA,S);
 };
@@ -296,6 +299,10 @@ function blank(){return {v:1,code:'',rs:1,q:[{t:'create'}],p:null,hist:[],tro:[]
 if(!S||S.v!==1||!Array.isArray(S.q))S=blank();
 
 // ================= Valores derivados =================
+if(practice){
+ const profile=S.p;
+ S=blank();practice.start(S,profile);
+}
 const club=()=>CLUB(P().club);
 const LASTS=()=>S.hist&&S.hist.length?S.hist[S.hist.length-1]:null;
 const value=()=>{const p=P(),a=p.age<=21?1.5:p.age<=24?1.3:p.age<=28?1:p.age<=31?.6:.3;return Math.max(.15,((p.ovr-55)/10)**3*3.2*a)};
@@ -321,10 +328,10 @@ function fxChips(fx){if(!fx||!fx.length)return '';return `<div class="fx">${fx.m
 function render(){
  let st,H;
  for(let guard=0;;guard++){st=S.q[0];if(!st){if(!S.p)S=blank();else nextSeason();return}H=STEPS[st.t](st);if(H!==null||guard>40)break;S.q.shift()}
- $('codeChip').hidden=!S.code;$('codeChip').textContent='Código '+S.code;
+ $('codeChip').hidden=!!practice||!S.code;$('codeChip').textContent='Código '+S.code;
  const app=$('app');
  app.dataset.step=st.t;
- app.innerHTML=ui.frame(st,H);
+ app.innerHTML=practice?practice.frame(ui.emit('before',st)+H):ui.frame(st,H);
  ui.bind(st);
  const f=app.querySelector('.card h2,.np h3,.legend h2')||app.querySelector('[data-focus]');if(f&&st.t!=='create'){f.setAttribute('tabindex','-1');try{f.focus({preventScroll:true})}catch(e){}}
  if(STEPS[st.t].after)STEPS[st.t].after(st);
@@ -356,6 +363,7 @@ function resultStep(kick,title,msg,tone,fx,kc){
 
 // ================= Pasos =================
 const STEPS={};
+if(practice)STEPS.trainingResult=practice.result;
 let draft=null;
 STEPS.create=()=>{
  draft=draft||{name:'',nat:'Argentina',pos:'DEL',foot:'Diestro',style:0,dorsal:10,mode:'intensa',code:''};
@@ -378,6 +386,7 @@ STEPS.create=()=>{
  <div class="field"><label for="fcode">Código de un amigo (opcional)</label><input id="fcode" maxlength="5" autocomplete="off" placeholder="5 caracteres" value="${esc(draft.code)}" style="text-transform:uppercase"><p class="note">El mismo perfil y código dan el mismo punto de partida. Tus decisiones cambian el resto.</p></div>
  </details>
  <button class="cta" id="start">Empezar carrera ${ui.icon('arrow')}</button>
+ <a href="?entreno=ataque" class="train-link">Practicar jugadas</a>
  </section></div>`};
 STEPS.create.after=()=>{
  const rd=()=>{draft.origin=+$('origin').value;draft.open=document.querySelector('.advanced').open;draft.name=$('fname').value;draft.nat=$('fnat').value;draft.dorsal=clamp(parseInt($('fdor').value)||10,1,99);draft.code=$('fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
@@ -669,12 +678,16 @@ function kmText(st,ok,perfect,o){
  if(!ok)return st.miss||'La defensa consigue evitar el gol.';
  if(o[4]==='post')return '¡Gol! El balón entra pegado al poste.';
  if(o[4]==='free')return '¡Gol de falta! El balón supera la barrera y se cuela en la red.';
- if(o[4]==='dribble')return '¡Gol! Dejas atrás al último rival y empujas el balón a la red.';
+ if(o[4]==='dribble')return '¡Gol! Controlas el pase, superas al defensa y rematas al hueco.';
  if(o[0]==='Chilena')return '¡Gol de chilena! El estadio se viene abajo.';
  if(o[0]==='Picarla')return '¡Gol! La vaselina supera al portero.';
  return perfect?'¡Golazo! El estadio se viene abajo.':'¡Gol! Lo celebras con la grada.';
 }
 function finishKM(st,o,ok,perfect){
+ if(practice){
+  S.q=[{t:'trainingResult',h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:ui.emit('report',st,o,ok,perfect)+kmText(st,ok,perfect,o)}];
+  render();return;
+ }
  const p=P(),cur=S.cur,isGoal=ok&&isShot(p,o)&&p.pos!=='POR',assist=ok&&perfect&&isPass(p,o);
  cur.km++;if(ok)cur.kmOk++;
  if(st.onDone==='contFinal'){if(isGoal)S.last.goals++;if(assist)S.last.ast++}

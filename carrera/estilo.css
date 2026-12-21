@@ -260,3 +260,15 @@ body:has(#app:is([data-step=km],[data-step=pens],[data-step=create])) :is(#ta-ti
  .editor .field{margin-top:10px}
  .pace .lab{margin-bottom:4px}
 }
+.practice{max-width:510px;margin:auto}
+.practice-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;color:var(--soft);font-size:14px}
+.practice-top small{color:var(--lime);font-weight:700}
+.practice nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}
+.practice nav a,.train-link,.practice .again{display:grid;place-items:center;min-height:44px;border-radius:12px;font-size:14px;font-weight:650}
+.practice nav a{background:var(--fill);color:#d9e4e2}
+.practice nav a[aria-current]{color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.practice .again,.train-link{margin-top:6px;color:var(--soft)}
+.practice .fine{text-align:center}
+.practice a:hover,.train-link:hover{color:var(--lime)}
+.practice a.cta:hover{color:#101a1b}
+.practice .cta{margin-top:18px}

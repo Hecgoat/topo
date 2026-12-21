@@ -60,15 +60,15 @@
   window.TopoFig={fig,lum};
 
   // ---------- Colores del partido ----------
-  const kitOf=name=>{const c=game.CL.find(x=>x[0]===name);return c?c[3]:null};
   function teams(){
-    const st=game.s?.q?.[0]||{},mine=game.club?.()?.n,t=st.teams||[];
-    const rival=t.find(x=>x&&x!==mine)||st.them||'';
-    const us=game.club?.()?.c||'#bdf557';
-    let them=kitOf(rival)||(st.t==='pens'?'#e8483f':'#e8483f');
-    if(Math.abs(lum(them)-lum(us))<28&&them.toLowerCase()!==us.toLowerCase())them=them; // colores parecidos, se dejan
-    if(them.toLowerCase()===us.toLowerCase())them=lum(us)>150?'#1c2b6b':'#f2f2f2';
-    return {us,them,rival,st,p:game.P()};
+    const st=game.s.q[0],p=game.P();
+    const rival=st.teams?.[1]||st.them;
+    const us=game.club()?.c||'#bdf557';
+    let them=game.CLUB(rival)?.c||'#e8483f';
+    const rgb=c=>c.slice(1).match(/../g).map(x=>parseInt(x,16));
+    const away=rgb(them);
+    if(Math.hypot(...rgb(us).map((v,i)=>v-away[i]))<95)them=lum(us)>150?'#1c2b6b':'#f2f2f2';
+    return {us,them,rival,st,p};
   }
   const keeperKit=(avoid)=>GK.find(c=>Math.abs(lum(c)-lum(avoid))>55&&c!==avoid)||'#ffd60a';
   const meFig=(pose,back=true)=>{const {us,p}=teams();return fig({kit:us,num:p.dorsal,back,pose,seed:p.name})};
@@ -111,12 +111,25 @@
     const mode=['dribble','pass','block','save'].find(m=>ch.classList.contains(m));if(!mode)return;
     const {us,them,p}=teams(),lanes=[...ch.querySelectorAll('button[data-lane]')];
     const hero=document.createElement('div');hero.className='hero lane1 '+mode;
-    hero.innerHTML=mode==='save'?fig({gk:true,kit:keeperKit(them),num:p.dorsal,pose:'ready',seed:p.name}):fig({kit:us,num:p.dorsal,back:true,pose:mode==='dribble'?'run':'ready',seed:p.name})+(mode==='pass'?'<span class="hero-ball"></span>':'');
+    hero.innerHTML=mode==='save'?fig({gk:true,kit:keeperKit(them),num:p.dorsal,pose:'ready',seed:p.name}):fig({kit:us,num:p.dorsal,back:true,pose:mode==='dribble'?'run':'ready',seed:p.name});
     ch.appendChild(hero);
+    // Un único balón viaja entre el jugador y el carril elegido.
+    const ball=document.createElement('i');
+    ball.className='play-ball';
+    if(mode==='pass'||mode==='dribble')ch.appendChild(ball);
+    const laneX=i=>((i+.5)*100/3)+'%';
     const paint=b=>{
       let f=b.querySelector('.lf');if(!f){f=document.createElement('div');f.className='lf';b.prepend(f)}
       const c=b.className,key=mode+'|'+c;if(f.dataset.k===key)return;f.dataset.k=key;
-      if(mode==='dribble')f.innerHTML=c.includes('defender')?fig({kit:them,num:4+lanes.indexOf(b),pose:'guard',seed:'def'+lanes.indexOf(b)}):'';
+      if(mode==='dribble'){
+        if(c==='incoming'){
+          ball.style.left=laneX(lanes.indexOf(b));
+          f.innerHTML=fig({kit:us,num:p.dorsal===8?6:8,pose:'kick',seed:'sender'});
+        }else if(c==='defender'){
+          const keeper=ch.dataset.phase==='shoot'&&lanes.find(x=>x.classList.contains('defender'))===b;
+          f.innerHTML=fig({kit:keeper?keeperKit(us):them,gk:keeper,num:keeper?1:4+lanes.indexOf(b),pose:keeper?'ready':'guard',seed:'def'+lanes.indexOf(b)});
+        }else f.innerHTML='';
+      }
       else if(mode==='pass')f.innerHTML=c.includes('mate')?`<div class="pair${c.includes('marked')?' marked':''}">${fig({kit:us,num:[7,10,11][lanes.indexOf(b)],pose:c.includes('marked')?'ready':'call',seed:'mate'+lanes.indexOf(b)})}${c.includes('marked')?`<div class="marker">${fig({kit:them,num:[3,5,2][lanes.indexOf(b)],pose:'guard',seed:'m'+lanes.indexOf(b)})}</div>`:''}</div>`:'';
       else if(mode==='block')f.innerHTML=c.includes('incoming')?`<div class="striker">${fig({kit:them,num:9,pose:'run',seed:'st9'})}<span class="hero-ball"></span></div>`:'';
       else f.innerHTML='';
@@ -124,12 +137,27 @@
     };
     lanes.forEach(b=>{paint(b);new MutationObserver(()=>paint(b)).observe(b,{attributes:true,attributeFilter:['class']})});
     lanes.forEach((b,i)=>b.addEventListener('click',()=>{
-      hero.className='hero lane'+i+' '+mode+' go';
+      const shoot=ch.dataset.phase==='shoot';
+      if(!shoot&&mode!=='pass')hero.className='hero lane'+i+' '+mode+' go';
+      if(mode==='dribble'||mode==='pass'){
+        ball.style.left=laneX(i);
+        if(shoot||mode==='pass'){
+          hero.firstElementChild.classList.remove('run');
+          hero.firstElementChild.classList.add('kick');
+          ball.classList.add('struck');
+        }
+      }
       if(mode==='save')hero.firstElementChild?.classList.add(i===0?'divel':i===2?'diver':'jump');
       if(mode==='block')hero.firstElementChild?.classList.replace('ready','slide');
-      if(mode==='pass'){hero.firstElementChild?.classList.add('kick');hero.style.setProperty('--to',(i-1)*100+'%')}
     },true));
-    new MutationObserver(()=>{if(ch.classList.contains('win')&&mode==='dribble')hero.classList.add('through')}).observe(ch,{attributes:true,attributeFilter:['class']});
+    if(mode==='dribble')new MutationObserver(()=>{
+      if(!ch.classList.contains('win'))return;
+      setTimeout(()=>{
+        if(!ch.isConnected)return;
+        hero.firstElementChild.classList.replace('kick','celebrate');
+        goalBurst('¡GOL!');
+      },370);
+    }).observe(ch,{attributes:true,attributeFilter:['class']});
   }
   // Barrera de la falta: figuras más trabajadas y salto al patear
   function upgradeWall(ch){

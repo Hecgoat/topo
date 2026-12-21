@@ -61,7 +61,7 @@
     }
   });
   on('before',st=>{
-    if(st.t!=='km'||!st.teams||st.onDone?.startsWith('nat'))return '';
+    if(st.t!=='km'||st.ctx==='entreno'||!st.teams||st.onDone?.startsWith('nat'))return '';
     const r=league().players[0],opp=st.teams[1];
     const note=r.c===opp?'Duelo directo con '+r.n:P().clubs.some(x=>x.n===opp)?'Reencuentro con tu exequipo, '+opp:'';
     return note?`<p class="rival">${esc(note)}</p>`:'';

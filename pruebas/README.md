@@ -71,3 +71,9 @@ Con el mismo servidor de pruebas se puede ejecutar `python3 qa/carrera-variedad.
 `carrera.html` conserva el motor, la cola de pasos y la simulación de temporadas. Carga `carrera/interfaz.js` para los paneles y los módulos de portada, vida, fútbol, remates, partido, mundo, ritmo, temporada, finanzas y legado. Los datos nuevos se conservan en `S.life`. En esta rama la clave de partida es `topo2:car2-pruebas` y el récord usa `topo2:car2-pruebas-best`. Si existe un guardado estable en **el mismo origen** y aún no existe una beta, se toma una copia al iniciar. No hay sincronización entre dispositivos o dominios.
 
 La camiseta se dibuja en SVG y usa el estadio de la introducción de Topo como fondo. Las fuentes se sirven localmente desde `carrera/`, con las licencias de Archivo y Barlow Condensed. Mantener el directorio junto al HTML. El orden de los commits refleja las dependencias. Para retirar una fase, revisar sus llamadas desde el motor y los módulos posteriores, y repetir la batería de pruebas. Antes de publicar hay que decidir qué mejoras se aceptan y cómo tratar los guardados. Esperar la aprobación de Hecgoat para integrar en `main` o publicar.
+
+## Práctica libre de Carrera
+
+Desde la creación del jugador o desde **Mi ficha**, pulsa **Practicar jugadas**. También puedes entrar por [Ataque combinado](../carrera.html?entreno=ataque). Toca el carril donde llega el balón, el hueco entre los defensores y el carril libre frente al portero. Los nueve ejercicios usan los controles de los partidos. Cada intento se inicia con una partida temporal y no concede dinero, experiencia ni récords.
+
+Para verificar los nueve ejercicios y comparar el guardado antes y después, ejecuta `python3 qa/carrera-entreno.py` con el servidor local en el puerto 8091.

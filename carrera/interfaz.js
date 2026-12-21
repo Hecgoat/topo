@@ -47,7 +47,7 @@ function careerUI(game){
     return pcard()+line('País',p.nat)+line('Estilo',STYLE[p.pos][p.style][0])+line('Pierna',p.foot)+
       line('Partidos de club',t.gm)+line(p.pos==='POR'?'Vallas invictas':'Goles',p.pos==='POR'?t.cs:t.g)+line('Asistencias',t.a)+line('Selección',p.caps+' partidos')+
       emit('profile')+`<h3>Partida</h3>`+line('Código',game.s.code)+
-      '<p class="fine">Tu progreso se guarda en este navegador.</p>'+act('restart','Empezar otra carrera');
+      '<a class="train-link" href="?entreno=ataque">Practicar jugadas</a><p class="fine">Tu progreso se guarda en este navegador.</p>'+act('restart','Empezar otra carrera');
   });
   bind('restart',()=>{if(confirm('¿Empezar de cero? Se sustituirá la partida de prueba.')){panel.close();game.restart()}});
   const api={icon,tab,on,emit,bind,act,line,life,open,refresh,panel};

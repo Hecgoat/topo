@@ -64,11 +64,8 @@
 #challenge .hero .tf{width:54px}
 #challenge .hero.lane0{left:0}#challenge .hero.lane2{left:calc(200%/3)}
 #challenge .hero.save{bottom:auto;top:58px}
-#challenge .hero.through{transform:translateY(-70px) scale(.8);transition-duration:.6s}
 #challenge.dribble .hero.go{transform:translateY(-14px)}
-.hero-ball{position:absolute;width:14px;height:14px;border-radius:50%;left:56%;bottom:6px;background:radial-gradient(circle at 48% 40%,#182025 0 22%,#fff 24% 55%,#b9c6d0 75%);box-shadow:0 2px 3px #0007}
-#challenge .hero.pass .hero-ball{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-#challenge .hero.pass.go .hero-ball{transform:translate(calc(var(--to,0%)*2.6),-96px) scale(.7)}
+.hero-ball,.play-ball,#challenge.save .incoming>span{position:absolute;width:14px;height:14px;border-radius:50%;left:56%;bottom:6px;background:radial-gradient(circle at 48% 40%,#182025 0 22%,#fff 24% 55%,#b9c6d0 75%);box-shadow:0 2px 3px #0007}
 #challenge.missed .hero .tf{filter:saturate(.5) brightness(.85)}
 @keyframes tf-pop{from{transform:scale(.5) translateY(10px);opacity:0}}
 @keyframes tf-come{from{transform:translateY(-30px) scale(.75);opacity:.4}}
@@ -113,3 +110,16 @@
 #ta-btn:not([style*="left"]):is(:hover,:focus-visible,:active){right:10px}
 
 .play:has(.gol-burst) .shout.ok{visibility:hidden}
+#challenge .play-ball{pointer-events:none;left:53%;top:92%;bottom:auto;z-index:3;transform:translate(-50%,-50%);transition:left .35s ease-out,top .34s ease-out,scale .35s}
+#challenge.pass .play-ball.struck{top:46%;scale:.84}
+#challenge.dribble:not([data-phase]) .play-ball{visibility:hidden}
+#challenge.dribble[data-phase=receive] .play-ball{top:39%;transition:none;animation:tf-receive .65s ease-out both}
+#challenge.dribble .play-ball.struck{top:16%;scale:.8}
+#challenge.dribble[data-phase=shoot]:before{inset:0 3% auto;height:56px;background:repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 9px),repeating-linear-gradient(#fff3 0 1px,transparent 1px 9px),#06191299;border:3px solid #fff;border-bottom:0;transform-origin:top}
+#challenge.dribble[data-phase=shoot].win:before{animation:tf-ripple .28s .31s ease-out}
+#challenge.dribble[data-phase=shoot] .lf{top:0;scale:.85}
+#challenge.dribble .hero .tf{filter:drop-shadow(2px 3px 3px #00151066)}
+#challenge.save .incoming>span{font-size:0;width:18px;height:18px;left:calc(50% - 9px);top:45%;bottom:auto;z-index:2}
+#challenge .striker .hero-ball{animation:none}
+@keyframes tf-receive{from{translate:0 -15px;scale:.7}to{translate:0 22px;scale:1}}
+@keyframes tf-ripple{50%{transform:scaleY(1.16)}}

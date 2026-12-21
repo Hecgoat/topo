@@ -42,7 +42,7 @@
   }
   const rules={
     save:'Pulsa Preparado. Cuando veas el balón, toca su zona antes de que entre.',
-    dribble:'Supera tres líneas. En cada una, toca el carril libre entre los defensas.',
+    dribble:'Recibe el pase donde viene el balón. Después toca el hueco para regatear y el carril libre para rematar.',
     pass:'Toca el carril del compañero que está solo, sin un defensa a su lado.',
     block:'Mira hacia dónde sale el balón. Cierra ese carril antes de que pase el delantero.',
     free:'Fija la altura sobre la barrera y después el efecto hacia el palo. Apunta a las dos franjas verdes.'
@@ -79,29 +79,34 @@
     if(!type(st,o))return;
     const el=document.getElementById('challenge'),ready=document.getElementById('ready'),call=document.getElementById('call');
     const mode=type(st,o),lanes=[...el.querySelectorAll('button')],p=P();
-    const limit=(650+(game.s.cur.reaction||0)+o[2]*1900+(p.ovr-60)*6+p.form*2+p.moral+(st.ctx==='debut'?400:0))*(RM?2:1);
+    const limit=((mode==='dribble'?1150:650)+(game.s.cur.reaction||0)+o[2]*1900+(p.ovr-60)*6+p.form*2+p.moral+(st.ctx==='debut'?400:0))*(RM?2:1);
     let step=0,target,start,ended=false,perfect=true,timer,frame;
     function end(ok){
       if(ended||!el.isConnected)return;
       ended=true;clearTimeout(timer);cancelAnimationFrame(frame);
       ready.disabled=true;lanes.forEach(b=>b.disabled=true);
-      call.textContent=ok?'¡Bien hecho!':'Se escapó la jugada';
+      if(mode==='dribble'&&!ok)st.miss=['No llegas al pase.','El defensa te quita la pelota.','El remate no encuentra el hueco.'][step];
+      call.textContent=ok?(mode==='dribble'?'¡Gol!':'¡Bien hecho!'):(st.miss||'Se escapó la jugada');
       el.classList.add(ok?'win':'missed');
       st.pending=[ok,ok&&perfect];game.save();
-      setTimeout(()=>{if(el.isConnected)finish(...st.pending)},RM?120:620);
+      setTimeout(()=>{if(el.isConnected)finish(...st.pending)},RM?120:mode==='dribble'?1050:620);
     }
     function show(){
       if(!el.isConnected)return;
-      target=seed(st,step)%3;
+      const reception=mode==='dribble'&&step===0;
+      const incoming=mode==='save'||mode==='block'||reception;
+      if(mode==='dribble')el.dataset.phase=['receive','carry','shoot'][step];
+      const next=seed(st,step)%3;
+      target=step&&next===target?(next+1)%3:next;
       for(const [i,b] of lanes.entries()){
         const hit=i===target;
         b.disabled=false;
-        b.className=mode==='pass'?'mate'+(hit?'':' marked'):mode==='dribble'?(hit?'':'defender'):(hit?'incoming':'');
-        b.querySelector('span').textContent=mode==='pass'?'●':mode==='dribble'?(hit?'':'●'):hit?'⚽':'';
-        b.setAttribute('aria-label',['Izquierda','Centro','Derecha'][i]+(hit?' · '+(mode==='pass'||mode==='dribble'?'libre':'balón'):''));
+        b.className=mode==='pass'?'mate'+(hit?'':' marked'):incoming?(hit?'incoming':'waiting'):(hit?'':'defender');
+        b.querySelector(':scope > span').textContent=mode==='pass'?'●':incoming?(hit?'⚽':''):(hit?'':'●');
+        b.setAttribute('aria-label',['Izquierda','Centro','Derecha'][i]+(hit?' · '+(incoming?'balón':'libre'):''));
       }
       if(!ui.panel.open)lanes[1].focus({preventScroll:true});
-      call.textContent=mode==='dribble'?'Regate '+(step+1)+' de 3':'¡Ahora!';
+      call.textContent=mode==='dribble'?['1 / 3 · Recibe el pase','2 / 3 · Regatea','3 / 3 · ¡Remata!'][step]:'¡Ahora!';
       start=performance.now();timer=setTimeout(()=>end(false),limit);
     }
     lanes.forEach((b,i)=>b.onclick=()=>{
@@ -111,8 +116,9 @@
       if(i!==target||dt>limit)return end(false);
       perfect=perfect&&dt<limit*.59;
       if(mode!=='dribble'||++step===3)return end(true);
-      lanes.forEach(b=>{b.disabled=true;b.className='';b.querySelector('span').textContent=''});
-      timer=setTimeout(show,200);
+      el.dataset.phase='moving';
+      lanes.forEach(b=>{b.disabled=true;b.className='waiting';b.querySelector(':scope > span').textContent=''});
+      timer=setTimeout(show,420);
     });
     // En una falta se fijan dos coordenadas con pulsaciones independientes.
     let x=0,goal,width;

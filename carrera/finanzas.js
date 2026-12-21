@@ -35,7 +35,7 @@
     centre:['Centro de alto rendimiento',2.5,{rating:.25,training:15,reaction:100}]
   };
   const spending=()=>wallet().spending??=[];
-  const purchases=()=>spending().filter(x=>x.year===P().year);
+  const purchases=()=>(wallet().spending||[]).filter(x=>x.year===P().year);
   const trading=()=>active()&&game.s.last?.y!==P().year;
   function canBuy(id){
     return trading()&&catalog[id]&&P().cash>=catalog[id][1]&&purchases().length<2&&!purchases().some(x=>x.id===id);

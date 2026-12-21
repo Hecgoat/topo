@@ -11,6 +11,11 @@
   for(const [pos,scenes] of Object.entries(SCN)){
     scenes.forEach((scene,i)=>scene[2].forEach((o,j)=>o[4]=kinds[pos][i][j]));
   }
+  for(const pos of ['DEL','MED']){
+    for(const scene of SCN[pos])for(const option of scene[2]){
+      if(option[4]==='dribble'){option[0]='Ataque combinado';option[1]='Control, regate y remate'}
+    }
+  }
   SCN.DEF[1][2][2][0]='Peinar para un compañero';
   SCN.POR[0][2][1][0]='Estudiar la carrera';
   SCN.POR[0][2][2][0]='Leer el pie de apoyo';
