@@ -287,8 +287,22 @@ const pointsOf=g=>g.won?Math.max(10,110-g.q*6-g.wrong*8-g.hints*12):0;
 // ================= Estado =================
 let S={scr:'home',f:0,g:null,party:null};
 const pickPlayer=(seed,f)=>{const pool=POOL.filter(p=>f===0||(f===1?p.leg:!p.leg));return pool[Math.floor(rng(seed)()*pool.length)]};
-function newGame(kind,seed){const T=pickPlayer(seed,kind==='diario'?0:S.f);return {kind,seed,t:T.i,log:[],q:0,wrong:0,hints:0,known:{},club:null,won:false,over:false}}
-const target=g=>ALL[g.t];
+function newGame(kind,seed){
+ const T=kind==='amigos'?partyPlayer(seed):pickPlayer(seed,kind==='diario'?0:S.f);
+ return {kind,seed,t:T.i,player:T.n,log:[],q:0,wrong:0,hints:0,known:{},club:null,won:false,over:false}}
+function partyPlayer(seed){
+ const used=new Set(S.party.res.map(r=>r.who));
+ const choices=POOL.filter(p=>!used.has(p.n)&&(!S.f||(S.f===1?p.leg:!p.leg)));
+ return choices[Math.floor(rng(seed)()*choices.length)];
+}
+const target=g=>ALL[g.t]&&(!g.player||ALL[g.t].n===g.player)?ALL[g.t]:ALL.find(p=>p.n===g.player);
+function openDaily(){
+ const day=today(),done=store.get('adv-diario',null),live=store.get('adv-diario-live',null);
+ const entry=[done,live].find(x=>x?.day===day&&x.g?.kind==='diario'&&Array.isArray(x.g.log)&&target(x.g));
+ S.g=entry?.g||newGame('diario','diario-'+day);
+ S.scr=S.g.over?'end':'play';
+ save();render();
+}
 
 // ================= Pantallas =================
 function render(){const app=$('app');app.innerHTML=SCR[S.scr]();(AFTER[S.scr]||(()=>{}))();const sc=$('score');sc.hidden=!S.g||S.scr!=='play';if(!sc.hidden)sc.textContent=`${S.g.q}/${MAXQ} preguntas`}
@@ -298,20 +312,20 @@ SCR.home=()=>{const d=store.get('adv-diario',null),done=d&&d.day===today();const
  <div class="modes">
   <button class="mode ${done?'done':''}" data-m="diario"><i style="--c:#bf5af2">${new Date().getDate()}</i><b>Reto diario</b><small>${done?`Hecho hoy: ${d.won?d.pts+' puntos en '+d.q+' preguntas':'no salió'}. Mañana, otro jugador`:'El mismo jugador para todo el mundo'}</small></button>
   <button class="mode" data-m="libre"><i style="--c:#30d158">?</i><b>Partida libre</b><small>Un jugador al azar, todas las veces que quieras</small></button>
-  <button class="mode" data-m="amigos"><i style="--c:#ff3b30">2+</i><b>Con amigos</b><small>Por turnos, en un mismo celular. Gana quien menos preguntas necesite</small></button>
+  <button class="mode" data-m="amigos"><i style="--c:#ff3b30">2+</i><b>Con amigos</b><small>Un celular, por turnos. Gana quien sume más puntos</small></button>
  </div>
  <span class="lab">Jugadores</span><div class="seg" id="fsel">${['Todos','Leyendas','Actuales'].map((x,i)=>`<button data-f="${i}" aria-pressed="${S.f===i}">${x}</button>`).join('')}</div>
  <div class="how"><b>Cómo se juega</b><ol><li>Pregúntale al Topo por su <b>país, posición, edad, época, clubes, colores de sus camisetas, ligas, títulos</b> o si es <b>zurdo</b>. Por ejemplo: «¿Es argentino?», «¿Jugó en la Premier?», «¿Ganó la Champions?».</li><li>Cada respuesta con «sí» destapa uno de los <b>5 datos</b> del jugador.</li><li>Cuando lo sepas, escribe su nombre. Tienes ${MAXQ} preguntas.</li><li>Empiezas con 110 puntos: cada pregunta resta 6, cada nombre equivocado 8 y cada pista 12.</li></ol>${best?`<p style="margin:10px 0 0">Tu récord: <b>${best.pts} puntos</b> adivinando a ${esc(best.n)}.</p>`:''}</div>`};
 AFTER.home=()=>{
  $('fsel').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;S.f=+b.dataset.f;render()});
  $('app').querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
-  if(m==='diario'){const d=store.get('adv-diario',null),live=store.get('adv-diario-live',null);if(d&&d.day===today()){S.g=d.g;S.scr='end';render();return}S.g=live&&live.day===today()&&!live.g.over?live.g:newGame('diario','diario-'+today());S.scr='play';render();return}
+  if(m==='diario'){openDaily();return}
   if(m==='libre'){S.g=newGame('libre','libre-'+Date.now()+Math.random());S.scr='play';render();return}
   S.scr='setup';render()})};
 
 // Con amigos: nombres
 let names=['',''];
-SCR.setup=()=>`<section class="hero"><div><h2>Con amigos</h2><p>Por turnos en un mismo celular. Cada uno adivina su propio jugador, por turnos en este celular. Gana quien sume más puntos.</p></div>${mas('saludo')}</section>
+SCR.setup=()=>`<section class="hero"><div><h2>Con amigos</h2><p>Cada uno adivina un futbolista distinto por turnos en este celular. Gana quien sume más puntos.</p></div>${mas('saludo')}</section>
  <span class="lab">Jugadores (2 a 6)</span><div class="names" id="nm">${names.map((n,i)=>`<input data-i="${i}" maxlength="16" placeholder="Jugador ${i+1}" value="${esc(n)}">`).join('')}</div>
  <div class="tools"><button id="add" ${names.length>=6?'disabled':''}>Añadir jugador</button><button id="rem" ${names.length<=2?'disabled':''}>Quitar</button></div>
  <button class="cta" id="go">Empezar</button><button class="sec" id="home">Volver</button><div style="height:30px"></div>`;
@@ -330,7 +344,7 @@ SCR.play=()=>{const g=S.g,T=target(g);
  const lastA=[...g.log].reverse().find(m=>m.a),lastQ=[...g.log].reverse().find(m=>m.q);
  const say=!lastA?'Ya pensé en un jugador. Pregúntame lo que quieras… pero solo te diré <b>sí</b> o <b>no</b>.':(lastA.k==='yes'||lastA.k==='no')?`<span><b class="big">${lastA.k==='yes'?'¡Sí!':'No.'}</b><small>${esc(lastQ?lastQ.q:'')}</small></span>`:esc(lastA.a);
  return `<div class="talk">${mas(g.pose||'pensando')}<div class="bubble ${lastA?lastA.k:''} pop" role="status">${say}</div></div>
- <div class="meter"><span>Preguntas <b>${g.q}/${MAXQ}</b></span><span>Puntos posibles <b>${Math.max(10,110-g.q*6-g.wrong*8-g.hints*12)}</b></span></div><div class="facts">${facts}</div>
+ <div class="meter"><span>Preguntas <b>${g.q}/${MAXQ}</b></span><span>Si aciertas ahora <b>${Math.max(10,110-(g.q+1)*6-g.wrong*8-g.hints*12)}</b></span></div><div class="facts">${facts}</div>
  <div class="chat" id="chat" aria-label="Historial">${chat}</div>
  <div class="ask"><div class="sug" id="sug">${sugg.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
  <form class="inrow" id="f" autocomplete="off"><input id="qi" placeholder="Pregúntale al Topo: ¿Ganó la Champions?" enterkeyhint="send" aria-label="Tu pregunta"><button>Preguntar</button></form>
@@ -360,16 +374,20 @@ function ask(q){const g=S.g;q=q.trim();if(!q||g.over)return;const T=target(g);co
   for(const c of r.facts||[])if(c.f==='epoca')g.known.epoca=1}
  if(g.q>=MAXQ){g.over=true;g.won=false;finish();return}
  save();render()}
-function save(){if(S.g&&S.g.kind==='diario')store.set('adv-diario-live',{day:today(),g:S.g})}
+function save(){if(S.g?.kind==='diario'&&!S.g.over&&S.g.seed==='diario-'+today())store.set('adv-diario-live',{day:today(),g:S.g})}
 function finish(){const g=S.g,T=target(g),pts=pointsOf(g);g.pts=pts;
- if(g.kind==='diario')store.set('adv-diario',{day:today(),g,won:g.won,pts,q:g.q});
+ if(g.kind==='diario'&&g.seed==='diario-'+today()){
+   store.set('adv-diario',{day:today(),g,won:g.won,pts,q:g.q});
+   store.set('adv-diario-live',null);
+ }
  if(g.won){const b=store.get('adv-best',null);if(!b||pts>b.pts)store.set('adv-best',{pts,n:T.n})}
  if(g.kind==='amigos'){const P=S.party;P.res.push({n:P.names[P.i],pts,q:g.q,won:g.won,who:T.n})}
  S.scr='end';render()}
 SCR.end=()=>{const g=S.g,T=target(g),pts=g.pts??pointsOf(g);
  const grid=g.log.filter(m=>m.k==='yes'||m.k==='no'||m.k==='win').map(m=>m.k==='yes'?'🟩':m.k==='win'?'⚽':'🟥').join('');
  const P=S.party,more=g.kind==='amigos'&&P&&P.i<P.names.length-1;
- const ranking=g.kind==='amigos'&&P&&!more?`<div class="rank">${P.res.slice().sort((a,b)=>b.pts-a.pts||a.q-b.q).map((r,i)=>`<div><b>${i+1}</b><span>${esc(r.n)} <small class="muted">· ${r.won?r.q+' preguntas':'no lo adivinó'}</small></span><b>${r.pts}</b></div>`).join('')}</div>`:'';
+ const rows=g.kind==='amigos'&&P&&!more?P.res.slice().sort((a,b)=>b.pts-a.pts||a.q-b.q):[];
+ const ranking=rows.length?`<div class="rank">${rows.map(r=>`<div><b>${rows.findIndex(x=>x.pts===r.pts&&x.q===r.q)+1}</b><span>${esc(r.n)} <small class="muted">· ${r.won?r.q+' preguntas':'no lo adivinó'}</small></span><b>${r.pts}</b></div>`).join('')}</div>`:'';
  return `<section class="res">${mas(g.won?'gol':'triste')}<h2>${g.won?'¡Lo adivinaste!':'Era…'}</h2><div class="who">${esc(T.n)}</div><p class="muted">${esc(POSN[T.p])} · ${esc(T.c)} · ${esc([...new Set(T.cl)].join(', '))}</p>
  <div class="pts">${pts}</div><p class="muted">puntos · ${g.q} ${g.q===1?'pregunta':'preguntas'}${g.hints?` · ${g.hints} ${g.hints===1?'pista':'pistas'}`:''}</p>${grid?`<div class="grid" aria-hidden="true">${grid}</div>`:''}</section>
  ${ranking}
@@ -384,16 +402,14 @@ AFTER.end=()=>{const g=S.g,T=target(g);
  if($('again2'))$('again2').onclick=()=>{const P=S.party;S.party={names:P.names,i:0,res:[],seed:'amigos-'+Date.now()};S.scr='turn';render()};
  if($('nextp'))$('nextp').onclick=()=>{S.party.i++;S.scr='turn';render()};
  if($('share'))$('share').onclick=async()=>{const grid=g.log.filter(m=>m.k==='yes'||m.k==='no'||m.k==='win').map(m=>m.k==='yes'?'🟩':m.k==='win'?'⚽':'🟥').join('');
-  const txt=`Adivina el jugador · Topo ${today()}\n${g.won?`Lo saqué en ${g.q} preguntas: ${g.pts} puntos`:'Hoy no lo saqué'}\n${grid}\n${location.href.split('#')[0]}`;
+  const txt=`Adivina el jugador · Topo ${g.seed.slice(7)}\n${g.won?`Lo saqué en ${g.q} preguntas: ${g.pts} puntos`:'Hoy no lo saqué'}\n${grid}\n${location.href.split('#')[0]}`;
   try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Resultado copiado.')}catch(e){toast('No se pudo copiar.')}}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 
 // Retomar el reto diario a medias
-{const live=store.get('adv-diario-live',null),d=store.get('adv-diario',null);
- if(location.hash==='#diario'){if(d&&d.day===today()){S.g=d.g;S.scr='end'}else if(live&&live.day===today()&&!live.g.over){S.g=live.g;S.scr='play'}else{S.g=newGame('diario','diario-'+today());S.scr='play'}}}
 window.__adv={answer,POOL,ALL,get S(){return S}};
-render();
+if(location.hash==='#diario')openDaily();else render();
 }
 </script>
 <script src="topo-ayuda.js" data-modo="adivina"></script>
