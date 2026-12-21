@@ -43,7 +43,7 @@
   const rules={
     save:'Pulsa Preparado. Cuando veas el balón, toca su zona antes de que entre.',
     dribble:'Supera tres líneas. En cada una, toca el carril libre entre los defensas.',
-    pass:'Busca al compañero verde sin marca. Toca su carril para enviarle el pase.',
+    pass:'Toca el carril del compañero que está solo, sin un defensa a su lado.',
     block:'Mira hacia dónde sale el balón. Cierra ese carril antes de que pase el delantero.',
     free:'Fija la altura sobre la barrera y después el efecto hacia el palo. Apunta a las dos franjas verdes.'
   };
