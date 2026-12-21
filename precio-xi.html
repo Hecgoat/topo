@@ -105,6 +105,7 @@ window.TOPO_FIREBASE = {
 <main id="v-precio"><div id="xi-head"><h1>Precio <em>XI</em></h1></div>
 <div hidden id="reglas"><p>Elige un celular para jugar por turnos o crea una sala y comparte el código.</p><p>Cada equipo tiene <b>500 M€</b>. Sale un futbolista y los que necesitan ese puesto escriben cuánto vale: el que más se acerca lo ficha y se le descuenta del presupuesto. Si no te conviene, pasa y guarda el dinero.</p><p>Los que ya tienen ese puesto no juegan esa ronda. Reparte bien: uno caro y dos baratos… Si no completas los 11, quedas descalificado.</p><p>Al final, los onces juegan una liga todos contra todos con goleadores. El campeón gana la partida.</p></div>
 <div id="precio"><p>Preparando la partida…</p></div></main>
+<script src="salas.js"></script>
 <script src="precio-mercado.js"></script>
 <script>
 {
@@ -120,18 +121,12 @@ const scopedKey=(k,owner=localOwner())=>`v16:${owner}:${k}`;
 function scopedGet(k,d,owner=localOwner()){const key=scopedKey(k,owner),old=store.get(key,undefined);if(old!==undefined)return old;if(!store.get('v16:migrated:'+k,false)){const legacy=store.get(k,undefined);store.set('v16:migrated:'+k,true);if(legacy!==undefined){store.set(key,legacy);return legacy}}return d}
 const scopedSet=(k,v,owner=localOwner())=>store.set(scopedKey(k,owner),v);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fireDB(cfg){const L=s=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});const V='10.12.2';
-  return L(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`).then(()=>L(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`)).then(()=>L(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`)).then(async()=>{const app=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);const auth=firebase.auth(app);await new Promise((ok,ko)=>{let unsub=()=>{};unsub=auth.onAuthStateChanged(()=>{unsub();ok()},ko)});if(!auth.currentUser)await auth.signInAnonymously();cid=auth.currentUser.uid;const fs=firebase.firestore(app);
-    const wrapS=s=>({exists:s.exists,id:s.id,data:()=>s.data()});
-    return{doc:p=>{const r=fs.doc(p);return{set:o=>r.set(o),update:o=>r.update(o),get:()=>r.get().then(wrapS),onSnapshot:(f,er)=>r.onSnapshot(s=>f(wrapS(s)),er)}},
-      collection:p=>{const r=fs.collection(p);return{onSnapshot:(f,er)=>r.onSnapshot(q=>f({docs:q.docs.map(wrapS)}),er)}}}})}
 const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let cid=store.get('cid',null);if(!cid){cid=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('');store.set('cid',cid)}
 // Conexión de cada jugador medida con el reloj de ESTE celular: se anota cuándo llegó su último latido.
 // Así un celular con la hora mal puesta no deja a nadie como «desconectado».
 const SEEN={};function seen(o){const now=Date.now();for(const id in o){const t=o[id]&&o[id].t;if(!SEEN[id]||SEEN[id][0]!==t)SEEN[id]=[t,now]}return o}
 const fresh=(p,ms)=>!!p&&!p.gone&&Date.now()-(SEEN[p.id]?SEEN[p.id][1]:Date.now())<ms;
-function offlineBanner(){if(document.getElementById('offb'))return;const d=document.createElement('div');d.id='offb';d.setAttribute('role','status');d.style.cssText='position:sticky;top:0;z-index:60;background:#ffd60a;color:#111;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center';d.innerHTML='Aquí (vista previa) no se puede jugar con amigos. Para salas online abre <a href="https://hecgoat.github.io/topo/" target="_blank" rel="noopener" style="color:#111;text-decoration:underline">hecgoat.github.io/topo</a>';document.body.prepend(d)}
 let DB=null,dbState='wait';
 const S=Object.assign({scr:'home',way:'live',n:4,f:0,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
 const PF={list:store.get('profiles',[]),cur:store.get('pcur',null)};
@@ -298,7 +293,7 @@ function bid(){
   :`<p>¿Cuánto vale? El que más se acerca lo ficha y se le descuenta del presupuesto. Si no te conviene, pasa y guarda el dinero para otro puesto. <b>Si te quedas sin dinero antes de completar los 11, quedas descalificado.</b></p>
   <form id="xi-form" autocomplete="off"><div class="xi-amount"><input required aria-label="Valor en millones de euros" inputmode="decimal" maxlength="6" id="xi-value" placeholder="0,00"><b>M€</b></div><small>De 0 a 500 M€ · 1,5 equivale a 1 500 000 €</small><button class="xi-main" type="submit">${online?'Enviar estimación':done===el.length-1?'Enviar y revelar':'Guardar y pasar el celular'}</button></form>
   ${btn('pass','Pasar: no lo quiero','xi-wide')}`}
- <p>${done} de ${el.length} respuestas · juegan los que necesitan ${slots[s]}</p>
+ <p><span id="xi-done">${done}</span> de ${el.length} respuestas · juegan los que necesitan ${slots[s]}</p>
  ${online?'<div class="xi-status">'+el.map(k=>'<span>'+(bids[k]==null?'○ ':'✓ ')+by(k)+'</span>').join('')+'</div>':''}
  ${online&&host()&&done<el.length&&(locked||!can)?btn('closeRound','Cerrar sin las respuestas pendientes','xi-wide'):''}
  ${dateLine}</div>`
@@ -336,7 +331,7 @@ function draw(){
  <div>${end?results():g.stage==='reveal'?reveal():bid()}${end?'':table()}</div>
  <div class="xi-preview"><div class="xi-line"><strong>${esc(t.name)} · ${Object.keys(t.xi).length}/11</strong><b>${money(t.total)}</b></div>${pitch(t,end?-1:i)}
  ${btn('backTop',end?'Volver al resultado':'Volver a la ronda ↑','xi-wide')}
- ${g.log.length?'<details '+(viewLog?'open':'')+' id="xi-history"><summary>Historial de fichajes</summary>'+g.log.slice().reverse().map(r=>'<p>'+esc(pool[r.id].n)+' · '+money(pool[r.id].v)+' → '+by(r.w)+'</p>').join('')+'</details>':''}</div></div>`
+ ${g.log.length?'<details '+(viewLog?'open':'')+' id="xi-history"><summary>Historial de fichajes</summary>'+g.log.slice().reverse().map(r=>'<p>'+esc(pool[r.id].n)+' · '+money(pool[r.id].v)+' → '+(r.w<0?'Sin fichaje':by(r.w))+'</p>').join('')+'</details>':''}</div></div>`
  }else if(mode==='live'){
  const list=liveList();
  h=`<div class="xi-box"><div class="xi-kicker">Código de sala</div><h2>${esc(code)}</h2>${btn('copy','Copiar código')}<p>${list.length}/8 participantes${list.length<2?' · Comparte el código con otra persona para empezar.':''}</p>${list.map(p=>'<p>'+esc(p.name)+(room?.host===p.id?' · Anfitrión':'')+'</p>').join('')}${host()?btn('launch','Comenzar partida','xi-main',list.length<2||list.length>8?'disabled':''):'<p>Esperando al anfitrión…</p>'}${btn('leave','Salir de la sala','xi-wide')}</div>`
@@ -346,7 +341,7 @@ function draw(){
  if(value!=null&&$('xi-value')){$('xi-value').value=value;if(focus)$('xi-value').focus({preventScroll:true})}
 }
 function tell(msg){err=msg;const box=$('xi-error');if(box){box.textContent=msg;if(msg)box.scrollIntoView?.({block:'nearest'})}}
-function clear(){unsub.splice(0).forEach(f=>f());clearInterval(pulse);room=null;players={};g=null;code='';mode='localSetup';tab=0;watchKey='';lock=false;viewLog=false}
+function clear(){rosterReady=false;lastState='';unsub.splice(0).forEach(f=>f());clearInterval(pulse);room=null;players={};g=null;code='';mode='localSetup';tab=0;watchKey='';lock=false;viewLog=false}
 function fail(e){tell(e?.message?.startsWith('XI ')?e.message.slice(3):'No se pudo conectar. Revisa tu conexión y vuelve a entrar con el código.')}
 const check=(ok,msg)=>{if(!ok)throw Error('XI '+msg)};
 function take(game){g=game;tab=0;local=[];mode='local';saveLocal();draw()}
@@ -355,43 +350,46 @@ function publish(board,ids=room.order){
  return ref().update({phase:board.stage==='bid'?'play':'reveal',score:{xi:board},round:board.round+1,order:ids,turn:board.seed+':'+board.round,over:board.stage==='end',t:Date.now()})
 }
 async function autoResolve(force=false){
- if(lock||!host()||g?.stage!=='bid')return;
+ if(!rosterReady||navigator.onLine===false||lock||!host()||g?.stage!=='bid')return;
  // Quien se fue o perdió la conexión no bloquea la ronda: cuenta como que pasó
  const bids=getBids(),act=new Set(liveList().map(p=>p.id));if(!force&&room.order.some((id,k)=>bids[k]==null&&act.has(id)&&eligible(g,k)))return;
  lock=true;try{const clone=JSON.parse(JSON.stringify(g));resolve(clone,bids);await publish(clone)}catch(e){fail(e)}finally{lock=false}
 }
 function refresh(){
- if(!room)return;
+ if(!room||!rosterReady)return;
+ const active=liveList().filter(p=>room.phase==='lobby'||room.order.includes(p.id));
+ if(!host()&&!room.over&&navigator.onLine!==false&&players[room.host]&&
+    !active.some(p=>p.id===room.host)&&active[0]?.id===cid)ref().update({host:cid}).catch(()=>{});
  if(room.phase==='lobby'){
  if(room.over){clear();err='El anfitrión cerró la sala.';draw();return}
  const list=liveList();
  if(list.findIndex(p=>p.id===cid)>=8){ref(cid).update({gone:true,t:Date.now()}).catch(()=>{});clear();err='La sala ya tiene ocho participantes.';draw();return}
- const k=list.map(p=>p.id+p.name).join('|');if(watchKey!==k||!k){watchKey=k;draw()}return
+ const k=room.host+'|'+list.map(p=>p.id+p.name).join('|');if(watchKey!==k||!k){watchKey=k;draw()}return
  }
  if(!room.order.includes(cid)){clear();err='La partida ya empezó sin ti.';draw();return}
- // Relevo: si el anfitrión se va, el siguiente jugador conectado sigue la partida
- if(!host()){const act=liveList().filter(p=>room.order.includes(p.id));if(act.length&&!act.some(p=>p.id===room.host)&&act[0].id===cid)ref().update({host:cid}).catch(()=>{})}
- const key=stamp()+'-'+room.over+'-'+room.host,change=key!==watchKey;
+ const key=stamp()+'-'+room.over,change=key!==watchKey;
+ const hostChanged=refresh.owner!==room.host;refresh.owner=room.host;
  if(change){watchKey=key;const ng=room.score.xi;if(ng&&(!g||ng.seed!==g.seed||ng.stage!=='end'))ligaJ=0;g=ng;if(!g)return;tab=g.stage==='end'?rank(g)[0]:room.order.indexOf(cid);err='';if($('xi-value'))$('xi-value').value='';if(cur==='precio')window.scrollTo({top:0,behavior:'instant'})}
  if(!g)return;
  const state=g.stage==='bid'?JSON.stringify(getBids()):'';
- if(change||state!==lastState){
+ if(change||hostChanged||state!==lastState){
  lastState=state;
- if(!change&&g.stage==='bid'&&$('xi-value')&&getBids()[room.order.indexOf(cid)]==null){
- const values=getBids(),st=root.querySelector('.xi-status');if(st){st.innerHTML=values.map((b,k)=>'<span>'+(b==null?'○ ':'✓ ')+by(k)+'</span>').join('');draw()}
+ if(!change&&!hostChanged&&g.stage==='bid'&&$('xi-value')&&getBids()[room.order.indexOf(cid)]==null){
+ const values=getBids(),st=root.querySelector('.xi-status');
+ const eligibleIds=values.map((_,k)=>k).filter(k=>eligible(g,k));
+ if(st)st.innerHTML=eligibleIds.map(k=>'<span>'+(values[k]==null?'○ ':'✓ ')+by(k)+'</span>').join('');
+ if($('xi-done'))$('xi-done').textContent=eligibleIds.filter(k=>values[k]!=null).length;
  }else draw()
  }
  autoResolve()
 }
-let lastState='';
+let lastState='',rosterReady=false;
 async function connect(isNew){
  const name=$('xiname').value.trim().slice(0,18);check(name,'Escribe tu nombre para entrar en la sala.');
- check(DB,'Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.');
+ check(DB&&navigator.onLine!==false,'Revisa tu conexión y vuelve a intentarlo.');
  let key=$('xicode').value.trim().toUpperCase();
  if(isNew){
- for(let i=0;i<10;i++){key=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');if(!(await DB.doc('rooms/'+key).get()).exists)break;key=''}
- check(key,'Vuelve a crear la sala.');
- await DB.doc('rooms/'+key).set({host:cid,f:0,v:0,phase:'lobby',round:0,order:[],alive:[],score:{},res:'precioXI1',turn:'',over:false,t:Date.now()})
+ key=await DB.createRoom('rooms',{host:cid,f:0,v:0,phase:'lobby',round:0,order:[],alive:[],score:{},res:'precioXI1',turn:'',over:false,t:Date.now()},AL)
  }
  check(/^[A-Z0-9]{4}$/.test(key),'Escribe el código de cuatro caracteres.');
  const snapshot=await DB.doc('rooms/'+key).get();
@@ -403,13 +401,30 @@ async function connect(isNew){
  const meRef=DB.doc('rooms/'+key+'/players/'+cid),own=await meRef.get();
  if(own.exists)await meRef.update({name,t:Date.now(),gone:false});else await meRef.set({id:cid,name,...myKit(),t:Date.now(),j:Date.now(),vote:'',vr:0,gr:0,guess:'',gone:false});
  clear();mode='live';code=key;room=r;players[cid]={id:cid,name,t:Date.now(),j:Date.now()};store.set('xi-name',name);store.set('xi-room',key);draw();
- unsub.push(ref().onSnapshot(s=>{if(code!==key)return;room=s.data();refresh()},fail));
- unsub.push(DB.collection('rooms/'+key+'/players').onSnapshot(s=>{if(code!==key)return;players=seen(Object.fromEntries(s.docs.map(x=>[x.id,x.data()])));refresh()},fail));
- pulse=setInterval(()=>{if(code===key){ref(cid).update({t:Date.now()}).catch(fail);refresh()}},15000)
+ const lost=()=>{if(code!==key)return;clear();mode='menu';err='Conexión interrumpida. Pulsa «Entrar o volver» para recuperar tu equipo.';draw()};
+ unsub.push(ref().onSnapshot(s=>{if(code!==key)return;if(!s.exists)return lost();room=s.data();refresh()},lost));
+ unsub.push(DB.collection('rooms/'+key+'/players').onSnapshot(s=>{
+   if(code!==key)return;
+   players=seen(Object.fromEntries(s.docs.map(x=>[x.id,x.data()])));
+   rosterReady=true;refresh()
+ },lost));
+ pulse=setInterval(heartbeat,12000)
 }
+function heartbeat(){
+ if(!code||navigator.onLine===false)return;
+ ref(cid).update({t:Date.now()}).catch(fail)
+}
+addEventListener('offline',()=>{if(code)tell('Sin conexión. Conserva tu oferta y envíala al volver la red.')});
+addEventListener('online',()=>{if(code){tell('');heartbeat()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
+root.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.id==='xicode'){e.preventDefault();run('join')}
+});
 async function run(a,i){
  if(busy)return;busy=true;tell('');
  try{
+ if(mode==='live'&&['launch','send','pass','next','repeat','closeRound'].includes(a))
+   check(navigator.onLine!==false,'Sin conexión. Vuelve a intentarlo cuando haya red.');
  if(a==='count'||a==='shared'||a==='online'){if(mode==='localSetup')for(let k=0;k<count;k++)names[k]=$('xin'+k)?.value??names[k]??'';mode=a==='online'?'menu':'localSetup';if(a==='count')count=i;draw()}
  if(a==='start'){names=Array.from({length:count},(_,k)=>$('xin'+k).value.trim()||'Equipo '+(k+1));ligaJ=0;take(create(names))}
  if(a==='resume'){const saved=scopedGet('xi-v1',null);local=saved.local;g=saved.g;mode='local';tab=g.stage==='end'?rank(g)[0]:0;draw()}
@@ -431,7 +446,9 @@ async function run(a,i){
  if(localTurn()<0){resolve(g,g.names.map((_,j)=>local[j]??null));const w=g.log[g.log.length-1].w;tab=w>=0?w:0}else tab=localTurn();
  saveLocal();draw()
  }else{
- const id=turn();check(players[cid]?.gr!==id,'Tu oferta ya está registrada.');await ref(cid).update({gr:id,guess:v==='P'?'pasa':String(v/100),t:Date.now()})
+ const id=turn();check(players[cid]?.gr!==id,'Tu oferta ya está registrada.');check(eligible(g,room.order.indexOf(cid)),'Este puesto ya está cubierto.');
+ await DB.submit('rooms/'+code,cid,(r,p)=>r.phase==='play'&&r.turn===id&&p.gr!==id,
+   {gr:id,guess:v==='P'?'pasa':String(v/100),t:Date.now()})
  }}
  if(a==='lnext'||a==='lall'){const J=liga(g).jornadas.length;ligaJ=a==='lall'?J:Math.min(J,ligaJ+1);draw()}
  if(a==='closeRound'&&host()&&confirm('¿Cerrar esta ronda? Los que falten recibirán cero puntos. Si nadie con plaza libre respondió, se sorteará el fichaje.'))await autoResolve(true);
@@ -440,7 +457,14 @@ async function run(a,i){
  else if(host()){const clone=JSON.parse(JSON.stringify(g));next(clone);await publish(clone)}
  }
  if(a==='repeat'&&g.stage==='end'){ligaJ=0;if(mode==='local')take(create(g.names));else if(host())await publish(create(g.names))}
- if(a==='leave'){if(mode==='live'){store.set('xi-room','');if(host()&&!g){await ref().update({over:true})}else await ref(cid).update({gone:true,t:Date.now()}).catch(()=>{})}clear();draw()}
+ if(a==='leave'){
+   if(mode==='live'){
+     if(!g||g.stage==='end')store.set('xi-room','');
+     const exit=host()&&!g?ref().update({over:true}):ref(cid).update({gone:true,t:Date.now()});
+     exit.catch(()=>{});
+   }
+   clear();draw()
+ }
  if(a==='share'||a==='copy'){await navigator.clipboard.writeText(a==='copy'?code:(()=>{const L=liga(g),{T,goleadores}=L.tabla(L.jornadas.length);return 'Precio XI · TOPO · Liga final\n'+(L.out.length?'Descalificados: '+L.out.map(i=>g.names[i]).join(', ')+'\n':'')+T.map((r,k)=>(k+1)+'. '+g.names[r.i]+' · '+r.pts+' pts ('+r.gf+'-'+r.gc+')').join('\n')+(goleadores[0]?'\nPichichi: '+goleadores[0].n+' ('+goleadores[0].v+')':'')})());tell('Copiado')}
  if(['start','resume','next','repeat','send','leave','create','join','launch'].includes(a))window.scrollTo({top:0,behavior:'instant'})
  }catch(e){if(e.message.startsWith('Usa entre'))tell(e.message);else fail(e)}finally{busy=false}
@@ -459,7 +483,9 @@ XI.draw();window.XI=XI;
   const b=document.querySelector('[data-xi=online]');if(!b)return;b.click();
   setTimeout(()=>{const ni=$('xiname');if(!ni)return;ni.value=n;if(code&&$('xicode'))$('xicode').value=code;
    if(n&&DB){const t=document.querySelector(code?'[data-xi=join]':'[data-xi=create]');t&&t.click()}else ni.focus()},60)};go()})();
-setTimeout(()=>{if(dbState==='wait'){dbState='no';offlineBanner()}},12000);fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok';document.getElementById('offb')?.remove()}).catch(()=>{dbState='no';offlineBanner()});
+window.TopoNet?.start(window.TOPO_FIREBASE,(state,db)=>{
+ dbState=state;if(db){DB=db;cid=db.uid}
+});
 }
 </script><script src="topo-ayuda.js" data-modo="precio"></script>
 </body></html>
