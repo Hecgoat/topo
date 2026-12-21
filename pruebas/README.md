@@ -5,10 +5,24 @@
 ## Primera partida
 
 1. Abre la vista previa directa de Carrera 2.0. En la copia local, desde la raíz del repositorio, ejecuta `python3 -m http.server 8091 --bind 127.0.0.1` y abre [Carrera](http://127.0.0.1:8091/carrera.html).
-2. Prueba un medio en ritmo **Intensa**. En **Personalizar** puedes elegir sus inicios, pierna y ritmo. Prueba el código `TOPO2` para repetir el sorteo inicial.
-3. Elige cantera, abre el mensaje de tu familia y revisa **Finanzas** antes de acabar la temporada. Puedes firmar un patrocinio y comprar botas. El altavoz se activa con un toque.
+2. Prueba un defensa en ritmo **Intensa** para vivir una jugada defensiva y otra de ataque a balón parado. En **Personalizar** puedes elegir sus inicios, pierna y ritmo. Prueba el código `TOPO2` para repetir el sorteo inicial.
+3. Elige cantera, abre el mensaje de tu familia y revisa **Finanzas** antes de acabar la temporada. Desde **Tienda** puedes hacer dos compras de temporada. Desde **Finanzas** puedes firmar un patrocinio y comprar equipo permanente. El altavoz se activa con un toque.
 4. Juega el debut y consulta **Mundo** y **Museo** al terminar la temporada. Si llega una oferta, puedes pedir un 20 % más, con riesgo de perderla.
 5. Recarga la página y comprueba que sigues en el mismo punto. **Mi ficha** permite empezar de cero con confirmación. El navegador conserva una sola carrera de prueba por origen.
+
+## Segunda ronda de pruebas
+
+| Cambio | Cómo comprobarlo |
+| --- | --- |
+| Camisetas · `7dbf2c9` | Cambia el nombre y el dorsal. Al crear el perfil, la animación termina con el apellido elegido y aparece el récord, si existe. Con movimiento reducido se omite el barrido. |
+| Planes e historias · `78fb921` | Seis recomendaciones rotan cada año en ambos ritmos. Abre **Ver los 30 planes** para acceder a todos. En Intensa se intercala una de 16 historias nuevas entre jugadas. |
+| Tienda · `2f8338a` | Hay 15 artículos y experiencias de temporada. Prueba una fiesta y un plan de nutrición. Se cobran 13.000 € en total y, si hay margen en los atributos, se ganan 9 de ánimo y 1 de forma. Las compras permanentes van aparte. |
+| Fútbol real · `a3066fa` | Se alternan local y visitante y se agota la lista de rivales antes de volver a sortear. Los clásicos tienen nombre según el cruce. En **Mundo** hay 16 datos históricos rotatorios. El archivo es local, sin resultados en directo. |
+| Remates · `41ad125` | Las cuatro posiciones tienen seis escenarios cada una. Un defensa puede cabecear, rematar o asistir a balón parado. En Exprés el ataque y la defensa alternan por temporada. Un portero también puede salir por alto o lanzar un contragolpe. |
+
+La nueva tanda de 100 carreras registró 2.658 partidos de liga ordinarios y 194 clásicos, contando solo los momentos jugables de liga. Se comprobó en cada temporada intensa que los defensas tuvieran una ocasión ofensiva. Los rivales adicionales completan los calendarios sin cambiar las opciones de cantera. Los nombres de estadios se muestran cuando están disponibles.
+
+Con el mismo servidor de pruebas se puede ejecutar `python3 qa/carrera-variedad.py`. Esta comprobación independiente recorrió los 30 planes, las 32 respuestas de las historias nuevas y cinco partidos con cada uno de los 117 clubes. También verificó el récord, la tienda, el marcador y los goles en remates de cabeza, tiros potentes y rebotes dentro y fuera del arco. El código de las pruebas está en `6f4dee1`.
 
 ## Cambios que se pueden revisar
 
@@ -24,7 +38,7 @@
 
 ## Pruebas y límites
 
-- En Chromium con Playwright se completaron 100 carreras hasta el retiro, con 1.855 temporadas. La simulación cubre las cuatro posiciones y ambos ritmos. Se aceleran las esperas y se alternan decisiones. Sirve para localizar bloqueos y estados inválidos. La dificultad y el ritmo requieren partidas humanas.
+- En Chromium con Playwright se completaron 100 carreras hasta el retiro, con 1.870 temporadas. La simulación cubre las cuatro posiciones y ambos ritmos. Se aceleran las esperas y se alternan decisiones. Sirve para localizar bloqueos y estados inválidos. La dificultad y el ritmo requieren partidas humanas.
 - Se probó una partida de la versión estable y se compararon la cantera, la media, el potencial y la cola de eventos iniciales con el mismo código. La versión de prueba pudo continuar sin cambiar el contenido del guardado estable. Las temporadas posteriores pueden divergir por las reglas añadidas.
 - Otras comprobaciones incluyeron mensajes, redes, compras, prima, asistencia, recarga en pleno penal, falta con dos pulsaciones, contrato, audio y almacenamiento bloqueado. Se revisó el diseño en ventanas de 320, 390 y 1300 píxeles. Quedan pendientes Safari, Firefox y dispositivos físicos.
 - Para repetir las pruebas, usa una copia del repositorio que incluya el commit de base y el servidor indicado arriba. Con Python, Playwright y Chromium instalados ejecuta `python3 qa/carrera2.py 100`. Para una comprobación rápida usa `python3 qa/carrera2.py 8`. Las pruebas crean un perfil efímero.
@@ -32,6 +46,6 @@
 
 ## Notas de integración para Claude
 
-`carrera.html` conserva el motor, la cola de pasos y la simulación de temporadas. Carga `carrera/interfaz.js` para los paneles y los módulos de vida, partido, mundo, finanzas y legado. Los datos nuevos se conservan en `S.life`. En esta rama la clave de partida es `topo2:car2-pruebas` y el récord usa `topo2:car2-pruebas-best`. Si existe un guardado estable en **el mismo origen** y aún no existe una beta, se toma una copia al iniciar. No hay sincronización entre dispositivos o dominios.
+`carrera.html` conserva el motor, la cola de pasos y la simulación de temporadas. Carga `carrera/interfaz.js` para los paneles y los módulos de portada, vida, fútbol, remates, partido, mundo, temporada, finanzas y legado. Los datos nuevos se conservan en `S.life`. En esta rama la clave de partida es `topo2:car2-pruebas` y el récord usa `topo2:car2-pruebas-best`. Si existe un guardado estable en **el mismo origen** y aún no existe una beta, se toma una copia al iniciar. No hay sincronización entre dispositivos o dominios.
 
-La portada y las fuentes se sirven localmente desde `carrera/`, con las licencias de Archivo y Barlow Condensed. Mantener el directorio junto al HTML. El orden de los commits refleja las dependencias. Para retirar una fase, revisar sus llamadas desde el motor y los módulos posteriores, y repetir la batería de pruebas. Antes de publicar hay que decidir qué mejoras se aceptan y cómo tratar los guardados. Esperar la aprobación de Hecgoat para integrar en `main` o publicar.
+La camiseta se dibuja en SVG y usa el estadio de la introducción de Topo como fondo. Las fuentes se sirven localmente desde `carrera/`, con las licencias de Archivo y Barlow Condensed. Mantener el directorio junto al HTML. El orden de los commits refleja las dependencias. Para retirar una fase, revisar sus llamadas desde el motor y los módulos posteriores, y repetir la batería de pruebas. Antes de publicar hay que decidir qué mejoras se aceptan y cómo tratar los guardados. Esperar la aprobación de Hecgoat para integrar en `main` o publicar.
