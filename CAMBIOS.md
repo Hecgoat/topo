@@ -155,3 +155,6 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Entreno: el futbolista ya no sale con la cabeza cortada; al lado, forma, rol y riesgo de lesión. Vida: fotos de lo que tienes o acceso a la tienda.
 - Matrícula del Porsche difuminada. La foto de Villa Park solo aparece en carreras de Inglaterra.
 - Inicio de temporada: el botón va antes que la tabla y el calendario, que quedan plegados. Escudos con respaldo en la tabla, íconos de un mismo trazo y menú sin textos cortados.
+- Escudos guardados en `escudos/` (232 archivos, 96 px, lista ESCUDOS en carrera.html). Solo Motagua y Olimpia de Honduras siguen con iniciales. Origen: repositorio JoseArroyave/football-logos; las marcas son de cada club.
+- Suplente: ya no hay «No entras en la convocatoria» sin más. El partido llega al minuto 60 y eliges cómo ganarte la entrada; si entras, juegas dos jugadas. El primer partido y la tercera jornada seguida sin jugar siempre dan minutos.
+- «Empezar carrera» funciona aunque dejes el nombre vacío (te llamas Topo).
