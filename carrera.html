@@ -198,6 +198,7 @@ a{color:inherit}
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
 <script src="carrera/interfaz.js"></script>
 <script src="carrera/vida.js"></script>
+<script src="carrera/partido.js"></script>
 <script>
 {
 // ================= Utilidades =================
@@ -602,15 +603,20 @@ const CTX={liga:['Partido de liga','#0a84ff'],clasico:['El clásico','#ff3b30'],
 let anim=0;
 // ¿La acción es un remate (o una atajada)? Entonces se juega sobre un arco; si no, sobre la barra.
 const isShot=(p,o)=>p.pos==='POR'||/Disparo|Volea|colocar|solo|Cabezazo|Chilena|Picarla|Definir|Regatear|barrera|Potencia|remate/i.test(o[0]);
+const isPass=(p,o)=>!isShot(p,o)&&(p.pos==="MED"||p.pos==="DEL");
 STEPS.km=st=>{const p=P();
  if(st.sc==null)st.sc=Math.floor(R()*3);
  const [nm,tx,opts]=SCN[p.pos][st.sc];const [cl,col]=CTX[st.ctx]||CTX.liga;
  const title=st.title||cl;const sub=st.sub||'';
- if(st.ch==null)return card(st.kick||kicker(),title,`${sub?esc(sub)+' ':''}<b>${esc(nm)}.</b> ${esc(tx)}`,`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])} · zona ${o[2]>=.26?'amplia':o[2]>=.18?'media':'estrecha'}</small></button>`).join('')}</div>`,col);
+ if(st.min==null){
+   st.min=p.pos==='POR'&&st.sc===0?88:p.pos==='DEF'&&st.sc===1?90:st.onDone==='natFinal'?85:st.ctx==='final'?85+Math.floor(R()*6):55+Math.floor(R()*35);
+   const a=Math.floor(R()*3);st.mk=[a,st.onDone?a:Math.max(0,a+Math.floor(R()*3)-1)];
+ }
+ if(st.ch==null)return card(st.kick||kicker(),title,`${sub?esc(sub)+' ':''}<b>${esc(nm)}.</b> ${esc(tx)}`,`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])} · dificultad ${o[2]>=.26?'baja':o[2]>=.18?'media':'alta'}</small></button>`).join('')}</div>`,col);
  const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
- // Minuto y marcador: para que se sienta lo que está en juego
- if(st.min==null){st.min=st.ctx==='final'||/85/.test(st.sub||'')?85+Math.floor(R()*6):55+Math.floor(R()*35);const a2=Math.floor(R()*3);st.mk=st.ctx==='final'?[a2,a2]:[a2,Math.max(0,a2+Math.floor(R()*3)-1)]}
- const stake=`<div class="kmhud"><span>Min ${st.min}'</span><span>${st.mk[0]} - ${st.mk[1]}</span><span>${o[3]>=2?'Si sale: jugada para la historia':o[3]>=1.4?'Si sale: +fama':'Lo seguro'}</span></div>`;
+ const special=ui.emit('challenge',st,o);
+ if(special)return card(st.kick||kicker(),o[0],'',special,col);
+ const stake='';
  const help=shot?(gk?'La mira recorre el arco. Toca cuando esté sobre la zona verde para lanzarte; en el centro dorado, atajada perfecta.':'La mira recorre el arco. Toca cuando pase por el hueco verde; en el centro dorado, golazo.'):'Toca cuando la línea blanca pase por la zona verde. En el centro dorado sale perfecto.';
  const meter=`<div class="meter${shot?' inarco':''}" id="meter"><div class="zone" id="zone"></div><div class="zone perfect" id="pz"></div><div class="ndl" id="ndl"></div></div>`;
  const scene=shot?`<div class="arco" id="arco"><div class="poste"></div><div class="red-net"></div>${meter}<div class="kp" id="kp"><i></i></div><div class="ball" id="ball"></div><div class="shout" id="shout"></div></div>`:`<div class="barw">${meter}<div class="shout" id="shout"></div></div>`;
@@ -619,6 +625,8 @@ STEPS.km.after=st=>{
  const p=P(),opts=SCN[p.pos][st.sc][2];
  if(st.ch==null){$('app').querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;st.ch=+b.dataset.i;render()});return}
  const o=opts[st.ch],shot=isShot(p,o),gk=p.pos==='POR';
+ if(st.pending){finishKM(st,o,...st.pending);return}
+ if($('challenge')){ui.emit('startGame',st,o,(ok,perfect)=>finishKM(st,o,ok,perfect));return}
  // El ancho de la zona depende de tu media, forma, moral, pierna y la presión
  const pressure=st.ctx==='final'?.82:st.ctx==='nat'||st.ctx==='clasico'?.9:1;
  let w=o[2]*(0.55+(p.ovr-50)/70)*(0.85+p.form/600+p.moral/600)*pressure*(p.foot==='Ambidiestro'?1.15:1);
@@ -647,26 +655,29 @@ STEPS.km.after=st=>{
    if(ok&&!gk)ar.classList.add('golazo')}
   else m.classList.add(ok?'okm':'kom');
   if(ok&&navigator.vibrate)try{navigator.vibrate(perfect?[30,40,60]:40)}catch(_){}
-  setTimeout(()=>finishKM(st,o,ok,perfect),RM?500:1300)};
+  st.pending=[ok,perfect];save();setTimeout(()=>{if(m.isConnected)finishKM(st,o,ok,perfect)},RM?500:1300)};
  $('shoot').onclick=fire;
  (shot?$('arco'):m).addEventListener('pointerdown',fire,{once:true})};
 function kmText(ok,perfect,o){const p=P(),pos=p.pos;
- if(pos==='DEL'||(pos==='MED'&&/Disparo|Volea|colocar|solo/.test(o[0]))||(pos==='DEF'&&/Cabezazo|Chilena/.test(o[0]))){return ok?(perfect?'¡Golazo! El estadio se viene abajo.':'¡Gol! Lo celebras con la grada.'):pick(['El balón se va rozando el palo.','El portero la saca con la punta de los dedos.','Se te va alta. La grada se agarra la cabeza.'])}
+ if(isShot(p,o)&&pos!=='POR'){return ok?(perfect?'¡Golazo! El estadio se viene abajo.':'¡Gol! Lo celebras con la grada.'):pick(['El balón se va rozando el palo.','El portero la saca con la punta de los dedos.','Se te va alta. La grada se agarra la cabeza.'])}
  if(pos==='POR')return ok?(perfect?'¡Paradón! Atajas el balón sin dar rebote.':'¡Atajada! Mandas el balón al córner.'):pick(['Llegas a tocarla, pero entra.','Te engaña con la mirada. Gol en contra.']);
  if(pos==='DEF')return ok?(perfect?'Robo limpio y salida jugando. Te aplaude hasta el rival.':'Cortas la jugada a tiempo.'):pick(['Llegas tarde y te ven la amarilla.','Te gana la espalda y casi es gol.']);
  return ok?(perfect?'¡Asistencia de gol! Pase perfecto.':'Jugada de peligro creada por ti.'):pick(['El pase se va largo.','Te roban el balón en la salida.'])}
 function finishKM(st,o,ok,perfect){
- const p=P(),cur=S.cur,isGoal=ok&&(p.pos==='DEL'||/Disparo|Volea|colocar|solo|Cabezazo|Chilena/.test(o[0]));
- cur.km++;if(ok)cur.kmOk++;if(isGoal&&p.pos!=='POR')cur.kmG++;
+ const p=P(),cur=S.cur,isGoal=ok&&isShot(p,o)&&p.pos!=='POR',assist=ok&&perfect&&isPass(p,o);
+ cur.km++;if(ok)cur.kmOk++;
+ if(st.onDone==='contFinal'){if(isGoal)S.last.goals++;if(assist)S.last.ast++}
+ else if(st.onDone?.startsWith('nat')){if(isGoal)p.natG++}
+ else {if(isGoal)cur.kmG++;if(assist)cur.kmA=(cur.kmA||0)+1}
  const mul=o[3]*(perfect?1.5:1);
  const fx=apply(ok?{fame:Math.round(1.5*mul),moral:Math.round(2*mul)}:{moral:-3});
  if(ok&&o[3]>=2.2&&perfect){cur.kmBig++;addHL(`${o[0]}: una jugada para la historia (${CTX[st.ctx]?.[0]||'partido'})`)}
  cur.bonus+=ok?.03*mul:-.02;
  st.res={ok,perfect};
  ui.emit('play',st,o,ok,perfect);
- if(st.onDone){RESOLVE[st.onDone](st,ok);S.q.splice(1,0,{t:'msg',k:st.kick||kicker(),h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:kmText(ok,perfect,o),tone:ok?'ok':'ko',fx});advance();return}
+ if(st.onDone){RESOLVE[st.onDone](st,ok);S.q.splice(1,0,{t:'msg',k:st.kick||kicker(),h:ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',m:ui.emit('report',st,o,ok,perfect)+kmText(ok,perfect,o),tone:ok?'ok':'ko',fx});advance();return}
  if(st.ctx==='debut'&&ok)addHL('Debuta con el primer equipo y deja huella');
- resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',kmText(ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
+ resultStep(st.kick||kicker(),ok?(perfect?'¡Perfecto!':'¡Bien!'):'No salió',ui.emit('report',st,o,ok,perfect)+kmText(ok,perfect,o),ok?'ok':'ko',fx,CTX[st.ctx]?.[1])}
 
 // ================= Tanda de penales =================
 // Se tira penal por penal. Si eres de campo, eliges dónde patea tu equipo (el 3.º lo tiras tú);
@@ -692,20 +703,21 @@ STEPS.pens.after=st=>{const p=P(),gk=p.pos==='POR';
  const kick=z=>{if(busy)return;busy=true;$('app').querySelectorAll('#g6 button,#pgo').forEach(b=>b.disabled=true);
   // Dónde va el balón y hacia dónde se lanza el portero
   const shotZ=z!=null&&(ours?!gk:false)?z:Math.floor(R()*6),diveZ=(!ours&&gk&&z!=null)?z:(R()<.34?1:R()<.5?0:2)+(R()<.5?0:3);
-  let goal;
-  if(ours){const top=shotZ<3,skill=mine?(p.ovr-70)/500:0;const miss=top&&R()<.1-skill;const saved=(diveZ%3)===(shotZ%3)&&R()<(shotZ%3===1?.7:.55)-(mine?(p.ovr-70)/300:0);goal=!miss&&!saved;st.a.push(goal);
+  let goal,miss;
+  if(ours){const top=shotZ<3,skill=mine?(p.ovr-70)/500:0;miss=top&&R()<.1-skill;const saved=(diveZ%3)===(shotZ%3)&&R()<(shotZ%3===1?.7:.55)-(mine?(p.ovr-70)/300:0);goal=!miss&&!saved;st.a.push(goal);
    if(mine){if(goal)apply({fame:2});else apply({moral:-5})}}
-  else{const saved=(diveZ%3)===(shotZ%3)&&R()<(gk?.6+(p.ovr-70)/150:.5);const miss=R()<.07;goal=!miss&&!saved;st.b.push(goal)}
+  else{const saved=(diveZ%3)===(shotZ%3)&&R()<(gk?.6+(p.ovr-70)/150:.5);miss=R()<.07;goal=!miss&&!saved;st.b.push(goal);if(gk&&saved&&!miss)st.saves=(st.saves||0)+1}
   const ar=$('arco'),ball=$('ball'),kp=$('kp'),AW=ar.clientWidth,col=shotZ%3,row=shotZ<3?0:1;
-  const gx=AW*(.09+.82*((col+.5)/3)),gy=row?-95:-150,miss=!goal&&!((diveZ%3)===(shotZ%3));
+  const gx=AW*(.09+.82*((col+.5)/3)),gy=row?-95:-150;
   ball.style.transform=`translate3d(${gx-AW/2+(miss?(col===1?0:col===0?-40:40):0)}px,${miss?-190:gy}px,0) scale(.55)`;
   const dc=diveZ%3;kp.style.left=(9+82*((dc+.5)/3))+'%';kp.classList.add(dc===0?'dl':dc===2?'dr':'up');
   const sh=$('shout');sh.textContent=goal?'¡GOL!':miss?'¡AFUERA!':gk&&!ours?'¡LA ATAJASTE!':'¡ATAJADA!';sh.className='shout '+((goal===ours)?'ok':'ko');
   if(goal&&ours)ar.classList.add('golazo');
   st.last=(ours?(mine?'Tu penal':'Penal '+k+' de '+st.us):'Penal '+k+' de '+st.them)+': '+(goal?'gol':miss?'afuera':'atajado')+'.';
   st.done=pensState(st);
-  if(st.done){const me=gk?'Atajaste en la tanda.':(st.a[2]?'Tu penal entró.':'Fallaste tu penal.');st.last+=' '+me+(st.done==='w'?' ¡El estadio estalla!':' El fútbol a veces es cruel.')}
-  setTimeout(render,RM?400:1250)};
+  if(st.done){const me=gk?(st.saves?'Atajadas: '+st.saves+'.':'Fin de la tanda.'):(st.a[2]?'Tu penal entró.':'Fallaste tu penal.');st.last+=' '+me+(st.done==='w'?' ¡El estadio estalla!':' El fútbol a veces es cruel.')}
+  save();ui.emit('sound',goal===ours?'cheer':'kick');
+  setTimeout(()=>{if(ar.isConnected)render()},RM?400:1250)};
  $('g6').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b&&!b.disabled)kick(+b.dataset.z)});
  const go=$('pgo');if(go)go.onclick=()=>kick(null)};
 
@@ -733,7 +745,7 @@ function simSeason(){
  const gRate={DEL:.2+k*.011+(p.style===0?.04:0),MED:.06+k*.004+(p.style===1?.03:0),DEF:.02+k*.0012+(p.style===2?.01:0),POR:0}[p.pos];
  const aRate={DEL:.08+k*.004,MED:.1+k*.006+(p.style===0?.05:0),DEF:.03+k*.002+(p.style===2?.05:0),POR:0}[p.pos];
  const goals=Math.max(0,Math.round(games*Math.max(0,gRate)*(0.85+R()*.3))+cur.kmG);
- const ast=Math.max(0,Math.round(games*Math.max(0,aRate)*(0.8+R()*.4)));
+ const ast=Math.max(0,Math.round(games*Math.max(0,aRate)*(0.8+R()*.4))+(cur.kmA||0));
  const cs=p.pos==='POR'?Math.round(games*(.22+k*.006+c.p*.03)):0;
  const rt=clamp(6.3+(p.ovr-req(c.p))*.05+share*.35+cur.bonus*2+gauss()*.18,5.4,9.6);
  // Resultado del equipo: fuerza del club en su liga + tu aporte
@@ -832,7 +844,7 @@ STEPS.tour2=()=>{const T=S.tour,p=P();
  return card(T.name,`¡A la final contra ${esc(T.rival)}!`,'Todo un país está mirando. Este momento lo recordarás toda la vida.',`<button class="cta" data-focus>Saltar a la cancha</button>`,'#ffd60a')};
 STEPS.tour2.after=()=>$('app').querySelector('.cta').onclick=()=>{const T=S.tour;
  if(T.out){T.done=1;advance();return}
- S.q.splice(1,0,{t:'km',ctx:'final',kick:T.name,title:`Final contra ${T.rival}`,sub:'Minuto 85, empate.',onDone:'natFinal'},{t:'tour3'});advance()};
+ S.q.splice(1,0,{t:'km',ctx:'final',kick:T.name,title:`Final contra ${T.rival}`,sub:'Todo se decide en los últimos minutos.',onDone:'natFinal'},{t:'tour3'});advance()};
 STEPS.tour3=()=>{const T=S.tour,p=P();
  if(T.shown)return T.shown;
  if(T.win){addTro(T.name.replace(/ \d+$/,''),T.wc?'mundial':'contnat');addHL(`¡Campeón de ${T.name} con ${p.nat}!`);const fx=apply({fame:T.wc?18:10,moral:12});
@@ -925,7 +937,7 @@ STEPS.end.after=()=>{
  $('same').onclick=()=>{draft={name:p.name,nat:S.hist.length?p.nat:p.nat,pos:p.pos,foot:p.foot,style:p.style,dorsal:p.dorsal,mode:S.mode,code:S.code};S=blank();render()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
+const ui=careerUI({get s(){return S},P,club,roleOf,seasonLabel,fmtM,value,lum,pcard,totals,isShot,isPass,headline,CL,CLUB,LG,POS,STYLE,esc,clamp,hashStr,store,toast,apply,save,render,addHL,RM,
  restart(){S=blank();draft=null;render()}});
 // Exponer para pruebas automáticas
 window.__car={get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance};
