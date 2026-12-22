@@ -164,3 +164,12 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - 14 fotos nuevas de 1280 px de Wikimedia Commons (13 CC0 y 1 CC BY 2.0, con créditos en Finanzas). Sustituyen a todas las anteriores de fotos/. Los archivos -m son los recortes de la tienda.
 - Tienda: Volkswagen Jetta, BMW M4 y Koenigsegg Agera (1,6 M€); apartamento, casa en el bosque y villa en la colina. Quien ya tenía un coche o casa conserva el de su nivel.
 - Ficha del jugador en una tira, titulares grandes, botón principal rojo Topo y sin verde lima. En el celular, las decisiones del partido quedan más arriba.
+
+## Carrera viva (rama carrera-viva)
+- Integrado desde TOPO_Carrera_Viva.zip: historias con consecuencias (entrenador, patrocinador, familia, rival, agente, lesión, prensa, cesión de invierno…), compromisos que se cumplen o se incumplen, clasificación simulada jornada a jornada, planes y prioridades de la semana y pestaña Trayectoria.
+- Pantalla central nueva: una decisión a pantalla completa o la previa del próximo partido con los dos escudos. «Jugar el partido» entra directo al partido. Los ajustes de la semana quedan plegados debajo.
+- Garantía de minutos: juegas en el debut y nunca pasas más de dos jornadas seguidas sin entrar.
+- 56 escudos nuevos (Argentina, Colombia y Japón) y nombres de clubes unificados.
+- Los resultados reales se piden en línea y la copia guardada queda de reserva.
+- Arreglado: las fotos de fondo se acumulaban en memoria al avanzar muy rápido.
+- Datos de Argentina: «Fútbol Argentino Data» (https://github.com/rhinoah/futbol-argentino-data), CC BY-SA 4.0, derivado de Wikipedia en español. El crédito se muestra junto a la tabla.
