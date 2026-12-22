@@ -756,6 +756,23 @@ const STORIES={
  ['Negociar un rol deportivo','Objetivo de dos convocatorias en cuatro jornadas; si no se cumple podrás salir.',()=>{commitment('trial','Garantía deportiva en evaluación','Dos partidos y media 6,8 en cuatro jornadas.',4,{goal:2,threshold:6.8});lifeApply({stress:3})}]
  ]}
 };
+Object.assign(STORIES,{
+ captain:{from:'Vestuario',title:'El grupo necesita un referente',body:()=> 'El capitán ha perdido influencia en el vestuario. Algunos compañeros te proponen asumir más responsabilidad. El entrenador valorará cómo sostienes el ambiente en las próximas jornadas.',options:[
+ ['Asumir el liderazgo','Cuatro jornadas: disciplina ≥ 80 y confianza ≥ 78. Puedes obtener un rol de capitán.',()=>{commitment('captain','Liderazgo del vestuario','Disciplina ≥ 80 y confianza ≥ 78 durante la evaluación.',4);lifeApply({discipline:4,stress:5})}],
+ ['Apoyar al capitán actual','Evitas crear una división y mejoras la relación con el grupo.',()=>lifeApply({trust:5,moral:2})],
+ ['Mantenerme al margen','Concentras tu energía en tu propio rendimiento.',()=>lifeApply({form:4,trust:-2})]
+ ]},
+ charity:{from:'Comunidad',title:'Te invitan a una iniciativa comunitaria',body:()=> 'Una escuela de fútbol del barrio solicita tu apoyo y presencia. Puedes contribuir con dinero o tiempo, pero la agenda ya está muy cargada.',options:[
+ ['Financiar material deportivo','Aporta hasta 5.000 € y mejoras tu reputación.',()=>{const cost=Math.min(.005,P().cash);lifeApply({cash:-cost,fame:3,moral:3});ledger('Material escuela de fútbol',-cost);} ],
+ ['Visitar y entrenar a los jóvenes','Tres jornadas de compromiso comunitario; pierdes descanso.',()=>{commitment('charity','Escuela de fútbol','Participa durante tres jornadas, con una carga adicional de agenda.',3);lifeApply({fame:2,moral:4})}],
+ ['No comprometerme ahora','Proteges tu tiempo de preparación.',()=>lifeApply({form:3})]
+ ]},
+ agentFee:{from:'Representante',title:'Un nuevo representante llama a tu puerta',body:()=> 'Un representante ofrece trabajar contigo. Cobra una prima de incorporación y promete dedicar más recursos al mercado, pero los clubes solo ofertarán si tu rendimiento lo justifica.',options:[
+ ['Contratar representación intensiva','Hasta 10.000 € de prima; cuatro jornadas de evaluación para conseguir interés.',()=>{const cost=Math.min(.01,P().cash);lifeApply({cash:-cost,stress:4});ledger('Prima representante',-cost);commitment('scout','Campaña de representación','Dos partidos y media 7,0 durante cuatro jornadas.',4,{goal:2,threshold:7});}],
+ ['Continuar con mi agente','Conservas tus recursos y la estabilidad.',()=>lifeApply({stress:-2})],
+ ['Pedir una búsqueda prudente','Tu agente buscará únicamente proyectos con más minutos.',()=>{S.flags.wantOut=1;lifeApply({trust:-2})}]
+ ]}
+});
 function directorPrepare(st){
  weeklyStart(st);const d=director(),l=life(),w=st.w;
  if(!st.opponent){const rd=realData(),own=rd&&findReal(rd,P().club),f=own&&currentFixtures(rd,P().club).find(x=>!(S.cur.realUsed||[]).includes(x.id));st.opponent=f?rd.teams.find(t=>t.id===(f.home===own.id?f.away:f.home))?.name:pick(CL.filter(x=>x.l===club().l&&x.n!==P().club))?.n;st.matchDate=f?.date?.slice(0,10)||'';st.home=f?f.home===own.id:null}
@@ -763,12 +780,16 @@ function directorPrepare(st){
  d.prepared=w;
  const remaining=(S.cur.totalWeeks||34)-w+1;
  let pool=[];
- if(!d.seen.includes('trial')&&w<=4)pool=['trial'];
+ if(!d.seen.includes('trial')&&w<=4&&P().age<=18&&!S.hist.length)pool=['trial'];
  else if(remaining>=3){
   if((P().form<58||S.cur.inj>=.12)&&!d.seen.includes('medical'))pool.push('medical','medical');
   if(P().ctr<=1&&!d.seen.includes('renewal'))pool.push('renewal','renewal');
   if(l.family<68&&!d.seen.includes('family'))pool.push('family','family');
   if(w>=4&&!d.seen.includes('sponsor')&&remaining>=6)pool.push('sponsor');
+  if(P().age>18&&!d.seen.includes('trial')&&roleOf()[0]==='Suplente'&&remaining>=4)pool.push('trial');
+  if(P().age>=22&&life().trust>=75&&!d.seen.includes('captain'))pool.push('captain');
+  if(w>=3&&!d.seen.includes('charity'))pool.push('charity');
+  if(w>=3&&P().age>=20&&!d.seen.includes('agentFee'))pool.push('agentFee');
   if(w>=5&&!d.seen.includes('agent')&&remaining>=4)pool.push('agent');
   if(!d.seen.includes('rival'))pool.push('rival');
   if(!d.seen.includes('media'))pool.push('media');
@@ -786,7 +807,7 @@ function directorBefore(st){
  lifeApply(plan[2]);lifeApply(priority[1]);S.cur.extraRisk=clamp((S.cur.extraRisk||0)+plan[3],-.08,.2);
  for(const a of d.active){
   if(a.id==='sponsor'){lifeApply({cash:.003,stress:3,form:-2,fame:1});ledger('Patrocinio semanal',.003)}
-  if(a.id==='family')lifeApply({family:2,stress:-2,tech:-.5});
+  if(a.id==='family')lifeApply({family:2,stress:-2,tech:-.5});if(a.id==='charity')lifeApply({form:-2,moral:1,fame:1});
   if(a.id==='distance')lifeApply({family:-2,moral:-1,stress:2});
   if(a.id==='rehab'){lifeApply({form:5,stress:-1});S.cur.inj=Math.max(0,(S.cur.inj||0)-.06)}
   if(a.id==='risk'){S.cur.extraRisk=clamp(S.cur.extraRisk+(a.high?.06:.03),-.08,.25);if(ch(a.high?.24:.12)){S.cur.inj=Math.max(S.cur.inj||0,.25);lifeApply({form:-12,trust:a.high?-5:0});journeyNote('Recaída física','La molestia empeoró. Se reduce tu disponibilidad durante las próximas jornadas.','bad')}}
@@ -806,14 +827,14 @@ function directorResult(m,played){
   if(a.id==='rival')ok=a.points>=a.goal;
   if(a.id==='family')ok=l.family>=70;
   if(a.id==='rehab')ok=P().form>=75;
-  if(a.id==='renew')ok=l.trust>=72;
+  if(a.id==='renew')ok=l.trust>=72;if(a.id==='captain')ok=l.trust>=78&&l.discipline>=80;
   if(a.id==='trial'||a.id==='rival'){d.roleBonus=clamp(d.roleBonus+(ok?.18:-.1),-.25,.35);lifeApply({trust:ok?10:-7,moral:ok?6:-4});msg=ok?'El técnico te dará más oportunidades de forma sostenida.':'El cuerpo técnico mantiene sus dudas; tus oportunidades se reducen.'}
   if(a.id==='pressure'){lifeApply({fame:ok?7:-5,moral:ok?4:-6,stress:ok?-5:5});msg=ok?'La prensa reconoce tus actuaciones.':'Tus declaraciones se vuelven en tu contra.'}
   if(a.id==='scout'){if(ok){const pool=CL.filter(x=>x.n!==P().club&&req(x.p)<=P().ovr+6&&x.p>=club().p).sort((a,b)=>b.p-a.p).slice(0,3);S.flags.directorTargets=pool.map(x=>x.n);msg=pool.length?'El agente confirma interés de '+pool.map(x=>x.n).join(', ')+'. Las ofertas se negociarán en verano.':'Los ojeadores valoran tu nivel, pero no hay clubes elegibles todavía.';lifeApply({fame:5})}else{msg='Los ojeadores no avanzan con una oferta.';lifeApply({moral:-3})}}
   if(a.id==='family'){lifeApply({moral:ok?7:-5,stress:ok?-8:5});msg=ok?'Tu familia nota tu compromiso; mejora tu bienestar.':'No cumpliste el compromiso y aumenta la tensión.'}
   if(a.id==='renew'){if(ok)S.flags.directorRenew=1;lifeApply({moral:ok?5:-5,trust:ok?5:-3});msg=ok?'La dirección deportiva da luz verde a una posible renovación.':'El club no garantiza tu continuidad.'}
   if(a.id==='rehab'){msg=ok?'La recuperación termina con buenas sensaciones.':'Aún no has recuperado suficiente forma.';lifeApply({form:ok?3:-3})}
-  if(a.id==='sponsor')msg='Finalizaste el acuerdo y conservas los ingresos.';
+  if(a.id==='sponsor')msg='Finalizaste el acuerdo y conservas los ingresos.';if(a.id==='captain'){if(ok){S.flags.captain=P().club;lifeApply({trust:6,moral:7,fame:4});msg='El club reconoce tu liderazgo y te concede el rol de capitán.'}else{lifeApply({moral:-3});msg='El cuerpo técnico decide posponer el nombramiento.'}}if(a.id==='charity')msg='Cumpliste tu compromiso con la escuela y reforzaste tu relación con la comunidad.';
   if(a.id==='distance')msg='El período de distancia se refleja en tu relación familiar.';
   if(a.id==='risk')msg='Termina el período de carga vigilada. Tu condición física actual determinará los próximos minutos.';
   journeyNote((ok?'Cumplido: ':'Incumplido: ')+a.title,msg,ok?'good':'bad');d.active=d.active.filter(x=>x!==a);
@@ -823,7 +844,7 @@ function leagueState(){
  if(S.cur.simTable)return S.cur.simTable;
  const rd=realData(),own=rd&&findReal(rd,P().club);
  const teams=own?rd.teams.map(t=>({id:t.id,n:t.name,played:0,pts:0,gf:0,ga:0})):CL.filter(x=>x.l===club().l).map(x=>({id:x.n,n:x.n,played:0,pts:0,gf:0,ga:0}));
- return S.cur.simTable={own:own?own.id:P().club,teams,rounds:[]};
+ return S.cur.simTable={own:own?own.id:P().club,teams,rounds:[],from:Math.max(1,(S.cur.week||1))};
 }
 function leagueAdd(table,h,a,g1,g2){
  const H=table.teams.find(x=>x.id===h),A=table.teams.find(x=>x.id===a);if(!H||!A||H===A)return;
@@ -848,7 +869,7 @@ function leagueRound(m){
 function leagueRanks(){return leagueState().teams.slice().sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.n.localeCompare(b.n))}
 function leagueTableHTML(full=false){
  const T=leagueState(),rank=leagueRanks(),idx=rank.findIndex(x=>x.id===T.own),rows=full?rank:rank.filter((x,i)=>i<3||Math.abs(i-idx)<=1);if(!T.teams.some(x=>x.played))return '<p class="note">La clasificación empieza al disputar la siguiente jornada.</p>';
- return `<div class="sim-standings"><div class="sim-head"><b>Clasificación de tu partida</b><span>${idx+1}.º · ${S.cur.teamPts||0} pts</span></div><div class="real-table"><table><thead><tr><th>#</th><th>Club</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.id===T.own?'active':''}"><td>${rank.indexOf(x)+1}</td><td>${esc(x.n)}</td><td>${x.played}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join('')}</tbody></table></div>${full?'':'<small>Resultados simulados, independientes de la clasificación real.</small>'}</div>`;
+ return `<div class="sim-standings"><div class="sim-head"><b>Clasificación de tu partida</b><span>${idx+1}.º · ${rank[idx]?.pts||0} pts</span></div><div class="real-table"><table><thead><tr><th>#</th><th>Club</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.id===T.own?'active':''}"><td>${rank.indexOf(x)+1}</td><td>${esc(x.n)}</td><td>${x.played}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join('')}</tbody></table></div>${T.from>1?`<small>Tabla parcial desde la jornada ${T.from}; se conservan tus puntos anteriores en el resumen de temporada.</small>`:full?'':'<small>Resultados simulados, independientes de la clasificación real.</small>'}</div>`;
 }
 function objectiveHTML(a){
  const metric=a.id==='family'?Math.round(life().family)+'/70':a.id==='renew'?Math.round(life().trust)+'/72':a.id==='rehab'?Math.round(P().form)+'/75':a.goal?(a.id==='rival'?a.points+'/'+a.goal+' buenas actuaciones':a.games+'/'+a.goal+' partidos · nota '+(a.games?(a.rating/a.games).toFixed(1):'—')):'Hasta J'+a.due;
@@ -860,7 +881,7 @@ function directorInbox(){
 }
 function hubHTML(st){
  directorPrepare(st);const d=director(),l=life(),p=P(),rival=st.opponent||'Rival',last=d.recent?.[0],blocked=!!d.pending,clubName=p.club;
- const res=d.results[0];
+ const res=d.results.find(x=>x.kind==='good'||x.kind==='bad')||d.results[0];
  return card(`Temporada ${seasonLabel(p.year)} · Jornada ${st.w}/${S.cur.totalWeeks||34}`,'Tu próxima decisión','',`<div class="hub-match"><div class="hub-club">${clubBadge(clubName)}<b>${esc(clubName)}</b></div><div class="hub-vs"><small>${st.matchDate?esc(st.matchDate):'Liga simulada'}</small><strong>VS</strong><small>${st.home===null?'Jornada '+st.w:st.home?'Local':'Visitante'}</small></div><div class="hub-club">${clubBadge(rival)}<b>${esc(rival)}</b></div></div>
  ${last?`<div class="hub-last"><span>Último partido</span><b>${last.score.join(' – ')} · ${esc(last.rival)}</b><span>${last.rating===null?'Sin minutos':'Nota '+last.rating.toFixed(1)}</span></div>`:''}
  ${directorInbox()}
