@@ -258,7 +258,9 @@ body{background:radial-gradient(ellipse at 12% -15%,#1e3739 0%,transparent 53%),
 
 .fixture-scroll{max-height:340px;overflow:auto;scrollbar-width:thin}.real-table .club-badge,.fixture-line .club-badge{width:23px;height:23px;margin-right:5px}.real-table td .club-badge img,.fixture-line .club-badge img{object-fit:contain}
 </style>
-<script>
+<style>
+.hub-match{display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;text-align:center;padding:17px 8px;background:linear-gradient(120deg,#172b31,#141d25);border:1px solid #41545b;border-radius:10px;margin:12px 0}.hub-club{display:flex;flex-direction:column;align-items:center;gap:8px}.hub-club .club-badge{width:53px;height:53px;margin:0}.hub-club b{font-size:14px}.hub-vs{display:flex;flex-direction:column;gap:4px}.hub-vs strong{font-size:25px;color:#c0e695}.hub-vs small{font-size:10px;color:#a6bbc5}.hub-last{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0 12px;font-size:12px;color:#aab8c2}.hub-last b{color:#eef4f3}.story-box{background:#202d35;border:1px solid #65866a;border-radius:9px;padding:15px;margin:10px 0 15px}.story-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:10px}.story-meta span{color:#c0e695;font-size:10px;font-weight:800;letter-spacing:.07em}.story-meta small{color:#adbec7;font-size:11px}.story-box h3{font-size:22px;letter-spacing:-.03em}.story-box p{font-size:13px!important;line-height:1.55}.story-actions{display:grid;gap:6px}.story-actions button{background:#2c3b43;text-align:left;border:1px solid #4d6269;border-radius:6px;padding:11px 12px;font-size:13px}.story-actions button:hover{border-color:#c0e695}.story-actions button strong,.story-actions button small{display:block}.story-actions button small{font-size:11px;font-weight:450;color:#b9c9cc;margin-top:3px}.hub-section{margin:15px 0}.hub-section h3{font-size:14px;letter-spacing:0;margin:0 0 8px;color:#c6d6d7}.objective{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #3c5260;background:#1a2932;padding:10px;border-radius:6px;margin:6px 0}.objective b,.objective small{display:block}.objective b{font-size:13px}.objective small{font-size:11px;color:#aebfc8;line-height:1.4;margin-top:4px}.objective strong{font-size:12px;color:#c0e695;text-align:right;max-width:115px}.hub-update{background:#23313b;border-left:3px solid #7996a7;padding:8px 11px;margin:10px 0;border-radius:4px}.hub-update.good{border-color:#c0e695}.hub-update.bad{border-color:#df8f82}.hub-update b,.hub-update small{display:block}.hub-update b{font-size:13px}.hub-update small{font-size:11px;color:#b8c6ce;margin-top:3px}.hub-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hub-settings label{font-size:11px;color:#b7c7ce}.hub-settings select{width:100%;margin:5px 0;background:#141e25;border:1px solid #3e5260;border-radius:5px;padding:9px;font-size:13px;min-height:42px}.hub-settings label small{display:block;font-size:11px;color:#9eb0bb}.hub-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hub-actions .cta{grid-column:1/-1}.hub-actions button{font-size:13px;border-radius:6px}.journey-row{border-left:3px solid #6c8491;padding:10px 12px;background:#1c2933;margin:10px 0;border-radius:5px}.journey-row.good{border-color:#c0e695}.journey-row.bad{border-color:#dc8b83}.journey-row small,.journey-row b{display:block}.journey-row small{font-size:10px;color:#a5b8c2}.journey-row p{margin:3px 0;font-size:12px!important}.sim-standings{font-size:11px}.sim-head{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}.sim-head b{font-size:13px}.sim-head span{font-size:12px;color:#c0e695}.sim-standings table{font-size:10px;width:100%}.sim-standings table td,.sim-standings table th{padding:5px 3px}.sim-standings small{color:#9baeb9;display:block;font-size:10px;line-height:1.3;margin-top:8px}.career-live .card:has(.hub-match){max-width:100%}@media(max-width:640px){.career-live>.hub-sidebar{order:2}.hub-match{grid-template-columns:1fr 76px 1fr;padding:12px 6px}.hub-club .club-badge{width:42px;height:42px}.hub-club b{font-size:12px}.story-box{padding:11px}.story-box h3{font-size:19px}.story-actions button{padding:9px}.objective strong{max-width:95px}.hub-settings{gap:7px}.hub-settings select{font-size:16px}}
+</style><script>
 {
 // ================= Utilidades =================
 const $=id=>document.getElementById(id);
@@ -404,7 +406,7 @@ if(!S||S.v!==1)S=blank();
 const club=()=>CLUB(P().club);
 const LASTS=()=>S.hist&&S.hist.length?S.hist[S.hist.length-1]:null;
 const value=()=>{const p=P(),a=p.age<=21?1.5:p.age<=24?1.3:p.age<=28?1:p.age<=31?.6:.3;return Math.max(.15,((p.ovr-55)/10)**3*3.2*a)};
-const roleOf=()=>{const d=P().ovr-req(club().p);return d>=3?['Titular indiscutible',.92]:d>=-2?['Titular',.78]:d>=-7?['Rotación',.48]:['Suplente',.18]};
+const roleOf=()=>{const d=P().ovr-req(club().p),base=d>=3?.92:d>=-2?.78:d>=-7?.48:.18,adjusted=clamp(base+(S.cur?.director?.roleBonus||0),.03,.98);return [adjusted>=.87?'Titular indiscutible':adjusted>=.65?'Titular':adjusted>=.32?'Rotación':'Suplente',base]};
 const natTh=()=>60+NAT[P().nat][0]*4;
 const seasonLabel=y=>`${y}/${String((y+1)%100).padStart(2,'0')}`;
 function addHL(txt){S.hl.push({y:P().year,t:txt})}
@@ -424,6 +426,7 @@ function pcard(){const p=P();if(!p)return '';const c=club(),role=c?roleOf()[0]:'
 function fxChips(fx){if(!fx||!fx.length)return '';return `<div class="fx">${fx.map(([t,good])=>`<span class="${good?'p':'n'}">${esc(t)}</span>`).join('')}</div>`}
 
 function careerAgenda(st){
+ if(st.t==='hub'&&P()?.club){const d=director(),l=life();return `<aside class="career-agenda hub-sidebar">${leagueTableHTML()}<div class="agenda-match"><small>CONFIANZA DEL TÉCNICO</small><b>${Math.round(l.trust)}/100</b><span>${d.roleBonus>0?'Mejores oportunidades por tus compromisos':d.roleBonus<0?'Menos oportunidades por compromisos incumplidos':'Sin ventaja adicional'}</span></div><div class="agenda-last"><small>FORMA Y PRESIÓN</small><b>${Math.round(P().form)} / ${Math.round(l.stress)}</b><span>Forma · estrés</span></div></aside>`;} 
  if(!P()?.club||!['week','daily','friday','weeklyMatch','km','weekEnd'].includes(st.t))return '';
  const active={week:0,daily:1,friday:2,weeklyMatch:3,km:3,weekEnd:4}[st.t],d=realData(),own=d&&findReal(d,P().club),f=d&&own&&currentFixtures(d,P().club).find(x=>!(S.cur.realUsed||[]).includes(x.id)),opp=f&&d.teams.find(t=>t.id===(f.home===own.id?f.away:f.home)),m=S.cur.lastMatch;
  const schedule=[['LUN','Entrenamiento'],['MIÉ','Decisión personal'],['VIE','Preparación'],['SÁB','Partido'],['DOM','Balance']];
@@ -656,7 +659,7 @@ function dailyPick(st){if(st.id!==undefined)return st.id;const used=S.cur.dailyU
 function dailyChoice(st,index){const d=DAILY[dailyPick(st)],o=d[2][index];const fx=lifeApply(o[2]);if(o[3])S.cur.extraRisk=clamp((S.cur.extraRisk||0)+o[3],-.08,.2);if(o[4])S.flags[o[4]]=1;if(Math.abs(o[2].fame||0)>=3||o[4])news(d[0],o[0]);return fx}
 function weeklyStart(st){if(st.started)return;st.started=true;S.cur.week=st.w;S.cur.extraRisk=clamp((S.cur.extraRisk||0)*.70,-.08,.2);if(S.cur.inj>0)S.cur.inj=Math.max(0,S.cur.inj-.035);weeklyMoney();const l=life();if(l.discipline<40)lifeApply({trust:-2});if(P().form<42)lifeApply({stress:2});}
 function nextRival(){const d=realData();if(!d)return '';const own=findReal(d,P().club);if(!own)return '';const f=currentFixtures(d,P().club).find(f=>!(S.cur.realUsed||[]).includes(f.id));if(!f)return '';const opp=d.teams.find(t=>t.id===(f.home===own.id?f.away:f.home));return opp?`<div class="next-rival">${crest(opp.id,'#54605c')}<span><b>Próximo: ${esc(opp.name)}</b><small>${f.home===own.id?'Local':'Visitante'} · ${d.current?'Calendario real':'Calendario de referencia'}</small></span></div>`:''}
-function weekSteps(w){return [{t:'week',w},{t:'daily',w},{t:'friday',w},{t:'weeklyMatch',w},{t:'weekEnd',w}]}
+function weekSteps(w){return [{t:'hub',w}]}
 STEPS.week=st=>{weeklyStart(st);return card(weekKick('Lunes'),'Plan de entrenamiento',`La semana comienza en ${esc(club().n)}. Elige tu preparación para el próximo partido.`,`<div class="opts">${chooseTraining(st).map(i=>`<button class="opt" data-train="${i}"><b>${esc(TRAIN[i][0])}</b><small>${esc(TRAIN[i][1])}</small></button>`).join('')}</div><div class="week-actions"><button data-skip="1">Simular jornada</button><button data-skip="4">Simular 4 jornadas</button><button data-skip="all">Simular resto</button></div>`)};
 STEPS.week.after=st=>$('app').querySelector('.card').addEventListener('click',e=>{const b=e.target.closest('[data-train],[data-skip]');if(!b)return;if(b.dataset.skip){simulateWeeks(b.dataset.skip==='all'?Infinity:+b.dataset.skip);return}S.cur.lastTraining=trainChoice(+b.dataset.train);advance()});
 STEPS.daily=st=>{const d=DAILY[dailyPick(st)];return card(weekKick('Miércoles'),d[0],esc(d[1]),fxChips(S.cur.lastTraining)+`<div class="opts">${d[2].map((o,i)=>`<button class="opt" data-daily="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])}</small></button>`).join('')}</div>`,'#b8d87a')};
@@ -673,23 +676,234 @@ function fridayPick(st){if(st.id===undefined){const last=S.cur.lastFriday;st.id=
 function fridayChoice(st,i){return lifeApply(fridayPick(st)[2][i][2])}
 STEPS.friday=st=>{const d=fridayPick(st);return card(weekKick('Viernes'),d[0],d[1],fxChips(S.cur.lastChoice)+`<div class="opts">${d[2].map((o,i)=>`<button class="opt" data-fri="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])}</small></button>`).join('')}</div>`)};
 STEPS.friday.after=st=>$('app').querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-fri]');if(!b)return;S.cur.lastChoice=fridayChoice(st,+b.dataset.fri);advance()};
-function weeklySelected(st){if(st.selected===undefined){const l=life(),base=roleOf()[1];st.selected=ch(clamp(base+(l.trust-60)/180+(P().form-65)/140-(S.cur.inj||0)*.6,.03,.98))}return st.selected}
-function weekMatchStep(st){if(!st.game)st.game={t:'km',ctx:'liga',w:st.w,weekly:true,kick:weekKick('Sábado')};return st.game}
+function weeklySelected(st){if(st.selected===undefined){const l=life(),base=roleOf()[1],d=S.cur.director,boost=d?(d.roleBonus+(d.active.some(a=>a.id==='trial'||a.id==='rival')?.42:0)-(d.active.some(a=>a.id==='rehab')?.25:0)):0;st.selected=ch(clamp(base+boost+(l.trust-60)/180+(P().form-65)/140-(S.cur.inj||0)*.6,.03,.98))}return st.selected}
+function weekMatchStep(st){if(!st.game)st.game={t:'km',ctx:'liga',w:st.w,weekly:true,opponent:st.opponent,kick:weekKick('Partido')};return st.game}
 function benchMatch(st){const m=matchInit(weekMatchStep(st));matchTick(m,45);matchTick(m,90);const result=m.score[0]>m.score[1]?'V':m.score[0]===m.score[1]?'E':'D';recordWeekly(m,result,false);lifeApply({form:3,moral:-1});}
-function recordWeekly(m,result,played){const cur=S.cur;cur.teamGames=(cur.teamGames||0)+1;cur.teamPts=(cur.teamPts||0)+(result==='V'?3:result==='E'?1:0);cur.lastMatch={rival:m.them,result,score:m.score.slice(),rating:played?m.rating:null,goals:played?m.goals:0,assists:played?m.assists:0,played};if(played)lifeApply({trust:clamp((m.rating-6.4)*2,-3,4),stress:result==='D'?1:-1});if(played&&(m.goals>=2||m.rating>=8||m.inj))news(m.inj?'Alarma por una molestia':m.goals>=2?'Doblete de '+P().name:'Gran actuación de '+P().name,`${club().n} ${m.score[0]}–${m.score[1]} ${m.them}.`);}
+function recordWeekly(m,result,played){const cur=S.cur;cur.teamGames=(cur.teamGames||0)+1;cur.teamPts=(cur.teamPts||0)+(result==='V'?3:result==='E'?1:0);cur.lastMatch={rival:m.them,result,score:m.score.slice(),rating:played?m.rating:null,goals:played?m.goals:0,assists:played?m.assists:0,played};leagueRound(m);directorResult(m,played);if(played)lifeApply({trust:clamp((m.rating-6.4)*2,-3,4),stress:result==='D'?1:-1});if(played&&(m.goals>=2||m.rating>=8||m.inj))news(m.inj?'Alarma por una molestia':m.goals>=2?'Doblete de '+P().name:'Gran actuación de '+P().name,`${club().n} ${m.score[0]}–${m.score[1]} ${m.them}.`);}
 STEPS.weeklyMatch=st=>{if(weeklySelected(st)){const g=weekMatchStep(st);S.q.splice(1,0,g);return null}if(!st.done){st.done=true;benchMatch(st)}const m=S.cur.lastMatch;return card(weekKick('Sábado'),'No entras en la convocatoria',`El técnico elige a otros jugadores. ${esc(club().n)} ${m.score[0]}–${m.score[1]} ${esc(m.rival)}.`,fxChips(S.cur.lastChoice)+`<button class="cta" data-focus>Continuar</button>`,'#c29760')};
 STEPS.weeklyMatch.after=()=>{$('app').querySelector('.cta').onclick=advance};
 STEPS.weekEnd=st=>{const m=S.cur.lastMatch,l=life();return card(weekKick('Domingo'),'Balance de la jornada',m?`${esc(club().n)} ${m.score[0]}–${m.score[1]} ${esc(m.rival)} · ${m.played?'Nota '+m.rating.toFixed(1):'Sin minutos'}`:'Semana completada.',`<div class="seasonline"><div><b>${S.cur.teamPts||0}</b><small>Puntos simulados</small></div><div><b>${S.cur.matchGames||0}</b><small>Partidos jugados</small></div><div><b>${S.cur.kmG||0}</b><small>Goles</small></div><div><b>${Math.round(l.trust)}</b><small>Confianza</small></div></div>${fxChips(S.cur.lastChoice)}<button class="cta" data-focus>Avanzar a la próxima jornada</button>`)};
 STEPS.weekEnd.after=st=>{$('app').querySelector('.cta').onclick=()=>{if(st.w%4===0){const used=S.cur.specialUsed||[],eligible=EVS.filter(e=>!used.includes(e.id)&&e.ok()&&!(S.flags['ev_'+e.id]>=(e.max||1)));if(eligible.length){let event=wpick(eligible.map(e=>({...e,w:e.w||1})));S.cur.specialUsed=[...used,event.id];S.q.splice(1,0,{t:'ev',id:event.id})}}advance()}};
 function simulateWeeks(n){let count=0;while(count<n&&S.q[0]?.t==='week'){let st=S.q.shift();weeklyStart(st);let plan=chooseTraining(st);let best=plan.reduce((a,b)=>((TRAIN[b][2].form||0)+(P().form>72?(TRAIN[b][2].tech||0)*2:0))>((TRAIN[a][2].form||0)+(P().form>72?(TRAIN[a][2].tech||0)*2:0))?b:a);trainChoice(best);let d=S.q.shift();dailyChoice(d,0);if(S.q[0]?.t==='friday')fridayChoice(S.q.shift(),0);let ms=S.q.shift();if(weeklySelected(ms)){let g=weekMatchStep(ms),m=matchInit(g);matchAuto(m);finalizeMatch(g,false)}else benchMatch(ms);S.q.shift();count++}news('Simulación de jornadas',`Se simularon ${count} jornadas. Consulta las estadísticas y continúa tu carrera.`);save();render()}
 
+// El centro de carrera reemplaza la sucesión obligatoria de pantallas semanales.
+const CAREER_PLANS=[
+ ['Equilibrado','Entrenamiento colectivo, técnica y descanso.',{tech:1,tactics:1,form:1,trust:1},0],
+ ['Ganarme el puesto','Más trabajo técnico; aumenta la fatiga.',{tech:3,trust:2,form:-4,discipline:1},.025],
+ ['Preparación física','Potencia y resistencia; reduce la frescura.',{physical:3,form:-3},.015],
+ ['Recuperación','Recupera energía y reduce riesgo físico.',{form:7,stress:-3,tech:.25},-.045]
+];
+const CAREER_PRIORITIES=[
+ ['Vida equilibrada',{family:1,stress:-1}],
+ ['Familia primero',{family:4,moral:1,tech:-.25}],
+ ['Fútbol primero',{tech:1,discipline:1,family:-2,stress:1}],
+ ['Perfil público',{fame:2,stress:2,form:-1}]
+];
+function director(){
+ const p=P();
+ if(!S.cur.director)S.cur.director={plan:0,priority:0,seen:[],pending:null,active:[],results:[],next:1,roleBonus:0,history:[]};
+ if(!p.lifeJourney)p.lifeJourney=[];
+ return S.cur.director;
+}
+function journeyNote(title,body,kind='info'){
+ const d=director(),entry={title,body,kind,w:S.cur.week||1,y:P().year};
+ d.results.unshift(entry);d.results=d.results.slice(0,8);P().lifeJourney.unshift(entry);P().lifeJourney=P().lifeJourney.slice(0,80);
+ news(title,body,kind==='good'?'El Balón':'El Vestuario');
+}
+function commitment(id,title,description,duration,extra={}){
+ const d=director(),w=S.cur.week||1;
+ d.active.push({id,title,description,start:w,due:Math.min(S.cur.totalWeeks||34,w+duration-1),games:0,rating:0,points:0,...extra});
+}
+const STORIES={
+ trial:{from:'Cuerpo técnico',title:'El entrenador te pone a prueba',body:()=>roleOf()[0]==='Suplente'?'El delantero titular tiene un puesto consolidado. El técnico está dispuesto a darte oportunidades durante cuatro jornadas, pero quiere rendimiento, no promesas.':'El entrenador quiere comprobar si puedes desempeñar un papel más importante durante las próximas cuatro jornadas.',options:[
+ ['Aceptar el desafío','Cuatro jornadas de evaluación. Más oportunidades, pero una mala nota puede costarte el puesto.',()=>{commitment('trial','Ganarte el puesto','Juega al menos 2 partidos y promedia 6,8 o más en tus actuaciones.',4,{goal:2,threshold:6.8});lifeApply({trust:5,stress:5});}],
+ ['Pedir un desarrollo sin presión','Mejoras tu relación con el técnico, sin garantía de minutos.',()=>{lifeApply({trust:3,tech:2,stress:-3});}],
+ ['Pedir al agente que explore una salida','El entrenador conoce tu intención. Posibles ofertas en verano.',()=>{S.flags.wantOut=1;lifeApply({trust:-8,moral:-2});journeyNote('Buscas una salida','El representante empezará a sondear clubes con opciones de minutos.');}]
+ ]},
+ sponsor:{from:'Representante',title:'Una marca quiere tu imagen',body:()=> 'Una marca deportiva ofrece seis jornadas de patrocinio. El contrato exige una aparición comercial semanal y mantener una imagen profesional. No es dinero sin obligaciones.',options:[
+ ['Firmar por seis jornadas','Prima de 12.000 € y 3.000 €/jornada. Carga de trabajo y riesgo reputacional.',()=>{lifeApply({cash:.012,fame:4});ledger('Prima patrocinio',.012);commitment('sponsor','Contrato de patrocinio','Mantén disciplina ≥ 65 durante seis jornadas; terminar antes implica penalización.',6);}],
+ ['Negociar menos compromisos','Prima de 6.000 €, sin obligaciones posteriores.',()=>{lifeApply({cash:.006,fame:1});ledger('Colaboración puntual',.006);}],
+ ['Rechazar el contrato','Priorizas descanso y carrera deportiva.',()=>lifeApply({stress:-4})]
+ ]},
+ family:{from:'Familia',title:'Tu vida fuera del club se resiente',body:()=>life().family<55?'Tu familia siente que el fútbol siempre va primero. Te piden que reserves tiempo durante el próximo mes.':'Tu familia quiere organizar una visita prolongada. El calendario es exigente y tendrás que redistribuir tus esfuerzos.',options:[
+ ['Comprometerme con la familia','Durante cuatro jornadas, mantén familia ≥ 70. Tendrás menos tiempo de entrenamiento.',()=>{lifeApply({family:6,stress:-5});commitment('family','Recuperar tiempo familiar','Familia ≥ 70 al terminar el compromiso.',4);}],
+ ['Mantener una agenda equilibrada','Sin compromiso. Recuperas algo de confianza familiar.',()=>lifeApply({family:2,stress:-2})],
+ ['Priorizar mi carrera','Mejora técnica inmediata, pero la relación puede deteriorarse.',()=>{lifeApply({family:-9,tech:2,stress:5});commitment('distance','Distancia familiar','Cuatro jornadas de desgaste por la decisión.',4);}]
+ ]},
+ rival:{from:'Vestuario',title:'La competencia se intensifica',body:()=> 'Un compañero que juega en tu posición ha encadenado buenas actuaciones. El entrenador anuncia que valorará la regularidad de ambos durante las próximas tres jornadas.',options:[
+ ['Competir sin romper el grupo','Consigue dos actuaciones de nota 6,8 o más. La confianza subirá si cumples.',()=>{commitment('rival','Competencia por el puesto','2 actuaciones de 6,8 o más en tres jornadas.',3,{goal:2});lifeApply({trust:3,stress:3})}],
+ ['Trabajar junto a él','Colaborar mejora la táctica y el vestuario, sin ventaja inmediata de titularidad.',()=>{lifeApply({tactics:4,trust:4,moral:2});}],
+ ['Exigir minutos públicamente','Aumenta la atención, pero arriesgas una pérdida de confianza.',()=>{lifeApply({fame:4,trust:-9,stress:6});commitment('pressure','Presión de la prensa','Demuestra tu nivel promediando 7,0 durante tres jornadas.',3,{goal:1,threshold:7});}]
+ ]},
+ agent:{from:'Representante',title:'Se abre una puerta en el mercado',body:()=> 'Tu representante ha detectado clubes que podrían negociar en verano. No son ofertas firmes todavía. Decidir qué buscas modifica los clubes que estarán en tu radar al acabar la campaña.',options:[
+ ['Buscar minutos en un club menor','El agente sondea equipos donde competirás en mejores condiciones.',()=>{const c=club(),pool=CL.filter(x=>x.n!==c.n&&req(x.p)<=P().ovr+4&&x.p<=c.p);const cand=pool.sort((a,b)=>Math.abs(req(a.p)-P().ovr)-Math.abs(req(b.p)-P().ovr)).slice(0,3);S.flags.directorTargets=cand.map(x=>x.n);S.flags.wantOut=1;lifeApply({trust:-3});journeyNote('El agente activa el mercado',cand.length?'Clubes en seguimiento: '+cand.map(x=>x.n).join(', ')+'. Se negociará en verano.':'No hay candidatos adecuados todavía.');}],
+ ['Apostar por un salto deportivo','Solo habrá interés si rindes durante las próximas cuatro jornadas.',()=>{commitment('scout','Observación de ojeadores','Al menos dos partidos y media 7,2 durante cuatro jornadas.',4,{goal:2,threshold:7.2});lifeApply({stress:6})}],
+ ['No escuchar propuestas','El club aprecia tu compromiso. No se garantiza una renovación.',()=>{lifeApply({trust:6,moral:2});S.flags.wantOut=0;}]
+ ]},
+ medical:{from:'Servicio médico',title:'El límite físico',body:()=> 'Tus datos de carga muestran señales de fatiga o una molestia. El fisio te propone una reducción de trabajo antes de que empeore.',options:[
+ ['Seguir un plan de recuperación','Tres jornadas de tratamiento. Menor probabilidad de convocatoria y menor riesgo futuro.',()=>{commitment('rehab','Rehabilitación controlada','Cumple tres jornadas y recupera forma hasta 75.',3);lifeApply({form:6,trust:3});director().plan=3;}],
+ ['Entrenar con normalidad','Puedes mantener tu ritmo, pero el riesgo aumenta durante tres jornadas.',()=>{commitment('risk','Carga vigilada','Tres jornadas con riesgo de recaída.',3);lifeApply({form:-3,stress:2});}],
+ ['Ocultar la molestia','Arriesgas confianza y lesión si empeora el estado.',()=>{commitment('risk','Molestia no comunicada','Tres jornadas con riesgo alto de recaída.',3,{high:true});lifeApply({trust:-4,stress:5});}]
+ ]},
+ media:{from:'Prensa',title:'La prensa cuestiona tus ambiciones',body:()=> 'Un diario publica que tu futuro depende del próximo mes. El periodista te pregunta si mereces más minutos. Tu respuesta quedará registrada y podrá volverse en tu contra.',options:[
+ ['Responder con hechos','Evitas promesas y reduces la presión.',()=>lifeApply({stress:-5,trust:2})],
+ ['Prometer grandes actuaciones','Ganas visibilidad. Debes promediar 7,0 durante las próximas tres jornadas.',()=>{lifeApply({fame:5,stress:5});commitment('pressure','Promesa pública','Al menos un partido y media 7,0 en tres jornadas.',3,{goal:1,threshold:7})}],
+ ['Culpar al entrenador','Crece tu notoriedad, pero tu relación con el club se deteriora.',()=>{lifeApply({fame:4,trust:-12,discipline:-4});S.flags.wantOut=1;}]
+ ]},
+ renewal:{from:'Dirección deportiva',title:'Tu contrato está en evaluación',body:()=> 'La dirección deportiva se reúne contigo antes del mercado. Tu nivel, la confianza y el próximo bloque de partidos influirán en la posible renovación.',options:[
+ ['Demostrar compromiso','Logra confianza ≥ 72 al cabo de cuatro jornadas. Si cumples, el club valorará renovar.',()=>{commitment('renew','Evaluación de renovación','Confianza del técnico ≥ 72 en cuatro jornadas.',4);lifeApply({trust:4})}],
+ ['Buscar otro proyecto','El representante empieza a buscar alternativas para el mercado.',()=>{S.flags.wantOut=1;lifeApply({trust:-5});}],
+ ['Negociar un rol deportivo','Objetivo de dos convocatorias en cuatro jornadas; si no se cumple podrás salir.',()=>{commitment('trial','Garantía deportiva en evaluación','Dos partidos y media 6,8 en cuatro jornadas.',4,{goal:2,threshold:6.8});lifeApply({stress:3})}]
+ ]}
+};
+function directorPrepare(st){
+ weeklyStart(st);const d=director(),l=life(),w=st.w;
+ if(!st.opponent){const rd=realData(),own=rd&&findReal(rd,P().club),f=own&&currentFixtures(rd,P().club).find(x=>!(S.cur.realUsed||[]).includes(x.id));st.opponent=f?rd.teams.find(t=>t.id===(f.home===own.id?f.away:f.home))?.name:pick(CL.filter(x=>x.l===club().l&&x.n!==P().club))?.n;st.matchDate=f?.date?.slice(0,10)||'';st.home=f?f.home===own.id:null}
+ if(d.pending||w<d.next||d.prepared===w)return;
+ d.prepared=w;
+ const remaining=(S.cur.totalWeeks||34)-w+1;
+ let pool=[];
+ if(!d.seen.includes('trial')&&w<=4)pool=['trial'];
+ else if(remaining>=3){
+  if((P().form<58||S.cur.inj>=.12)&&!d.seen.includes('medical'))pool.push('medical','medical');
+  if(P().ctr<=1&&!d.seen.includes('renewal'))pool.push('renewal','renewal');
+  if(l.family<68&&!d.seen.includes('family'))pool.push('family','family');
+  if(w>=4&&!d.seen.includes('sponsor')&&remaining>=6)pool.push('sponsor');
+  if(w>=5&&!d.seen.includes('agent')&&remaining>=4)pool.push('agent');
+  if(!d.seen.includes('rival'))pool.push('rival');
+  if(!d.seen.includes('media'))pool.push('media');
+  if(w>=5&&!d.seen.includes('family')&&remaining>=4)pool.push('family');
+ }
+ if(pool.length){const id=pick(pool);d.pending=id;d.seen.push(id);d.next=w+3+Math.floor(R()*2)}
+ else d.next=w+2;
+}
+function directorChoice(i){
+ const d=director(),id=d.pending,story=STORIES[id];if(!story||!story.options[i])return;
+ const [name,desc,fn]=story.options[i];d.pending=null;fn();d.history.unshift({w:S.cur.week,title:story.title,choice:name});journeyNote(story.title,name+' — '+desc);save();
+}
+function directorBefore(st){
+ if(st.trained)return;st.trained=true;const d=director(),plan=CAREER_PLANS[d.plan],priority=CAREER_PRIORITIES[d.priority];
+ lifeApply(plan[2]);lifeApply(priority[1]);S.cur.extraRisk=clamp((S.cur.extraRisk||0)+plan[3],-.08,.2);
+ for(const a of d.active){
+  if(a.id==='sponsor'){lifeApply({cash:.003,stress:3,form:-2,fame:1});ledger('Patrocinio semanal',.003)}
+  if(a.id==='family')lifeApply({family:2,stress:-2,tech:-.5});
+  if(a.id==='distance')lifeApply({family:-2,moral:-1,stress:2});
+  if(a.id==='rehab'){lifeApply({form:5,stress:-1});S.cur.inj=Math.max(0,(S.cur.inj||0)-.06)}
+  if(a.id==='risk'){S.cur.extraRisk=clamp(S.cur.extraRisk+(a.high?.06:.03),-.08,.25);if(ch(a.high?.24:.12)){S.cur.inj=Math.max(S.cur.inj||0,.25);lifeApply({form:-12,trust:a.high?-5:0});journeyNote('Recaída física','La molestia empeoró. Se reduce tu disponibilidad durante las próximas jornadas.','bad')}}
+ }
+}
+function directorResult(m,played){
+ if(!S.cur.director)return;const d=director(),l=life(),w=S.cur.week||1;
+ d.recent=d.recent||[];d.recent.unshift({w,rival:m.them,score:m.score.slice(),rating:played?m.rating:null,goals:played?m.goals:0,assists:played?m.assists:0});d.recent=d.recent.slice(0,6);
+ if(played){const p=P(),delta=clamp((m.rating-6.5)*.11,-.18,.25)*(p.age<24?1.25:.65);p.ovr=clamp(p.ovr+delta,35,99);if(m.rating<5.9)lifeApply({moral:-3,trust:-2});}if(l.family<38)lifeApply({moral:-2,stress:2});
+ for(const a of d.active.slice()){
+  if(played){a.games++;a.rating+=m.rating;if(m.rating>=6.8)a.points++}
+  if(a.id==='sponsor'&&l.discipline<65){const penalty=Math.min(P().cash,.008);lifeApply({cash:-penalty,fame:-4,stress:5});ledger('Penalización patrocinio',-penalty);journeyNote('Contrato comercial cancelado','La marca rescinde por incumplir su cláusula de disciplina.','bad');d.active=d.active.filter(x=>x!==a);continue}
+  if(w<a.due)continue;
+  const avg=a.games?a.rating/a.games:0;
+  let ok=true,msg='';
+  if(['trial','pressure','scout'].includes(a.id))ok=a.games>=a.goal&&avg>=a.threshold;
+  if(a.id==='rival')ok=a.points>=a.goal;
+  if(a.id==='family')ok=l.family>=70;
+  if(a.id==='rehab')ok=P().form>=75;
+  if(a.id==='renew')ok=l.trust>=72;
+  if(a.id==='trial'||a.id==='rival'){d.roleBonus=clamp(d.roleBonus+(ok?.18:-.1),-.25,.35);lifeApply({trust:ok?10:-7,moral:ok?6:-4});msg=ok?'El técnico te dará más oportunidades de forma sostenida.':'El cuerpo técnico mantiene sus dudas; tus oportunidades se reducen.'}
+  if(a.id==='pressure'){lifeApply({fame:ok?7:-5,moral:ok?4:-6,stress:ok?-5:5});msg=ok?'La prensa reconoce tus actuaciones.':'Tus declaraciones se vuelven en tu contra.'}
+  if(a.id==='scout'){if(ok){const pool=CL.filter(x=>x.n!==P().club&&req(x.p)<=P().ovr+6&&x.p>=club().p).sort((a,b)=>b.p-a.p).slice(0,3);S.flags.directorTargets=pool.map(x=>x.n);msg=pool.length?'El agente confirma interés de '+pool.map(x=>x.n).join(', ')+'. Las ofertas se negociarán en verano.':'Los ojeadores valoran tu nivel, pero no hay clubes elegibles todavía.';lifeApply({fame:5})}else{msg='Los ojeadores no avanzan con una oferta.';lifeApply({moral:-3})}}
+  if(a.id==='family'){lifeApply({moral:ok?7:-5,stress:ok?-8:5});msg=ok?'Tu familia nota tu compromiso; mejora tu bienestar.':'No cumpliste el compromiso y aumenta la tensión.'}
+  if(a.id==='renew'){if(ok)S.flags.directorRenew=1;lifeApply({moral:ok?5:-5,trust:ok?5:-3});msg=ok?'La dirección deportiva da luz verde a una posible renovación.':'El club no garantiza tu continuidad.'}
+  if(a.id==='rehab'){msg=ok?'La recuperación termina con buenas sensaciones.':'Aún no has recuperado suficiente forma.';lifeApply({form:ok?3:-3})}
+  if(a.id==='sponsor')msg='Finalizaste el acuerdo y conservas los ingresos.';
+  if(a.id==='distance')msg='El período de distancia se refleja en tu relación familiar.';
+  if(a.id==='risk')msg='Termina el período de carga vigilada. Tu condición física actual determinará los próximos minutos.';
+  journeyNote((ok?'Cumplido: ':'Incumplido: ')+a.title,msg,ok?'good':'bad');d.active=d.active.filter(x=>x!==a);
+ }
+}
+function leagueState(){
+ if(S.cur.simTable)return S.cur.simTable;
+ const rd=realData(),own=rd&&findReal(rd,P().club);
+ const teams=own?rd.teams.map(t=>({id:t.id,n:t.name,played:0,pts:0,gf:0,ga:0})):CL.filter(x=>x.l===club().l).map(x=>({id:x.n,n:x.n,played:0,pts:0,gf:0,ga:0}));
+ return S.cur.simTable={own:own?own.id:P().club,teams,rounds:[]};
+}
+function leagueAdd(table,h,a,g1,g2){
+ const H=table.teams.find(x=>x.id===h),A=table.teams.find(x=>x.id===a);if(!H||!A||H===A)return;
+ H.played++;A.played++;H.gf+=g1;H.ga+=g2;A.gf+=g2;A.ga+=g1;H.pts+=g1>g2?3:g1===g2?1:0;A.pts+=g2>g1?3:g1===g2?1:0;
+}
+function leagueOther(table,h,a){
+ const H=table.teams.find(x=>x.id===h),A=table.teams.find(x=>x.id===a);if(!H||!A)return;
+ const rd=realData(),strength=t=>CLUB(t.n)?.p||(rd?.table?.find(x=>x.id===t.id)?.played?1.5+rd.table.find(x=>x.id===t.id).points/rd.table.find(x=>x.id===t.id).played:2.5);
+ const g=mean=>{let k=0,x=1;do{k++;x*=R()}while(x>Math.exp(-mean));return k-1};
+ leagueAdd(table,h,a,g(clamp(1.45+(strength(H)-strength(A))*.25,.45,2.7)),g(clamp(1.12+(strength(A)-strength(H))*.25,.4,2.5)));
+}
+function leagueRound(m){
+ const T=leagueState(),rd=realData(),f=m.fixture,op=f?f.rival.id:T.teams.find(x=>x.n===m.them)?.id;
+ if(op===undefined)return;const id=f?f.id:'w'+S.cur.week;
+ if(T.rounds.includes(id))return;T.rounds.push(id);
+ if(f&&!f.homeGame)leagueAdd(T,op,T.own,m.score[1],m.score[0]);else leagueAdd(T,T.own,op,m.score[0],m.score[1]);
+ if(f&&rd){
+  const group=rd.fixtures.filter(x=>x.round===f.round&&x.home!==T.own&&x.away!==T.own);
+  for(const x of group){if(!T.rounds.includes(x.id)){T.rounds.push(x.id);leagueOther(T,x.home,x.away)}}
+ }else{const rest=T.teams.filter(x=>x.id!==T.own&&x.id!==op).map(x=>x.id);while(rest.length>1){let h=rest.shift(),a=rest.splice(Math.floor(R()*rest.length),1)[0];leagueOther(T,h,a)}}
+}
+function leagueRanks(){return leagueState().teams.slice().sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.n.localeCompare(b.n))}
+function leagueTableHTML(full=false){
+ const T=leagueState(),rank=leagueRanks(),idx=rank.findIndex(x=>x.id===T.own),rows=full?rank:rank.filter((x,i)=>i<3||Math.abs(i-idx)<=1);if(!T.teams.some(x=>x.played))return '<p class="note">La clasificación empieza al disputar la siguiente jornada.</p>';
+ return `<div class="sim-standings"><div class="sim-head"><b>Clasificación de tu partida</b><span>${idx+1}.º · ${S.cur.teamPts||0} pts</span></div><div class="real-table"><table><thead><tr><th>#</th><th>Club</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.id===T.own?'active':''}"><td>${rank.indexOf(x)+1}</td><td>${esc(x.n)}</td><td>${x.played}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join('')}</tbody></table></div>${full?'':'<small>Resultados simulados, independientes de la clasificación real.</small>'}</div>`;
+}
+function objectiveHTML(a){
+ const metric=a.id==='family'?Math.round(life().family)+'/70':a.id==='renew'?Math.round(life().trust)+'/72':a.id==='rehab'?Math.round(P().form)+'/75':a.goal?(a.id==='rival'?a.points+'/'+a.goal+' buenas actuaciones':a.games+'/'+a.goal+' partidos · nota '+(a.games?(a.rating/a.games).toFixed(1):'—')):'Hasta J'+a.due;
+ return `<div class="objective"><div><b>${esc(a.title)}</b><small>Vence J${a.due} · ${esc(a.description)}</small></div><strong>${esc(metric)}</strong></div>`;
+}
+function directorInbox(){
+ const d=director(),story=STORIES[d.pending];
+ return story?`<section class="story-box"><div class="story-meta"><span>MENSAJE IMPORTANTE</span><small>${esc(story.from)}</small></div><h3>${esc(story.title)}</h3><p>${esc(story.body())}</p><div class="story-actions">${story.options.map((o,i)=>`<button data-story="${i}"><strong>${esc(o[0])}</strong><small>${esc(o[1])}</small></button>`).join('')}</div></section>`:'';
+}
+function hubHTML(st){
+ directorPrepare(st);const d=director(),l=life(),p=P(),rival=st.opponent||'Rival',last=d.recent?.[0],blocked=!!d.pending,clubName=p.club;
+ const res=d.results[0];
+ return card(`Temporada ${seasonLabel(p.year)} · Jornada ${st.w}/${S.cur.totalWeeks||34}`,'Tu próxima decisión','',`<div class="hub-match"><div class="hub-club">${clubBadge(clubName)}<b>${esc(clubName)}</b></div><div class="hub-vs"><small>${st.matchDate?esc(st.matchDate):'Liga simulada'}</small><strong>VS</strong><small>${st.home===null?'Jornada '+st.w:st.home?'Local':'Visitante'}</small></div><div class="hub-club">${clubBadge(rival)}<b>${esc(rival)}</b></div></div>
+ ${last?`<div class="hub-last"><span>Último partido</span><b>${last.score.join(' – ')} · ${esc(last.rival)}</b><span>${last.rating===null?'Sin minutos':'Nota '+last.rating.toFixed(1)}</span></div>`:''}
+ ${directorInbox()}
+ ${d.active.length?`<div class="hub-section"><h3>Compromisos activos</h3>${d.active.map(objectiveHTML).join('')}</div>`:''}
+ ${res?`<div class="hub-update ${res.kind}"><b>${esc(res.title)}</b><small>${esc(res.body)}</small></div>`:''}
+ <div class="hub-section"><h3>Gestiona tu semana</h3><div class="hub-settings"><label>Plan deportivo<select id="hubPlan">${CAREER_PLANS.map((a,i)=>`<option value="${i}" ${d.plan===i?'selected':''}>${a[0]}</option>`).join('')}</select><small>${CAREER_PLANS[d.plan][1]}</small></label><label>Prioridad personal<select id="hubPriority">${CAREER_PRIORITIES.map((a,i)=>`<option value="${i}" ${d.priority===i?'selected':''}>${a[0]}</option>`).join('')}</select><small>Se mantiene hasta que decidas cambiarla.</small></label></div></div>
+ <div class="hub-actions"><button class="cta" data-hub="play" ${blocked?'disabled':''}>Vivir el partido</button><button data-hub="sim" ${blocked?'disabled':''}>Simular jornada</button><button data-hub="4" ${blocked?'disabled':''}>Avanzar hasta 4 jornadas</button></div>${blocked?'<p class="note">Responde el mensaje importante antes de avanzar. Tu elección sí cambia lo que ocurre después.</p>':'<p class="note">La simulación se detiene si surge una decisión importante. No tienes que repetir entrenamientos cada día.</p>'}`);
+}
+function hubRun(st,play){
+ directorBefore(st);const ms={w:st.w,opponent:st.opponent},g=weekMatchStep(ms);g.opponent=st.opponent;
+ if(weeklySelected(ms)){if(play){S.q[0]=g;render();return false}const m=matchInit(g);matchAuto(m);finalizeMatch(g,false)}else benchMatch(ms);
+ S.q.shift();return true;
+}
+function hubSim(n,play=false){
+ let count=0;while(count<n&&S.q[0]?.t==='hub'){
+  const st=S.q[0];directorPrepare(st);if(director().pending)break;
+  if(!hubRun(st,play))return;count++;if(play)break;
+ }
+ if(count>1)journeyNote('Bloque de jornadas completado',count+' jornadas simuladas. El calendario avanza; las consecuencias y compromisos se conservan.');
+ save();render();
+}
+STEPS.hub=hubHTML;
+STEPS.hub.after=st=>{
+ $('hubPlan').onchange=e=>{director().plan=+e.target.value;save();render()};
+ $('hubPriority').onchange=e=>{director().priority=+e.target.value;save();render()};
+ $('app').querySelector('.card').onclick=e=>{const b=e.target.closest('[data-story],[data-hub]');if(!b)return;if(b.dataset.story!==undefined){directorChoice(+b.dataset.story);render();return}if(!director().pending)hubSim(b.dataset.hub==='4'?4:1,b.dataset.hub==='play')};
+};
+// Migración no destructiva: al llegar a la próxima jornada se retiran los pasos rutinarios antiguos.
+function migrateHub(st){
+ st.t='hub';
+ while(S.q[1]&&S.q[1].w===st.w&&['daily','friday','weeklyMatch','weekEnd'].includes(S.q[1].t))S.q.splice(1,1);
+ for(let i=1;i<S.q.length;i++)if(S.q[i].t==='week'){const w=S.q[i].w;S.q[i]={t:'hub',w};while(S.q[i+1]?.w===w&&['daily','friday','weeklyMatch','weekEnd'].includes(S.q[i+1].t))S.q.splice(i+1,1)}
+ return hubHTML(st);
+}
+STEPS.week=migrateHub;
+
 // Pestañas de gestión independientes de la escena actual.
 let careerView='inicio';
-const MENU=[['inicio','Inicio'],['liga','Liga'],['entreno','Entreno'],['vida','Vida'],['finanzas','Finanzas'],['prensa','Prensa'],['logros','Logros']];
+const MENU=[['inicio','Inicio'],['historia','Trayectoria'],['liga','Liga'],['entreno','Entreno'],['vida','Vida'],['finanzas','Finanzas'],['prensa','Prensa'],['logros','Logros']];
 function careerNav(){return `<nav class="career-nav" aria-label="Modo carrera">${MENU.map(([id,n])=>`<button data-career-tab="${id}" aria-current="${careerView===id?'page':'false'}">${n}</button>`).join('')}</nav>`}
 function careerTabs(){const bar=$('careerTabs');const show=!!P()?.club&&!S.fin;bar.hidden=!show;bar.innerHTML=show?careerNav():'';if(show)bar.onclick=e=>{const b=e.target.closest('[data-career-tab]');if(!b)return;careerView=b.dataset.careerTab;render()}}
 function statRows(keys){const l=life();return keys.map(k=>`<div class="life-stat"><span>${lifeNames[k]}</span><b>${Math.round(l[k])}</b><i><u style="width:${clamp(l[k],0,100)}%"></u></i></div>`).join('')}
-function panelView(){const p=P(),l=life();if(careerView==='liga')return card(kicker(),'Liga', 'Tu clasificación simulada se calcula a partir de los resultados de tu carrera, no de los resultados históricos.',`<div class="seasonline"><div><b>${S.cur.teamGames||0}</b><small>Jornadas</small></div><div><b>${S.cur.teamPts||0}</b><small>Puntos</small></div><div><b>${S.cur.matchGames||0}</b><small>Tus partidos</small></div><div><b>${S.cur.kmG||0}</b><small>Tus goles</small></div></div>${realData()?realPanel(realData()):'<p class="note">No hay calendario real disponible para esta temporada.</p>'}<button class="cta" data-back-career>Volver a la jornada</button>`);if(careerView==='entreno')return card(kicker(),'Centro de entrenamiento','Estos atributos se desarrollan mediante tus decisiones y afectan a tus acciones en el partido.', `<div class="training-photo"><img src="${CAREER_PHOTOS.training.src}" alt="Jugadores durante un entrenamiento real"><span>Preparación semanal</span></div>`+statRows(['tech','physical','tactics','discipline','trust'])+`<p class="note">Forma actual ${Math.round(p.form)} · Rango de convocatoria ${roleOf()[0]}</p><button class="cta" data-back-career>Volver a la jornada</button>`);
+function panelView(){const p=P(),l=life();if(careerView==='historia'){const d=director();return card(kicker(),'Tu trayectoria','Decisiones y consecuencias de tu carrera.',(d.active.length?'<h3>Compromisos vigentes</h3>'+d.active.map(objectiveHTML).join(''):'')+(p.lifeJourney?.length?p.lifeJourney.map(x=>`<div class="journey-row ${esc(x.kind)}"><small>${x.y} · Jornada ${x.w}</small><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div>`).join(''):'<p class="note">Tu historia empieza con la próxima decisión importante.</p>')+'<button class="cta" data-back-career>Volver a inicio</button>')};if(careerView==='liga')return card(kicker(),'Liga', 'Tu clasificación simulada se calcula a partir de los resultados de tu carrera, no de los resultados históricos.',`<div class="seasonline"><div><b>${S.cur.teamGames||0}</b><small>Jornadas</small></div><div><b>${S.cur.teamPts||0}</b><small>Puntos</small></div><div><b>${S.cur.matchGames||0}</b><small>Tus partidos</small></div><div><b>${S.cur.kmG||0}</b><small>Tus goles</small></div></div> ${leagueTableHTML(true)} ${realData()?realPanel(realData()):'<p class="note">No hay calendario real disponible para esta temporada.</p>'}<button class="cta" data-back-career>Volver a la jornada</button>`);if(careerView==='entreno')return card(kicker(),'Centro de entrenamiento','Estos atributos se desarrollan mediante tus decisiones y afectan a tus acciones en el partido.', `<div class="training-photo"><img src="${CAREER_PHOTOS.training.src}" alt="Jugadores durante un entrenamiento real"><span>Preparación semanal</span></div>`+statRows(['tech','physical','tactics','discipline','trust'])+`<p class="note">Forma actual ${Math.round(p.form)} · Rango de convocatoria ${roleOf()[0]}</p><button class="cta" data-back-career>Volver a la jornada</button>`);
 if(careerView==='vida')return card(kicker(),'Vida personal','La familia, la presión y tu disciplina repercuten en el ánimo y la forma.',lifeIcons()+ownedGallery(l)+statRows(['family','stress','discipline'])+`<p class="note">Tus decisiones semanales y compras modifican estos indicadores. No hay recompensas automáticas por pulsar repetidamente.</p><button class="cta" data-back-career>Volver a la jornada</button>`);
 if(careerView==='finanzas'){return card(kicker(),'Finanzas',`Fortuna disponible <b>${fmtM(p.cash)}</b> · Ingreso estimado por jornada ${fmtM(weeklySalary())}`,Object.entries(SHOP).map(([k,v])=>`<details class="shop-section" open><summary><b>${v.icon} ${v.name}</b><small>Actualmente: ${esc(v.items[l[k]][0])}</small></summary><div class="shop-grid">${v.items.map((a,i)=>`<button class="shop-option" data-buy="${k}:${i}" ${i===l[k]||p.cash<a[1]||i===0?'disabled':''}>${shopPhoto(k,i)||`<span class="life-icon ${quality(i)}">${v.icon}</span>`}<span class="shop-details"><b>${esc(a[0])}</b><small>${i===l[k]?'En propiedad':i===0?'Sin compra':fmtM(a[1])+' · '+shopCost(a[2])+'/jornada'}</small>${i>0?`<small class="shop-benefit">${shopBenefit(k,i)}</small>`:''}</span>${i>0?`<span class="shop-level ${quality(i)}">${i===l[k]?'✓':i===3?'Lujo':i===2?'Media':'Básica'}</span>`:''}</button>`).join('')}</div></details>`).join('')+`<details class="shop-section"><summary>Movimientos recientes</summary>${l.ledger.slice(0,12).map(x=>`<div class="ledger-line"><span>${esc(x.title)}</span><b class="${x.amount>0?'positive':'negative'}">${x.amount>0?'+':'−'}${fmtM(Math.abs(x.amount))}</b></div>`).join('')||'<p class="note">Todavía no hay movimientos.</p>'}</details>${photoCredits()}<button class="cta" data-back-career>Volver a la jornada</button>`)}
 if(careerView==='prensa')return card(kicker(),'La prensa','Noticias simuladas de tu trayectoria.',l.news.length?l.news.slice(0,12).map(x=>`<article class="news-mini"><small>${esc(x.source)} · ${x.year} · J${x.week}</small><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></article>`).join('')+'<button class="cta" data-back-career>Volver a la jornada</button>':'<p class="note">Las noticias aparecerán según lo que pase en tu carrera.</p><button class="cta" data-back-career>Volver a la jornada</button>');
@@ -904,7 +1118,7 @@ function matchInit(st){
  const p=P(),c=club(),nat=!!(st.onDone&&st.onDone.startsWith('nat')),final=st.ctx==='final';
  const rivals=CL.filter(x=>x.l===c.l&&x.n!==c.n);
  const f=nat?null:fixtureFor(st);
- const other=f?f.rival.name:nat?(st.onDone==='natSemi'?S.tour?.semiRival:S.tour?.rival):pick(rivals)?.n;
+ const other=f?f.rival.name:nat?(st.onDone==='natSemi'?S.tour?.semiRival:S.tour?.rival):st.opponent||pick(rivals)?.n;
  const minutes=st.ctx==='debut'?[82,89]:final?[16,39,65,83,90]:S.mode==='express'?[34,75]:[10+Math.floor(R()*14),31+Math.floor(R()*12),55+Math.floor(R()*15),82+Math.floor(R()*9)];
  if(!final&&st.ctx!=='debut'&&ch(.35))minutes.splice(minutes.length-1,0,74);
  const used=new Set(), scenes=MATCH_SCENES[p.pos], queue=minutes.map((min,i)=>{
@@ -915,12 +1129,12 @@ function matchInit(st){
  const d=realData(), ownReal=f&&d.table.find(t=>t.id===f.own), rivalReal=f&&d.table.find(t=>t.id===f.rival.id);
  const r=CLUB(other), ownStrength=nat?NAT[p.nat][0]:c.p, rivalStrength=nat?(NAT[other]?.[0]||4):rivalReal&&ownReal?clamp(c.p+(ownReal.rank-rivalReal.rank)*.12,1,5):(r?.p||c.p);
  return st.match={fixture:f,us:nat?p.nat:c.n,them:other||'Rival',color:c.c,op:r?.c||'#4d83ca',strength:ownStrength,rivalStrength,
-  queue,i:0,minute:0,score:[0,0],rating:6.2,fitness:clamp(p.form+15,35,100),goals:0,assists:0,saves:0,played:0,ok:0,log:[],mode:null,last:null,finished:false,sub:false,inj:false,applied:false};
+  queue,i:0,minute:0,score:[0,0],rating:6.4,fitness:clamp(p.form+15,35,100),goals:0,assists:0,saves:0,played:0,ok:0,log:[],mode:null,last:null,finished:false,sub:false,inj:false,applied:false};
 }
 function matchTick(m,minute){
  const dt=Math.max(0,minute-m.minute),d=m.strength-m.rivalStrength;
  // Chance of independent goals per interval; no score changes on re-render.
- const rate=(x)=>clamp((dt/90)*(1.1+x*.28),0,.85);
+ const rate=(x)=>clamp((dt/90)*((m.mode?.85:1.15)+x*.24),0,.85);
  if(ch(rate(d)))m.score[0]++;if(ch(rate(-d)))m.score[1]++;
  m.minute=minute;m.fitness=clamp(m.fitness-dt*.16,8,100);
 }
@@ -941,7 +1155,7 @@ function odds(m,o){
  if(p.pos==='MED'&&p.style===0&&o.kind==='assist')style*=1.12;
  if(p.pos==='POR'&&p.style===0&&o.kind==='save')style*=1.09;
  if(p.pos==='DEF'&&p.style===0&&o.kind==='defend')style*=1.09;
- return clamp(o.p*ability*state*pressure*opposition*style,.04,.94);
+ const realism=o.kind==='goal'?.62:o.kind==='assist'?.58:1;return clamp(o.p*ability*state*pressure*opposition*style*realism,.035,.94);
 }
 function matchDecision(m,index){
  const s=matchScene(m),o=s.opts[index];let ok=false,txt='',goal=false,assist=false;
@@ -955,7 +1169,7 @@ function matchDecision(m,index){
  else {txt=ok?'Buena decisión. Tu equipo conserva el balón.':'Pierdes la posesión y el rival recupera.'}
  m.fitness=clamp(m.fitness-3,8,100);}
  m.played++;if(ok)m.ok++;
- m.rating=clamp(m.rating+(goal?.85:assist?.7:ok?.22:-.28),4,10);
+ m.rating=clamp(m.rating+(goal?.95:assist?.8:ok?.27:-.28),4,10);
  m.last={min:m.minute,choice:o.n,txt,ok,kind:o.kind};m.log.push(m.last);
 }
 function matchContinue(m){
@@ -968,7 +1182,7 @@ function matchAuto(m){
  if(!m.mode)matchStart(m,'auto');
  if(m.last)matchContinue(m);
  while(!m.finished){const s=matchScene(m);let best=0,score=-1;
- s.opts.forEach((o,i)=>{const v=o.kind==='sub'?1:o.kind==='care'?.8:odds(m,o)*(o.kind==='goal'||o.kind==='assist'?1.9:1);if(v>score){score=v;best=i}});
+ s.opts.forEach((o,i)=>{const v=o.kind==='sub'?1:o.kind==='care'?.8:odds(m,o)*(o.kind==='goal'||o.kind==='assist'?2.8:1);if(v>score){score=v;best=i}});
  matchDecision(m,best);matchContinue(m);}
 }
 function matchPitch(m,s){
@@ -988,7 +1202,7 @@ function setupMatch(st){
  if(m.finished){const win=m.score[0]>m.score[1],draw=m.score[0]===m.score[1];return card(k,'Informe del partido',m.inj?'Te retiraste por una molestia; afectará tu recuperación.':m.sub?'Solicitaste el cambio y el equipo terminó el encuentro.':win?'Victoria.':draw?'Empate.':'Derrota.',matchHeader(m)+log+`<button class="cta" data-match="finish">Continuar carrera</button>`,col)}
  const s=matchScene(m);
  if(m.last)return card(k,ctx,'',matchHeader(m)+matchPitch(m,s)+`<div class="match-feedback ${m.last.ok?'good':'bad'}" role="status"><b>${esc(m.last.choice)}</b><p>${esc(m.last.txt)}</p></div><button class="cta" data-match="next">Continuar simulación</button>`+log,col);
- return card(k,ctx,'',matchHeader(m)+matchPitch(m,s)+`<h3 class="match-title">${esc(s.n)}</h3><p class="match-desc">${esc(s.desc)}</p><div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-decision="${i}"><b>${esc(o.n)}</b><small>${esc(o.desc)}</small></button>`).join('')}</div><button class="match-auto" data-match="rest">Simular el resto del encuentro</button>`+log,col);
+ return card(k,ctx,'',matchHeader(m)+matchPitch(m,s)+(m.previous?`<div class="hub-update ${m.previous.ok?'good':'bad'}"><small>${esc(m.previous.txt)}</small></div>`:'')+`<h3 class="match-title">${esc(s.n)}</h3><p class="match-desc">${esc(s.desc)}</p><div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-decision="${i}"><b>${esc(o.n)}</b><small>${esc(o.desc)}</small></button>`).join('')}</div><button class="match-auto" data-match="rest">Simular el resto del encuentro</button>`+log,col);
 }
 function finalizeMatch(st,move=true){
  const m=st.match,cur=S.cur;
@@ -1018,7 +1232,7 @@ STEPS.km=setupMatch;
 STEPS.km.after=st=>{$('app').querySelector('.card').addEventListener('click',e=>{
  const b=e.target.closest('[data-match],[data-decision]');if(!b)return;
  const m=st.match;b.disabled=true;const a=b.dataset.match;
- if(b.dataset.decision!=null){if(!m.last&&!m.finished)matchDecision(m,+b.dataset.decision)}
+ if(b.dataset.decision!=null){if(!m.last&&!m.finished){matchDecision(m,+b.dataset.decision);m.previous=m.last?{...m.last}:null;matchContinue(m)}}
  else if(a==='interactive')matchStart(m,'interactive');
  else if(a==='auto'||a==='rest')matchAuto(m);
  else if(a==='next')matchContinue(m);
@@ -1046,7 +1260,7 @@ STEPS.pens.after=st=>$('app').querySelector('.card').addEventListener('click',e=
 function transfer(n,why){const p=P(),from=p.club;
  if(S.flags.tattoo===from){apply({fame:-6,moral:-4});addHL(`La afición de ${from} no le perdona el tatuaje del escudo`);S.flags.tattoo=null}
  if(S.flags.captain===from)S.flags.captain=null;
- p.club=n;p.clubs.push({n,from:p.year+1});p.yearsClub=0;p.ctr=why==='Cesión'?1:3+Math.floor(R()*2);
+ S.flags.directorRenew=0;S.flags.directorTargets=[];p.club=n;p.clubs.push({n,from:p.year+1});p.yearsClub=0;p.ctr=why==='Cesión'?1:3+Math.floor(R()*2);
  S.flags.wantOut=0;S.flags.loanFrom=why==='Cesión'?from:null;
  const nc=CLUB(n);S.flags.qual=R()<clamp((nc.p-leagueTop(nc.l)+5-3.3)/1.8,.05,.95);
  addHL(`${why}: de ${from} a ${n}`)}
@@ -1076,7 +1290,7 @@ function simSeason(){
  const s=(c.p-leagueTop(c.l))+5+impact+gauss()*.65;
  const maxPos=Math.max(18,...(cur.real?.table||[]).map(r=>r.rank||0));const pace=cur.teamGames?cur.teamPts/cur.teamGames:null;
  const opponents=cur.real?.table?.filter(r=>r.id!==own?.id&&r.played>0)||[];
- const pos=pace!==null&&opponents.length>=8?clamp(1+opponents.filter(r=>r.points/r.played>pace+gauss()*.14).length,1,maxPos):clamp(Math.round(1+(5.55-s)*3.4+(pace===null?0:(1.5-pace)*3)),1,maxPos);
+ const playedFull=cur.simTable&&cur.teamGames>=leagueGames&&cur.simTable.teams.find(t=>t.id===cur.simTable.own)?.played>=leagueGames;const pos=playedFull?leagueRanks().findIndex(t=>t.id===cur.simTable.own)+1:pace!==null&&opponents.length>=8?clamp(1+opponents.filter(r=>r.points/r.played>pace+gauss()*.14).length,1,maxPos):clamp(Math.round(1+(5.55-s)*3.4+(pace===null?0:(1.5-pace)*3)),1,maxPos);
  const titles=[];
  if(pos===1){titles.push(lg[0]);addTro(lg[0],'liga')}
  if(ch(clamp(.05+.07*(s-3.6),.02,.38))){titles.push('Copa');addTro(`Copa (${lg[1]})`,'copa')}
@@ -1207,9 +1421,9 @@ STEPS.market=st=>{const p=P(),c=club(),s=S.last,[role]=roleOf();
    const n=S.flags.star?3:2;const top=cand.slice(0,6);for(let i=0;i<n&&top.length;i++){const k=Math.floor(R()*top.length);o.push(top.splice(k,1)[0].n)}}
   if(role==='Suplente'&&p.age<=22&&!S.flags.loanFrom){const ln=CL.filter(x=>x.n!==c.n&&x.p<=c.p-1&&x.p>=c.p-2&&x.l!=='ksa');if(ln.length)st.loan=pick(ln).n}
   if(p.age>=32&&p.ovr<req(c.p)-2){const mls=CL.filter(x=>(x.l==='usa'||x.l==='ksa'||x.l===NAT[p.nat][2])&&x.n!==c.n&&req(x.p)<=p.ovr+4);if(mls.length)o.push(pick(mls).n)}
-  st.o=[...new Set(o)].slice(0,3)}
+  st.o=[...new Set([...(S.flags.directorTargets||[]).filter(n=>n!==c.n&&CLUB(n)&&req(CLUB(n).p)<=p.ovr+7),...o])].slice(0,3);S.flags.directorTargets=[]}
  const renew=p.ctr<=0;
- if(renew&&p.ovr<req(c.p)-6&&!st.loanBack){
+ if(renew&&p.ovr<req(c.p)-6&&!S.flags.directorRenew&&!st.loanBack){
   if(!st.freeOffers){let pool=CL.filter(x=>x.n!==c.n&&req(x.p)<=p.ovr+3).sort((a,b)=>b.p-a.p);if(!pool.length)pool=CL.filter(x=>x.n!==c.n&&x.p<=1.5);st.freeOffers=pool.slice(0,3).map(x=>x.n)}
   const list=st.freeOffers.map((n,i)=>{const x=CLUB(n);return `<button class="opt" data-free="${i}"><b>${clubBadge(n)}${esc(n)}</b><small>${esc(LG[x.l][0])} · ${p.ovr>=req(x.p)?'Opción de titularidad':'Competencia por minutos'} · Contrato nuevo</small></button>`}).join('');
   return card('Agente libre',`${c.n} no te renueva`,'Tu representante presenta las propuestas disponibles. Elige tu siguiente club.',`<div class="opts">${list}</div>`);
@@ -1219,7 +1433,7 @@ STEPS.market=st=>{const p=P(),c=club(),s=S.last,[role]=roleOf();
  const offers=st.o.map((n,i)=>{const x=CLUB(n),r=req(x.p),d=p.ovr-r,rl=d>=3?'serías titular indiscutible':d>=-2?'pelearías el puesto':'empezarías desde el banco';
   return `<button class="opt" data-o="${i}"><b>${clubBadge(x.n)}${esc(x.n)}</b><small>${esc(LG[x.l][0])} · ${rl}${x.l==='ksa'?' · sueldo enorme':''}</small></button>`}).join('');
  const loan=st.loan?`<button class="opt" data-a="loan"><b>${clubBadge(st.loan)}Cesión a ${esc(st.loan)}</b><small>Un año para sumar minutos y volver</small></button>`:'';
- const stay=renew?(p.ovr>=req(c.p)-6?`<button class="opt pri" data-a="renew"><b>${clubBadge(c.n)}Renovar con ${esc(c.n)}</b><small>Tu contrato termina. Te ofrecen ${p.age>=31?'un año más':'tres años más'}</small></button>`:`<button class="opt" data-a="free"><b>Quedarte libre</b><small>${esc(c.n)} no te renueva. Buscarás equipo</small></button>`):`<button class="opt pri" data-a="stay"><b>${clubBadge(c.n)}Quedarte en ${esc(c.n)}</b><small>${S.flags.captain===c.n?'Eres el capitán: la afición te adora':'Te quedan '+p.ctr+(p.ctr===1?' año':' años')+' de contrato'}</small></button>`;
+ const stay=renew?((p.ovr>=req(c.p)-6||S.flags.directorRenew)?`<button class="opt pri" data-a="renew"><b>${clubBadge(c.n)}Renovar con ${esc(c.n)}</b><small>Tu contrato termina. Te ofrecen ${p.age>=31?'un año más':'tres años más'}</small></button>`:`<button class="opt" data-a="free"><b>Quedarte libre</b><small>${esc(c.n)} no te renueva. Buscarás equipo</small></button>`):`<button class="opt pri" data-a="stay"><b>${clubBadge(c.n)}Quedarte en ${esc(c.n)}</b><small>${S.flags.captain===c.n?'Eres el capitán: la afición te adora':'Te quedan '+p.ctr+(p.ctr===1?' año':' años')+' de contrato'}</small></button>`;
  const why=S.flags.wantOut?'Pediste salir y tu agente trae opciones.':s.rt>=7.5?'Tu temporada no pasó desapercibida.':renew?'Se acaba tu contrato.':'Hay movimientos en el mercado.';
  return card('Mercado de verano',st.o.length?'Llegan ofertas':'Tu futuro',why,`<div class="opts">${offers}${loan}${stay}</div>`)};
 STEPS.market.after=st=>{const box=$('app').querySelector('.opts');if(!box)return;box.addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-a],[data-free]');if(!b)return;const p=P(),c=club();
