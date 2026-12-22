@@ -173,3 +173,12 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Los resultados reales se piden en línea y la copia guardada queda de reserva.
 - Arreglado: las fotos de fondo se acumulaban en memoria al avanzar muy rápido.
 - Datos de Argentina: «Fútbol Argentino Data» (https://github.com/rhinoah/futbol-argentino-data), CC BY-SA 4.0, derivado de Wikipedia en español. El crédito se muestra junto a la tabla.
+
+## Partido jugable en 3D
+- partido/partido3d.js: estadio, portería con red, portero, defensas y tu jugador con nombre y dorsal. Se apunta arrastrando, se carga fuerza y se suelta; una curva da efecto. Usa la copia de Three.js que ya estaba en mascota/.
+- partido/jugadas.js: 62 jugadas (18 de delantero, 16 de mediocampista, 14 de defensa y 14 de portero). Para añadir una basta otra línea.
+- partido/pizarra.js: entre jugadas se ve el partido desde arriba con los 22 jugadores, el reloj y los goles.
+- Influye en la carrera: nota, confianza, moral, fama y atributos; goles decisivos y golazos salen en la prensa; dos penales fallados seguidos te quitan los penales esa temporada; la roja te deja sin el próximo partido; con 6 aciertos te haces especialista de esa jugada (se ve en Entreno). Técnica, táctica, físico, forma y cansancio cambian la puntería y los reflejos.
+- Las tandas de penales también se patean y atajan en 3D.
+- Sin WebGL el partido sigue con decisiones de texto sobre la vista aérea.
+- Cuatro fotos nuevas CC0 de Wikimedia Commons (créditos en Finanzas).
