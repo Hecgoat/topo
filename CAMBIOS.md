@@ -182,3 +182,10 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Las tandas de penales también se patean y atajan en 3D.
 - Sin WebGL el partido sigue con decisiones de texto sobre la vista aérea.
 - Cuatro fotos nuevas CC0 de Wikimedia Commons (créditos en Finanzas).
+
+## Partido 3D más real
+- Jugadores con cuerpo humano (malla base de MakeHuman, CC0, en partido/futbolista.js): camiseta con nombre y dorsal, pantalón, medias y botas con pliegues, tres peinados y tonos de piel distintos.
+- Público de verdad en las gradas (foto CC0 de Rob Bye, partido/publico.webp), césped con briznas y corte en franjas, y luz y sombras mejores.
+- Sin cinemáticas: la cámara no vuela, no hay cámara lenta ni confeti.
+- Fuera los aros, la barra de fuerza, los regates y las entradas. Se arrastra para apuntar y se suelta.
+- Las 18 jugadas del delantero terminan en remate suyo. Siguen siendo 62 en total.
