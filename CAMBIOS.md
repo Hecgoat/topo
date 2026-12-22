@@ -158,3 +158,9 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Escudos guardados en `escudos/` (232 archivos, 96 px, lista ESCUDOS en carrera.html). Solo Motagua y Olimpia de Honduras siguen con iniciales. Origen: repositorio JoseArroyave/football-logos; las marcas son de cada club.
 - Suplente: ya no hay «No entras en la convocatoria» sin más. El partido llega al minuto 60 y eliges cómo ganarte la entrada; si entras, juegas dos jugadas. El primer partido y la tercera jornada seguida sin jugar siempre dan minutos.
 - «Empezar carrera» funciona aunque dejes el nombre vacío (te llamas Topo).
+
+## Carrera: rediseño por escenas con fotos nuevas
+- Cada momento ocurre dentro de una foto a pantalla completa (campo, estadio, vestuario, partido nocturno, prensa, tu casa). Lo decide sceneOf() y lo pinta setScene(); la lista está en FOTOS.
+- 14 fotos nuevas de 1280 px de Wikimedia Commons (13 CC0 y 1 CC BY 2.0, con créditos en Finanzas). Sustituyen a todas las anteriores de fotos/. Los archivos -m son los recortes de la tienda.
+- Tienda: Volkswagen Jetta, BMW M4 y Koenigsegg Agera (1,6 M€); apartamento, casa en el bosque y villa en la colina. Quien ya tenía un coche o casa conserva el de su nivel.
+- Ficha del jugador en una tira, titulares grandes, botón principal rojo Topo y sin verde lima. En el celular, las decisiones del partido quedan más arriba.
