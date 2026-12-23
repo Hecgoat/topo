@@ -51,3 +51,15 @@ Prueba móvil pendiente: Safari iPhone y Android Chrome, reanudación, toques, a
 - Efectos guardados: energía, atributos temporales, lectura de escenarios y conexión por club. Las actividades de equipo modifican pases y recepciones; solo se aplican al comenzar el partido.
 - Nuevos movimientos posicionales y pases de primera. Sin simulación voluntaria de jornadas.
 - Perfiles de entrenador no documentados continúan identificados como ficticios.
+
+## Beta 9.1 — Rival que aprende
+- **Archivos:** el motor sigue en `partido/tactica.js`; la pantalla pasa a `partido/tactica-ui.js`.
+- **21 situaciones** (antes 10), con su propia geometría: lado débil, dos contra uno, balón al área, balón dividido, mano a mano, balón largo, salida rival, centro lateral... Pesan el rival, la jugada, el minuto y lo que ya salió en el partido.
+- **Memoria del rival** (`match.mem`): si repites un desmarque te esperan; si cambias, tu marcador llega tarde. También penaliza repetir regate, remate o pase, y busca lo que peor le viene a tu defensa favorita.
+- **Pistas:** cada rival insinúa lo que va a hacer y acierta unas 7 de cada 10 veces (más con análisis previo). Defensas y porteros responden a eso, no solo a la distancia.
+- **Con balón:** regate por tres lados, la pausa, carreras de compañeros visibles y pase al espacio sobre esa carrera.
+- **Sin balón:** la jugada sigue si contienes o si te superan; puede haber rechace tras una parada.
+- **Balón parado táctico:** córner, falta y penal, a favor y en contra.
+- **Encargo por jugada**, **descanso** con cuatro ajustes (cada uno funciona o no según el rival), cambio de sistema del rival según el marcador y crónica de los goles entre jugadas.
+- **Pantalla:** animación entre decisiones, cámara que sigue la jugada en móvil, colores reales de cada equipo, mapa de espacios y riesgo escrito en cada opción. El consejo del DT solo aparece si lo pides.
+- Los perfiles, sistemas y cambios de plan siguen siendo simulación, no datos en vivo. La tanda de penales no cambia. Pendiente: prueba en teléfonos físicos.

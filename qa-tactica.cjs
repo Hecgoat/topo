@@ -6,10 +6,11 @@ assert(T.offside({x:80,y:34},{x:70,y:34},[{x:101},{x:76},{x:70}]));assert(!T.off
 assert(T.lane({x:20,y:34},{x:60,y:34},[{x:40,y:34}]).risk>.9);
 assert(T.lane({x:20,y:34},{x:60,y:34},[{x:40,y:60}]).risk===0);
 function resolveAll(s,prefer=true){
- let count=0;while(!s.result&&count++<15){
+ let count=0;while(!s.result&&count++<25){
   const rec=T.recommend(s);assert(rec,'recommendation required');
   if(s.phase==='move')T.runMove(s,prefer?rec.target:T.movementChoices(s).at(-1).target);
   else if(s.phase==='ball')T.evaluate(s,'pass',T.options(s)[0]?.p.id||s.us.find(x=>x!==s.me).id);
+  else if(s.phase==='set')T.evaluate(s,prefer?rec.action:s.set.options.at(-1).id);
   else if(s.phase==='follow'||s.phase==='support')T.evaluate(s,s.linkSteps<3?'return':'holdshape');
   else if(s.phase==='defend')T.evaluate(s,prefer?rec.action:s.role==='POR'?'hold':'cover');
   else throw Error(s.phase);
@@ -48,4 +49,34 @@ for(const pos of ['DEF','MED','DEL','POR']){
 }
 console.log('PASS libertad por posición, distribución, pase y remate, defensa');
 
-const hi=mk('MED');const low=T.create({us:'PSG',them:'Atlético de Madrid',year:2026,minute:24,diff:0,pos:'MED',mode:'pass',tag:'pase',title:'Jugada',index:0,num:9,stats:{ritmo:75,pase:75,tiro:75,defensa:75,reflejos:75},fitness:83});assert.notEqual(hi.scenario,low.scenario);assert.notEqual(T.situation(hi)[0],T.situation(low)[0]);console.log('PASS contexto rival y recomendaciones');
+
+// ===== Beta 9.1: variedad, memoria del rival, lecturas y balón parado =====
+require('node:vm');global.window=global;require('./partido/jugadas.js');
+const base={us:'Arsenal',year:2026,diff:0,style:0,num:9,stats:{ritmo:75,pase:75,tiro:75,defensa:75,reflejos:75,fisico:72},fitness:84,strength:4,rivalStrength:4};
+const rivals=['Bayern Múnich','Atlético de Madrid','Barcelona','PSG','Chelsea','Getafe','Boca Juniors','Porto'];
+const seen=new Set();let same=0,pairs=0,truth=0,tells=0;const inside=p=>p.x>=0&&p.x<=105&&p.y>=0&&p.y<=68;
+for(const pos of ['DEL','MED','DEF','POR'])for(let g=0;g<120;g++){
+ let mem={},prev=null;
+ for(let i=0;i<5;i++){
+  const k=global.JUGADAS[pos][(g*5+i*3)%global.JUGADAS[pos].length];
+  const s=T.create({...base,them:rivals[g%8],minute:8+i*18,pos,mode:k.s.mode,clear:k.s.clear,tag:k.tag,title:k.n,index:i,memory:mem});
+  assert([...s.us,...s.foes].every(inside),'jugador fuera del campo en '+s.scenario);assert.equal(new Set(s.us.map(p=>p.n)).size,11);
+  if(s.attack&&!s.set)assert(!T.offside(s.me,s.ball,s.foes)||s.me.x<=s.ball.x,'empieza en fuera de juego: '+s.scenario);
+  if(s.intent){tells++;if(s.told===s.intent)truth++;}
+  resolveAll(s,g%2===0);assert([...s.us,...s.foes].every(inside),'fuera del campo al terminar '+s.scenario0);
+  assert(s.result.mission&&typeof s.result.mission.ok==='boolean');
+  if(!s.set){seen.add(s.scenario0);if(prev){pairs++;if(prev===s.scenario0)same++}prev=s.scenario0}
+  for(const h in s.result.habits)mem[h]=[...(mem[h]||[]),...s.result.habits[h]].slice(-8);
+ }
+}
+assert(seen.size>=18,'pocas situaciones: '+seen.size);assert(same/pairs<.06,'se repite '+same/pairs);assert(truth/tells>.62&&truth/tells<.8,'pistas '+truth/tells);
+console.log('PASS variedad:',seen.size,'situaciones, repetición seguida',(100*same/pairs).toFixed(1)+'%, pistas ciertas',(100*truth/tells).toFixed(0)+'%');
+// Leer bien el gesto rinde más que leerlo mal, desde la misma posición.
+const d=mk('DEF',2);d.intent='espacio';const good=T.defenseQuality(d,'cover');d.intent='tiro';assert(T.defenseQuality(d,'cover')<good);
+// Repetir el mismo desmarque cuesta; cambiar premia.
+const rep=(mem,n=400)=>{let ok=0,t=0;for(let i=0;i<n;i++){const s=T.create({...base,them:'Barcelona',minute:i%90,pos:'DEL',mode:'shoot',tag:'definicion',title:'J'+i,index:0,memory:{move:mem}});const c=T.rankChoices(s).find(c=>T.preview(s,c.target).len>3&&c.family==='profundidad'&&!c.info.offside);if(!c)continue;t++;T.runMove(s,c.target,'temprano');if(s.phase==='ball')ok++}return ok/t};
+const usual=rep(['profundidad','profundidad','profundidad']),fresh=rep(['apoyo','apoyo','apoyo']);assert(fresh>usual+.08,usual+' '+fresh);console.log('PASS el rival aprende: recibes',(usual*100).toFixed(0)+'% si repites y',(fresh*100).toFixed(0)+'% si cambias');
+for(const [pos,tag,title,kind] of [['DEL','penal','Penal a favor','penal'],['DEL','cabeza','Córner al primer palo','corner'],['MED','falta','Tiro libre directo','falta'],['POR','penal','Penal en contra','penal-contra'],['POR','parada','Tiro libre en contra','falta-contra'],['POR','reflejos','Córner cerrado','corner-contra']]){
+ const s=T.create({...base,them:'PSG',minute:30,pos,mode:'shoot',tag,title,index:1});assert.equal(s.set.kind,kind);assert.equal(s.phase,'set');for(const o of s.set.options)assert(Object.keys(T.SETS[kind].reals).every(k=>o.p[k]>=0&&o.p[k]<=1));assert(T.evaluate(s,s.set.options[0].id));}
+assert.equal(T.adjustFit('espalda',T.philosophy('Barcelona',2026)),1);assert.equal(T.adjustFit('presion',T.philosophy('Atlético de Madrid',2026)),-1);
+console.log('PASS balón parado y ajustes de descanso');
