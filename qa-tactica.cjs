@@ -77,6 +77,45 @@ const d=mk('DEF',2);d.intent='espacio';const good=T.defenseQuality(d,'cover');d.
 const rep=(mem,n=400)=>{let ok=0,t=0;for(let i=0;i<n;i++){const s=T.create({...base,them:'Barcelona',minute:i%90,pos:'DEL',mode:'shoot',tag:'definicion',title:'J'+i,index:0,memory:{move:mem}});const c=T.rankChoices(s).find(c=>T.preview(s,c.target).len>3&&c.family==='profundidad'&&!c.info.offside);if(!c)continue;t++;T.runMove(s,c.target,'temprano');if(s.phase==='ball')ok++}return ok/t};
 const usual=rep(['profundidad','profundidad','profundidad']),fresh=rep(['apoyo','apoyo','apoyo']);assert(fresh>usual+.08,usual+' '+fresh);console.log('PASS el rival aprende: recibes',(usual*100).toFixed(0)+'% si repites y',(fresh*100).toFixed(0)+'% si cambias');
 for(const [pos,tag,title,kind] of [['DEL','penal','Penal a favor','penal'],['DEL','cabeza','Córner al primer palo','corner'],['MED','falta','Tiro libre directo','falta'],['POR','penal','Penal en contra','penal-contra'],['POR','parada','Tiro libre en contra','falta-contra'],['POR','reflejos','Córner cerrado','corner-contra']]){
- const s=T.create({...base,them:'PSG',minute:30,pos,mode:'shoot',tag,title,index:1});assert.equal(s.set.kind,kind);assert.equal(s.phase,'set');for(const o of s.set.options)assert(Object.keys(T.SETS[kind].reals).every(k=>o.p[k]>=0&&o.p[k]<=1));assert(T.evaluate(s,s.set.options[0].id));}
+ const s=T.create({...base,them:'PSG',minute:30,pos,mode:'shoot',tag,title,index:1});assert.equal(s.set.kind,kind);assert.equal(s.mission.id,s.attack?'ensayo':'orden');assert.equal(s.phase,'set');for(const o of s.set.options)assert(Object.keys(T.SETS[kind].reals).every(k=>o.p[k]>=0&&o.p[k]<=1));assert(T.evaluate(s,s.set.options[0].id));}
 assert.equal(T.adjustFit('espalda',T.philosophy('Barcelona',2026)),1);assert.equal(T.adjustFit('presion',T.philosophy('Atlético de Madrid',2026)),-1);
 console.log('PASS balón parado y ajustes de descanso');
+
+// Beta 9.2. Resume after every confirmed choice, including the final animation.
+const resumeView=s=>JSON.stringify([s.phase,s.me.id,s.holder.id,s.ball,s.us,s.foes,s.result,s.notes,s.flags,s.intent,s.told,s.adviceCount,s.adviceTaken,s.fatigue,s.impact]);
+let checks=0,plays=0;
+for(const pos of ['DEL','MED','DEF','POR'])for(let i=0;i<60;i++){
+ const k=global.JUGADAS[pos][i%global.JUGADAS[pos].length],events=[];
+ const o={...base,them:rivals[i%8],minute:5+i,pos,mode:k.s.mode,clear:k.s.clear,tag:k.tag,title:k.n,index:i,memory:{move:['apoyo','apoyo','apoyo']}};
+ const s=T.create(o);
+ while(!s.result&&events.length<25){
+  const rec=T.recommend(s);assert(rec);const e={phase:s.phase,action:rec.action,target:rec.type==='pass'?rec.id:rec.target,timing:rec.timing};
+  if(e.phase==='move')T.runMove(s,e.target,e.timing);else T.evaluate(s,e.action,e.target);
+  events.push(e);
+  const resumed=T.replay(JSON.parse(JSON.stringify(o)),JSON.parse(JSON.stringify(events)));
+  assert.equal(resumeView(resumed),resumeView(s));checks++;
+ }
+ assert(s.result&&s.result.mission);plays++;
+}
+for(const [timing,off] of [['temprano',false],['normal',true],['tarde',true]]){
+ const s=T.create({...base,pos:'DEL',mode:'pass',minute:34,them:'Barcelona',index:0,tag:'pase'});
+ s.me.x=70;s.me.y=34;s.ball.x=62;s.budget=20;
+ s.foes.forEach((f,i)=>{f.x=i===0?103:80});
+ const to={x:85,y:34},v=T.preview(s,to,timing);
+ assert.equal(v.release.off,off);
+ T.runMove(s,to,timing);
+ assert.equal(s.run.release.x,v.release.at.x);assert.equal(s.impact.offside,Number(off));
+}
+console.log('PASS',checks,'decisiones restauradas en',plays,'jugadas. Tres momentos del pase correctos.');
+
+{
+ const s=T.create({...base,pos:'DEL',mode:'shoot',tag:'definicion',them:'Barcelona',minute:12,index:0});
+ s.foes=[{x:103,y:34,role:'POR'}];s.me.y=34;
+ const chance=d=>{s.me.x=105-d;return T.shotInfo(s,'power').quality};
+ assert(chance(12)>chance(24)&&chance(24)>chance(35)&&chance(35)<.1);
+ Object.assign(s.me,{x:66,y:34});s.ball={x:77,y:39};const end={x:82,y:34};
+ assert(T.releaseInfo(s,end,'temprano').sync<T.releaseInfo(s,end,'normal').sync);
+ s.ball={x:46,y:34};
+ assert(T.releaseInfo(s,end,'temprano').sync>T.releaseInfo(s,end,'tarde').sync);
+ console.log('PASS distancia de remate y sincronización de pases cortos y largos.');
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carrera · TOPO</title>
+<title>TOPO Carrera · Beta 9.2</title>
 <meta name="claude:search" content="Modo Carrera de Topo: creas un futbolista con país, posición y pierna hábil y vives veinte años de carrera en pocos minutos. Cada temporada eliges cómo entrenar, respondes a eventos con consecuencias, tomas decisiones tácticas en partidos simulados y tandas de penales, disputas Mundiales y finales y compites por el Balón de Oro. Al retirarte ves un resumen con títulos y portadas de periódico para compartir. Parecido a un simulador de carrera futbolística de decisiones.">
 <style>
 :root{color-scheme:dark;--bg:#030705;--card:#0f1813;--card2:#14201a;--ink:#f3f6f2;--soft:#9aaba1;--line:#22312a;--fill:#1a2620;--blue:#0a84ff;--red:#ff3b30;--gold:#ffd60a;--green:#30d158;--paper:#f3f1ea}
@@ -72,7 +72,7 @@ a{color:inherit}
 .top .sp{flex:1}
 .code{font-size:13px;color:var(--soft);background:var(--fill);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}
 </style>
-<div class="top"><div class="wrap"><a class="back" href="index.html#inicio"><i></i>Topo</a><h1>· Carrera</h1><small class="version-new">BETA 9.1 · RIVAL QUE APRENDE</small><span class="sp"></span><span class="code" id="codeChip" hidden></span><small id="saveStatus" role="status"></small></div><div id="careerTabs" class="wrap career-tabs" hidden></div></div>
+<div class="top"><div class="wrap"><a class="back" href="index.html#inicio"><i></i>Topo</a><h1>· Carrera</h1><small class="version-new">BETA 9.2 · ENSAYO TÁCTICO</small><span class="sp"></span><span class="code" id="codeChip" hidden></span><small id="saveStatus" role="status"></small></div><div id="careerTabs" class="wrap career-tabs" hidden></div></div>
 
 <style>
 /* Ficha del jugador */
@@ -521,9 +521,40 @@ body.en-cancha{overflow:hidden}body.en-cancha #ta-btn,body.en-cancha #ta-tip{dis
 .cn-extra{margin:0 0 12px!important;font-size:15px!important}.cn-extra.good{color:#d6ff78!important}
 @media(max-width:760px){.tactical-play{padding:8px 10px calc(24px + env(safe-area-inset-bottom))}.tk-head{margin-bottom:8px}.tk-head h2{font-size:22px}.tk-text{font-size:14px}.tk-body{display:flex;flex-direction:column;align-items:stretch;gap:10px}.tk-field{z-index:2;top:-8px;margin:0 -10px;border-radius:0;box-shadow:0 8px 14px #0d191c}.tk-field canvas{aspect-ratio:auto;height:clamp(220px,39dvh,380px)}}
 @media(max-height:520px) and (orientation:landscape){.tk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tk-text{display:none}.tk-field{margin:0;top:0}.tk-field canvas{height:calc(100dvh - 84px);aspect-ratio:auto}}
+/* Weekly practice, pitch controls and the touchline */
+.wk-lab{padding:12px 0 0;margin-top:8px;border-top:1px solid #ffffff20}
+.wk-start,.wk-review,.tk-tools button,.tk-coach button,.tk-timing button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
+.wk-start{background:linear-gradient(110deg,#133f34,#193a32);color:#eaffef;border:1px solid #75b59980;border-radius:12px;display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 15px;text-align:left}
+.wk-start span{display:grid;gap:4px}.wk-start small{font-size:12px;color:#c5f58a;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.wk-start b{font-size:18px}.wk-start i{font:28px system-ui;color:#dcff99}
+.career-live .card .wk-lab p{font-size:13px;margin:6px 0;color:#c1d3cb;line-height:1.45}
+.wk-review{color:#b4d7ff;background:#172b3b;border:1px solid #344d62;padding:8px 12px;width:100%;border-radius:10px;font-size:14px;font-weight:700}
+.wk-practice .cn-top{min-height:68px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
+.wk-practice .cn-top .wk-close{width:auto;right:12px;padding:0 16px;font-weight:bold}
+.wk-report{border:1px solid #375144;border-radius:12px;padding:14px;background:#10241e;margin:12px 0}
+.wk-report>div{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wk-report span{font-size:13px;color:#ccddd6;display:grid;gap:4px;flex:auto}
+.wk-report strong{font-size:22px;color:#d4fc90}
+.wk-report small{color:#bdd1c6}
+.tk-tools{display:flex;align-items:center;gap:4px;padding:0 8px;background:#132925;font-size:13px;color:#cce0d4}
+.tk-tools .tk-role{flex:1;font-weight:650;line-height:1.15}
+.tk-tools button{position:static;color:#edf6eb;background:none;border:none;border-radius:0;font:650 13px system-ui;padding:0 7px}
+.tk-tools button[aria-pressed=true]{color:#dbff94;background:#2c463b}
+.tk-coach{border-radius:10px;background:#19332d;border-left:3px solid #bde875;display:grid;grid-template-columns:1fr auto;align-items:center;padding:7px 10px;gap:4px 8px}
+.tk-coach strong,.tk-coach span{display:block}.tk-coach strong{font-size:12px;color:#bbdda6}.tk-coach span{font-size:15px;line-height:1.3;font-weight:700}
+.tk-coach .tk-ask,.tk-coach .tk-apply{font-size:13px;font-weight:700;color:#e3fbbd;border:1px solid #70985d;border-radius:8px;background:#1a3125;padding:6px 10px}
+.tk-reason{grid-column:1/-1;font-size:14px;line-height:1.4;color:#d9e7da}
+.tk-reason button{margin-top:6px;width:100%}.tk-timing{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tk-timing button{color:#c6e7d4;font-size:13px;border:1px solid #365047;background:#1c302c;border-radius:9px;padding:3px}
+.tk-timing button.late{color:#ffa89e}.tk-timing button[aria-pressed=true]{border-color:currentColor;background:#305442;font-weight:700}
+.tk-timing button.late[aria-pressed=true]{background:#502927}
+.is-live .tk-tools button,.is-done .tk-tools button{visibility:hidden}
+.tk-body{position:relative}.tk-field{isolation:isolate}.tactical-play{overflow-anchor:none}
+@media(max-width:760px){.tk-field canvas{height:clamp(195px,34dvh,370px)}.tk-actions{gap:7px}.tk-tell{padding:7px 9px;font-size:14px}.tk-actions h3{font-size:18px}.tk-text{font-size:13px}.tk-btn{padding:9px}.tk-coach{padding:4px 8px}.tk-btn b{font-size:14px}}
+@media(max-height:520px) and (orientation:landscape){.tk-field canvas{height:calc(100dvh - 132px)}.tk-tools{font-size:12px}.tk-body{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
+@media(max-width:420px){.prep-row summary{display:grid;grid-template-columns:1fr auto;gap:6px}.prep-row summary small{max-width:115px;text-align:right}.prep-row summary b{font-size:14px}.tk-tools button{font-size:12px;padding:0 5px}.tk-tools .tk-role{font-size:12px}}
 </style>
-<script src="partido/tactica.js?v=9.1"></script>
-<script src="partido/tactica-ui.js?v=9.1"></script>
+<script src="partido/tactica.js?v=9.2"></script>
+<script src="partido/tactica-ui.js?v=9.2"></script>
 <script src="partido/jugadas.js"></script>
 
 <script>
@@ -533,7 +564,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BUILD="2026.12.23-beta9.1-rival-que-aprende";
+const BUILD="2026.12.23-beta9.2-ensayo-tactico";
 const store={get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('topo2:'+k)}catch(e){}}};
 const hashStr=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 // Generador aleatorio con semilla: el mismo código da la misma suerte.
@@ -644,14 +675,16 @@ const logoLists={},logoPending={},logoFailed={};
 function logoId(n){const c=CLUB(n);if(!c)return null;const real=realData();const local=real&&club()?.l===c.l?findReal(real,n):null;return (local?.id>0?local.id:null)||findReal({teams:logoLists[c.l]||logoSeed[c.l]||[]},n)?.id||null}
 function badgeImg(id,n){
  const file=ESCUDOS[n],remote=Number.isInteger(id)&&id>0?'https://media.api-sports.io/football/teams/'+id+'.png':'';
- const primary=file?'data:image/webp;base64,'+window.__E[file]:remote,fallback=file?remote:primary;
+ // The asynchronous bundle can still be in flight when restoring a saved match.
+ const local=file&&window.__E?.[file];
+ const primary=local?'data:image/webp;base64,'+local:remote,fallback=remote;
  if(!primary)return '';
- return `<img src="${esc(primary)}" data-alt-src="${primary!==fallback?esc(fallback):''}" alt="" decoding="async" onload="this.parentElement.classList.add('has-logo')" onerror="if(this.dataset.altSrc){this.src=this.dataset.altSrc;this.dataset.altSrc=''}else{this.remove()}" title="${esc(n)}">`;
+ return `<img src="${esc(primary)}" data-alt-src="${primary!==fallback?esc(fallback):''}" alt="" decoding="async" onload="this.parentElement?.classList.add('has-logo')" onerror="if(this.dataset.altSrc){this.src=this.dataset.altSrc;this.dataset.altSrc=''}else{this.parentElement?.classList.remove('has-logo');this.remove()}" title="${esc(n)}">`;
 }
 function clubBadge(n,id){const c=CLUB(n),i=id||logoId(n);return `<span class="club-badge" data-club="${esc(n)}" style="--bc:${c?.c||'#53656b'}"><span class="logo-fallback">${esc(n.slice(0,2).toUpperCase())}</span>${badgeImg(i,n)}</span>`}
 function hydrateClubBadges(root){
  const els=[...root.querySelectorAll('.club-badge[data-club]')];const needed=new Set();
- for(const e of els){if(e.querySelector('img'))continue;const n=e.dataset.club,c=CLUB(n);if(!c)continue;const id=logoId(n);if(id){e.insertAdjacentHTML('beforeend',badgeImg(id,n));continue}if(!logoSeed[c.l]&&!logoLists[c.l])needed.add(c.l)}
+ for(const e of els){if(e.querySelector('img'))continue;const n=e.dataset.club,c=CLUB(n);if(!c)continue;const id=logoId(n);if(id||window.__E?.[ESCUDOS[n]]){e.insertAdjacentHTML('beforeend',badgeImg(id,n));continue}if(!ESCUDOS[n]&&!logoSeed[c.l]&&!logoLists[c.l])needed.add(c.l)}
  for(const l of needed){if(logoPending[l]||logoFailed[l]>Date.now())continue;const cached=store.get('clublogos:'+l,null);if(cached?.teams?.length&&Date.now()-cached.ts<7*86400000){logoLists[l]=cached.teams;hydrateClubBadges(root);continue}
  logoPending[l]=true;fetch('/api/football?league='+encodeURIComponent(l)+'&kind=teams').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d.teams?.length)throw Error('empty');logoLists[l]=d.teams;store.set('clublogos:'+l,{teams:d.teams,ts:Date.now()});hydrateClubBadges(root)}).catch(()=>{logoFailed[l]=Date.now()+300000}).finally(()=>{delete logoPending[l]})}
 }
@@ -1051,7 +1084,7 @@ STEPS.daily.after=st=>$('app').querySelector('.opts').addEventListener('click',e
 function weeklySelected(st){if(st.selected===undefined){const a=absent();if(a){if(a.k==='out')S.cur.out--;else if(a.k==='susp')S.cur.susp--;else S.cur.miss.n--;st.susp=a;st.selected=false}}if(st.selected===undefined){const l=life(),base=roleOf()[1];st.selected=ch(clamp(base+(S.cur.director?.roleBonus||0)+(S.cur.director?.active.some(a=>a.id==='trial'||a.id==='rival')?.42:0)-(S.cur.director?.active.some(a=>a.id==='rehab')?.25:0)+(l.trust-60)/300+(P().form-65)/220-(S.cur.inj||0)*.6,.03,.98))}return st.selected}
 function weekMatchStep(st){if(!st.game)st.game={t:'km',ctx:'liga',w:st.w,weekly:true,opponent:st.opponent,kick:weekKick('Sábado')};return st.game}
 function benchMatch(st){const m=matchInit(weekMatchStep(st));matchTick(m,45);matchTick(m,90);const result=m.score[0]>m.score[1]?'V':m.score[0]===m.score[1]?'E':'D';recordWeekly(m,result,false);lifeApply({form:3,moral:-1});}
-function recordWeekly(m,result,played){const cur=S.cur;cur.teamGames=(cur.teamGames||0)+1;cur.teamPts=(cur.teamPts||0)+(result==='V'?3:result==='E'?1:0);cur.lastMatch={rival:m.them,result,score:m.score.slice(),rating:played?m.rating:null,goals:played?m.goals:0,assists:played?m.assists:0,played};leagueRound(m);directorResult(m,played);if(played&&m.tacticalStats){const l=life();l.clubChemistry=l.clubChemistry||{};const ratio=m.tacticalStats.correct/Math.max(1,m.tacticalStats.moves);l.clubChemistry[P().club]=clamp((l.clubChemistry[P().club]??50)+(ratio>=.7?2:ratio<.35?-2:0),0,100); }if(played)lifeApply({trust:clamp((m.rating-6.4)*2,-3,4),stress:result==='D'?1:-1});if(played&&(m.goals>=2||m.rating>=8||m.inj))news(m.inj?'Alarma por una molestia':m.goals>=2?'Doblete de '+P().name:'Gran actuación de '+P().name,`${club().n} ${m.score[0]}–${m.score[1]} ${m.them}.`);}
+function recordWeekly(m,result,played){const cur=S.cur;cur.clip=played&&m.clip?m.clip:null;cur.teamGames=(cur.teamGames||0)+1;cur.teamPts=(cur.teamPts||0)+(result==='V'?3:result==='E'?1:0);cur.lastMatch={rival:m.them,result,score:m.score.slice(),rating:played?m.rating:null,goals:played?m.goals:0,assists:played?m.assists:0,played};leagueRound(m);directorResult(m,played);if(played&&m.tacticalStats){const l=life();l.clubChemistry=l.clubChemistry||{};const ratio=m.tacticalStats.correct/Math.max(1,m.tacticalStats.moves);l.clubChemistry[P().club]=clamp((l.clubChemistry[P().club]??50)+(ratio>=.7?2:ratio<.35?-2:0),0,100); }if(played)lifeApply({trust:clamp((m.rating-6.4)*2,-3,4),stress:result==='D'?1:-1});if(played&&(m.goals>=2||m.rating>=8||m.inj))news(m.inj?'Alarma por una molestia':m.goals>=2?'Doblete de '+P().name:'Gran actuación de '+P().name,`${club().n} ${m.score[0]}–${m.score[1]} ${m.them}.`);}
 // Suplente: el partido llega al minuto 60 y decides cómo ganarte la entrada.
 const BENCH=[
  ['Pedirle minutos al técnico','Entras con ambición, pero puedes perder confianza',()=>.5+(life().trust-60)/120,{trust:-2}],
@@ -1322,7 +1355,7 @@ function weekPrep(st){
 const PREP_DEFAULT={analysis:'',training:'',life:''};
 function prepOptions(st){
  const d=weekPrep(st),r=d.report,t=d.roleTraining;
- return {analysis:[['scout',r[2],r[3]+' Mejora la lectura del rival en el partido.'],['video','Revisar tu último partido','Menos desgaste en la toma de decisiones y mejor preparación mental.'],['none','Quedarme con el plan del DT','Sin bonificación ni coste.']],
+ return {analysis:[['scout',r[2],r[3]+' Mejora la lectura del rival en el partido.'],['video','Analizar vídeos del equipo','Menos desgaste en la toma de decisiones y mejor preparación mental.'],['none','Quedarme con el plan del DT','Sin bonificación ni coste.']],
  training:[['role',t[0],t[1]+' Consume algo de energía.'],['team','Automatismos con compañeros','Mejora paredes, devoluciones y líneas de apoyo; +6 conexión con el club.'],['recovery','Recuperación y movilidad','Más energía inicial, sin mejora técnica específica.']],
  life:[['friends','Comer con el vestuario','Mejora la conexión con tus compañeros (+3) y la moral.'],['family','Tiempo con la familia','Más bienestar y menor estrés.'],['focus','Concentración individual','Más descanso y disciplina.']]};
 }
@@ -1330,10 +1363,87 @@ function choosePrep(st,stage,id){
  if(st.trained||!prepOptions(st)[stage]?.some(o=>o[0]===id))return false;
  st.prep={...PREP_DEFAULT,...st.prep,[stage]:st.prep?.[stage]===id?'':id};return true;
 }
+// One exercise per match week. The practice copy never touches match scoring or RNG.
+function drillOptions(st){
+ const d=weekPrep(st),p=P(),r=d.opp;
+ const primary={
+  DEL:r.line>=7?'linea-alta':r.compact>=1?'bloque-bajo':r.width>1.1?'lado-debil':'area',
+  MED:r.press>.8?'presion-alta':r.compact>.95?'lado-debil':'entre-lineas',
+  DEF:r.width>1.1?'centro-lateral':r.direct>.75?'contra-rival':r.rotation>.65?'rotacion-rival':'dos-contra-uno',
+  POR:r.width>1.1?'centro-lateral':r.direct>.75?'mano-a-mano':'disparo-lejano'
+ }[p.pos];
+ const variant={DEL:'superioridad-banda',MED:'segunda-jugada',DEF:'balon-largo',POR:'ataque-banda'}[p.pos];
+ const drill=(st.w%3===0?variant:primary);
+ return {us:p.club,them:st.opponent||'Rival',year:p.year,minute:12+st.w%27,diff:0,pos:p.pos,style:p.style,
+   mode:p.pos==='POR'?'gk':p.pos==='DEF'?'block':'pass',tag:'ensayo',title:'Ensayo J'+st.w+' · '+(st.attempts||0),index:0,total:1,num:p.dorsal,
+   stats:traits(p),fitness:85,drill,prep:{chemistry:d.chemistry,scout:st.prep?.analysis==='scout'?d.threat:''}};
+}
+function drillHTML(st){
+ const d=drillOptions(st),meta=TACTICA.SITUATIONS[d.drill],won=!!st.mastered,attr=weekPrep(st).roleTraining[2];
+ const clip=S.cur.clip,video=clip?.o?'<button class="wk-review" type="button" data-practice="video">Repetir jugada · '+esc(clip.o.them)+' '+clip.o.minute+'′</button>':'';
+ const title=won?'Ensayo superado':st.attempts?'Volver a ensayar':'Ensayar en el campo';
+ return '<div class="wk-lab"><button type="button" data-practice="drill" class="wk-start"><span><small>'+title+'</small><b>'+esc(meta[0])+'</b></span><i aria-hidden="true">›</i></button><p>'+(won?'Has ganado +3 en '+attr+' para este partido.':'Practica contra el planteamiento de '+esc(d.them)+'. Si cumples el encargo, +3 en '+attr+' para este partido.')+'</p>'+video+'</div>';
+}
+function readPlay(r,pos){
+ if(r.t==='Fuera de juego')return 'Comprueba que el receptor está en línea en el instante en que sueltas el balón.';
+ if(r.impact?.offside)return 'Pide el pase antes de cruzar la línea o empieza tu carrera un poco más atrás.';
+ if(r.mission?.id==='orden')return r.save?'Evitaste el gol. Compara tu colocación con la trayectoria del remate.':r.mission.ok?'Leíste bien la intención. Prueba ajustar la salida para cubrir más portería.':'Mira cómo se perfila el lanzador y prueba cubrir otra zona.';
+ if(r.mission?.id==='ensayo')return r.goal?'Marcaste a balón parado. Prueba otra ejecución contra la misma colocación rival.':r.assist?'Tu envío acabó en gol. Observa por dónde se desmarca el rematador.':r.mission.ok?'La decisión era buena aunque faltó precisión. Prueba otra ejecución.':'Mira la posición del portero y los defensas antes de elegir dónde enviar el balón.';
+ if(r.conceded)return pos==='POR'?'Ajusta tu distancia a la portería y espera a que el atacante muestre el perfil.':'Cierra primero el camino a portería. Sal a presionar cuando tengas cobertura.';
+ if(r.committedFoul)return 'Si llegas tarde, contiene al rival hasta tener una ayuda.';
+ if(r.t==='Pase cortado')return 'El rival cerró el pase de tu compañero. Prueba otro ángulo o arrastra al defensor.';
+ if(r.lost)return r.t==='Intercepción'?'Mira el carril del pase y la carrera del receptor. Si te lo tapan, prueba con un apoyo corto.':'Prueba a recibir de lado y soltar el balón antes de que llegue la segunda marca.';
+ if(r.goal)return 'Convertiste la ocasión. Repite la jugada para probar otro tipo de remate.';
+ if(r.assist)return 'El pase terminó en gol. Fíjate en cuándo se separa tu compañero de la marca.';
+ if(r.released)return 'Tu movimiento sacó al defensor de su zona y un compañero recibió en ese espacio.';
+ if(r.save)return 'La parada cortó el ataque. Cuando tengas el balón, busca la salida menos presionada.';
+ if(r.steal)return 'Recuperaste la posesión. Mira al lado débil antes de iniciar la transición.';
+ if(r.quality&&!r.ok)return 'El remate tenía un '+Math.round(r.quality*100)+' % de probabilidad de gol. Prueba acercarte o buscar otro ángulo.';
+ if(r.passes)return 'Completaste '+r.passes+(r.passes===1?' pase.':' pases.')+' Tras soltarla, busca otro ángulo para la devolución.';
+ if(r.received)return 'Recibiste en posición legal. Antes de girar, mira qué compañero arranca al espacio.';
+ if(pos==='DEF'||pos==='POR')return 'Ajusta la altura según la pista del rival y protege el centro.';
+ return 'Busca una línea de pase libre o arrastra al marcador para abrir espacio a otro jugador.';
+}
+async function practice(st,review,anchor){
+ if(CN.el||st.trained||absent()||S.q[0]!==st)return;
+ const clip=review&&S.cur.clip;if(review&&!clip)return;
+ let o=review?{...clip.o,review:true}:drillOptions(st);
+ const c=canchaBuild(o.us,o.them,false);c.el.classList.add('wk-practice');
+ c.el.setAttribute('aria-label',review?'Sala de vídeo':'Ensayo táctico');
+ c.q('.cn-pause').hidden=true;c.q('.cn-mute').hidden=true;c.q('.cn-score').hidden=true;
+ const top=c.q('.cn-top'),close=document.createElement('button'),title=document.createElement('b');
+ title.textContent=review?'Sala de vídeo':'Ensayo · J'+st.w;close.type='button';close.className='wk-close';close.textContent='Salir';
+ top.append(title,close);let stop=false;
+ close.onclick=()=>{if(!c.q('.cn-panel').hidden){c.q('[data-v="back"]')?.click();return}stop=true;TACTICA.cancel(c.tacticalBox)};
+ try{
+  while(!stop){
+   const box=document.createElement('section');box.className='tactical-play';c.el.append(box);c.tacticalBox=box;
+   const r=await TACTICA.play(box,{...o,kits:{us:c.ku,them:c.kt},story:review?['Original · '+clip.outcome+' · El marcador se conserva.']:[]});
+   if(!r||stop)break;
+   const ok=r.mission?.ok,attr=weekPrep(st).roleTraining[2];
+   if(!review){st.attempts=(st.attempts||0)+1;st.mastered=!!(st.mastered||ok);save()}
+   const note=review?'La repetición no cambia el resultado ni la nota.':st.mastered?'Bonificación activa para esta jornada · +3 en '+attr+'.':'Puedes volver a probar con otra decisión.';
+   const v=await c.panel('<h3>'+esc(review?r.t:ok?'Encargo cumplido':'Prueba otra lectura')+'</h3><p>'+esc(r.txt)+'</p><p class="cn-extra good">'+esc(readPlay(r,o.pos))+'</p><p>'+esc(note)+'</p><div class="opts"><button class="opt" data-v="again"><b>Repetir la jugada</b></button>'+(review?'':'<button class="opt" data-v="new"><b>Otra variante del ejercicio</b></button>')+'<button class="cta" data-v="back">Volver a la semana</button></div>');
+   box.remove();c.tacticalBox=null;if(v==='new'&&!review)o=drillOptions(st);else if(v!=='again')break;
+  }
+ }catch(err){console.warn('Ensayo',err);toast('El ensayo no se pudo abrir. Puedes continuar la jornada.')}
+ finally{
+  canchaClose();const lab=anchor.closest('.wk-lab');
+  if(lab&&lab.isConnected){lab.outerHTML=drillHTML(st);document.querySelector('[data-practice="'+(review?'video':'drill')+'"]')?.focus({preventScroll:true})}
+ }
+}
+function clipRecord(o,r){
+ // Only the parameters of one play are retained. The next match reuses neither its score nor its effects.
+ return {o:JSON.parse(JSON.stringify(o)),outcome:r.t,note:readPlay(r,o.pos),weight:r.conceded?6:r.lost?5:r.impact?.offside?4:r.goal||r.assist?3:!r.mission?.ok?2:1};
+}
+function feedback(m){
+ const t=m.tacticalStats;if(!t)return '';
+ return '<div class="wk-report"><b>Lectura del partido</b><div><span>Recepciones <strong>'+(t.received||0)+'</strong></span><span>Pases completados <strong>'+(t.passes||0)+'</strong></span><span>Encargos <strong>'+(m.missions||0)+'/'+t.moves+'</strong></span></div>'+(m.clip?'<p>'+m.clip.o.minute+'′ · '+esc(m.clip.outcome)+'<br>'+esc(m.clip.note)+'</p>':'')+'<small>'+t.correct+' de '+t.moves+' acciones con éxito · '+(t.adviceTaken||0)+' de '+(t.adviceCount||0)+' decisiones coincidieron con el DT<br>Arrastres '+(t.decoy||0)+' · Progresiones '+(t.lines||0)+' · Posiciones adelantadas '+(t.offside||0)+'</small></div>';
+}
 function prepHTML(st){
  const d=weekPrep(st),v={...PREP_DEFAULT,...st.prep},op=prepOptions(st),n=Object.values(v).filter(Boolean).length;
  const rows=[['analysis','Lunes · Sala de vídeo'],['training','Miércoles · Campo de entrenamiento'],['life','Viernes · Fuera del campo']];
- return '<section class="week-prep"><h3>Tu semana de partido</h3><p class="prep-sub">Tú decides cómo prepararte. Puedes jugar directamente o elegir hasta tres actividades.</p><div class="prep-meta"><span>DT: '+esc(d.own.coach)+(d.own.documented?'':' (ficticio)')+'</span><span>'+esc(d.role[0])+'</span><span>Conexión '+Math.round(d.chemistry)+'/100</span><span>'+n+'/3 actividades elegidas</span></div>'+rows.map(([k,label])=>'<details class="prep-row" data-keep="prep-'+k+'"><summary><b>'+label+'</b><small>'+(v[k]?esc(op[k].find(o=>o[0]===v[k])?.[1]||'Elegido'):'Elegir')+'</small></summary>'+(k==='analysis'?'<p><b>'+esc(d.report[0])+'</b> · '+esc(d.opp.formation)+'<br>'+esc(d.report[1])+'</p>':'')+'<div class="prep-choices">'+op[k].map(([id,title,desc])=>'<button data-prep="'+k+'" data-activity="'+id+'" aria-pressed="'+(v[k]===id)+'"><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div></details>').join('')+'</section>';
+ return '<section class="week-prep"><h3>Tu semana de partido</h3><p class="prep-sub">Puedes jugar ya, ensayar o elegir hasta tres actividades.</p><div class="prep-meta"><span>DT: '+esc(d.own.coach)+(d.own.documented?'':' (ficticio)')+'</span><span>'+esc(d.role[0])+'</span><span>Conexión '+Math.round(d.chemistry)+'/100</span><span>'+n+'/3 actividades elegidas</span></div>'+(absent()?'':drillHTML(st))+rows.map(([k,label])=>'<details class="prep-row" data-keep="prep-'+k+'"><summary><b>'+label+'</b><small>'+(v[k]?esc(op[k].find(o=>o[0]===v[k])?.[1]||'Elegido'):'Elegir')+'</small></summary>'+(k==='analysis'?'<p><b>'+esc(d.report[0])+'</b> · '+esc(d.opp.formation)+'<br>'+esc(d.report[1])+'</p>':'')+'<div class="prep-choices">'+op[k].map(([id,title,desc])=>'<button data-prep="'+k+'" data-activity="'+id+'" aria-pressed="'+(v[k]===id)+'"><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div></details>').join('')+'</section>';
 }
 function applyMatchPrep(st){
  const d=weekPrep(st),v={...PREP_DEFAULT,...st.prep},l=life(),p=P(),fx={stat:'',boost:0,energy:0,scout:'',chemistry:d.chemistry,focus:false,activities:[]};
@@ -1345,6 +1455,7 @@ function applyMatchPrep(st){
  if(v.life==='friends'){fx.chemistry+=3;fx.activities.push('Comida con el vestuario');lifeApply({moral:2})}
  if(v.life==='family'){fx.activities.push('Tiempo familiar');lifeApply({family:5,stress:-4,moral:2})}
  if(v.life==='focus'){fx.energy+=4;fx.activities.push('Concentración individual');lifeApply({discipline:2,stress:-1})}
+ if(st.mastered){fx.stat=d.roleTraining[2];fx.boost+=3;fx.activities.push('Ensayo · +3 en '+fx.stat)}
  l.clubChemistry[p.club]=fx.chemistry=clamp(fx.chemistry,0,100);
  return fx;
 }
@@ -1366,7 +1477,7 @@ function hubHTML(st){
  ${S.cur.goal?`<p class="note club-goal" style="margin:14px 0">El club te pide ${esc(S.cur.goal.txt)}.${rankNow()}${Object.values(S.cur.cups||{}).map(c=>' '+esc(cupLine(c))+'.').join('')}</p>`:''}
  ${d.active.length?`<section class="hub-box"><h3>Tus compromisos</h3>${d.active.map(objectiveHTML).join('')}</section>`:''}
  <details class="hub-box" data-keep="daily"><summary><span>${st.dailyDone?'Decidido':'Esta semana'}</span><b>${esc(daily[0])}</b></summary>${st.dailyDone?fxChips(S.cur.lastChoice)||'<p class="note">Sin efectos.</p>':`<p>${esc(daily[1])}</p><div class="opts">${daily[2].map((o,i)=>`<button class="opt" data-optional="${i}"><b>${esc(o[0])}</b><small>${esc(o[1])}</small></button>`).join('')}</div>`}</details>
- <details class="hub-box" data-keep="week"><summary><span>Tu semana</span><b>${esc(CAREER_PLANS[d.plan][0])} · ${esc(CAREER_PRIORITIES[d.priority][0])}</b></summary><h4>Entrenamiento</h4>${seg('plan',CAREER_PLANS,d.plan)}<p class="note">${esc(CAREER_PLANS[d.plan][1])}</p><h4>Fuera del campo</h4>${seg('priority',CAREER_PRIORITIES,d.priority)}<p class="note">Se mantiene hasta que lo cambies.</p><h4>Sesión especial de esta semana</h4>${seg('extra',chooseTraining(st).map(i=>[TRAIN[i][0]]),chooseTraining(st).indexOf(st.training))}<p class="note">Si eliges una, reemplaza al entrenamiento de esta semana.</p></details>`);
+ <details class="hub-box" data-keep="week"><summary><span>Rutina habitual</span><b>${esc(CAREER_PLANS[d.plan][0])} · ${esc(CAREER_PRIORITIES[d.priority][0])}</b></summary><h4>Entrenamiento</h4>${seg('plan',CAREER_PLANS,d.plan)}<p class="note">${esc(CAREER_PLANS[d.plan][1])}</p><h4>Fuera del campo</h4>${seg('priority',CAREER_PRIORITIES,d.priority)}<p class="note">Se mantiene hasta que lo cambies.</p><h4>Sesión especial de esta semana</h4>${seg('extra',chooseTraining(st).map(i=>[TRAIN[i][0]]),chooseTraining(st).indexOf(st.training))}<p class="note">Si eliges una, reemplaza al entrenamiento de esta semana.</p></details>`);
 }
 function hubRun(st,play=true){
  directorBefore(st);const ms={w:st.w,opponent:st.opponent},g=weekMatchStep(ms);g.opponent=st.opponent;g.prep=applyMatchPrep(st);
@@ -1386,8 +1497,9 @@ STEPS.hub=hubHTML;
 let hubOpen={};
 STEPS.hub.after=st=>{
  const c=$('app').querySelector('.card');c.querySelectorAll('[data-keep]').forEach(x=>{const k=x.dataset.keep;x.open=hubOpen[k]===st.w;x.ontoggle=()=>hubOpen[k]=x.open?st.w:0});
- const again=()=>{const y=scrollY;save();render();scrollTo(0,y)};
- c.onclick=e=>{const b=e.target.closest('[data-story],[data-hub],[data-optional],[data-extra],[data-plan],[data-priority],[data-prep]');if(!b)return;const v=b.dataset;
+ const again=()=>{const y=scrollY;render();window.scrollTo({top:y,behavior:"instant"})};
+ c.onclick=e=>{const b=e.target.closest('[data-story],[data-hub],[data-optional],[data-extra],[data-plan],[data-priority],[data-prep],[data-practice]');if(!b)return;const v=b.dataset;
+  if(v.practice){practice(st,v.practice==='video',b);return}
   if(v.prep){if(choosePrep(st,v.prep,v.activity))again();return}
   if(v.optional!==undefined){if(st.dailyDone)return;st.dailyDone=true;S.cur.lastChoice=dailyChoice(st,+v.optional);again();return}
   if(v.extra!==undefined){const t=chooseTraining(st)[+v.extra];st.training=st.training===t?undefined:t;again();return}
@@ -1582,12 +1694,14 @@ function matchInit(st){
  const f=nat?null:fixtureFor(st);
  const other=f?f.rival.name:st.opponent?st.opponent:nat?(st.onDone==='natSemi'?S.tour?.semiRival:S.tour?.rival):pick(rivals)?.n;
  const minutes=st.ctx==='debut'?[68,78,88]:final?[8,22,39,59,75,88]:[9+Math.floor(R()*8),25+Math.floor(R()*9),42+Math.floor(R()*5),56+Math.floor(R()*7),72+Math.floor(R()*6),86+Math.floor(R()*4)];
- // Dos, tres o cuatro ocasiones según el partido: cuanto mejor es tu equipo, más te llegan.
+ // La fuerza relativa modula las intervenciones. Se reserva espacio para el juego abierto.
  const l=nat?null:c.l,ownS=nat?NAT[p.nat][0]:c.p,riv=nat?(NAT[other]?.[0]||4):CLUB(other)?.p??strengthOf(other||'',l);
  if(!final&&st.ctx!=='debut'){const up=p.pos==='POR'||p.pos==='DEF'?riv-ownS:ownS-riv;if(!ch(clamp(.32+up*.12,.08,.7)))minutes.splice(Math.floor(R()*minutes.length),1);if(ch(clamp(.22-up*.1,.02,.5)))minutes.splice(Math.floor(R()*minutes.length),1)}
- const used=new Set(), scenes=MATCH_SCENES[p.pos], queue=minutes.map((min,i)=>{
+ const scenes=MATCH_SCENES[p.pos],dead=scenes.map(x=>TACTICA.setKind({pos:p.pos,tag:x.tag,title:x.n}));
+ let scheduledSet=false;
+ const used=new Set(),queue=minutes.map((min,i)=>{
    if(i>1&&min>=65&&min<80&&ch(.03+Math.max(0,58-p.form)/220))return {min,inj:true};
-   const pool=scenes.map((x,j)=>({j,w:(x.w||1)*(used.has(j)||x.tag==='penal'&&p.pos!=='POR'&&p.noPen===p.year?0:1)*((S.recentPlays||[]).includes(j)?.25:1)})).filter(x=>x.w>0),k=pool.length?wpick(pool).j:Math.floor(R()*scenes.length);used.add(k);S.recentPlays=[...(S.recentPlays||[]),k].slice(-8);
+   const pool=scenes.map((x,j)=>({j,w:(x.w||1)*(used.has(j)||scheduledSet&&dead[j]||x.tag==='penal'&&p.pos!=='POR'&&p.noPen===p.year?0:1)*((S.recentPlays||[]).includes(j)?.25:1)})).filter(x=>x.w>0),k=pool.length?wpick(pool).j:Math.floor(R()*scenes.length);used.add(k);if(dead[k])scheduledSet=true;S.recentPlays=[...(S.recentPlays||[]),k].slice(-8);
    return {min,k,v:min>=60&&ch(.4)?1:0};
  });
  const r=CLUB(other),ownStrength=ownS+((f?f.homeGame:st.home)===true?.2:(f?f.homeGame:st.home)===false?-.15:0),rivalStrength=riv;
@@ -1675,14 +1789,14 @@ function matchAuto(m){
  matchDecision(m,best);matchContinue(m);}
 }
 function matchHeader(m){
- return `<div class="matchboard"><div>${clubBadge(m.us,m.fixture?.own||findReal(realData(),m.us)?.id)}<b>${esc(m.us)}</b></div><div class="matchscore"><small>${m.finished?'FINAL':m.mode?m.minute+'′':'PREVIA'}</small><strong>${m.score[0]} : ${m.score[1]}</strong></div><div>${clubBadge(m.them,m.fixture?.rival?.id||findReal(realData(),m.them)?.id)}<b>${esc(m.them)}</b></div></div>${m.fixture?`<p class="note">${m.fixture.current&&P().year===m.fixture.realSeason?'Calendario real':'Calendario de referencia'} · ${esc(m.fixture.round)} · ${m.fixture.homeGame?'Local':'Visitante'} · ${shortDate(m.fixture.date)}</p>`:''}<div class="matchstats"><div><b>${m.rating.toFixed(1).replace('.',',')}</b><small>Nota</small></div><div><b>${Math.round(m.fitness)}%</b><small>Físico</small></div><div><b>${P().pos==='POR'?m.saves:m.goals}</b><small>${P().pos==='POR'?'Atajadas':'Goles'}</small></div><div><b>${m.assists}</b><small>Asistencias</small></div></div>`;
+ return `<div class="matchboard"><div>${clubBadge(m.us,m.fixture?.own||findReal(realData(),m.us)?.id)}<b>${esc(m.us)}</b></div><div class="matchscore"><small>${m.finished?'FINAL':m.mode?m.minute+'′':'PREVIA'}</small><strong>${m.score[0]} : ${m.score[1]}</strong></div><div>${clubBadge(m.them,m.fixture?.rival?.id||findReal(realData(),m.them)?.id)}<b>${esc(m.them)}</b></div></div>${m.fixture?`<p class="note">${m.fixture.current&&P().year===m.fixture.realSeason?'Calendario real':'Calendario de referencia'} · ${esc(m.fixture.round)} · ${m.fixture.homeGame?'Local':'Visitante'} · ${shortDate(m.fixture.date)}</p>`:''}<div class="matchstats"><div><b>${m.rating.toFixed(1).replace('.',',')}</b><small>Nota</small></div><div><b>${Math.round(m.fitness)}%</b><small>Físico</small></div><div><b>${P().pos==='POR'?m.saves:m.goals}</b><small>${P().pos==='POR'?(m.saves===1?'Atajada':'Atajadas'):(m.goals===1?'Gol':'Goles')}</small></div><div><b>${m.assists}</b><small>${m.assists===1?'Asistencia':'Asistencias'}</small></div></div>`;
 }
 function setupMatch(st){
  const m=matchInit(st),[ctx,col]=CTX[st.ctx]||CTX.liga;
  const k=st.kick||kicker(),log=m.log.length?`<details class="match-log"><summary>Registro del encuentro (${m.log.length})</summary>${m.log.map(o=>`<div><b>${o.min}′</b> ${esc(o.choice)}<small>${esc(o.txt)}</small></div>`).join('')}</details>`:'';
  const co=TACTICA.philosophy(m.us,P().year),ri=TACTICA.philosophy(m.them,P().year),ro=TACTICA.ROLE[TACTICA.roleFor(co,P().pos,P().style,ri)];
  if(!m.mode)return card(k,st.title||ctx,st.sub?esc(st.sub):'Elige cómo quieres vivir el encuentro.',matchHeader(m)+`<div class="note"><b>${esc(co.coach)}${co.documented?'':' (ficticio)'} · ${esc(co.formation)}</b> · ${esc(co.name)}<br>Tu rol: <b>${esc(ro[0])}</b> · ${esc(ro[1])}<br>Rival: ${esc(ri.coach)}${ri.documented?'':' (ficticio)'} · ${esc(ri.formation)} · ${esc(ri.name)}<br>${esc(TACTICA.scouting(ri).strong)} <b>${esc(TACTICA.scouting(ri).weak)}</b></div><div class="opts"><button class="opt pri" data-match="interactive"><b>Jugar táctico</b><small>Lee las pistas del rival y no te repitas: aprende de lo que haces</small></button></div>`,col);
- if(m.finished){const win=m.score[0]>m.score[1],draw=m.score[0]===m.score[1];return card(k,'Informe del partido',m.inj?'Te retiraste por una molestia; afectará tu recuperación.':m.red?'Viste la roja y te pierdes el próximo partido.':m.sub?'Solicitaste el cambio y el equipo terminó el encuentro.':win?'Victoria.':draw?'Empate.':'Derrota.',matchHeader(m)+(m.prep?.activities?.length?'<div class="hub-update good"><b>Preparación aplicada</b><small>'+esc(m.prep.activities.join(' · '))+' · Conexión '+Math.round(m.prep.chemistry)+'/100</small></div>':'')+(m.tacticalStats?`<p class="note">Informe táctico · ${m.tacticalStats.moves} intervenciones · ${m.tacticalStats.decoy||0} rotaciones · ${m.tacticalStats.lines||0} progresiones · ${m.tacticalStats.correct} aciertos · ${m.missions||0} encargos cumplidos · ${m.tacticalStats.adviceTaken||0} de ${m.tacticalStats.adviceCount||0} decisiones coinciden con el DT</p>`:'')+log+`<button class="cta" data-match="finish">Continuar carrera</button>`,col)}
+ if(m.finished){const win=m.score[0]>m.score[1],draw=m.score[0]===m.score[1];return card(k,'Informe del partido',m.inj?'Te retiraste por una molestia; afectará tu recuperación.':m.red?'Viste la roja y te pierdes el próximo partido.':m.sub?'Solicitaste el cambio y el equipo terminó el encuentro.':win?'Victoria.':draw?'Empate.':'Derrota.',matchHeader(m)+(m.prep?.activities?.length?'<div class="hub-update good"><b>Preparación aplicada</b><small>'+esc(m.prep.activities.join(' · '))+' · Conexión '+Math.round(m.prep.chemistry)+'/100</small></div>':'')+feedback(m)+log+`<button class="cta" data-match="finish">Continuar carrera</button>`,col)}
  return card(k,'Partido en marcha',`Minuto ${m.minute} contra ${esc(m.them)}.`,matchHeader(m)+`<button class="cta" data-match="back">Volver al partido</button><button class="match-auto" data-match="safe">Jugar esta acción con botones</button>`+log,col);
 }
 function finalizeMatch(st,move=true){
@@ -1740,7 +1854,7 @@ function canchaBuild(us,them,nat){
  q('.cn-mute').onclick=()=>{c.mute=!c.mute;store.set('cnMute',c.mute);c.eng?.mute(c.mute);mu()};
  c.score=(a,b)=>q('.cn-score b').textContent=a+' – '+b;c.min=t=>q('.cn-score i').textContent=t;
  // Panel inferior: devuelve el valor del botón pulsado
- c.panel=html=>new Promise(ok=>{const x=q('.cn-panel');x.firstElementChild.innerHTML=html;x.hidden=false;const f=e=>{const b=e.target.closest('[data-v]');if(!b)return;x.removeEventListener('click',f);x.hidden=true;ok(b.dataset.v)};x.addEventListener('click',f);x.querySelector('[data-v]')?.focus({preventScroll:true})});
+ c.panel=html=>new Promise(ok=>{const x=q('.cn-panel');x.firstElementChild.innerHTML=html;x.hidden=false;x.scrollTop=0;const f=e=>{const b=e.target.closest('[data-v]');if(!b)return;x.removeEventListener('click',f);x.hidden=true;ok(b.dataset.v)};x.addEventListener('click',f);x.querySelector('[data-v]')?.focus({preventScroll:true})});
  const info=q('.cn-info'),sh=q('.cn-shout');
  c.ui=(k,v)=>{
   if(k==='intro'){sh.hidden=true;info.hidden=false}
@@ -1775,11 +1889,11 @@ function matchPlay(m,r){
  if(tag==='penal'&&p.pos!=='POR'){if(r.goal)p.penMiss=0;else{p.penMiss=(p.penMiss||0)+1;add({trust:-3,moral:-3,stress:4});if(p.penMiss>=2){p.noPen=p.year;news(`${p.name} pierde los penales`,'El técnico elige otro lanzador tras dos fallos seguidos.')}else if(late)news(`El penal que falló ${p.name}`,`Minuto ${m.minute} ante ${m.them}. Le tocará levantarse.`)}}
  if(r.yellow){m.yellow=(m.yellow||0)+1;add({trust:-1});d-=.15;if(m.yellow>1)r.red=true}
  if(r.red){m.sub=true;m.red=true;if(m.us===P().club)S.cur.susp=(S.cur.susp||0)+1;add({trust:-5,moral:-4});d-=1.3;news(`Roja para ${p.name}`,`Se pierde el próximo partido tras la expulsión ante ${m.them}.`)}
- if(r.foul&&(p.pos==='DEL'||p.pos==='MED')){const k=MATCH_SCENES[p.pos].findIndex(x=>x.tag==='falta');m.queue.splice(m.i+1,0,{min:Math.min(90,m.minute),k,v:0,extra:1})}
+ if(r.foul&&!r.committedFoul&&(p.pos==='DEL'||p.pos==='MED')){const k=MATCH_SCENES[p.pos].findIndex(x=>x.tag==='falta');m.queue.splice(m.i+1,0,{min:Math.min(90,m.minute),k,v:0,extra:1})}
  if(r.habits){m.mem=m.mem||{};for(const k in r.habits)m.mem[k]=[...(m.mem[k]||[]),...r.habits[k]].slice(-8)}
  if(r.mission?.ok){d+=.08;m.missions=(m.missions||0)+1}
- if(r.tactical){m.tacticalMomentum=clamp((m.tacticalMomentum||0)+(r.lost?-.22:r.conceded?-.15:r.ok?.08:0)+(r.impact?.decoy||0)*.06+(r.impact?.lines||0)*.08,-.35,.35);add({trust:r.trust||0,tactics:r.ok?1:0});m.tacticalStats=m.tacticalStats||{moves:0,correct:0,offside:0};m.tacticalStats.moves++;m.tacticalStats.adviceTaken=(m.tacticalStats.adviceTaken||0)+(r.adviceTaken||0);m.tacticalStats.adviceCount=(m.tacticalStats.adviceCount||0)+(r.adviceCount||0);m.tacticalStats.decoy=(m.tacticalStats.decoy||0)+(r.impact?.decoy||0);m.tacticalStats.lines=(m.tacticalStats.lines||0)+(r.impact?.lines||0);if(r.ok)m.tacticalStats.correct++;m.tacticalStats.offside+=(r.impact?.offside||0)+(r.t==='Fuera de juego'?1:0);}
- const spec=ESPECIALIDAD[tag]?playStat(tag,r.ok):null;if(spec){add({fame:2,trust:2});journeyNote(spec,`Ya dominas esta jugada: te saldrá con más precisión el resto de tu carrera.`,'good')}
+ if(r.tactical){m.tacticalMomentum=clamp((m.tacticalMomentum||0)+(r.lost?-.22:r.conceded?-.15:r.ok?.08:0)+(r.impact?.decoy||0)*.06+(r.impact?.lines||0)*.08,-.35,.35);add({trust:r.trust||0,tactics:r.ok?1:0});m.tacticalStats=m.tacticalStats||{moves:0,correct:0,offside:0};m.tacticalStats.moves++;m.tacticalStats.received=(m.tacticalStats.received||0)+(r.received||0);m.tacticalStats.passes=(m.tacticalStats.passes||0)+(r.passes||0);m.tacticalStats.adviceTaken=(m.tacticalStats.adviceTaken||0)+(r.adviceTaken||0);m.tacticalStats.adviceCount=(m.tacticalStats.adviceCount||0)+(r.adviceCount||0);m.tacticalStats.decoy=(m.tacticalStats.decoy||0)+(r.impact?.decoy||0);m.tacticalStats.lines=(m.tacticalStats.lines||0)+(r.impact?.lines||0);if(r.ok)m.tacticalStats.correct++;m.tacticalStats.offside+=Math.max(r.impact?.offside||0,r.t==='Fuera de juego'?1:0);}
+ const spec=!r.teamGoal&&ESPECIALIDAD[tag]?playStat(tag,r.ok):null;if(spec){add({fame:2,trust:2});journeyNote(spec,`Ya dominas esta jugada: te saldrá con más precisión el resto de tu carrera.`,'good')}
  m.fitness=clamp(m.fitness-(r.fatigue??planOf(m).fatigue),8,100);m.played++;if(r.ok)m.ok++;m.rating=clamp(m.rating+d,3,10);
  if(fx.fame)fx.fame*=.4*LW(club().l);
  const seen=life();if(seen.trust>=100)delete fx.trust;
@@ -1807,9 +1921,12 @@ async function cancha(st){
   if(s.s&&!m.queue[m.i].inj&&!m.safeOnce){
    c.show('2d');c.q('.cn-feed').hidden=true;
    const box=document.createElement('section');box.className='tactical-play';clearPlay();c.el.append(box);c.tacticalBox=box;
-   try{const r=await TACTICA.play(box,{us:m.us,them:m.them,year:p.year,minute:m.minute,diff:m.score[0]-m.score[1],pos:p.pos,style:p.style,strength:m.strength,rivalStrength:m.rivalStrength,mode:s.s.mode,clear:s.s.clear,tag:s.tag,title:s.n,index:m.i,total:m.queue.length,num:p.dorsal,stats:traits(p),fitness:m.fitness,prep:m.prep,memory:m.mem,adjust:m.adjust,story:m.story,kits:{us:c.ku,them:c.kt}});if(!live())return;if(r){matchPlay(m,r);c.score(...m.score);played=true}}catch(e){console.warn('Táctica:',e)}finally{if(!played)clearPlay()}
+   try{const options={us:m.us,them:m.them,year:p.year,minute:m.minute,diff:m.score[0]-m.score[1],pos:p.pos,style:p.style,strength:m.strength,rivalStrength:m.rivalStrength,mode:s.s.mode,clear:s.s.clear,tag:s.tag,title:s.n,index:m.i,total:m.queue.length,num:p.dorsal,stats:traits(p),fitness:m.fitness,prep:m.prep,memory:m.mem,adjust:m.adjust,story:m.story,kits:{us:c.ku,them:c.kt}};
+    const r=await TACTICA.play(box,{...options,decisions:m.progress?.i===m.i?m.progress.events:[],checkpoint:events=>{if(live()){m.progress={i:m.i,events};save()}}});
+    if(!live())return;
+    if(r){const clip=clipRecord(options,r);if(!m.clip||clip.weight>=m.clip.weight)m.clip=clip;delete m.progress;matchPlay(m,r);c.score(...m.score);played=true}}catch(e){console.warn('Táctica:',e)}finally{if(!played)clearPlay()}
   }
-  if(!played){m.safeOnce=false;c.show('2d');c.q('.cn-feed').hidden=true;const i=await c.panel(`<h3>${esc(s.n)}</h3><p>${esc(s.desc)}</p><div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-v="${i}"><b>${esc(o.n)}</b><small>${esc(o.desc)}</small></button>`).join('')}</div>`);if(!live())return;matchDecision(m,+i)}
+  if(!played){delete m.progress;m.safeOnce=false;c.show('2d');c.q('.cn-feed').hidden=true;const i=await c.panel(`<h3>${esc(s.n)}</h3><p>${esc(s.desc)}</p><div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-v="${i}"><b>${esc(o.n)}</b><small>${esc(o.desc)}</small></button>`).join('')}</div>`);if(!live())return;matchDecision(m,+i)}
   save();
  }
 }
@@ -2081,7 +2198,7 @@ STEPS.end.after=()=>{
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 // Exponer para pruebas automáticas
-window.__car={BUILD,exportCareer,validSave,save,traits,looks,playCtx,matchDecision,planOf,refreshBadges:()=>{const root=$('app');if(!root)return;for(const e of root.querySelectorAll('.club-badge[data-club]')){const n=e.dataset.club;if(!window.__E?.[ESCUDOS[n]])continue;const img=e.querySelector('img');if(img?.src.startsWith('data:'))continue;if(img)img.remove();e.insertAdjacentHTML('beforeend',badgeImg(logoId(n),n))}hydrateClubBadges(root)},AUTO,BALON,absent,injure,leagueFinish,CN,matchPlay,matchContinue,matchScene,JUGADAS,winterLoanTarget,acceptWinterLoan,get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance,life,DAILY,TRAIN,weeklyStart,weekSteps,simulateWeeks,weeklySelected,weekMatchStep,matchInit,matchAuto,finalizeMatch,chooseTraining,trainChoice,dailyPick,dailyChoice,hubSim,director,directorPrepare,directorChoice,directorBefore,directorResult,leagueRanks,hubHTML,hubRun,weekPrep,choosePrep,prepHTML,applyMatchPrep,STORIES,leagueState,normalizeOpen,loadOpenLeague};
+window.__car={BUILD,clubBadge,exportCareer,validSave,save,traits,looks,playCtx,matchDecision,planOf,refreshBadges:()=>{const root=document;for(const e of root.querySelectorAll('.club-badge[data-club]')){const n=e.dataset.club;if(!window.__E?.[ESCUDOS[n]])continue;const img=e.querySelector('img');if(img?.src.startsWith('data:'))continue;if(img){img.remove();e.classList.remove('has-logo')}e.insertAdjacentHTML('beforeend',badgeImg(logoId(n),n))}hydrateClubBadges(root)},AUTO,BALON,absent,injure,leagueFinish,CN,matchPlay,matchContinue,matchScene,JUGADAS,winterLoanTarget,acceptWinterLoan,get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance,life,DAILY,TRAIN,weeklyStart,weekSteps,simulateWeeks,weeklySelected,weekMatchStep,matchInit,matchAuto,finalizeMatch,chooseTraining,trainChoice,dailyPick,dailyChoice,hubSim,director,directorPrepare,directorChoice,directorBefore,directorResult,leagueRanks,hubHTML,hubRun,drillOptions,clipRecord,feedback,weekPrep,choosePrep,prepHTML,applyMatchPrep,STORIES,leagueState,normalizeOpen,loadOpenLeague};
 render();
 }
 </script>

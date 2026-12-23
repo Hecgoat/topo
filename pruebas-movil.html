@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPO Carrera · Prueba de pantallas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181a;color:#ecf5f2;font:15px system-ui}
+header{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;padding:10px}
+button,select,a{border-radius:8px;min-height:44px;background:#233533;color:#d9ffa0;border:1px solid #495d52;padding:10px;font:inherit}
+iframe{border:0;display:block;margin:auto;outline:1px solid #56766a;background:#10181a}
+p{text-align:center;color:#aac0bb;margin:15px}
+</style>
+<header><b>TOPO · Pantallas</b>
+<select aria-label="Dimensiones del campo de prueba"><option>390 × 844</option><option>360 × 740</option><option>430 × 932</option><option>320 × 568</option></select>
+<button id="rotate">Girar</button><button id="reload">Recargar partida</button><a href="./index.html">Abrir el juego</a>
+<output></output></header>
+<iframe title="TOPO Carrera" width="390" height="844" src="./index.html"></iframe>
+<p>Se usa el mismo guardado del juego en este navegador. La prueba cambia el tamaño de pantalla y conserva la partida.</p>
+<script>
+const frame=document.querySelector('iframe'),select=document.querySelector('select'),statusLine=document.querySelector('output');
+let landscape=false;
+function size(){
+ const [w,h]=select.value.split(' × ').map(Number);
+ frame.width=landscape?h:w;frame.height=landscape?w:h;
+}
+select.onchange=size;
+document.querySelector('#rotate').onclick=()=>{landscape=!landscape;size()};
+document.querySelector('#reload').onclick=()=>frame.contentWindow.location.reload();
+function report(){
+ const d=frame.contentDocument;if(!d)return;
+ const x=d.documentElement,area=d.querySelector('.tactical-play');
+ const overlap=Math.max(x.scrollWidth-x.clientWidth,area?area.scrollWidth-area.clientWidth:0);
+ statusLine.textContent=frame.width+' × '+frame.height+' · '+(overlap>1?'Desborde de '+overlap+' px':'Sin desborde horizontal');
+}
+setInterval(report,600);size();
+</script>
+</html>

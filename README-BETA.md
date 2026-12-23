@@ -1,7 +1,38 @@
-# TOPO Carrera · Beta 6 Táctica
+# TOPO Carrera · Beta 9.2
 
-## Jugar
-Abre index.html desde un servidor HTTP (o la beta desplegada). Crea/continúa una carrera y selecciona «Jugar táctico» en la previa del encuentro. Toca o arrastra el destino sobre el campo. Puedes elegir apoyo, ruptura, amplitud, presión o cobertura. Confirma la carrera. Si recibes, elige el pase o remate. El motor calcula el resultado.
+## Cómo jugar
+
+Abre la vista previa o sirve esta carpeta con `python3 -m http.server 8080`. Entra en `http://localhost:8080`. Crea un futbolista o importa una copia de tu partida desde la pantalla inicial. En otro dominio debes exportar primero el archivo desde **Perfil y atributos → Exportar partida**.
+
+1. En la semana del partido puedes **Ensayar en el campo**. El ejercicio depende de tu posición y del rival. Cumplir el encargo suma tres puntos temporales en tiro, pase, defensa o reflejos. El premio se obtiene una vez por jornada y se puede combinar con el entrenamiento por posición.
+2. En el campo toca una opción o dibuja el movimiento. La línea discontinua marca la referencia del fuera de juego. El punto de color indica dónde estarás al salir el pase. Tienes tres momentos de entrega. Si estás adelantado tu compañero puede usar otra salida.
+3. El entrenador propone una acción. **Consejo** explica por qué. **Ver recorrido** muestra el desmarque sin ejecutarlo. Puedes elegir otro. **Campo entero** alterna la vista en pantallas estrechas y **Espacios** destaca zonas libres.
+4. Cada decisión confirmada se guarda en el navegador. Si sales durante la animación se recupera el desenlace sin repetir la acción. El marcador, la valoración y la memoria del rival se aplican al finalizar esa jugada.
+5. Tras disputar un encuentro de liga, busca **Repetir jugada** en la siguiente semana. Se conserva una situación del último encuentro jugado para probar otra solución desde el mismo inicio. La repetición conserva intactos la nota, la energía y el marcador.
+
+## Ajustes de juego
+
+- Cada partido nuevo reserva la mayoría de sus intervenciones al juego abierto. Puede aparecer una acción programada a balón parado. Las faltas provocadas durante el juego siguen generando ocasiones adicionales.
+- El pase tiene en cuenta cuánto tardan el balón y el receptor en llegar al destino. Los remates pierden probabilidad desde lejos y la pantalla muestra la distancia al arco.
+- Si los escudos aún están cargando, el partido abre con iniciales. Las imágenes se incorporan al llegar sin reiniciar la jugada.
+- El informe separa el acierto del encargo, la decisión del futbolista y el desenlace. La sala de vídeo da prioridad a goles encajados, pérdidas y posiciones adelantadas.
+
+## Comprobaciones
+
+Ejecuta `node qa-engine.cjs` y `node qa-tactica.cjs`. Las pruebas cubren las cuatro posiciones, el efecto de la preparación, 21 situaciones, encargos a balón parado, los tres momentos de pase y la recuperación de 240 secuencias decisión por decisión.
+
+Para probar el diseño abre `pruebas-movil.html` desde el mismo servidor. La vista de prueba comparte la partida con la página principal.
+
+| Prueba | Criterio |
+| --- | --- |
+| 320, 360, 390 y 430 px | Leer el encargo y pulsar las opciones sin desbordamiento horizontal. |
+| Girar en mitad del ejercicio | Mantener el destino y el turno. Comprobar la vista de campo entero y los espacios. |
+| Pedir un desmarque | Comparar el punto de salida en los tres momentos y confirmar una carrera dibujada a mano. |
+| Salir y reanudar | Recargar tras una recepción y durante un pase. Comprobar el minuto, la posesión y el marcador. |
+| Terminar la jornada | Verificar el informe, repetir una jugada y comprobar que la clasificación y la energía se conservan. |
+| Safari en iOS y Chrome en Android | Probar en dispositivos físicos con batería baja, al volver de segundo plano y con red lenta. Confirmar que el guardado se puede exportar e importar. |
+
+Las intervenciones son jugadas encadenadas. El resto del partido avanza entre ellas. Los perfiles de entrenador representan estilos de referencia y los técnicos inventados se identifican en pantalla. El almacenamiento es local. Un navegador privado o borrar los datos del sitio puede eliminar la partida.
 
 ## Motor
 Campo 105×68, cinco carriles, tres tercios, 22 jugadores; las decisiones afectan posición, reacción del marcador, apoyos, líneas de pase, espacio, fatiga, valoración del técnico y probabilidad de goles durante el siguiente intervalo. El poseedor puede elegir otro jugador; un arrastre útil puede producir un gol colectivo. La posición adelantada en sí no es infracción. La simulación sigue simplificando la ejecución técnica y las reglas.
