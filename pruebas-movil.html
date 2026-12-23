@@ -14,10 +14,13 @@ p{text-align:center;color:#aac0bb;margin:15px}
 <select aria-label="Dimensiones del campo de prueba"><option>390 × 844</option><option>360 × 740</option><option>430 × 932</option><option>320 × 568</option></select>
 <button id="rotate">Girar</button><button id="reload">Recargar partida</button><a href="./index.html">Abrir el juego</a>
 <output></output></header>
-<iframe title="TOPO Carrera" width="390" height="844" src="./index.html"></iframe>
+<iframe title="TOPO Carrera" width="390" height="844"></iframe>
 <p>Se usa el mismo guardado del juego en este navegador. La prueba cambia el tamaño de pantalla y conserva la partida.</p>
 <script>
 const frame=document.querySelector('iframe'),select=document.querySelector('select'),statusLine=document.querySelector('output');
+const retos=new URLSearchParams(location.search).has('campo');
+frame.src=retos?'./campo.html':'./index.html';
+if(retos){document.querySelector('p').textContent='Los retos se juegan sin modificar tu carrera.';document.querySelector('a').href='./campo.html'}
 let landscape=false;
 function size(){
  const [w,h]=select.value.split(' × ').map(Number);

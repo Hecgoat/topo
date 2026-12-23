@@ -1,4 +1,25 @@
-# TOPO Carrera · Beta 9.2
+# TOPO Carrera · Beta 9.3
+
+## Prueba directamente en el campo
+
+Entra en [los tres retos](./campo.html). Cada uno empieza desde la misma situación al repetir. Puedes comparar decisiones sin gastar energía ni abrir una partida. La carrera, el ensayo semanal y los retos usan el mismo motor. El juego se detiene entre decisiones y el reloj avanza entre posesiones. Si reanudas una intervención guardada en la 9.2, termina esa jugada con los controles anteriores.
+
+- **[Medio](./campo.html#pared)**. Eres el 10 del PSG. Pulsa **Pared** y toca al 9. Marca en el césped dónde quieres la devolución. Cuando la recibas, elige **Rematar** y toca la red. Puedes cumplir el encargo aunque el portero detenga el disparo.
+- **[Punta](./campo.html#ruptura)**. Eres el 9 del Arsenal. Cambia el momento del pase y prueba la misma **Ruta del DT**. El punto indica tu posición al salir el envío. El amarillo discontinuo marca la línea del fuera de juego. Prueba a definir por dos lados de la portería.
+- **[Central](./campo.html#robo)**. Eres el 4 del Bayern. Cierra la línea del pase, lee la postura del rival, roba y encuentra a un compañero libre para salir.
+
+## Gestos durante el partido
+
+| Situación | Acción | Consecuencia |
+| --- | --- | --- |
+| Tienes el balón | Arrastra a un compañero de campo y suelta en un espacio. | El marcador puede seguirlo o aguantar. Otro rival acorta la distancia hacia ti. Toca la punta de la flecha para filtrar el pase o busca el hueco que dejó la marca. |
+| Quieres avanzar | Toca el césped o desliza tu jugador hacia delante. | Conduces hasta ocho metros. Si te cierran el paso puedes perder la pelota. |
+| Te encaran | Desliza desde tu jugador hacia un lado o atrás. **Regate** enseña las tres salidas. | La postura del defensa influye en el duelo. Puedes salir por dentro, irte por fuera o recortar. |
+| La tiene un compañero | Toca o dibuja tu carrera. Elige **Al pie**, **Ruptura** o **Señuelo**. | Tu compañero lee si estás habilitado y si hay línea de pase. Con el señuelo busca a otro compañero. |
+| Pierdes la pelota | Si el rival intercepta cerca, marca dónde vas a cerrar y decide el duelo. | Puedes volver al ataque en la misma jugada. Hay una transición de este tipo como máximo por posesión. |
+| Llegas a zona de tiro | Toca **Rematar** y apunta a la red. | La distancia, el ángulo, el bloqueo, la posición del portero y la dificultad de colocarla afectan al desenlace. |
+
+La propuesta del entrenador es opcional. **Más opciones** abre los controles detallados. **Tocar el campo** vuelve al control directo.
 
 ## Cómo jugar
 
@@ -19,9 +40,11 @@ Abre la vista previa o sirve esta carpeta con `python3 -m http.server 8080`. Ent
 
 ## Comprobaciones
 
-Ejecuta `node qa-engine.cjs` y `node qa-tactica.cjs`. Las pruebas cubren las cuatro posiciones, el efecto de la preparación, 21 situaciones, encargos a balón parado, los tres momentos de pase y la recuperación de 240 secuencias decisión por decisión.
+Ejecuta `node qa-engine.cjs`, `node qa-tactica.cjs` y `node qa-posesion.cjs`. Las pruebas cubren las cuatro posiciones, el efecto de la preparación, 21 situaciones, encargos a balón parado, los tres momentos de pase y la recuperación de 240 secuencias decisión por decisión.
 
-Para probar el diseño abre `pruebas-movil.html` desde el mismo servidor. La vista de prueba comparte la partida con la página principal.
+En el lote de 400 posesiones de la 9.3 se reconstruyeron 1.562 entradas. Hubo 231 posesiones con al menos tres intervenciones, 82 transiciones y 14 recuperaciones tras pérdida. Son casos de prueba automatizados con decisiones predefinidas. No miden la dificultad para un jugador real.
+
+Para probar el diseño abre `pruebas-movil.html?campo=1` para los retos o `pruebas-movil.html` para la carrera. La vista de carrera comparte la partida con la página principal.
 
 | Prueba | Criterio |
 | --- | --- |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOPO Carrera · Beta 9.2</title>
+<title>TOPO Carrera · Beta 9.3</title>
 <meta name="claude:search" content="Modo Carrera de Topo: creas un futbolista con país, posición y pierna hábil y vives veinte años de carrera en pocos minutos. Cada temporada eliges cómo entrenar, respondes a eventos con consecuencias, tomas decisiones tácticas en partidos simulados y tandas de penales, disputas Mundiales y finales y compites por el Balón de Oro. Al retirarte ves un resumen con títulos y portadas de periódico para compartir. Parecido a un simulador de carrera futbolística de decisiones.">
 <style>
 :root{color-scheme:dark;--bg:#030705;--card:#0f1813;--card2:#14201a;--ink:#f3f6f2;--soft:#9aaba1;--line:#22312a;--fill:#1a2620;--blue:#0a84ff;--red:#ff3b30;--gold:#ffd60a;--green:#30d158;--paper:#f3f1ea}
@@ -72,7 +72,7 @@ a{color:inherit}
 .top .sp{flex:1}
 .code{font-size:13px;color:var(--soft);background:var(--fill);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}
 </style>
-<div class="top"><div class="wrap"><a class="back" href="index.html#inicio"><i></i>Topo</a><h1>· Carrera</h1><small class="version-new">BETA 9.2 · ENSAYO TÁCTICO</small><span class="sp"></span><span class="code" id="codeChip" hidden></span><small id="saveStatus" role="status"></small></div><div id="careerTabs" class="wrap career-tabs" hidden></div></div>
+<div class="top"><div class="wrap"><a class="back" href="index.html#inicio"><i></i>Topo</a><h1>· Carrera</h1><small class="version-new">BETA 9.3 · JUGADA CONTINUA</small><span class="sp"></span><span class="code" id="codeChip" hidden></span><small id="saveStatus" role="status"></small></div><div id="careerTabs" class="wrap career-tabs" hidden></div></div>
 
 <style>
 /* Ficha del jugador */
@@ -495,66 +495,10 @@ body.en-cancha{overflow:hidden}body.en-cancha #ta-btn,body.en-cancha #ta-tip{dis
 .plays{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin:0 0 16px}.play-stat{padding:12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff17}.play-stat b{display:block;font-size:15px;line-height:1.2}.play-stat small{display:block;margin-top:3px;font-size:13px;color:#c0cad2}.play-stat i{display:block;height:5px;border-radius:5px;margin-top:9px;background:linear-gradient(90deg,#ffd23c var(--v),#ffffff24 0)}.play-stat.done{border-color:#ffd23c;background:#ffd23c1c}
  .version-new,#saveStatus{font-size:10px;color:#afd2ae}.appearance-new{grid-template-columns:repeat(2,minmax(0,1fr))!important}.appearance-new select,.appearance-new input{min-height:44px}.profile-new{grid-column:1/-1;border-top:1px solid #536a56;padding-top:8px}.profile-new summary{cursor:pointer;min-height:36px;font-size:12px;color:#dfeadf}.attr-new{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.attr-new div{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:11px;text-transform:capitalize}.attr-new i{grid-column:1/-1;height:4px;background:linear-gradient(90deg,#bcf46b var(--pct),#35443b var(--pct));border-radius:8px}.save-link{font-size:12px;border:1px solid #465d4b;border-radius:8px;padding:8px 10px;display:block;margin-top:8px}.cn-power{position:absolute;z-index:5;pointer-events:none;bottom:calc(65px + env(safe-area-inset-bottom));left:20%;width:60%;padding:8px 12px;background:#081713eb;border:1px solid #afdf9e;border-radius:8px;font-size:12px;font-weight:700}.cn-power b{float:right}.cn-power span{display:block;height:8px;margin-top:6px;border-radius:5px;background:#3c4b42;overflow:hidden}.cn-power i{display:block;height:100%;background:linear-gradient(90deg,#8de19c,#e9e15a,#ff6e4a);width:0}.cn-hint{background:#07120cc9;padding:8px;border-radius:10px}.cn-panel .opt{min-height:52px}.cn-panel .match-auto{margin:8px 0}.cn-3d canvas{touch-action:none}
 
-.tactical-play{position:absolute;inset:calc(68px + env(safe-area-inset-top)) 0 0;z-index:5;overflow:auto;background:#0d191c;color:#edf5ee;padding:14px max(16px,calc((100vw - 1120px)/2)) calc(24px + env(safe-area-inset-bottom));font-family:system-ui,sans-serif;touch-action:pan-y;overscroll-behavior:contain}
-.tactical-play p,.tactical-play h2,.tactical-play h3,.tactical-play h4{margin:0}
-#cancha{touch-action:pan-y}.cn-panel{z-index:8;touch-action:pan-y;overscroll-behavior:contain}
-.tk-head{display:grid;gap:3px;margin-bottom:12px}.tk-step{font-size:13px;color:#a9c4b6;font-weight:700}
-.tk-head h2{font-size:26px;line-height:1.08;color:#fff;font-weight:900;font-stretch:82%;text-wrap:balance}.tk-text{font-size:15px;line-height:1.4;color:#c6d6cd;max-width:70ch}
-.tactical-play .tk-story{margin-top:6px;padding:8px 11px;border-radius:8px;background:#ffd23c1f;color:#ffe48c;font-size:14px;line-height:1.4}
-.tk-body{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}
-.tk-field{position:sticky;top:0;border-radius:12px;overflow:hidden;background:#1d4f33}.tk-field canvas{display:block;width:100%;aspect-ratio:112/73;touch-action:none}
-.tk-space{position:absolute;right:8px;top:8px;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid #ffffff45;background:#0a1712d9;color:#fff;font:700 13px system-ui,sans-serif}.tk-space[aria-pressed=true]{background:#d6ff78;color:#14201a;border-color:#d6ff78}.is-live .tk-space{visibility:hidden}
-.tk-actions{min-width:0;display:grid;gap:10px}
-.tk-mission{font-size:14px;line-height:1.35;color:#e6f1e9}.tk-mission b{color:#ffd23c;margin-right:4px}
-.tk-tell{padding:9px 12px;border-radius:8px;background:#3a2023;color:#ffe3df;font-size:15px;line-height:1.35}.tk-tell b{color:#ffb3aa;margin-right:4px}.tk-tell small{display:block;margin-top:2px;font-size:12px;color:#e0b8b3}
-.tk-actions h3{font-size:20px;line-height:1.15;color:#fff}.tk-desc{font-size:14px;line-height:1.4;color:#c0d0c8;margin-top:-5px!important}
-.tk-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tk-buttons h4{grid-column:1/-1;font-size:13px;color:#a9c4b6;margin-top:4px}.tk-buttons:empty,.tk-note:empty{display:none}
-.tk-btn{position:relative;border:1px solid #5c7f7170;background:#1a2e2e;color:#eef8f0;padding:10px 12px;text-align:left;border-radius:10px;min-height:52px;cursor:pointer;line-height:1.22;touch-action:manipulation;font-family:inherit;min-width:0;overflow-wrap:anywhere}
-.tk-btn b{display:block;font-size:15px}.tk-btn small{display:block;font-size:13px;color:#b3c7bc;margin-top:3px}.tk-btn i{float:right;margin-left:6px;width:22px;height:22px;border-radius:11px;background:#ffd23c;color:#14181f;font:800 12px/22px system-ui,sans-serif;text-align:center}
-.tk-btn.t-ok small{color:#c9f08c}.tk-btn.t-mid small{color:#ffdb7d}.tk-btn.t-bad small{color:#ffaca4}.tk-btn:disabled,.tk-ask:disabled{opacity:.45}
-.tk-primary{background:#caed79;color:#172514;border-color:#caed79;grid-column:1/-1}.tk-primary small{color:#354e28}.tk-wide{grid-column:1/-1;min-height:44px;background:none;text-align:center}
-.tk-note{font-size:14px;color:#ffe08a;line-height:1.4}
-.tk-ask{width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px dashed #9cbe6890;background:none;color:#d3eea4;font:600 14px/1.35 system-ui,sans-serif;text-align:left}.tk-ask.on{border-style:solid;background:#243b2c}
-.tk-plan summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;color:#c0d0c8;cursor:pointer}.tk-plan summary::before{content:"+";margin-right:8px;font-size:18px}.tk-plan[open] summary::before{content:"\2212"}.tk-plan dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-size:14px;line-height:1.4}.tk-plan dt{color:#a9c4b6}.tk-plan dd{margin:0;color:#edf5ee}
-.tk-recover{justify-self:start;background:none;border:0;color:#a6c1b6;font:13px system-ui,sans-serif;text-decoration:underline;min-height:44px;padding:0}
-.tactical-play.is-done{overflow:hidden}.is-done .tk-actions,.is-done .tk-space{visibility:hidden}
-.cn-extra{margin:0 0 12px!important;font-size:15px!important}.cn-extra.good{color:#d6ff78!important}
-@media(max-width:760px){.tactical-play{padding:8px 10px calc(24px + env(safe-area-inset-bottom))}.tk-head{margin-bottom:8px}.tk-head h2{font-size:22px}.tk-text{font-size:14px}.tk-body{display:flex;flex-direction:column;align-items:stretch;gap:10px}.tk-field{z-index:2;top:-8px;margin:0 -10px;border-radius:0;box-shadow:0 8px 14px #0d191c}.tk-field canvas{aspect-ratio:auto;height:clamp(220px,39dvh,380px)}}
-@media(max-height:520px) and (orientation:landscape){.tk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tk-text{display:none}.tk-field{margin:0;top:0}.tk-field canvas{height:calc(100dvh - 84px);aspect-ratio:auto}}
-/* Weekly practice, pitch controls and the touchline */
-.wk-lab{padding:12px 0 0;margin-top:8px;border-top:1px solid #ffffff20}
-.wk-start,.wk-review,.tk-tools button,.tk-coach button,.tk-timing button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
-.wk-start{background:linear-gradient(110deg,#133f34,#193a32);color:#eaffef;border:1px solid #75b59980;border-radius:12px;display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 15px;text-align:left}
-.wk-start span{display:grid;gap:4px}.wk-start small{font-size:12px;color:#c5f58a;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.wk-start b{font-size:18px}.wk-start i{font:28px system-ui;color:#dcff99}
-.career-live .card .wk-lab p{font-size:13px;margin:6px 0;color:#c1d3cb;line-height:1.45}
-.wk-review{color:#b4d7ff;background:#172b3b;border:1px solid #344d62;padding:8px 12px;width:100%;border-radius:10px;font-size:14px;font-weight:700}
-.wk-practice .cn-top{min-height:68px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
-.wk-practice .cn-top .wk-close{width:auto;right:12px;padding:0 16px;font-weight:bold}
-.wk-report{border:1px solid #375144;border-radius:12px;padding:14px;background:#10241e;margin:12px 0}
-.wk-report>div{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.wk-report span{font-size:13px;color:#ccddd6;display:grid;gap:4px;flex:auto}
-.wk-report strong{font-size:22px;color:#d4fc90}
-.wk-report small{color:#bdd1c6}
-.tk-tools{display:flex;align-items:center;gap:4px;padding:0 8px;background:#132925;font-size:13px;color:#cce0d4}
-.tk-tools .tk-role{flex:1;font-weight:650;line-height:1.15}
-.tk-tools button{position:static;color:#edf6eb;background:none;border:none;border-radius:0;font:650 13px system-ui;padding:0 7px}
-.tk-tools button[aria-pressed=true]{color:#dbff94;background:#2c463b}
-.tk-coach{border-radius:10px;background:#19332d;border-left:3px solid #bde875;display:grid;grid-template-columns:1fr auto;align-items:center;padding:7px 10px;gap:4px 8px}
-.tk-coach strong,.tk-coach span{display:block}.tk-coach strong{font-size:12px;color:#bbdda6}.tk-coach span{font-size:15px;line-height:1.3;font-weight:700}
-.tk-coach .tk-ask,.tk-coach .tk-apply{font-size:13px;font-weight:700;color:#e3fbbd;border:1px solid #70985d;border-radius:8px;background:#1a3125;padding:6px 10px}
-.tk-reason{grid-column:1/-1;font-size:14px;line-height:1.4;color:#d9e7da}
-.tk-reason button{margin-top:6px;width:100%}.tk-timing{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.tk-timing button{color:#c6e7d4;font-size:13px;border:1px solid #365047;background:#1c302c;border-radius:9px;padding:3px}
-.tk-timing button.late{color:#ffa89e}.tk-timing button[aria-pressed=true]{border-color:currentColor;background:#305442;font-weight:700}
-.tk-timing button.late[aria-pressed=true]{background:#502927}
-.is-live .tk-tools button,.is-done .tk-tools button{visibility:hidden}
-.tk-body{position:relative}.tk-field{isolation:isolate}.tactical-play{overflow-anchor:none}
-@media(max-width:760px){.tk-field canvas{height:clamp(195px,34dvh,370px)}.tk-actions{gap:7px}.tk-tell{padding:7px 9px;font-size:14px}.tk-actions h3{font-size:18px}.tk-text{font-size:13px}.tk-btn{padding:9px}.tk-coach{padding:4px 8px}.tk-btn b{font-size:14px}}
-@media(max-height:520px) and (orientation:landscape){.tk-field canvas{height:calc(100dvh - 132px)}.tk-tools{font-size:12px}.tk-body{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
-@media(max-width:420px){.prep-row summary{display:grid;grid-template-columns:1fr auto;gap:6px}.prep-row summary small{max-width:115px;text-align:right}.prep-row summary b{font-size:14px}.tk-tools button{font-size:12px;padding:0 5px}.tk-tools .tk-role{font-size:12px}}
 </style>
-<script src="partido/tactica.js?v=9.2"></script>
-<script src="partido/tactica-ui.js?v=9.2"></script>
+<link rel="stylesheet" href="partido/campo.css?v=9.3">
+<script src="partido/tactica.js?v=9.3"></script>
+<script src="partido/tactica-ui.js?v=9.3"></script>
 <script src="partido/jugadas.js"></script>
 
 <script>
@@ -564,7 +508,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BUILD="2026.12.23-beta9.2-ensayo-tactico";
+const BUILD="2026.12.23-beta9.3-jugada-continua";
 const store={get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('topo2:'+k)}catch(e){}}};
 const hashStr=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 // Generador aleatorio con semilla: el mismo código da la misma suerte.
@@ -852,6 +796,7 @@ STEPS.create=()=>{
    <div class="draft-preview" aria-label="Vista previa de tu jugador"><div class="draft-number" id="previewNumber">${draft.dorsal}</div><div class="draft-info"><small>FUTBOLISTA</small><strong id="previewName">${esc(draft.name.trim()||'Tu nombre')}</strong><span id="previewMeta">${esc(draft.nat)} · ${esc(POS[draft.pos][1])} · 16 años</span></div><div class="draft-status">Cantera</div></div>
  </aside>
  <section class="create-config" aria-label="Configuración del futbolista">
+   <a class="campo-link" href="./campo.html">Jugar ahora · 3 retos con balón</a>
    <div class="config-head"><div><div class="config-eyebrow">MODO CARRERA</div><h2>Crea tu jugador</h2></div><span class="config-age">16 años</span></div>
    <div class="config-block"><h3>Identidad</h3><div class="identity-grid">
      <div class="field name-field"><label for="fname">Nombre en la camiseta</label><input id="fname" maxlength="18" autocomplete="off" placeholder="Si lo dejas vacío, serás Topo" value="${esc(draft.name)}"></div>
@@ -1374,7 +1319,7 @@ function drillOptions(st){
  }[p.pos];
  const variant={DEL:'superioridad-banda',MED:'segunda-jugada',DEF:'balon-largo',POR:'ataque-banda'}[p.pos];
  const drill=(st.w%3===0?variant:primary);
- return {us:p.club,them:st.opponent||'Rival',year:p.year,minute:12+st.w%27,diff:0,pos:p.pos,style:p.style,
+ return {viva:true,us:p.club,them:st.opponent||'Rival',year:p.year,minute:12+st.w%27,diff:0,pos:p.pos,style:p.style,
    mode:p.pos==='POR'?'gk':p.pos==='DEF'?'block':'pass',tag:'ensayo',title:'Ensayo J'+st.w+' · '+(st.attempts||0),index:0,total:1,num:p.dorsal,
    stats:traits(p),fitness:85,drill,prep:{chemistry:d.chemistry,scout:st.prep?.analysis==='scout'?d.threat:''}};
 }
@@ -1385,6 +1330,8 @@ function drillHTML(st){
  return '<div class="wk-lab"><button type="button" data-practice="drill" class="wk-start"><span><small>'+title+'</small><b>'+esc(meta[0])+'</b></span><i aria-hidden="true">›</i></button><p>'+(won?'Has ganado +3 en '+attr+' para este partido.':'Practica contra el planteamiento de '+esc(d.them)+'. Si cumples el encargo, +3 en '+attr+' para este partido.')+'</p>'+video+'</div>';
 }
 function readPlay(r,pos){
+ if(r.wonBack&&!r.lost&&!r.conceded)return 'Tras la pérdida volviste a ganar la pelota. Aprovecha esos segundos para atacar antes de que se organicen.';
+ if(r.transition&&r.conceded)return 'El rival salió tras el robo. Prueba a cerrar la línea de pase antes de ir al balón.';
  if(r.t==='Fuera de juego')return 'Comprueba que el receptor está en línea en el instante en que sueltas el balón.';
  if(r.impact?.offside)return 'Pide el pase antes de cruzar la línea o empieza tu carrera un poco más atrás.';
  if(r.mission?.id==='orden')return r.save?'Evitaste el gol. Compara tu colocación con la trayectoria del remate.':r.mission.ok?'Leíste bien la intención. Prueba ajustar la salida para cubrir más portería.':'Mira cómo se perfila el lanzador y prueba cubrir otra zona.';
@@ -1438,7 +1385,7 @@ function clipRecord(o,r){
 }
 function feedback(m){
  const t=m.tacticalStats;if(!t)return '';
- return '<div class="wk-report"><b>Lectura del partido</b><div><span>Recepciones <strong>'+(t.received||0)+'</strong></span><span>Pases completados <strong>'+(t.passes||0)+'</strong></span><span>Encargos <strong>'+(m.missions||0)+'/'+t.moves+'</strong></span></div>'+(m.clip?'<p>'+m.clip.o.minute+'′ · '+esc(m.clip.outcome)+'<br>'+esc(m.clip.note)+'</p>':'')+'<small>'+t.correct+' de '+t.moves+' acciones con éxito · '+(t.adviceTaken||0)+' de '+(t.adviceCount||0)+' decisiones coincidieron con el DT<br>Arrastres '+(t.decoy||0)+' · Progresiones '+(t.lines||0)+' · Posiciones adelantadas '+(t.offside||0)+'</small></div>';
+ return '<div class="wk-report"><b>Lectura del partido</b><div><span>Recepciones <strong>'+(t.received||0)+'</strong></span><span>Pases completados <strong>'+(t.passes||0)+'</strong></span><span>Encargos <strong>'+(m.missions||0)+'/'+t.moves+'</strong></span></div>'+(m.clip?'<p>'+m.clip.o.minute+'′ · '+esc(m.clip.outcome)+'<br>'+esc(m.clip.note)+'</p>':'')+'<small>'+t.correct+' de '+t.moves+' acciones con éxito · '+(t.adviceTaken||0)+' de '+(t.adviceCount||0)+' decisiones coincidieron con el DT<br>Arrastres '+(t.decoy||0)+' · Progresiones '+(t.lines||0)+' · Posiciones adelantadas '+(t.offside||0)+'<br>Carreras dirigidas '+(t.routes||0)+' · Recuperaciones tras pérdida '+(t.recovered||0)+'/'+(t.reactions||0)+'</small></div>';
 }
 function prepHTML(st){
  const d=weekPrep(st),v={...PREP_DEFAULT,...st.prep},op=prepOptions(st),n=Object.values(v).filter(Boolean).length;
@@ -1892,7 +1839,11 @@ function matchPlay(m,r){
  if(r.foul&&!r.committedFoul&&(p.pos==='DEL'||p.pos==='MED')){const k=MATCH_SCENES[p.pos].findIndex(x=>x.tag==='falta');m.queue.splice(m.i+1,0,{min:Math.min(90,m.minute),k,v:0,extra:1})}
  if(r.habits){m.mem=m.mem||{};for(const k in r.habits)m.mem[k]=[...(m.mem[k]||[]),...r.habits[k]].slice(-8)}
  if(r.mission?.ok){d+=.08;m.missions=(m.missions||0)+1}
- if(r.tactical){m.tacticalMomentum=clamp((m.tacticalMomentum||0)+(r.lost?-.22:r.conceded?-.15:r.ok?.08:0)+(r.impact?.decoy||0)*.06+(r.impact?.lines||0)*.08,-.35,.35);add({trust:r.trust||0,tactics:r.ok?1:0});m.tacticalStats=m.tacticalStats||{moves:0,correct:0,offside:0};m.tacticalStats.moves++;m.tacticalStats.received=(m.tacticalStats.received||0)+(r.received||0);m.tacticalStats.passes=(m.tacticalStats.passes||0)+(r.passes||0);m.tacticalStats.adviceTaken=(m.tacticalStats.adviceTaken||0)+(r.adviceTaken||0);m.tacticalStats.adviceCount=(m.tacticalStats.adviceCount||0)+(r.adviceCount||0);m.tacticalStats.decoy=(m.tacticalStats.decoy||0)+(r.impact?.decoy||0);m.tacticalStats.lines=(m.tacticalStats.lines||0)+(r.impact?.lines||0);if(r.ok)m.tacticalStats.correct++;m.tacticalStats.offside+=Math.max(r.impact?.offside||0,r.t==='Fuera de juego'?1:0);}
+ if(r.tactical){m.tacticalMomentum=clamp((m.tacticalMomentum||0)+(r.lost?-.22:r.conceded?-.15:r.ok?.08:0)+(r.impact?.decoy||0)*.06+(r.impact?.lines||0)*.08,-.35,.35);add({trust:r.trust||0,tactics:r.ok?1:0});m.tacticalStats=m.tacticalStats||{moves:0,correct:0,offside:0};m.tacticalStats.moves++;
+ m.tacticalStats.routes=(m.tacticalStats.routes||0)+(r.routes||0);
+ m.tacticalStats.reactions=(m.tacticalStats.reactions||0)+(r.transition?1:0);
+ if(r.transition&&r.wonBack){m.tacticalStats.recovered=(m.tacticalStats.recovered||0)+1;d+=.14;add({tactics:1})}
+ m.tacticalStats.received=(m.tacticalStats.received||0)+(r.received||0);m.tacticalStats.passes=(m.tacticalStats.passes||0)+(r.passes||0);m.tacticalStats.adviceTaken=(m.tacticalStats.adviceTaken||0)+(r.adviceTaken||0);m.tacticalStats.adviceCount=(m.tacticalStats.adviceCount||0)+(r.adviceCount||0);m.tacticalStats.decoy=(m.tacticalStats.decoy||0)+(r.impact?.decoy||0);m.tacticalStats.lines=(m.tacticalStats.lines||0)+(r.impact?.lines||0);if(r.ok)m.tacticalStats.correct++;m.tacticalStats.offside+=Math.max(r.impact?.offside||0,r.t==='Fuera de juego'?1:0);}
  const spec=!r.teamGoal&&ESPECIALIDAD[tag]?playStat(tag,r.ok):null;if(spec){add({fame:2,trust:2});journeyNote(spec,`Ya dominas esta jugada: te saldrá con más precisión el resto de tu carrera.`,'good')}
  m.fitness=clamp(m.fitness-(r.fatigue??planOf(m).fatigue),8,100);m.played++;if(r.ok)m.ok++;m.rating=clamp(m.rating+d,3,10);
  if(fx.fame)fx.fame*=.4*LW(club().l);
@@ -1921,8 +1872,8 @@ async function cancha(st){
   if(s.s&&!m.queue[m.i].inj&&!m.safeOnce){
    c.show('2d');c.q('.cn-feed').hidden=true;
    const box=document.createElement('section');box.className='tactical-play';clearPlay();c.el.append(box);c.tacticalBox=box;
-   try{const options={us:m.us,them:m.them,year:p.year,minute:m.minute,diff:m.score[0]-m.score[1],pos:p.pos,style:p.style,strength:m.strength,rivalStrength:m.rivalStrength,mode:s.s.mode,clear:s.s.clear,tag:s.tag,title:s.n,index:m.i,total:m.queue.length,num:p.dorsal,stats:traits(p),fitness:m.fitness,prep:m.prep,memory:m.mem,adjust:m.adjust,story:m.story,kits:{us:c.ku,them:c.kt}};
-    const r=await TACTICA.play(box,{...options,decisions:m.progress?.i===m.i?m.progress.events:[],checkpoint:events=>{if(live()){m.progress={i:m.i,events};save()}}});
+   try{const options={viva:m.progress?.i===m.i?!!m.progress.viva:true,us:m.us,them:m.them,year:p.year,minute:m.minute,diff:m.score[0]-m.score[1],pos:p.pos,style:p.style,strength:m.strength,rivalStrength:m.rivalStrength,mode:s.s.mode,clear:s.s.clear,tag:s.tag,title:s.n,index:m.i,total:m.queue.length,num:p.dorsal,stats:traits(p),fitness:m.fitness,prep:m.prep,memory:m.mem,adjust:m.adjust,story:m.story,kits:{us:c.ku,them:c.kt}};
+    const r=await TACTICA.play(box,{...options,decisions:m.progress?.i===m.i?m.progress.events:[],checkpoint:events=>{if(live()){m.progress={i:m.i,viva:options.viva,events};save()}}});
     if(!live())return;
     if(r){const clip=clipRecord(options,r);if(!m.clip||clip.weight>=m.clip.weight)m.clip=clip;delete m.progress;matchPlay(m,r);c.score(...m.score);played=true}}catch(e){console.warn('Táctica:',e)}finally{if(!played)clearPlay()}
   }
