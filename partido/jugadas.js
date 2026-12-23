@@ -3,24 +3,24 @@
 (function () {
   const j = (n, d, p, tag, s, w = 1) => ({n, desc: d, p, tag, s, w});
   const DEL = [
-    j('Mano a mano', 'Te quedas solo y el portero sale a achicar.', .46, 'definicion', {mode: 'shoot', at: [1.5, 16], rush: 5.5, time: 4, foes: [[5, 20]]}, 1.4),
-    j('Portero adelantado', 'El portero está lejos de su línea. Una vaselina suave lo supera.', .3, 'vaselina', {mode: 'shoot', at: [-3, 25], kz: 7, time: 4.5, foes: [[-7, 28]]}, .8),
+    j('Mano a mano', 'Te quedas solo y el portero sale a achicar.', .46, 'definicion', {hard: 0.15, mode: 'shoot', at: [1.5, 16], rush: 5.5, time: 4, foes: [[5, 20]]}, 1.4),
+    j('Portero adelantado', 'El portero está lejos de su línea. Una vaselina suave lo supera.', .3, 'vaselina', {hard: 1.1, mode: 'shoot', at: [-3, 25], kz: 5.4, time: 4.5, foes: [[-7, 28]]}, .8),
     j('Penal a favor', 'Once metros. Todo el estadio te mira.', .74, 'penal', {mode: 'shoot', at: [0, 11], pen: 1}, .7),
     j('Tiro libre en la frontal', 'La barrera salta. Pásala por encima o búscale la curva.', .24, 'falta', {mode: 'shoot', at: [-5, 22], wall: 4}, 1),
-    j('Falta lejana', 'Treinta metros y viento a favor. ¿Te atreves?', .14, 'falta', {mode: 'shoot', at: [3, 29], wall: 3}, .6),
-    j('Centro desde la derecha', 'El extremo la pone tensa al área.', .36, 'cabeza', {mode: 'time', style: 'head', from: [26, 10], at: [1.2, 2.05, 8], T: 1.7, foes: [[3.4, 6]]}, 1.2),
-    j('Córner al primer palo', 'Te anticipas al central en el primer palo.', .32, 'cabeza', {mode: 'time', style: 'head', from: [33, .8], at: [2.6, 2.1, 6], T: 1.75, foes: [[1.4, 5], [4.4, 7.5]]}, 1),
+    j('Falta lejana', 'Treinta metros y viento a favor. ¿Te atreves?', .14, 'falta', {hard: 0.55, mode: 'shoot', at: [3, 29], wall: 3}, .6),
+    j('Centro desde la derecha', 'El extremo la pone tensa al área.', .36, 'cabeza', {hard: .6, mode: 'time', style: 'head', from: [26, 10], at: [1.2, 2.05, 8], T: 1.7, foes: [[3.4, 6]]}, 1.2),
+    j('Córner al primer palo', 'Te anticipas al central en el primer palo.', .32, 'cabeza', {hard: 0.9, mode: 'time', style: 'head', from: [33, .8], at: [2.6, 2.1, 6], T: 1.75, foes: [[1.4, 5], [4.4, 7.5]]}, 1),
     j('Volea en el área', 'El balón baja con nieve. Pégale de lleno.', .25, 'volea', {mode: 'time', style: 'volley', from: [-22, 15], at: [-1, .75, 13], T: 1.9, foes: [[2, 8]]}, 1),
     j('Chilena', 'De espaldas al arco y con el balón a la altura justa.', .13, 'chilena', {mode: 'time', style: 'bici', from: [20, 9], at: [0, 1.7, 10], T: 1.9, foes: [[-2.6, 7]]}, .6),
-    j('Rechace en el área chica', 'El portero la suelta. Tienes un segundo.', .5, 'definicion', {mode: 'shoot', at: [-2.4, 8], kz: 1.4, time: 2.4, foes: [[1.6, 9.5], [-5, 6]]}, 1),
+    j('Rechace en el área chica', 'El portero la suelta. Tienes un segundo.', .5, 'definicion', {hard: 1.25, mode: 'shoot', at: [-2.4, 8], kx: -.9, kz: 1.8, time: 2.4, foes: [[1.6, 9.5], [-5, 6]]}, 1),
     j('Recorte y disparo', 'Te sacas al central de encima. Hay medio metro para pegarle.', .36, 'definicion', {mode: 'shoot', at: [-4.5, 15], time: 3.6, foes: [[-2.6, 17], [1.5, 8]]}, 1.1),
-    j('Contraataque', 'Ganaste la espalda a todos. Corren detrás de ti.', .48, 'definicion', {mode: 'shoot', at: [-3, 17], rush: 2.6, time: 3.6, foes: [[-1, 24], [2, 23]]}, 1.2),
+    j('Contraataque', 'Ganaste la espalda a todos. Corren detrás de ti.', .48, 'definicion', {hard: 0.1, mode: 'shoot', at: [-3, 17], rush: 2.6, time: 3.6, foes: [[-1, 24], [2, 23]]}, 1.2),
     j('Pared en la frontal', 'Tocas y te la devuelven de primera. Llega y define.', .4, 'definicion', {mode: 'time', style: 'first', from: [6, 19], at: [.6, .15, 14], T: 1.15, foes: [[3, 9]]}, 1.1),
     j('Rosca desde el costado', 'Perfil cambiado. Pide curva al palo largo.', .22, 'lejano', {mode: 'shoot', at: [12, 17], foes: [[7.4, 12.6]], time: 5}, 1),
-    j('Sin ángulo', 'Casi en la línea de fondo. O al primer palo o nada.', .18, 'definicion', {mode: 'shoot', at: [8.5, 5.5], time: 3.2, foes: [[5, 9]]}, .8),
+    j('Sin ángulo', 'Casi en la línea de fondo. O al primer palo o nada.', .18, 'definicion', {hard: 1.25, mode: 'shoot', at: [8.5, 5.5], kx: 2.3, kz: 1, time: 3.2, foes: [[5, 9]]}, .8),
     j('Entre un bosque de piernas', 'El área está llena. Busca el hueco.', .27, 'definicion', {mode: 'shoot', at: [1, 13], foes: [[5.5, 14.5], [-.4, 7], [1.9, 5.6], [-3.4, 9]], time: 3.4}, 1),
-    j('Pase de la muerte', 'Te la dejan atrás. Llega y pégale de primera.', .5, 'definicion', {mode: 'time', style: 'first', from: [13, 3], at: [.4, .2, 9], T: 1.05, foes: [[-1.8, 5]]}, 1),
-    j('Disparo cruzado', 'Entras por la derecha. El palo largo está libre.', .34, 'definicion', {mode: 'shoot', at: [7, 13], time: 3.6, foes: [[9, 16]]}, 1.1)];
+    j('Pase de la muerte', 'Te la dejan atrás. Llega y pégale de primera.', .5, 'definicion', {hard: .5, mode: 'time', style: 'first', from: [13, 3], at: [.4, .2, 9], T: 1.05, foes: [[-1.8, 5]]}, 1),
+    j('Disparo cruzado', 'Entras por la derecha. El palo largo está libre.', .34, 'definicion', {hard: 0.2, mode: 'shoot', at: [7, 13], time: 3.6, foes: [[9, 16]]}, 1.1)];
   const MED = [
     j('Pase filtrado', 'El delantero arranca entre los centrales.', .42, 'pase', {mode: 'pass', at: [0, 30], mates: [[-3, 21, .5, -4.4], [9, 22, -.4, -4]], foes: [[1, 25], [-1, 18], [5, 17]], finish: .66, time: 3.8}, 1.4),
     j('Cambio de orientación', 'El extremo del otro lado está solo.', .6, 'pase', {mode: 'pass', high: 1, at: [-14, 40], mates: [[19, 29, 0, -2.5], [2, 32, 0, -1.5]], foes: [[-9, 36], [4, 28], [12, 24]], time: 4.2, good: 'Cambias el juego y tu equipo ataca con ventaja.'}, 1),
@@ -37,7 +37,7 @@
     j('Penal a favor', 'El capitán te da el balón.', .74, 'penal', {mode: 'shoot', at: [0, 11], pen: 1}, .5),
     j('Remate al borde del área', 'Llegas con el balón controlado y nadie te tapa.', .26, 'lejano', {mode: 'shoot', at: [4, 20], time: 4, foes: [[8, 21], [0, 13]]}, 1),
     j('Último pase de la contra', 'Tres contra dos. Decide rápido.', .46, 'pase', {mode: 'pass', at: [0, 32], mates: [[-10, 30, .6, -5], [10, 31, -.6, -5]], foes: [[-2, 25], [3, 24]], finish: .72, time: 3}, 1),
-    j('Falta lejana', 'Muy lejos para muchos. ¿Para ti?', .13, 'falta', {mode: 'shoot', at: [-6, 26], wall: 3}, .6)];
+    j('Falta lejana', 'Muy lejos para muchos. ¿Para ti?', .13, 'falta', {hard: .45, mode: 'shoot', at: [-6, 26], wall: 3}, .6)];
   const DEF = [
     j('Duelo en la banda', 'El extremo quiere meterla al área. Tápale el centro.', .66, 'robo', {mode: 'block', at: [9, 14], from: [15, 23], foes: [[1, 13]]}, 1.3),
     j('Último hombre', 'Si la pelota pasa, tu portero está vendido.', .56, 'bloqueo', {mode: 'block', shot: 1, at: [-1, 15], from: [0, 24]}, .9),
@@ -46,7 +46,7 @@
     j('Cortar el pase atrás', 'Llegan a la línea de fondo y buscan el punto de penal.', .68, 'robo', {mode: 'block', at: [2, 8], from: [10, 17], foes: [[-3, 15]]}, 1.1),
     j('Bloquear el disparo', 'Se perfila en la frontal. Pon el cuerpo.', .64, 'bloqueo', {mode: 'block', shot: 1, at: [0, 11], from: [-1, 21], foes: [[7, 18]]}, 1.2),
     j('Salida de balón', 'Te presionan dos. Encuentra al libre.', .74, 'pase', {mode: 'pass', up: 1, at: [-6, 14], mates: [[-17, 24, 0, 1.5], [3, 27, 0, 1], [13, 19, 0, 1]], foes: [[-3, 21], [-11, 25], [6, 25]], time: 3.4, good: 'Sales limpio y tu equipo respira.'}, 1.2),
-    j('Cabezazo en córner a favor', 'Subes a rematar. Eres el más alto.', .3, 'cabeza', {mode: 'time', style: 'head', from: [-33, .8], at: [-.6, 2.2, 7.5], T: 1.8, foes: [[-2.4, 6.4], [1.4, 6]]}, 1),
+    j('Cabezazo en córner a favor', 'Subes a rematar. Eres el más alto.', .3, 'cabeza', {hard: .5, mode: 'time', style: 'head', from: [-33, .8], at: [-.6, 2.2, 7.5], T: 1.8, foes: [[-2.4, 6.4], [1.4, 6]]}, 1),
     j('Subida por la banda', 'Llegas a la línea de fondo. Pon el centro.', .34, 'pase', {mode: 'pass', high: 1, at: [24, 10], mates: [[1, 12, -.3, -2.4], [-6, 13, .3, -3]], foes: [[2, 8], [-2, 7.5], [19, 9]], finish: .5, time: 3.8}, 1),
     j('Dos contra uno en contra', 'Vienen dos y estás solo. Lee el pase.', .5, 'robo', {mode: 'block', at: [0, 15], from: [4, 25], foes: [[-6, 22]]}, 1),
     j('Pase que rompe líneas', 'Te dejan levantar la cabeza. Busca al mediapunta.', .6, 'pase', {mode: 'pass', up: 1, at: [4, 24], mates: [[-3, 40, 0, .8], [15, 36, 0, 1.5]], foes: [[1, 31], [-6, 37], [9, 34]], time: 3.8, good: 'Un pase y media defensa rival queda atrás.'}, .9),

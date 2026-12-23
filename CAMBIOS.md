@@ -12,6 +12,16 @@
 
 Pendiente fuera del código: restringir la clave de API por dominio y activar App Check (ver LEEME-CLAUDE.md).
 
+## Carrera con lógica de fútbol (22 dic 2026)
+- Goles, notas, crecimiento, fama, sueldos y premios reequilibrados. El Balón de Oro mira nivel, números, títulos y liga.
+- Copa nacional y copa continental se juegan ronda a ronda, con penales si hay empate.
+- Lesiones con jornadas de baja reales; sanciones y ausencias se cumplen.
+- Ligas sin calendario público completas (Venezuela, Uruguay, México...), todos contra todos.
+- La posición final sale de la tabla. Objetivo del club cada temporada.
+- Arabia y el regreso a casa se firman para el verano. Las ofertas muestran sueldo. El retiro se decide antes del mercado.
+- Eventos y decisiones con condiciones coherentes.
+- 3D: el portero ya para cabezazos, voleas y remates de primera (antes el juego ignoraba la parada).
+
 ## Nueva Carrera (estilo Copero)
 - Página nueva: carrera.html. Creas jugador (nombre, país, posición, estilo, pierna, dorsal) y eliges ritmo Intensa (decides cada año) o Exprés.
 - Cada temporada: pretemporada (cómo entrenar), eventos especiales con consecuencias lógicas, dos momentos clave jugables con barra de precisión y una portada de El Balón con el resumen.
