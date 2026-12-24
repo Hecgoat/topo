@@ -40,6 +40,6 @@ console.log('PASS goles, asistencias, nota, segunda amarilla y sanción en la ca
  for(let i=1;i<=200;i++){const S=C.parado({tipo:i%2?'penal':'directa',semilla:i,nivel:3,hab}),y=C.yo(S),o={y:34+(i%4<2?2.8:-2.8),z:1.2,c:i%3-1,g:'colocado'},a=C.remate(S,y,o),b=C.remate(S,y,o);assert.equal(JSON.stringify(a.f),JSON.stringify(b.f));assert.equal(a.gol,b.gol);a.gol?n.gol++:n.fallo++;
   assert.equal(C.remate(S,y,{y:39,z:3.4,c:0,g:'colocado'}).gol,undefined);const A=C.amenaza({semilla:i,hab,nivel:3,T:.55,gy:34});assert(Math.hypot(A.y-A.zy,A.z-A.zz)<=A.ru+.35);}
  assert(n.gol>40&&n.fallo>40);
- for(let i=1;i<=100;i++)for(const m of ['pie','espacio']){const S=C.crea({tipo:'organizado',pos:'DEL',def:riv,ata:{},semilla:i,hab,nivel:3}),a=C.pide(S,m);assert(['recibes','pierde','niega'].includes(a.k));assert.equal(a.k,C.pide(S,m).k)}
+ for(let i=1;i<=100;i++)for(const m of ['pie','apoyo','espacio','palo','banda',{x:80,y:30}]){const S=C.crea({tipo:'organizado',pos:'DEL',def:riv,ata:{},semilla:i,hab,nivel:3}),a=C.pide(S,m);assert(['recibes','pierde','niega'].includes(a.k));assert.equal(a.k,C.pide(S,m).k)}
  console.log('PASS tiros dibujados, paradas y pedir el balón: sin azar oculto.');
 }

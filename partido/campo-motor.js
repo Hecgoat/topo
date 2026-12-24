@@ -185,13 +185,20 @@ function amenaza(o){ // tiro que te viene. Lo que ves es una zona, más pequeña
 function parada(A,o,hab,talla=189){
  const llega=1.05+A.T*4.6+(hab.reflejos-75)*.015+(talla-189)*.01,y=A.gy+cl(o.y-A.gy,-llega,llega),al=(o.m==='dos'?.56:.88)+(hab.reflejos-75)*.008+(talla-189)*.008,d=Math.hypot(y-A.y,(o.z-A.z)*.85);
  return {para:d<al,y,z:o.z,d,al,corto:Math.abs(o.y-A.gy)>llega+.05}}
-// ===== PEDIRLA: tu compañero te la da ya, si hay línea.
-function pide(S0,modo,graba){
- const S=copia(S0);prepara(S);const m=yo(S),h=de(S,S.own),l=Math.hypot(h.x-m.x,h.y-m.y)||1,ru=ruta(m,modo==='espacio'?[{x:cl(m.x+11,2,103),y:cl(m.y+(34-m.y)*.18,3,65)}]:[{x:cl(m.x+(h.x-m.x)/l*2.6,2,103),y:cl(m.y+(h.y-m.y)/l*2.6,3,65)}],(modo==='espacio'?7.4:4.5)*(S.vel||1));
- const espera=modo==='espacio'?.45:.25;while(S.t<espera-1e-6){tic(S,ru);defensa(S);apoyos(S);anda(S);if(graba)graba(S,null,S.own)}
- const r0=mejorTipo(S,m.id,ru);if(r0.v<0){S.fase++;return {k:'niega',S,por:r0.por,p:r0.p}}
- const r=vuela(S,m.id,r0.alto,ru,graba);S.fase++;return r.ok?{k:'recibes',S,r,q:yo(S),esp:r.esp}:{k:'pierde',S,r}}
-return {remate,mejorRemate,radio,curso,parado,amenaza,parada,pide,GOLPES,remataOtro,crea,TIPOS,LINEA,desmarque,pase,conduce,aguanta,tiro,manual,defiendes,opciones,linea,copia,de,yo,esp,valor,D,cl,mejorTipo,prepara};
+// ===== PEDIRLA: dices dónde la quieres y tu compañero te la da en el mejor momento, si hay línea.
+const CERCA={pie:1.4,apoyo:7};
+function destino(S,como){
+ const m=yo(S),h=de(S,S.own),l=Math.hypot(h.x-m.x,h.y-m.y)||1,g=(x,y)=>({x:cl(x,2,103),y:cl(y,3,65)}),b=h.y>m.y?1:-1;if(typeof como==='object')return g(como.x,como.y);
+ if(CERCA[como]){const k=Math.min(CERCA[como],l*.55);return g(m.x+(h.x-m.x)/l*k,m.y+(h.y-m.y)/l*k)}
+ if(como==='palo')return g(Math.max(linea(S.P,h.x)+2.5,96),34-b*6.5);if(como==='banda')return g(m.x+5,34-b*25);
+ return g(m.x+11,m.y+(34-m.y)*.18)}
+function pide(S0,como,graba){
+ const S=copia(S0);prepara(S);const m=yo(S),pt=destino(S,como),lejos=Math.hypot(pt.x-m.x,pt.y-m.y),ru=ruta(m,[pt],(lejos<3?4.5:7.4)*(S.vel||1)),tope=lejos<3?.5:Math.min(1.4,Math.max(.6,ru.dur*.7));
+ let el=null,no=null;const A=copia(S);A.hist=[];while(A.t<tope){tic(A,ru);defensa(A);apoyos(A);anda(A);if(A.t>.15&&Math.round(A.t/DT)%3===0){const r=mejorTipo(A,m.id,ru);if(r.v>=0){if(!el||r.v>el.v+.01)el={v:r.v,alto:r.alto,t:A.t}}else no=r}}
+ const fin=el?el.t:.3;while(S.t<fin-1e-6){tic(S,ru);defensa(S);apoyos(S);anda(S);if(graba)graba(S,null,S.own)}
+ if(!el){S.fase++;return {k:'niega',S,por:no?.por,p:no?.p}}
+ const r=vuela(S,m.id,el.alto,ru,graba);S.fase++;return r.ok?{k:'recibes',S,r,q:yo(S),esp:r.esp}:{k:'pierde',S,r}}
+return {remate,mejorRemate,radio,curso,parado,amenaza,parada,pide,destino,GOLPES,remataOtro,crea,TIPOS,LINEA,desmarque,pase,conduce,aguanta,tiro,manual,defiendes,opciones,linea,copia,de,yo,esp,valor,D,cl,mejorTipo,prepara};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=root.CAMPO;
 })(typeof window==='undefined'?globalThis:window);
