@@ -159,3 +159,9 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Sesión: como invitado el progreso se borra al cerrar la pestaña; con perfil iniciado se queda (sesion.js). Prueba: `python3 qa/carrera/sesion.py`.
 - 75 momentos clave, 10 tipos de jugada, penal y falta directa a favor, penal en contra y 44 decisiones tácticas. Se pide el balón al pie o al hueco.
 - El tiro se dibuja en la portería: sitio, rosca y golpe (colocado, fuerte o picada). El portero elige a dónde se lanza. También en las tandas de penales.
+
+## Estadísticas de las jornadas simuladas
+- Los marcadores ya no tienen tope de 2 goles por equipo.
+- Cada jornada dice qué hiciste: titular, suplente con minutos, no jugaste, lesionado o sancionado, con goles, asistencias y nota.
+- Los suplentes también entran desde el banquillo y suman partidos.
+- Sin calendario de internet, las ligas grandes tienen todos sus equipos y la temporada dura 34 o 38 jornadas.
