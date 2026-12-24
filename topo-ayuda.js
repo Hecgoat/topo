@@ -17,7 +17,7 @@ const M={
  inicio:{n:'Topo',hola:'¡Hola! Soy el Topo. Aquí hay juegos de fútbol para jugar solo o con amigos. Toca uno para empezar o pregúntame lo que quieras.',
   r:['<b>Topo:</b> todos saben el futbolista menos uno, el topo. Hay que descubrirlo.','<b>Precio XI:</b> adivina valores de mercado y arma el once más caro.','<b>Carrera:</b> crea tu jugador y vive veinte años de carrera.','<b>Adivina el jugador:</b> me preguntas y yo solo digo sí o no. Tiene reto diario.','<b>Muerte súbita:</b> con amigos o en práctica contra jugadores virtuales.','Todos los juegos menos Carrera tienen su opción <b>Con amigos</b>.'],
   f:[['¿Qué juego me recomiendas?','recomiend|cual juego|que juego|empiezo|primero','Si estás con amigos, prueba <b>Topo</b>. Si estás solo, <b>Adivina el jugador</b> o el <b>reto diario</b>, que es rápido.'],
-     ['¿Necesito una cuenta?','cuenta|perfil|registr|iniciar sesion|login','No. Puedes jugar como invitado. Si creas un perfil en «Tu vestuario» se guardan tus cromos, récords y carreras en este celular.'],
+     ['¿Necesito una cuenta?','cuenta|perfil|registr|iniciar sesion|login','No. Puedes jugar como invitado, pero tu progreso se borra al salir. Si inicias sesión con un perfil, tus cromos, récords y carreras se quedan en este celular.'],
      ['¿Cómo juego con amigos a distancia?','distancia|online|en linea|codigo|sala|cada uno','Entra al juego y elige «Con amigos»: creas una sala y tus amigos entran con el código de 4 letras desde su celular.'],
      ['¿Qué son los cromos?','cromo|album|vestuario','Cada vez que ganas te llevas un cromo de un futbolista para tu álbum. Cuanto más ganas, más raros salen.']]},
  topo:{n:'Topo',hola:'En este juego uno de ustedes es el topo. Les explico rápido:',

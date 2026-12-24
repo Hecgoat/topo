@@ -133,7 +133,8 @@ nav#nav :is(button,a){white-space:nowrap}nav#nav a{text-decoration:none;color:va
 .story-feedback{font-size:14px;line-height:1.5;padding:10px 12px;border-left:3px solid #45cc97;background:#45cc9710;margin:12px 0}.story-feedback small{display:block;font-size:13px;margin-bottom:4px}
 .timetrack{position:relative;height:24px;border-radius:12px;margin:23px 4px;background:#ffffff28}.timetrack div{position:absolute;width:28%;height:100%;background:#36c992;border-radius:6px}.timetrack i{position:absolute;width:5px;top:-5px;bottom:-5px;background:white;border-radius:5px;transform:translateX(-50%);animation:trackRun 1.25s linear alternate infinite}
 @keyframes trackRun{from{left:0}to{left:100%}}.story-panel .choice button.story-hit{background:#8df4c2;color:#082a20;justify-content:center;font-size:18px}
-</style></head>
+</style><script src="sesion.js"></script>
+</head>
 <body>
 
 <style>
@@ -1123,7 +1124,7 @@ const ini=n=>n.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpp
 const h32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rng=s=>{let a=h32(s);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const shuffle=(arr,seed)=>{const r=seed==null?Math.random:rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v))}catch(e){}}};
+const store=(typeof window!=='undefined'&&window.TOPO_ALMACEN)||{get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v))}catch(e){}}};
 // v16: migración local sin sobrescribir el progreso de otros perfiles.
 const localOwner=()=>store.get('pcur',null)||'guest';
 const scopedKey=(k,owner=localOwner())=>`v16:${owner}:${k}`;
@@ -1652,14 +1653,14 @@ function perfil(){const p=me();let h='';
   }else if(PE.mode==='new'||PE.mode==='edit'){
     h=`<h2>${PE.mode==='edit'?'Editar perfil':'Crear perfil'}</h2>${pform()}<div class="row c" style="margin-top:20px"><button class="pri" data-p="save">${PE.mode==='edit'?'Guardar':'Crear y entrar'}</button><button data-p="cancel">Cancelar</button></div><p id="pm" class="muted" style="text-align:center" aria-live="polite"></p>`;
   }else{
-    h=`<h2>Iniciar sesión</h2><p class="muted">Elige tu perfil o crea uno. Guarda tus carreras, récords y rachas.</p>
+    h=`<h2>Iniciar sesión</h2><p class="muted">Elige tu perfil o crea uno. Sin sesión puedes jugar igual, pero tu progreso se borra al salir.</p>
     ${PF.list.length?`<div class="plist">${PF.list.map(x=>`<button data-p="in" data-id="${esc(x.id)}">${avatar(x,40)}<span><b>${esc(x.name)}</b><small>${x.club?esc(x.club):'Sin club'} · ${(x.st?.car||[]).length} carreras</small></span></button>`).join('')}</div>`:''}
     <div class="row c" style="margin-top:18px"><button class="pri" data-p="new">Crear perfil nuevo</button></div>${(GUEST.album||[]).length?`<div class="note" style="margin-top:16px">Tienes ${GUEST.album.length} cromos como invitado. Crea un perfil y se guardarán en él.</div>`+albumHTML(GUEST):''}`;
   }
   $('perfil').innerHTML=h+`<p class="muted" style="margin-top:18px;font-size:13px;text-align:center">Los perfiles se guardan en este navegador, sin contraseña. Si borras los datos del navegador o cambias de celular, no se conservan.</p>`;
 }
 function pSaveForm(){const n=(PE.name||'').trim();if(!n){$('pm').textContent='Escribe tu nombre.';$('pn').focus();return false}
-  if(PE.mode==='edit'){const p=me();p.name=n;p.color=PE.color;p.club=PE.club}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);PF.list.push({id,name:n,color:PE.color,club:PE.club,st:GUEST||{}});switchProfile(id,true);GUEST={};store.set('guest',{})}
+  if(PE.mode==='edit'){const p=me();p.name=n;p.color=PE.color;p.club=PE.club}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);PF.list.push({id,name:n,color:PE.color,club:PE.club,st:GUEST||{}});switchProfile(id,true);GUEST={};store.del?store.del('guest'):store.set('guest',{})}
   pfSave();PE.mode='';applyProfile();return true}
 function applyProfile(){const p=me();hdr();if(p){if(!S.name)S.name=p.name;if(C.ph==='setup'&&!C.name)C.name=p.name}}
 function bindPForm(root){root.addEventListener('input',e=>{const t=e.target;if(t.id==='pn')PE.name=t.value;if(t.id==='pc'){PE.club=t.value;const ok=CLUBS.find(c=>norm(c.n)===norm(t.value));$('pcrest').innerHTML=ok?crest(ok.n,40):'';if(ok)PE.club=ok.n}});
@@ -1673,7 +1674,7 @@ $('perfil').addEventListener('click',e=>{const af=e.target.closest('[data-af]');
   else if(a==='save'){if(!pSaveForm())return}
   else if(a==='in'){if(PF.list.some(p=>p.id===b.dataset.id))switchProfile(b.dataset.id)}
   else if(a==='out'){switchProfile(null)}
-  else if(a==='del'){if(!PE.del){PE.del=true}else{const del=PF.cur;PF.list=PF.list.filter(x=>x.id!==del);switchProfile(null);for(const k of ['car5','reto','racha','ibest','ibest60'])scopedSet(k,null,del);PE.del=false;pfSave();hdr()}}
+  else if(a==='del'){if(!PE.del){PE.del=true}else{const del=PF.cur;PF.list=PF.list.filter(x=>x.id!==del);switchProfile(null);for(const k of ['car5','reto','racha','ibest','ibest60'])scopedSet(k,null,del);store.sesion?.olvida(del);PE.del=false;pfSave();hdr()}}
   perfil()});
 
 // ================= INICIO, MINIJUEGOS Y BIENVENIDA =================
@@ -1693,12 +1694,12 @@ const mtile=v=>{const m=MODES[v],c=CARDS[v];return `<article class="mt" style="-
 function hub(){const p=me(),s=gst(),cont=C.ph&&!['setup','end'].includes(C.ph),retoDone=G.end,al=new Set((s.album||[]).map(c=>c.i)).size,mon=new Date().toLocaleDateString('es',{month:'short'}).replace('.','');
   $('hub').innerHTML=`<div class="vest">
    <div class="vcard">
-    <div class="vtop">${p?avatar(p,64):'<span class="avt" style="width:64px;height:64px;background:var(--fill);color:var(--soft);font-size:26px">?</span>'}<div><span class="kick">Tu vestuario</span><h2>${p?esc(p.name):'Invitado'}</h2><span class="muted">${p?(p.club?cchip(p.club):'Sin club favorito'):'Crea un perfil para guardar tus cromos y carreras'}</span></div></div>
+    <div class="vtop">${p?avatar(p,64):'<span class="avt" style="width:64px;height:64px;background:var(--fill);color:var(--soft);font-size:26px">?</span>'}<div><span class="kick">Tu vestuario</span><h2>${p?esc(p.name):'Invitado'}</h2><span class="muted">${p?(p.club?cchip(p.club):'Sin club favorito'):'Como invitado, tu progreso se borra al salir. Inicia sesión para guardarlo.'}</span></div></div>
     <div class="vstats"><div><b>${s.wins||0}</b><span>Victorias</span></div><div><b>${al}</b><span>Cromos</span></div><div><b>${s.best||0}</b><span>Mejor carrera</span></div><div><b>${(s.car||[]).length}</b><span>Carreras</span></div></div>
     <div class="row">${p?'<button class="pri" data-go="perfil">Álbum y perfil</button>':'<button class="pri" data-go="perfil">Iniciar sesión</button>'}<button data-ob>¿Primera vez?</button><button onclick="window.replayIntro&&window.replayIntro()">Ver la intro</button></div>
    </div>
    <div class="vside">
-    ${(()=>{const k=store.get('car2',null),q=k&&k.p&&!k.fin&&k.p.club;return q?`<a href="carrera.html" class="qc big"><span class="ico" style="background:#0a84ff">C</span><span><span class="kick">Continúa tu carrera</span><b>${esc(k.p.name)}</b><small>${k.p.age} años · ${esc(k.p.club)}</small></span></a>`:''})()}
+    ${(()=>{const k=store.get(store.sesion?store.sesion.clave('car2'):'car2',null),q=k&&k.p&&!k.fin&&k.p.club;return q?`<a href="carrera.html" class="qc big"><span class="ico" style="background:#0a84ff">C</span><span><span class="kick">Continúa tu carrera</span><b>${esc(k.p.name)}</b><small>${k.p.age} años · ${esc(k.p.club)}</small></span></a>`:''})()}
     ${(()=>{const d=store.get('adv-diario',null),t=new Date(),k=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,done=d&&d.day===k;return `<a href="adivina.html#diario" class="qc big"><span class="cal"><b>${t.getDate()}</b><small>${esc(mon)}</small></span><span><span class="kick">Reto de hoy en Adivina</span><b>${done?(d.won?'¡Acertado en '+d.q+' preguntas!':'Hoy no salió'):'Pendiente'}</b><small>${done?'Mañana, otro jugador':'El mismo jugador para todo el mundo'}</small></span></a>`})()}
    </div></div>`;
   const hh=$('hello');if(hh)hh.innerHTML=p?`Hola, ${esc(p.name.split(' ')[0])}. Esta noche <em>juegas tú</em>.`:'Se encienden los focos. Esta noche <em>juegas tú</em>.'}
@@ -2096,7 +2097,7 @@ function loadCareer(){const c=scopedGet('car5',null)||{ph:'setup'};return c.ph!=
 let C=loadCareer();
 const CS=()=>{limitCareerRatings();scopedSet('car5',C)};
 function limitCareerRatings(){if(C.ph==='setup')return;C.pot=Math.max(50,Math.min(99,Math.round(C.pot||77)));C.ovr=Math.max(50,Math.min(97,C.pot,Math.round(C.ovr||60)))}
-function switchProfile(next,adopt=false){const prev=localOwner();CS();if(adopt&&prev==='guest'){for(const k of ['car5','reto','racha','ibest','ibest60']){const v=scopedGet(k,undefined,prev);if(v!==undefined){scopedSet(k,v,next);scopedSet(k,null,prev)}}scopedSet('car5',{ph:'setup'},prev);scopedSet('reto',{},prev);scopedSet('racha',{n:0,last:0},prev);scopedSet('ibest',0,prev);scopedSet('ibest60',0,prev)}PF.cur=next;pfSave();if(prev!==localOwner()){cancelI();Object.assign(I,{run:false,over:false,streak:0,t:60,sc:0,best:scopedGet('ibest',0)||0,best60:scopedGet('ibest60',0)||0});inew();intruso();loadDaily();reto();C=loadCareer();qT.forEach(clearTimeout);qT=[];TM.run=false;if(!L.code&&!A.code)S.name=me()?.name||'';applyProfile();carrera()}else applyProfile()}
+function switchProfile(next,adopt=false){const prev=localOwner();CS();if(adopt&&prev==='guest'){for(const k of ['car5','reto','racha','ibest','ibest60']){const v=scopedGet(k,undefined,prev);if(v!==undefined){scopedSet(k,v,next);scopedSet(k,null,prev)}}scopedSet('car5',{ph:'setup'},prev);scopedSet('reto',{},prev);scopedSet('racha',{n:0,last:0},prev);scopedSet('ibest',0,prev);scopedSet('ibest60',0,prev)}const SE=store.sesion;if(next&&SE&&prev==='guest')SE.adoptaCarrera(next);PF.cur=next;pfSave();if(prev!==localOwner()){cancelI();Object.assign(I,{run:false,over:false,streak:0,t:60,sc:0,best:scopedGet('ibest',0)||0,best60:scopedGet('ibest60',0)||0});inew();intruso();loadDaily();reto();C=loadCareer();qT.forEach(clearTimeout);qT=[];TM.run=false;if(!L.code&&!A.code)S.name=me()?.name||'';applyProfile();carrera()}else applyProfile()}
 
 const Rn=tag=>rng(C.seed+':'+C.k+':'+tag)();
 const pickT=(t,tag,not=[])=>{t=Math.min(5,Math.max(1,t));const l=CLUBS.filter(c=>!c.fixture&&c.t===t&&c.n!==C.club&&!not.includes(c.n));return l[Math.floor(Rn(tag)*l.length)]};

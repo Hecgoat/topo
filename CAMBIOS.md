@@ -156,3 +156,4 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Página nueva campo.html: partido suelto sin tocar la carrera.
 - Las partidas guardadas con la carrera anterior continúan.
 - Pruebas: `node qa/carrera/desmarque.cjs` y `node qa/carrera/motor.cjs`.
+- Sesión: como invitado el progreso se borra al cerrar la pestaña; con perfil iniciado se queda (sesion.js). Prueba: `python3 qa/carrera/sesion.py`.

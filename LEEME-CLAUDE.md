@@ -3,7 +3,7 @@ Abre la carpeta raíz del proyecto y ejecuta `python3 -m http.server 8080`. Visi
 
 La portada y los seis modos están en index.html. Precio XI tiene también una página independiente en precio-xi.html. La base de precios está en un solo archivo, precio-mercado.js, que cargan las dos páginas: los valores se cambian solo ahí. Las reglas y posiciones siguen programadas en cada página, así que mantenlas sincronizadas. En la portada y antes de empezar se muestran solo las posiciones del 4-3-3. Los precios están documentados en market-2026.json.
 
-Los archivos necesarios para la web son index.html, precio-xi.html, precio-mercado.js, jugadores.js, carrera.html, campo.html, partido/, fotos/, escudos-prev.js, football-reference.js, football-reference.json, adivina.html, datos-extra.js, topo-ayuda.js, mascota/topo-svg.js, estadio.webp y tarjeta.webp.
+Los archivos necesarios para la web son index.html, precio-xi.html, precio-mercado.js, jugadores.js, sesion.js, carrera.html, campo.html, partido/, fotos/, escudos-prev.js, football-reference.js, football-reference.json, adivina.html, datos-extra.js, topo-ayuda.js, mascota/topo-svg.js, estadio.webp y tarjeta.webp.
 
 Adivina el jugador (adivina.html) reemplaza a Intruso y al Reto diario: el Topo piensa en un futbolista conocido y solo responde sí o no sobre país, continente, posición, época y clubes. Funciona sin internet, con reglas, sin una IA externa. La base de jugadores está en jugadores.js (compartida con la portada).
 
