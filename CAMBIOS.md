@@ -165,3 +165,10 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Cada jornada dice qué hiciste: titular, suplente con minutos, no jugaste, lesionado o sancionado, con goles, asistencias y nota.
 - Los suplentes también entran desde el banquillo y suman partidos.
 - Sin calendario de internet, las ligas grandes tienen todos sus equipos y la temporada dura 34 o 38 jornadas.
+
+## Dibujos, estadísticas, logros, finanzas e inesperados
+- 8 dibujos en el campo, con y sin balón. Cada club usa el suyo y se puede cambiar en pleno partido; el rival también cambia.
+- Pestaña Estadísticas: temporada y carrera, últimas notas, goles y media por año, rivales y tabla por temporadas.
+- Logros por puesto, con progreso, vitrina y los más cercanos.
+- Finanzas en cuatro apartados: resumen, invertir, negocios y compras. Contrato de botas, seguro de lesiones y ayudas a la familia.
+- 27 eventos nuevos; a veces salen dos seguidos.

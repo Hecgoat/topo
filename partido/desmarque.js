@@ -17,7 +17,8 @@ function nuevo(o){
  if(o.molestia){const i=g.findIndex(x=>x.min>=o.molestia);g.splice(i<0?g.length:i,0,{q:'molestia',min:o.molestia})}
  return {gf:o.gf||0,gc:o.gc||0,en:o.en??100,amar:!!o.amar,lu:d>=1?1:0,lr:d<=-1?1:0,riesgo:0,dec:0,min:desde,orden,usadas:[],riv:{...o.riv},mio:{...o.mio},foco:{},cuenta:{},diez:false,guion:g,prog:null};
 }
-const planDe=b=>({linea:b.line>=7?'alta':b.line<=0?'baja':'media',hombre:b.mark>.72,presion:b.press>=.78,junto:b.compact>=.92,ancho:b.width>=1.1,estilo:b.width>1.08?'ancho':b.direct>.75?'contra':'directo'});
+const planDe=b=>({linea:b.line>=7?'alta':b.line<=0?'baja':'media',hombre:b.mark>.72,presion:b.press>=.78,junto:b.compact>=.92,ancho:b.width>=1.1,estilo:b.width>1.08?'ancho':b.direct>.75?'contra':'directo',dibujo:b.formation});
+const DIBUJOS={'4-3-3':'tres arriba y extremos abiertos','4-4-2':'dos líneas de cuatro y dos puntas','4-2-3-1':'doble pivote y un mediapunta','4-1-4-1':'un pivote por delante de la defensa','5-3-2':'cinco atrás y dos puntas','5-4-1':'cinco atrás y uno arriba','3-4-3':'tres atrás y tres arriba','3-5-2':'tres centrales y carrileros'};
 function montar(box,cfg){
  const o=cfg,atacante=()=>cfg.pos==='DEL'||cfg.pos==='MED';let J=null,E=null,V=null,turno=0,listoFin=null;const KU=cfg.kits.us,KT=cfg.kits.them;
  box.classList.add('ds');box.innerHTML='<div class="ds-est"><span>Energía <b data-k="en"></b></span><span>Llegadas <b data-k="ll"></b></span><span>Rival <b data-k="lr"></b></span><span data-k="tj" class="ama" hidden>Amarilla</span></div><div class="ds-cuerpo"><canvas data-k="cv" role="img" aria-label="Campo visto desde arriba. Arrastra desde tu ficha para dibujar una carrera."></canvas><canvas data-k="pt" hidden role="img" aria-label="Portería. Arrastra desde el balón hasta donde quieres tirar."></canvas><div class="ds-panel" data-k="panel"><section data-k="dec" hidden><header><p class="kic" data-k="kic"></p><h2 data-k="nom"></h2><p data-k="txt"></p></header><p data-k="pista"></p><div data-k="ops" class="ds-ops"></div></section><section data-k="juego" hidden><header><p class="kic" data-k="vn"></p><h2 data-k="vh"></h2><p data-k="vd"></p></header><div class="seg" data-k="seg" hidden></div><button type="button" data-k="ir" class="ppal"></button><div data-k="vops"></div><p class="ds-sit"><span data-k="vt"></span></p></section><section data-k="res" hidden aria-live="polite"><h2 data-k="rt"></h2><p data-k="rx"></p><p data-k="rm"></p><div data-k="ef"></div><div data-k="fx"></div><div data-k="sig"></div></section></div></div>';
@@ -113,6 +114,19 @@ const describe=d=>[d.linea==='alta'?'defiende muy arriba':d.linea==='baja'?'se e
 const mueve=(d,n)=>{d.linea=LIN[cl(LIN.indexOf(d.linea)+n,0,2)]};
 const T_=(n,d,f,r)=>({n,d,f,r});
 const TAC=[
+ {id:'secierran',q:'El rival se cierra con cinco atrás',on:m=>atacante()&&m.min>60&&m.gf<m.gc&&m.riv.dibujo!=='5-4-1',p:2,ev:m=>{m.riv.dibujo='5-4-1'},t:'Quitan un punta, meten un central y pasan a 5-4-1.',o:[
+  T_('Dos puntas contra tres centrales','Pasar a 4-4-2',m=>{m.mio.dibujo='4-4-2';m.foco.fondo=2;m.riesgo++},'Un compañero se junta contigo arriba. Más remate y menos gente en el medio.'),
+  T_('Carrileros muy arriba','Pasar a 3-5-2',m=>{m.mio.dibujo='3-5-2';m.mio.ancho=true;m.foco.banda=2.4},'Los obligas a defender los costados. Atrás se quedan tres.'),
+  T_('Mover el balón con paciencia','Mantener el dibujo',m=>{m.foco.organizado=2;m.riv.junto=false},'De tanto bascular aparecen huecos.')]},
+ {id:'rivaldibujo',q:'El rival cambia de dibujo',on:m=>m.min>30&&m.riv.dibujo!=='3-5-2',t:'Pasan a 3-5-2: carrileros altos y un hombre más en el medio.',ev:m=>{m.riv.dibujo='3-5-2'},o:[
+  T_('Atacar la espalda del carrilero','Los costados quedan libres',m=>{m.mio.ancho=true;m.foco.banda=2.2},'Con tres centrales, las bandas quedan libres si llegan rápido.'),
+  T_('Igualar el medio','Pasar a 4-1-4-1',m=>{m.mio.dibujo='4-1-4-1';m.riesgo--},'Dejan de tener superioridad por dentro. Arriba queda uno solo.'),
+  T_('Uno para cada uno','Marca al hombre',m=>{m.mio.hombre=true;m.en-=5},'Nadie recibe cómodo. Se corre más.')]},
+ {id:'dibujo',q:'¿Con qué dibujo seguimos?',on:m=>m.min>35&&!!m.mio.dibujo,p:1.5,t:'El técnico pregunta desde la banda. Tú eres quien lo ve de cerca.',get o(){return [
+  T_('4-3-3','Extremos abiertos',m=>{m.mio.dibujo='4-3-3';m.mio.ancho=true},'El campo se hace ancho.'),
+  T_('4-4-2','Dos líneas y dos puntas',m=>{m.mio.dibujo='4-4-2';m.mio.junto=true},'Orden sin balón y compañía arriba.'),
+  T_('4-2-3-1','Un mediapunta entre líneas',m=>{m.mio.dibujo='4-2-3-1';m.foco.frontal=1.8},'Más pases por dentro, cerca del área.'),
+  T_('5-3-2','Proteger el área y salir',m=>{m.mio.dibujo='5-3-2';mueve(m.mio,-1);m.riesgo--;m.foco.contra=1.6},'Les cuesta entrar. Atacan con menos gente.')].filter(q=>q.n!==J.mio.dibujo)}},
  {id:'presion',q:'Aprietan arriba y no salen limpios',on:m=>atacante()&&m.riv.presion,t:'Cada vez que tu central recibe, le saltan dos.',o:[
   T_('Atraerlos y salir por dentro','Tocar en corto hasta que muerdan',m=>{m.foco.salida=3;m.foco.contra=1.5},'Verás más jugadas con la presión rival encima y campo libre detrás.'),
   T_('Saltar líneas en largo','Directo a los de arriba',m=>{m.foco.salida=.2;m.foco.organizado=1.8;m.riv.presion=false},'Dejan de apretar: ya no les sirve. Tendrás más tiempo con balón y menos espacio.'),
@@ -231,8 +245,8 @@ const TAC=[
   T_('Seguir en corto','Confiar en la calidad',m=>{m.riesgo++;m.foco.robo=1.8},'Si superan la presión, tu equipo sale lanzado.'),
   T_('Alternar corto y largo','No ser previsibles',m=>{m.foco.robo=.6},'Dejan de saltar con todo.'),
   T_('Balón fuera','Primero, no regalar',m=>{m.foco.robo=.2;m.foco.organizado=1.6;m.riesgo--},'Ni errores ni ataques. El balón vuelve pronto.')]},
- {id:'cambiorival',q:'El rival mete tres delanteros',on:m=>!atacante()&&m.min>55&&m.gf>=m.gc,p:2,t:'Van con todo a por el gol.',o:[
-  T_('Meter un central más','Cinco atrás',m=>{mueve(m.mio,-1);m.mio.junto=true;m.riesgo--},'Siempre hay uno libre. Te encierran.'),
+ {id:'cambiorival',q:'El rival mete tres delanteros',on:m=>!atacante()&&m.min>55&&m.gf>=m.gc,p:2,ev:m=>{m.riv.dibujo='3-4-3'},t:'Van con todo a por el gol.',o:[
+  T_('Meter un central más','Cinco atrás',m=>{mueve(m.mio,-1);m.mio.junto=true;m.mio.dibujo='5-4-1';m.riesgo--},'Pasan a 5-4-1. Siempre hay uno libre, pero te encierran.'),
   T_('Aguantar cuatro y salir','Castigar los huecos',m=>{m.lu=Math.min(3,m.lu+1);m.foco.contra=1.6},'Dejaron un hueco enorme atrás. Un golpe y se acaba.'),
   T_('Cortar el ritmo','Faltas lejos y calma',m=>{m.lr=Math.max(0,m.lr-1);m.foco.falta=1},'El partido se para cada minuto.')]},
  {id:'cobertura',q:'Tu compañero de zaga sufre',on:m=>!atacante()&&m.min>25,t:'Lo han superado dos veces seguidas por velocidad.',o:[
@@ -292,7 +306,7 @@ const TAC=[
   T_('Ir por dentro','Atacar el hueco del expulsado',m=>{m.foco.frontal=2.5;m.foco.organizado=1.6},'El sitio que falta está entre sus medios.'),
   T_('Presionar su salida','Uno para cada uno',m=>{m.foco.robo=3;m.en-=8},'No tienen pase libre. Robarás arriba.')]}
 ];
-const PREVIA=()=>{const d=J.riv;return {q:'Antes de salir',t:cfg.them+' '+describe(d).slice(0,3).join(', ')+'.',o:atacante()?[
+const PREVIA=()=>{const d=J.riv;return {q:'Antes de salir',t:cfg.them+' '+(d.dibujo?'juega con '+d.dibujo+' ('+DIBUJOS[d.dibujo]+'), ':'')+describe(d).slice(0,3).join(', ')+'.'+(J.mio.dibujo?' Tu equipo sale con '+J.mio.dibujo+'.':''),o:atacante()?[
   T_('Atacar su espalda','Rupturas y contras',m=>{m.foco.contra=2;m.foco.salida=1.5},d.linea==='alta'?'Buena lectura: ahí tienen todo el campo libre.':'Con la línea tan atrás habrá pocos metros. Tendrás que elegir muy bien.'),
   T_('Juntarnos entre líneas','Recibir a la espalda de sus medios',m=>{m.foco.organizado=2;m.foco.frontal=1.6},d.junto?'Por dentro cierran bien. Harán falta amagos para abrirlos.':'Dejan huecos por dentro. Buen sitio para hacer daño.'),
   T_('Ir por las bandas','Estirar y centrar',m=>{m.mio.ancho=true;m.foco.banda=2.2;m.foco.fondo=1.6},d.junto?'Buena lectura: cierran el centro y descuidan los costados.':'Tendrás campo por fuera, aunque ellos también se abren.'),
@@ -313,12 +327,12 @@ const DESCANSO=()=>({q:'Descanso',t:(J.gf>J.gc?'Vas ganando. ':J.gf<J.gc?'Vas pe
 function tactica(g){
  turno++;V=null;let c;if(!g||!g.id){const q=g.q;if(q==='previa'||q==='descanso')g.id=q;else{const l=TAC.filter(t=>!J.usadas.includes(t.id)&&t.on(J)),m=Math.max(...l.map(t=>t.p||1));const t=azar(l.filter(t=>(t.p||1)===m));if(!t){J.prog=null;return listoFin?.(true)}J.usadas.push(t.id);t.ev?.(J);g.id=t.id}J.prog=g;cfg.guarda()}
  c=g.id==='previa'?PREVIA():g.id==='descanso'?DESCANSO():TAC.find(t=>t.id===g.id);
- barra();$('juego').hidden=true;$('dec').hidden=false;$('res').hidden=true;$('kic').textContent=g.id==='previa'?'Plan de partido':g.id==='descanso'?'Vestuario':'Decisión táctica';$('nom').textContent=c.q;$('txt').textContent=c.t+(g.id==='previa'&&cfg.aviso?' '+cfg.aviso:'');$('pista').hidden=true;pizarra();
+ barra();$('juego').hidden=true;$('dec').hidden=false;$('res').hidden=true;$('kic').textContent=g.id==='previa'?'Plan de partido':g.id==='descanso'?'Vestuario':'Decisión táctica';$('nom').textContent=c.q;$('txt').textContent=c.t+(g.id!=='previa'&&J.mio.dibujo&&J.riv.dibujo?' Dibujos: '+cfg.us+' '+J.mio.dibujo+', '+cfg.them+' '+J.riv.dibujo+'.':'')+(g.id==='previa'&&cfg.aviso?' '+cfg.aviso:'');$('pista').hidden=true;pizarra();
  $('ops').replaceChildren(...c.o.map(q=>boton(q.n,q.d,()=>{const a=JSON.stringify(J.riv);J.dec++;q.f(J);J.en=cl(J.en,0,100);J.riesgo=cl(J.riesgo,-1,2);J.prog=null;cfg.anota({min:J.min,choice:c.q+' '+q.n,txt:q.r,ok:true});cfg.guarda();barra();pizarra();
-  $('dec').hidden=true;$('res').hidden=false;$('res').className='medio';$('rt').textContent=q.n;$('rx').textContent=q.r;$('rm').hidden=a===JSON.stringify(J.riv);$('rm').textContent='Ahora '+cfg.them+' '+describe(J.riv).slice(0,3).join(', ')+'.';$('ef').replaceChildren();$('fx').innerHTML='';sigue('Al campo')})));$('panel').scrollTop=0;
+  $('dec').hidden=true;$('res').hidden=false;$('res').className='medio';$('rt').textContent=q.n;$('rx').textContent=q.r;$('rm').hidden=a===JSON.stringify(J.riv);$('rm').textContent='Ahora '+cfg.them+' '+(J.riv.dibujo?'juega con '+J.riv.dibujo+', ':'')+describe(J.riv).slice(0,3).join(', ')+'.';$('ef').replaceChildren();$('fx').innerHTML='';sigue('Al campo')})));$('panel').scrollTop=0;
 }
 // La pizarra enseña cómo quedan colocados los dos equipos con el plan actual.
-function pizarra(){const S=C.crea({tipo:'organizado',pos:cfg.pos,def:atacante()?J.riv:J.mio,ata:atacante()?J.mio:{ancho:J.riv.estilo==='ancho'},semilla:7,diez:J.diez&&atacante()});ponS(S);E.cam=52.5;mide();E.cam=camara({x:atacante()?66:39,y:34});dibuja()}
+function pizarra(){const S=C.crea({tipo:'organizado',pos:cfg.pos,def:atacante()?J.riv:J.mio,ata:atacante()?J.mio:{ancho:J.riv.estilo==='ancho',dibujo:J.riv.dibujo},semilla:7,diez:J.diez&&atacante()});ponS(S);E.cam=52.5;mide();E.cam=camara({x:atacante()?66:39,y:34});dibuja()}
 // ───── Jugadas en vivo: tú dibujas la carrera.
 
 const EJES=(p)=>V&&V.flip?{x:105-p.x,y:p.y}:{x:p.x,y:p.y};
@@ -327,7 +341,7 @@ function ponS(S){const flip=!atacante(),n=nums(S),P={};for(const p of S.P){P[p.i
 const elegirTipo=()=>{if(J.fijo)return J.fijo;const w={organizado:1.3,banda:1,fondo:.8,contra:1,robo:.7,frontal:1,salida:.5,cerrado:.4,corner:.8,falta:atacante()?.6:0},f=J.foco,d=J.riv;if(atacante()){if(d.linea==='baja'){w.cerrado=1.6;w.contra=.5}if(d.linea==='alta')w.contra=1.4;if(d.presion)w.salida=1.2}if(!atacante()){const e=d.estilo;w[e==='contra'?'contra':e==='ancho'?'banda':'frontal']*=2;w.salida=0;w.cerrado=0}for(const k in f)w[k]*=f[k];if(V0.ult)w[V0.ult]*=.12;let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){r-=w[k];if(r<=0)return k}return 'organizado'};
 const V0={ult:null};
 function viva(g){
- turno++;const ata=atacante();if(!g){const t=elegirTipo();V0.ult=t;g={q:'viva',tipo:t,semilla:1+Math.floor(Math.random()*1e6),con:ata&&Math.random()<.2,vel:.86+.14*J.en/100,def:{...(ata?J.riv:J.mio)},ata:{...(ata?J.mio:{ancho:J.riv.estilo==='ancho'})},diez:!!J.diez&&ata,calma:.45*Math.max(0,(ata?J.gf-J.gc:J.gc-J.gf)-2),acc:[]};J.prog=g;cfg.guarda()}
+ turno++;const ata=atacante();if(!g){const t=elegirTipo();V0.ult=t;g={q:'viva',tipo:t,semilla:1+Math.floor(Math.random()*1e6),con:ata&&Math.random()<.2,vel:.86+.14*J.en/100,def:{...(ata?J.riv:J.mio)},ata:{...(ata?J.mio:{ancho:J.riv.estilo==='ancho',dibujo:J.riv.dibujo})},diez:!!J.diez&&ata,calma:.45*Math.max(0,(ata?J.gf-J.gc:J.gc-J.gf)-2),acc:[]};J.prog=g;cfg.guarda()}
  const t=g.tipo,S=C.crea({tipo:t,pos:cfg.pos,def:g.def,ata:g.ata,semilla:g.semilla,con:g.con,vel:g.vel,diez:g.diez,calma:g.calma,hab:cfg.hab,talla:cfg.talla,nivel:cfg.nivel,quimica:cfg.quimica});
  V={S,flip:!ata,pts:[],tipo:t,hist:[],lineas:0,espalda:0,carr:0,pases:0,arr:0,off:0};ponS(S);barra();$('dec').hidden=true;$('res').hidden=true;$('juego').hidden=false;mide();
  const T=C.TIPOS[t];$('vn').textContent=ata?T.n:({organizado:'El rival prepara el ataque',banda:'Te atacan por la banda',fondo:'Llegan a línea de fondo',contra:'Contraataque rival',robo:'Pérdida en tu campo',frontal:'Balón en tu frontal',corner:'Córner en contra',falta:'Falta lateral en contra'})[t]||T.n;if(J.min>90)$('vn').textContent='Última jugada. '+$('vn').textContent;

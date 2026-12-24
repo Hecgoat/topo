@@ -19,6 +19,26 @@ const TIPOS={
  falta:{n:'Falta lateral',b:[82,88],y:[20,25],t:'Centro al área con todos esperando. Sorprende con tu arranque.',area:1,parado:1},
  cerrado:{n:'Rival encerrado',b:[70,75],y:[-18,18],t:'Defienden todos cerca de su área.',baja:1}
 };
+// Dibujos. Sin balón: [línea], [medios: ancho, profundidad], [puntas: ancho, metros por detrás del balón].
+const SIN={
+ '4-4-2':[[-18,-6,6,18],[[-16,-1],[-5.5,0],[5.5,0],[16,-1]],[[-7,10],[8,5]]],
+ '4-3-3':[[-18,-6,6,18],[[-11,-.5],[0,1.5],[11,-.5]],[[-18,4],[0,9],[18,4]]],
+ '4-2-3-1':[[-18,-6,6,18],[[-6,1.5],[6,1.5],[-16,-4],[0,-5],[16,-4]],[[0,9]]],
+ '4-1-4-1':[[-18,-6,6,18],[[0,2.5],[-17,-3],[-6,-3],[6,-3],[17,-3]],[[0,9]]],
+ '5-3-2':[[-23,-11.5,0,11.5,23],[[-11,-1],[0,0],[11,-1]],[[-7,10],[8,5]]],
+ '5-4-1':[[-23,-11.5,0,11.5,23],[[-16,-1],[-5.5,0],[5.5,0],[16,-1]],[[0,9]]],
+ '3-4-3':[[-12,0,12],[[-21,-1],[-6,0],[6,0],[21,-1]],[[-18,4],[0,9],[18,4]]],
+ '3-5-2':[[-12,0,12],[[-23,-1],[-10,-1.5],[0,1.5],[10,-1.5],[23,-1]],[[-7,10],[8,5]]]};
+// Con balón, el mismo jugador (u0–u9) ocupa otro sitio según el dibujo. Lo que no está aquí queda como en el 4-3-3.
+const TRES={u0:[-20,-12],u1:[-22,0],u2:[-20,12]};
+const CON={
+ '4-4-2':{u5:[3],u6:['p',-2.5,0,'del'],u7:['m',8,-23,'med'],u9:['m',8,23,'med']},
+ '4-2-3-1':{u5:[-3],u6:['e',9,0,'med'],u7:['p',-5,-24],u9:['p',-5,24]},
+ '4-1-4-1':{u4:[-10],u7:['m',11,-25,'med'],u9:['m',11,25,'med']},
+ '5-3-2':{...TRES,u3:['p',-2.5,0,'del'],u7:['m',1,-27,'med'],u9:['m',1,27,'med']},
+ '3-5-2':{...TRES,u3:['p',-2.5,0,'del'],u7:['m',8,-27,'med'],u9:['m',8,27,'med']},
+ '3-4-3':{...TRES,u3:['m',2,-26,'med'],u6:['m',2,26,'med'],u7:['p',-2,-17],u9:['p',-2,17]},
+ '5-4-1':{...TRES,u3:['m',-9,-26,'def'],u6:['m',-9,26,'def'],u7:['m',7,-18,'med'],u9:['m',7,18,'med']}};
 function crea(o){
  const r=rng((o.semilla||1)*7919+17);for(let i=0;i<4;i++)r();const R=(a,b)=>a+r()*(b-a),T=TIPOS[o.tipo],riv=o.def,ata=o.ata||{},lado=r()<.5?-1:1;
  const bx=R(...T.b),by=cl(34+lado*R(...T.y),4,64),P=[];
@@ -26,9 +46,9 @@ function crea(o){
  // Defiende t=1
  let L=LINEA[riv.linea];if(T.alta)L=Math.min(L,64)+R(-1,2);else if(T.baja)L=Math.max(L,88);L=cl(Math.max(L+(bx-60)*.45,bx+7),0,99)+R(-1,1);if(T.area)L=o.tipo==='falta'?Math.max(94,bx+6):cl(bx+2,97,99);
  const w=(riv.junto?.84:1)*(T.ancho||1),c1=34+(by-34)*(riv.junto?.5:.36),c2=34+(by-34)*.55;
- [-18,-6,6,18].forEach((d,i)=>add('r'+i,1,L+(Math.abs(d)>10?-1.2:.4),c1+d*w,'def'));
- const mx=cl(L-(riv.junto?8:11),bx+(T.area?-9:2.5),L-5);[-16,-5.5,5.5,16].forEach((d,i)=>add('r'+(4+i),1,mx+(Math.abs(d)>10?-1:0),c2+d*w,'med'));
- [-7,8].forEach((d,i)=>add('r'+(8+i),1,bx-(i?10:5),34+(by-34)*.4+d,'del'));
+ const F=SIN[riv.dibujo]||SIN['4-4-2'];let k=0;F[0].forEach(d=>add('r'+k++,1,L+(Math.abs(d)>12?-1.2:.4),c1+d*w,'def'));
+ const mx=cl(L-(riv.junto?8:11),bx+(T.area?-9:2.5),L-5);F[1].forEach(([d,e])=>add('r'+k++,1,Math.min(mx+e,L-3.5),c2+d*w,'med'));
+ F[2].forEach(([d,e])=>add('r'+k++,1,bx-e,34+(by-34)*.4+d,'del'));
  P.push({id:'rg',t:1,x:T.area?103.6:cl(L+13,95,102.5),y:34+(by-34)*.09,vx:0,vy:0,gk:true});
  if(T.roto){const q=P.filter(p=>p.t&&!p.gk&&p.rol!=='del').sort((a,b)=>a.x-b.x).slice(0,T.roto);q.forEach((p,i)=>{p.x=cl(bx-R(3,13),5,100);p.y=cl(p.y+R(-4,4),4,64);p.roto=true})}
  // Ataca t=0: dibujo 4-3-3
@@ -36,9 +56,10 @@ function crea(o){
  const lin=Math.max(...P.filter(p=>p.t&&!p.gk).map(p=>p.x)),nd=Math.min(lin-.8,bx+22);
  add('u4',0,T.parado?80:bx-7,34+(by-34)*.4,'med');add('u5',0,cl(bx+4,0,lin-4),cl(by>34?by-17:by-13,6,60),'med');add('u6',0,cl(bx+4,0,lin-4),cl(by>34?by+13:by+17,8,62),'med');
  add('u7',0,nd-2,34-25*ab,'del');add('u8',0,nd,34+(by-34)*.12,'del');add('u9',0,nd-2,34+25*ab,'del');P.push({id:'ug',t:0,x:6,y:34,vx:0,vy:0,gk:true});
+ {const G=CON[ata.dibujo],ce=by>34?-1:1;for(const id in G||{}){const q=P.find(p=>p.id===id),a=G[id];if(typeof a[0]==='number'){q.x=cl(bx+a[0],6,lin-4);if(a.length>1)q.y=34+(by-34)*.25+a[1]}else{const [t,x,y,rol]=a;q.x=t==='p'?nd+x:cl(bx+x,6,lin-3);q.y=y?34+y*(Math.abs(y)>20?ab:1):t==='p'?34+(by-34)*.12+ce*11:34+(by-34)*.3+ce*5;q.y=cl(q.y,2.5,65.5);if(rol)q.rol=rol}}if(!T.parado&&(ata.dibujo==='4-2-3-1'))P.find(p=>p.id==='u5').y=cl(34+(by-34)*.4+ce*12,6,62)}
  if(T.area){const u=k=>P.find(p=>p.id===k);u('u8').x=R(93,95);u('u8').y=34+lado*R(0,4);u('u5').x=R(83,87);u('u6').x=R(82,86);u('u5').y=34-R(2,8);u('u6').y=34+R(2,8);const l=u(lado<0?'u9':'u7');l.x=R(91,94);l.y=34-lado*R(9,13)}
  const id=k=>P.find(p=>p.id===k);let me;
- if(o.pos==='DEL')me=id('u8');else if(o.pos==='MED')me=id(by>34?'u5':'u6');else if(o.pos==='DEF')me=P.filter(p=>p.t&&p.rol==='def').sort((a,b)=>Math.abs(a.y-by)-Math.abs(b.y-by))[1];else me=id('rg');
+ if(o.pos==='DEL')me=id('u8');else if(o.pos==='MED')me=id(ata.dibujo==='4-2-3-1'?'u6':['4-4-2','3-4-3','5-4-1'].includes(ata.dibujo)?'u5':by>34?'u5':'u6');else if(o.pos==='DEF')me=P.filter(p=>p.t&&p.rol==='def').sort((a,b)=>Math.abs(a.y-by)-Math.abs(b.y-by))[1];else me=id('rg');
  // El que lleva el balón: el compañero de campo más cercano que no seas tú
  let h=o.con&&!me.t?me:P.filter(p=>!p.t&&!p.gk&&p!==me&&p.id!=='u8').sort((a,b)=>Math.hypot(a.x-bx,a.y-by)-Math.hypot(b.x-bx,b.y-by))[0];h.x=bx;h.y=by;
  if(o.con&&h===me){me.x=o.pos==='DEL'?cl(bx+6,0,lin-3):bx}
