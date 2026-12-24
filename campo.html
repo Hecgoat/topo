@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TOPO · Partido suelto</title>
-<link rel="stylesheet" href="partido/desmarque.css?v=10">
+<link rel="stylesheet" href="partido/desmarque.css?v=11">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;color:#edf5ee;background:#0d191c}[hidden]{display:none!important}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ffdc61;outline-offset:2px}
@@ -21,7 +21,7 @@ ol{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #2b
 <p id="aviso" role="status"></p><button type="button" class="jugar" id="jugar">Jugar</button></main>
 <main id="cancha" hidden><div class="bar"><b id="marca">0 – 0</b><i id="min"></i><span id="quien"></span><button type="button" id="salir">Salir</button></div><div id="hueco"></div></main>
 <main class="caja" id="informe" hidden><h1 id="it"></h1><p id="ix"></p><ol id="il"></ol><button type="button" class="jugar" id="otra">Jugar otro</button><a href="./carrera.html">Volver a la carrera</a></main>
-<script src="partido/tactica.js?v=10"></script><script src="partido/clubes.js?v=10"></script><script src="partido/campo-motor.js?v=10"></script><script src="partido/momentos.js?v=10"></script><script src="partido/desmarque.js?v=10"></script>
+<script src="partido/tactica.js?v=11"></script><script src="partido/clubes.js?v=11"></script><script src="partido/campo-motor.js?v=11"></script><script src="partido/momentos.js?v=11"></script><script src="partido/desmarque.js?v=11"></script>
 <script>{
 const LISTA=new Map(Object.values(CLUBES).flat().map(([n,a,b])=>[n,{a,b}]));
 const RGB=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]},lejos=(a,b)=>Math.hypot(...RGB(a).map((x,i)=>x-RGB(b)[i])),luz=h=>{const [r,g,b]=RGB(h);return r*.3+g*.59+b*.11};
@@ -42,7 +42,7 @@ $('jugar').onclick=async()=>{
  st.club=$('club').value;st.rival=$('rival').value;st.num=num();guarda();const fam=[...LISTA.keys()].filter(n=>n!==st.club),riv=st.rival||fam[Math.floor(Math.random()*fam.length)],yo=++tok,log=[];let nota=6.4,go=0,as=0,ata=0;
  const ku=kitDe(st.club),kt=kitRival(riv,ku),plan=n=>DESMARQUE.planDe(TACTICA.philosophy(n,2026));$('quien').textContent=st.club+' – '+riv;ver('cancha');const box=document.createElement('section');$('hueco').replaceChildren(box);
  const J=DESMARQUE.nuevo({pos:st.pos,vistas:st.vistas,riv:plan(riv),mio:plan(st.club)});
- D=DESMARQUE.montar(box,{us:st.club,them:riv,pos:st.pos,num:st.num,nivel:3.5,hab:{ritmo:80,tiro:80,pase:80,defensa:80,reflejos:84},kits:{us:ku,them:kt},guarda(){},vista:id=>{st.vistas=[...st.vistas.filter(x=>x!==id),id].slice(-9);guarda()},
+ D=DESMARQUE.montar(box,{us:st.club,them:riv,pos:st.pos,num:st.num,nivel:3.5,hab:{ritmo:80,tiro:80,pase:80,defensa:80,reflejos:84},kits:{us:ku,them:kt},guarda(){},vista:id=>{st.vistas=[...st.vistas.filter(x=>x!==id),id].slice(-14);guarda()},
   marca:j=>{$('marca').textContent=j.gf+' – '+j.gc;$('min').textContent=j.min+'′'},anota:x=>log.push(x),
   fin:r=>{if(r.goal){J.gf++;go++}else if(r.assist){J.gf++;as++}else if(r.teamGoal)J.gf++;if(r.save)ata++;if(r.conceded)J.gc++;for(const m of r.equipo)m?J.gf++:J.gc++;nota+=((r.v-5)*.07+(r.goal?.3:r.assist?.25:0));let titulo='';if(r.red||r.yellow&&J.amar){titulo=r.red?'Roja directa':'Segunda amarilla: expulsado';J.guion=[];nota-=1.5}else if(r.yellow)J.amar=true;
    log.push({min:J.min,choice:r.nombre+': '+(titulo||r.t),txt:r.camino,v:r.v});return {titulo,boton:J.guion.length?'Seguir el partido':'Ver el informe'}}});

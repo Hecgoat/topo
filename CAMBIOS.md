@@ -157,3 +157,5 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Las partidas guardadas con la carrera anterior continúan.
 - Pruebas: `node qa/carrera/desmarque.cjs` y `node qa/carrera/motor.cjs`.
 - Sesión: como invitado el progreso se borra al cerrar la pestaña; con perfil iniciado se queda (sesion.js). Prueba: `python3 qa/carrera/sesion.py`.
+- 75 momentos clave, 10 tipos de jugada, penal y falta directa a favor, penal en contra y 44 decisiones tácticas. Se pide el balón al pie o al hueco.
+- El tiro se dibuja en la portería: sitio, rosca y golpe (colocado, fuerte o picada). El portero elige a dónde se lanza. También en las tandas de penales.

@@ -152,7 +152,46 @@ function defiendes(S0,pts,graba){
  return {k:'avanza',S,h:h.id};
 }
 const remataOtro=(S,q)=>{const t=tiro(S,q);return {...t,gol:t.gol&&t.m>.7,intenta:t.gol||t.d<17&&t.m>-.6}};
-return {remataOtro,crea,TIPOS,LINEA,desmarque,pase,conduce,aguanta,tiro,manual,defiendes,opciones,linea,copia,de,yo,esp,valor,D,cl,mejorTipo,prepara};
+// ===== REMATE DIBUJADO: eliges a dónde va, con qué golpe y con cuánta rosca. o={y,z,c,g}
+const GOLPES={colocado:{v:22,r:1,h:.35},fuerte:{v:29,r:1.5,h:.12},picada:{v:13.5,r:1.15,h:2.4}};
+const sello=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);h^=h>>>16;return (h>>>0)/4294967296}};
+// Cuánto se te puede ir: distancia, rival encima, golpe y tu tiro.
+function radio(S,p,g='colocado',c=0){const d=Math.hypot(105-p.x,34-p.y);return cl((.2+d*.02+.42*cl((2.2-esp(S,p))/1.6,0,1)-(S.hab.tiro-75)*.007+Math.abs(c)*.06)*GOLPES[g].r,.12,1.7)}
+function curso(p,o,L){const ux=(105-p.x)/L,uy=(o.y-p.y)/L,h=GOLPES[o.g].h+(o.g==='colocado'?L*.012:0);return s=>{const k=4*s*(1-s),c=(o.c||0)*k;return {x:p.x+(105-p.x)*s-uy*c,y:p.y+(o.y-p.y)*s+ux*c,z:Math.max(.11,o.z*s+h*k)}}}
+function remate(S,p,o){
+ const g=S.P.find(q=>q.t&&q.gk),r=radio(S,p,o.g,o.c),R=sello([o.y,o.z,o.c||0,p.x,p.y].map(n=>n.toFixed(2)).join('|')+o.g),a=R()*6.283,q=r*Math.sqrt(R())*.9;
+ const f={g:o.g,c:o.c||0,y:o.y+Math.cos(a)*q,z:Math.max(.11,o.z+Math.sin(a)*q*.75)},L=Math.hypot(105-p.x,f.y-p.y),en=curso(p,f,L),T=L/GOLPES[o.g].v,N=48;
+ const cerca=q=>{let b={d:99};for(let i=1;i<N;i++){const s=i/N,w=en(s),d=Math.hypot(w.x-q.x,w.y-q.y);if(d<b.d)b={d,s,w}}return b};
+ let tapa=null,ciego=0;for(const q of S.P){if(!q.t||q.gk)continue;const b=cerca(q);if(b.s>.96)continue;const alto=q.barrera?(S.salta?2.4:1.9):1.95,hw=q.barrera?.36:.4+Math.min(b.s*L,9)*.045;if(b.d<hw+.5)ciego=.1;if(b.d<hw&&b.w.z<alto&&!(q.barrera&&S.salta&&b.w.z<.34)&&(!tapa||b.s<tapa.s))tapa={s:b.s,p:q,w:b.w}}
+ const gk={x:g.x,y:g.y+(S.vence||0)*.95},b=cerca(gk),t=T*b.s,al=Math.min(3.35,1.08+(S.niv-3)*.07+(S.calma||0)*.4+Math.max(0,t-(S.vence!=null?.02:.17)-Math.abs(f.c)*.05-ciego)*(S.vence!=null?2.9:4.3)),nec=b.w.z>2.6?99:Math.hypot(b.d,Math.max(0,b.w.z-1.1)*.85);
+ const x={f,L,T,r,gk:{s:b.s,y:b.w.y,z:b.w.z,llega:nec<al}};
+ if(tapa)return {...x,motivo:'tapan',s:tapa.s,tapa:tapa.p};if(nec<al&&Math.abs(f.y-34)<4&&f.z<2.75)return {...x,motivo:'portero',s:b.s};
+ const ly=Math.abs(f.y-34);if(ly<3.8&&ly>3.56&&f.z<2.5||ly<3.66&&f.z>2.37&&f.z<2.55)return {...x,motivo:'palo',s:1};
+ if(ly>3.66||f.z>2.44)return {...x,motivo:'fuera',s:1};return {...x,gol:true,motivo:'',s:1}}
+// El mejor remate posible desde ahí: para comparar y para las pruebas.
+function mejorRemate(S,p){let b=null;for(const g of ['colocado','fuerte','picada'])for(const c of g==='picada'?[0]:[-1.2,0,1.2])for(const y of [30.9,31.6,32.6,34,35.4,36.4,37.1])for(const z of g==='picada'?[1.2]:[.3,1.2,1.95]){const r=radio(S,p,g,c),o={y,z,c,g},x=remate(S,p,o);if(!x.gol)continue;const m=Math.min(3.66-Math.abs(y-34),2.44-z+.3)-r;if(!b||m>b.m)b={m,o}}return b?.o||null}
+// Balón parado para rematar tú: penal o falta directa.
+function parado(o){
+ const R=sello('p'+o.semilla),lado=R()<.5?-1:1,niv=cl(o.nivel??3,1,5.5),hab={ritmo:75,tiro:75,pase:75,defensa:75,reflejos:75,fisico:75,...o.hab},P=[],falta=o.tipo==='directa',x=falta?79+R()*7:94,y=falta?34+lado*(2+R()*11):34;
+ P.push({id:'u8',t:0,x,y,yo:true,vx:0,vy:0});const L=Math.hypot(105-x,34-y);let salta=null,vence=null;
+ if(falta){const py=34+lado*2.1,dx=(105-x),dy=py-y,l=Math.hypot(dx,dy),bx=x+dx/l*9.15,by=y+dy/l*9.15,n=L<24?5:4;for(let i=0;i<n;i++){const e=(i-(n-1)/2)*.62;P.push({id:'r'+i,t:1,x:bx-dy/l*e,y:by+dx/l*e,barrera:true,vx:0,vy:0})}salta=R()<.6}
+ else vence=[-1,1,0][Math.floor(R()*3)];
+ P.push({id:'rg',t:1,gk:true,x:falta?103.6:104.7,y:falta?34-lado*(1.1+R()*.5):34,vx:0,vy:0});
+ return {parado:o.tipo,P,own:'u8',hab,niv,talla:o.talla||179,atacaTuEquipo:true,salta,vence:falta?null:vence,def:{},ata:{},tipo:'organizado',fase:0,calma:0}}
+// ===== PARADA: lees el tiro y te lanzas. o={y,z,m:'una'|'dos'}
+function amenaza(o){ // tiro que te viene. Lo que ves es una zona, más pequeña cuanto mejores son tus reflejos.
+ const R=sello('a'+o.semilla),y=cl(o.y??34+(R()<.5?-1:1)*(1+R()*2.3),30.7,37.3),z=.25+R()*1.75,ru=cl(1.5-(o.hab.reflejos-75)*.012+(o.nivel-3)*.08,.7,1.9),a=R()*6.283,q=ru*Math.sqrt(R())*.85;
+ return {y,z,ru,zy:cl(y+Math.cos(a)*q,30.6,37.4),zz:cl(z+Math.sin(a)*q*.6,.3,2.1),T:o.T,gy:cl(o.gy,31,37)}}
+function parada(A,o,hab,talla=189){
+ const llega=1.05+A.T*4.6+(hab.reflejos-75)*.015+(talla-189)*.01,y=A.gy+cl(o.y-A.gy,-llega,llega),al=(o.m==='dos'?.56:.88)+(hab.reflejos-75)*.008+(talla-189)*.008,d=Math.hypot(y-A.y,(o.z-A.z)*.85);
+ return {para:d<al,y,z:o.z,d,al,corto:Math.abs(o.y-A.gy)>llega+.05}}
+// ===== PEDIRLA: tu compañero te la da ya, si hay línea.
+function pide(S0,modo,graba){
+ const S=copia(S0);prepara(S);const m=yo(S),h=de(S,S.own),l=Math.hypot(h.x-m.x,h.y-m.y)||1,ru=ruta(m,modo==='espacio'?[{x:cl(m.x+11,2,103),y:cl(m.y+(34-m.y)*.18,3,65)}]:[{x:cl(m.x+(h.x-m.x)/l*2.6,2,103),y:cl(m.y+(h.y-m.y)/l*2.6,3,65)}],(modo==='espacio'?7.4:4.5)*(S.vel||1));
+ const espera=modo==='espacio'?.45:.25;while(S.t<espera-1e-6){tic(S,ru);defensa(S);apoyos(S);anda(S);if(graba)graba(S,null,S.own)}
+ const r0=mejorTipo(S,m.id,ru);if(r0.v<0){S.fase++;return {k:'niega',S,por:r0.por,p:r0.p}}
+ const r=vuela(S,m.id,r0.alto,ru,graba);S.fase++;return r.ok?{k:'recibes',S,r,q:yo(S),esp:r.esp}:{k:'pierde',S,r}}
+return {remate,mejorRemate,radio,curso,parado,amenaza,parada,pide,GOLPES,remataOtro,crea,TIPOS,LINEA,desmarque,pase,conduce,aguanta,tiro,manual,defiendes,opciones,linea,copia,de,yo,esp,valor,D,cl,mejorTipo,prepara};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=root.CAMPO;
 })(typeof window==='undefined'?globalThis:window);

@@ -503,13 +503,13 @@ body.en-cancha{overflow:hidden}body.en-cancha #ta-btn,body.en-cancha #ta-tip{dis
 .ses-aviso{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#2a2410;border:1px solid #ffd23c66}.ses-aviso p{flex:1;margin:0;font-size:14px;line-height:1.35;color:#eef1ea}.ses-aviso b{display:block;font-size:15px;color:#ffd23c}.ses-aviso button{min-height:44px;padding:0 16px;border:0;border-radius:11px;background:#ffd23c;color:#1b1804;font:800 15px Archivo,system-ui,sans-serif;cursor:pointer}
 .ses-capa{position:fixed;inset:0;z-index:90;display:grid;align-items:end;justify-items:center;background:#03070ac9;padding:16px;overflow:auto}.ses-caja{width:min(100%,460px);padding:22px;border-radius:20px;background:#142124;color:#edf5ee;border:1px solid #37504b;font:16px/1.4 Archivo,system-ui,sans-serif}.ses-caja h2{margin:0 0 6px;font-size:26px;line-height:1.1}.ses-caja p{margin:0 0 14px;color:#c6d6cd}.ses-caja label{display:block;margin:14px 0 6px;font-weight:700}.ses-caja input{width:100%;min-height:50px;padding:0 14px;border:1px solid #47615c;border-radius:12px;background:#0d191c;color:#fff;font:inherit}.ses-caja .ses-mal{min-height:20px;margin:6px 0;color:#ffab9f;font-size:14px}.ses-op{display:block;width:100%;min-height:56px;margin-bottom:8px;padding:9px 14px;text-align:left;border:1px solid #47615c;border-radius:12px;background:#1a2c2f;color:inherit;font:inherit;cursor:pointer}.ses-op b,.ses-op small{display:block}.ses-op small,.ses-nota{color:#a9c4b6;font-size:14px}.ses-no{display:block;width:100%;min-height:46px;margin-top:6px;border:0;background:none;color:#d3fc83;font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}.ses-nota{display:block;margin-top:8px}@media(min-width:700px){.ses-capa{align-items:center}}
 </style>
-<link rel="stylesheet" href="partido/campo.css?v=10">
-<script src="partido/tactica.js?v=10"></script>
+<link rel="stylesheet" href="partido/campo.css?v=11">
+<script src="partido/tactica.js?v=11"></script>
 <script src="partido/jugadas.js"></script>
-<link rel="stylesheet" href="partido/desmarque.css?v=10">
-<script src="partido/campo-motor.js?v=10"></script>
-<script src="partido/momentos.js?v=10"></script>
-<script src="partido/desmarque.js?v=10"></script>
+<link rel="stylesheet" href="partido/desmarque.css?v=11">
+<script src="partido/campo-motor.js?v=11"></script>
+<script src="partido/momentos.js?v=11"></script>
+<script src="partido/desmarque.js?v=11"></script>
 
 <script>
 {
@@ -1386,6 +1386,13 @@ function readPlay(r,pos){
  if(pos==='DEF'||pos==='POR')return 'Ajusta la altura según la pista del rival y protege el centro.';
  return 'Busca una línea de pase libre o arrastra al marcador para abrir espacio a otro jugador.';
 }
+// Un penal de la tanda en la portería del partido. Devuelve si fue gol; null si se cierra.
+async function tandaArco(st,own){
+ const nat=st.onDone==='natPens'||st.onDone==='semiPens',c=canchaBuild(st.us,st.them,nat),box=document.createElement('section'),n=st.a.length+st.b.length;c.show('ds');c.el.classList.add('wk-practice');c.el.append(box);c.tacticalBox=box;c.q('.cn-pause').hidden=c.q('.cn-mute').hidden=true;let gol=null;
+ try{const J=DESMARQUE.nuevo({pos:P().pos,en:70,riv:{linea:'media'},mio:{linea:'media'},gf:st.a.filter(Boolean).length,gc:st.b.filter(Boolean).length});J.semFijo=(hashStr(S.code+st.them+P().year)%1e6)+n*7+1;J.guion=[{q:'fijo',tipo:own?'penal':'penalcontra',min:0}];
+  const D=c.vivo=DESMARQUE.montar(box,{...vivoDe({us:st.us,them:st.them,rivalStrength:4}),kits:{us:kitDS(c.ku),them:kitDS(c.kt)},marca:j=>{c.score(j.gf,j.gc);c.min('PEN')},guarda(){},anota(){},fin:r=>{gol=own?!!r.goal:!!r.conceded;return {boton:'Seguir la tanda'}}});await D.siguiente(J)}catch(e){console.warn('Penal:',e);if(gol===null)gol=ch(.75)}
+ canchaClose();return gol;
+}
 // El ensayo de la semana usa las mismas jugadas dibujadas que el partido.
 const ENSAYO={'linea-alta':'contra','bloque-bajo':'cerrado','lado-debil':'banda','area':'fondo','superioridad-banda':'banda','presion-alta':'salida','entre-lineas':'organizado','segunda-jugada':'frontal','centro-lateral':'banda','contra-rival':'contra','rotacion-rival':'organizado','dos-contra-uno':'frontal','balon-largo':'contra','mano-a-mano':'contra','disparo-lejano':'frontal','ataque-banda':'banda'};
 async function ensayoVivo(c,o,st,clip,parado){
@@ -1963,7 +1970,7 @@ function matchPlay(m,r){
 const kitDS=k=>({a:k.a,b:k.b,rayas:!!k.stripes});
 function vivoDe(o){
  const p=P(),prep=o.prep||null;
- return {us:o.us,them:o.them,pos:p.pos,num:p.dorsal,talla:looks(p).height,hab:TACTICA.preparedStats({stats:traits(p),prep}),nivel:o.rivalStrength,quimica:clamp(((prep?.chemistry??50)-50)/50,-.5,1),vista:id=>{S.momentos=[...(S.momentos||[]).filter(x=>x!==id),id].slice(-9)}};
+ return {us:o.us,them:o.them,pos:p.pos,num:p.dorsal,talla:looks(p).height,hab:TACTICA.preparedStats({stats:traits(p),prep}),nivel:o.rivalStrength,quimica:clamp(((prep?.chemistry??50)-50)/50,-.5,1),vista:id=>{S.momentos=[...(S.momentos||[]).filter(x=>x!==id),id].slice(-14)}};
 }
 function vivoNuevo(m){
  const p=P(),plan=n=>DESMARQUE.planDe(TACTICA.philosophy(n,p.year)),sin=p.pos!=='POR'&&p.noPen===p.year?['penal']:[];
@@ -1985,12 +1992,12 @@ async function cancha(st){
   fin:r=>{
    m.minute=J.min;m.fitness=clamp(J.en,8,100);const am=m.yellow||0;matchPlay(m,r);const l=m.last;m.last=null;
    if(r.jug?.q==='viva'){const {acc,...g}=r.jug,w=r.conceded?6:r.lost?5:r.goal||r.assist?3:r.ok?1:2;if(!m.clip||w>=m.clip.weight)m.clip={o:{vivo:true,us:m.us,them:m.them,minute:m.minute,pos:P().pos,rivalStrength:m.rivalStrength,prep:m.prep,en:Math.round(J.en),g},outcome:r.t,note:r.nota||r.txt,weight:w}}
-   for(const mia of r.equipo){m.score[mia?0:1]++;m.log.push({min:m.minute,choice:'Gol de '+(mia?m.us:m.them),txt:mia?'Tercera llegada del equipo.':'Tercera llegada del rival.',ok:mia})}
+   for(const mia of r.equipo){m.score[mia?0:1]++;m.log.push({min:m.minute,choice:'Gol de '+(mia?m.us:m.them),txt:mia?'Cuarta llegada del equipo.':'Cuarta llegada del rival.',ok:mia})}
    J.gf=m.score[0];J.gc=m.score[1];J.amar=!!m.yellow;if(m.sub)J.guion=[];save();
    return {titulo:m.red?(am?'Segunda amarilla: expulsado':'Roja directa'):'',html:fxChips(l.fx)+(l.spec?`<p><b>Nueva especialidad: ${esc(l.spec)}.</b></p>`:''),boton:J.guion.length?'Seguir el partido':'Ver el informe'};
   }});
  let fallos=0;
- if(!S.flags.guia&&J.guion.length){const def=P().pos==='DEF'||P().pos==='POR';const v=await c.panel(`<h3>Cómo se juega</h3><ol class="guia"><li><b>${def?'Dibuja a dónde vas':'Dibuja tu desmarque'}</b>Arrastra el dedo desde tu ficha, la del aro amarillo.</li><li><b>${def?'Pulsa «¡Ahora!»':'Pulsa «¡Arranca!»'}</b>${def?'El rival decide según el hueco que dejes. La línea roja enseña hacia dónde mira.':'Tu compañero te la dará si quedas libre. La línea amarilla marca el fuera de juego.'}</li><li><b>${def?'Suma recuperaciones':'Con balón, toca o arrastra'}</b>${def?'Cada robo es una llegada de tu equipo.':'Toca a un compañero para pasársela o arrastra para conducir.'} Tres llegadas son gol.</li></ol><button class="cta" data-v="1">Al campo</button>`);if(!live())return;S.flags.guia=1;save()}
+ if(!S.flags.guia&&J.guion.length){const def=P().pos==='DEF'||P().pos==='POR';const v=await c.panel(`<h3>Cómo se juega</h3><ol class="guia"><li><b>${def?'Dibuja a dónde vas':'Dibuja tu desmarque'}</b>Arrastra el dedo desde tu ficha, la del aro amarillo.</li><li><b>${def?'Pulsa «¡Ahora!»':'Pulsa «¡Arranca!»'}</b>${def?'El rival decide según el hueco que dejes. La línea roja enseña hacia dónde mira.':'Tu compañero te la dará si quedas libre. La línea amarilla marca el fuera de juego.'}</li><li><b>${def?'Suma recuperaciones':'Pídela, pasa o tira'}</b>${def?'Cada robo es una llegada de tu equipo.':'Pide el balón cuando estés libre. Con él, toca a un compañero, conduce o dibuja el tiro en la portería.'} Cuatro llegadas son gol.</li></ol><button class="cta" data-v="1">Al campo</button>`);if(!live())return;S.flags.guia=1;save()}
  while(live()){
   if(!J.prog&&(m.sub||!J.guion.length))return cierra();
   // Molestia física: la decides tú, con las mismas consecuencias de siempre.
@@ -2012,9 +2019,10 @@ STEPS.pens=st=>{st.a=st.a||[];st.b=st.b||[];st.done=st.done||pensState(st);const
  const score=`<div class="matchboard"><div>${clubBadge(st.us)}<b>${esc(st.us)}</b></div><div class="matchscore"><small>PENALES</small><strong>${st.a.filter(Boolean).length} : ${st.b.filter(Boolean).length}</strong></div><div>${clubBadge(st.them)}<b>${esc(st.them)}</b></div></div>`;
  const rec=`<p class="match-desc">${esc(st.last||'La eliminatoria se decide desde los once metros.')}</p>`;
  if(st.done)return card(st.kick,st.done==='w'?'Tanda ganada':'Tanda perdida','',score+rec+'<button class="cta" data-pen="end">Continuar</button>','#ffd60a');
- const opts=own||save?['Izquierda','Centro','Derecha'].map((s,i)=>`<button class="opt" data-pen="${i}"><b>${esc(s)}</b><small>${own?'Colocar el remate':'Elegir hacia dónde lanzarte'}</small></button>`).join(''):'<button class="opt pri" data-pen="auto"><b>Ver siguiente penal</b></button>';
+ const opts=own||save?`<button class="opt pri" data-pen="arco"><b>${own?'Tirar el penal':'Ponerte bajo palos'}</b><small>${own?'Dibujas el tiro en la portería':'Eliges a dónde te lanzas'}</small></button>`:'<button class="opt pri" data-pen="auto"><b>Ver siguiente penal</b></button>';
  return card(st.kick,own?'Te toca lanzar':save?'Te toca defender':'Tanda de penales','',score+rec+`<div class="opts">${opts}</div>`,'#ffd60a')};
 STEPS.pens.after=st=>$('app').querySelector('.card').addEventListener('click',e=>{const b=e.target.closest('[data-pen]');if(!b)return;b.disabled=true;
+ if(b.dataset.pen==='arco'){const own=st.a.length<=st.b.length;tandaArco(st,own).then(r=>{if(r===null){render();return}(own?st.a:st.b).push(r);playStat('penal',own?r:!r);st.last=(own?st.us:st.them)+': '+(own?r?'gol tuyo.':'lo fallaste.':r?'gol.':'¡lo atajaste!');st.done=pensState(st);render()});return}
  if(b.dataset.pen==='end'){RESOLVE[st.onDone]?.(st,st.done==='w');advance();return}
  const own=st.a.length<=st.b.length,p=P(),mine=own&&p.pos!=='POR'&&st.a.length===2,keeper=!own&&p.pos==='POR';const choice=b.dataset.pen==='auto'?Math.floor(R()*3):+b.dataset.pen;const rivalZone=Math.floor(R()*3);
  let goal;if(mine)goal=ch(clamp(.82+(p.ovr-75)/150-(choice===1?.12:0)-(choice===rivalZone?.3:0),.2,.93));

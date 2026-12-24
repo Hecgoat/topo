@@ -12,7 +12,7 @@ for(const pos of ['DEL','MED','DEF','POR'])for(let i=1;i<=60;i++){
 console.log('PASS 240 jugadas: misma decisión, mismo resultado, nadie fuera del campo.');
 for(const pos of ['DEL','MED','DEF','POR']){
  const j=D.nuevo({pos,vistas:SIT.filter(s=>s.pos===pos).slice(0,3).map(s=>s.id),sin:['penal'],riv,mio:riv,molestia:72});
- assert.equal(j.guion.length,pos==='DEF'||pos==='POR'?15:17);assert.equal(j.guion.filter(x=>x.q==='molestia').length,1);assert(j.guion.every((x,i,a)=>!i||x.min>=a[i-1].min));
+ assert(j.guion.length>=(pos==="DEF"||pos==="POR"?20:22)&&j.guion.length<=23);assert.equal(j.guion.filter(x=>x.q==='molestia').length,1);assert(j.guion.every((x,i,a)=>!i||x.min>=a[i-1].min));
  assert(!j.orden.includes('penal'));assert.equal(new Set(j.orden).size,j.orden.length);assert(j.orden.length>=3);assert.deepEqual(JSON.parse(JSON.stringify(j)),j);
  const s=D.nuevo({pos,riv,mio:riv,desde:68});assert(s.guion[0].min===68&&s.guion.every(x=>x.min>=68)&&s.guion.length>=4);
 }
@@ -34,4 +34,12 @@ console.log('PASS goles, asistencias, nota, segunda amarilla y sanción en la ca
   if(rival)assert(g.some(x=>x.clave==='clasico'||x.clave==='ultima'));assert.equal(q.filter(x=>x.t==='cup').length,4);assert.equal(q.at(-1).t,'sim');
  }
  console.log('PASS temporadas con 5 a 8 partidos grandes y sin jornadas perdidas.');
+}
+{
+ const hab={ritmo:75,tiro:80,pase:75,defensa:75,reflejos:75,fisico:75},n={gol:0,fallo:0};
+ for(let i=1;i<=200;i++){const S=C.parado({tipo:i%2?'penal':'directa',semilla:i,nivel:3,hab}),y=C.yo(S),o={y:34+(i%4<2?2.8:-2.8),z:1.2,c:i%3-1,g:'colocado'},a=C.remate(S,y,o),b=C.remate(S,y,o);assert.equal(JSON.stringify(a.f),JSON.stringify(b.f));assert.equal(a.gol,b.gol);a.gol?n.gol++:n.fallo++;
+  assert.equal(C.remate(S,y,{y:39,z:3.4,c:0,g:'colocado'}).gol,undefined);const A=C.amenaza({semilla:i,hab,nivel:3,T:.55,gy:34});assert(Math.hypot(A.y-A.zy,A.z-A.zz)<=A.ru+.35);}
+ assert(n.gol>40&&n.fallo>40);
+ for(let i=1;i<=100;i++)for(const m of ['pie','espacio']){const S=C.crea({tipo:'organizado',pos:'DEL',def:riv,ata:{},semilla:i,hab,nivel:3}),a=C.pide(S,m);assert(['recibes','pierde','niega'].includes(a.k));assert.equal(a.k,C.pide(S,m).k)}
+ console.log('PASS tiros dibujados, paradas y pedir el balón: sin azar oculto.');
 }
