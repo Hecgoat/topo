@@ -24,3 +24,7 @@
 @container (min-width:520px){.ds-ops{grid-template-columns:1fr 1fr}.ds-ops button:last-child:nth-child(odd){grid-column:1/-1}.ds .pedir{grid-template-columns:repeat(4,1fr)}.ds .chips{grid-template-columns:repeat(3,1fr)}}
 @container (min-width:520px) and (max-width:680px){.ds .pedir{grid-template-columns:1fr 1fr}}
 @media(max-height:680px) and (max-width:799px){.ds .via{min-height:66px!important;padding:8px 11px!important}.ds .via small{display:none}.ds .via span{margin-top:3px}}
+.ds-orden{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:#10262a;color:#b8cfc6;font-size:14px;line-height:1.35}.ds-orden b{display:block;color:#fff;font-size:15px}.ds-orden.mal{background:#3a1714;color:#ffb3aa}.ds-orden.libre{background:#2a2408;color:#ffe58a}
+.ds button.tec{box-shadow:inset 0 0 0 1.5px #7fc4ff88}.ds button em{display:block;margin-top:3px;font-style:normal;font-size:13px;font-weight:700;color:#9bd1ff}.ds .chip em{margin-top:1px;font-size:12px}
+@media(max-height:680px) and (max-width:799px){.ds-orden{padding:5px 10px;font-size:13px}.ds-orden b{display:inline;font-size:13px;margin-right:6px}}
+.ds .lista{display:grid;gap:8px}.ds .lista button{text-align:left;padding:11px 14px;border-radius:14px;min-height:58px}.ds .lista button.peligro{border-color:#ff8f80}

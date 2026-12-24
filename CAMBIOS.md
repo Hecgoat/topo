@@ -172,3 +172,10 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Logros por puesto, con progreso, vitrina y los más cercanos.
 - Finanzas en cuatro apartados: resumen, invertir, negocios y compras. Contrato de botas, seguro de lesiones y ayudas a la familia.
 - 27 eventos nuevos; a veces salen dos seguidos.
+
+## Inteligencia, órdenes, libertad, clubes y vestuario
+- Compañeros: dan salidas, doblan por fuera, se despegan de la marca y cargan el segundo palo. Rivales: coberturas, tapan la línea de pase y aprenden lo que repites. Depende del nivel de cada equipo.
+- El técnico da una orden por partido. Romperla: aviso, cambio, castigo, multa y apartado a la tercera. Cumplirla: confianza y, con el tiempo, rol libre.
+- Acciones nuevas: pase al hueco, pared, centro, reaccionar tras perderla y salir jugando después de robar.
+- Cada club tiene estilo, técnico, grada, trato a los jóvenes y un atributo que enseña.
+- Pestaña Vestuario: cinco compañeros, ayudante y preparador, con relación que cambia en el campo y fuera. 9 eventos nuevos.
