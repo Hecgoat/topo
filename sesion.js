@@ -17,7 +17,7 @@ const temporal=k=>SUELTAS.includes(k)||k.startsWith('v16:guest:')||k==='adv-best
 // Lo que un invitado guardó antes de este cambio se conserva una visita más, con aviso, y luego se borra.
 const vieja=()=>SUELTAS.filter(k=>{const v=crudo.get(L,k);return v&&!['null','{}','[]','0','{"n":0,"last":0}','{"ph":"setup"}'].includes(v)});
 // ¿Se acaba de abrir Topo, o es una recarga o un salto entre sus páginas?
-const paso=Number(crudo.get(T,'paso'))||0,tipo=(()=>{try{return performance.getEntriesByType('navigation')[0]?.type}catch(e){return ''}})(),mismo=(()=>{try{const u=new URL(document.referrer);return u.origin===location.origin&&u.pathname!==location.pathname}catch(e){return false}})();
+const paso=Number(crudo.get(T,'paso'))||0,tipo=(()=>{try{return performance.getEntriesByType('navigation')[0]?.type}catch(e){return ''}})(),mismo=(()=>{try{const u=new URL(document.referrer);return u.origin===location.origin&&u.pathname!==location.pathname&&/\/(index|carrera|campo|adivina|precio-xi)(\.html)?$/.test(u.pathname)}catch(e){return false}})();
 const nueva=!['reload','back_forward'].includes(tipo)&&Date.now()-paso>15000&&!mismo;crudo.del(T,'paso');
 let toque=0;try{addEventListener('click',()=>{toque=Date.now()},true);addEventListener('pagehide',()=>{if(Date.now()-toque<4000)try{T?.setItem(PRE+'paso',String(Date.now()))}catch(e){}})}catch(e){}
 if(nueva&&T)try{for(let i=T.length-1;i>=0;i--){const k=T.key(i);if(k?.startsWith(PRE)&&(SUELTAS.includes(k.slice(6))||k.startsWith(PRE+'v16:guest:')||k===PRE+'adv-best'))T.removeItem(k)}}catch(e){}
