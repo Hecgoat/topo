@@ -42,3 +42,4 @@ module.exports=async function(req,res){
   return res.status(404).json({error:'No hay una temporada con datos disponibles en tu plan gratuito'});
  }catch(e){console.error('Football provider unavailable');res.setHeader('Cache-Control','public, max-age=60, s-maxage=300');return res.status(503).json({error:'Proveedor temporalmente no disponible. Puede haberse alcanzado el límite gratuito.'})}
 };
+

@@ -43,10 +43,12 @@ const M={
      ['¿Cómo administro el presupuesto?','presupuesto|dinero|500|gastar|millones me quedan','Tienes 500 M€ para 11 puestos, unos 45 por puesto. Puedes ir por uno caro y compensar con dos baratos. Ojo: si no completas los 11, quedas descalificado.'],
      ['¿Quién gana?','gana|ganar|campeon|liga','Los onces juegan una liga todos contra todos. Cuanto más valen tus jugadores, mejor rinden. Gana el campeón de la liga.'],
      ['¿Cuántos pueden jugar?','cuantos|jugadores|personas','De 2 a 8. En un solo celular por turnos o en sala online, cada uno con el suyo.']]},
- carrera:{n:'Carrera',hola:'En Carrera vives veinte años de futbolista en unos minutos:',
-  r:['Creas tu jugador (nombre, país, posición, estilo, pierna) y eliges una <b>cantera</b>.','Cada temporada eliges <b>cómo entrenar</b>, respondes a <b>eventos</b> y juegas <b>momentos clave</b>: toca «¡Ahora!» cuando la línea pase por la zona verde.','Hay finales, <b>Mundiales</b>, tandas de penales y el <b>Balón de Oro</b>. Al retirarte ves tu veredicto, de «Carrera de barrio» a «Leyenda eterna».'],
-  f:[['¿Qué ritmo elijo?','ritmo|intensa|expres|rapido','Intensa: decides cada año. Exprés: solo lo importante, termina antes.'],
-     ['¿Cómo acierto en los momentos clave?','momento|barra|zona|verde|ahora|precision','Elige una jugada (las arriesgadas tienen la zona más estrecha) y toca «¡Ahora!» cuando la línea blanca esté en lo verde. En lo dorado sale perfecto.'],
+ carrera:{n:'Carrera',hola:'En Carrera vives toda una vida de futbolista, desde la cantera hasta la retirada:',
+  r:['Creas tu jugador y eliges una <b>cantera</b>. Empiezas a los 16 años.','Juegas los <b>partidos grandes</b>: clásicos, rivales directos, finales y la última jornada. El resto se simula con tu forma y tu vida.','Sin balón <b>dibujas tu desmarque</b> con el dedo. Con balón pasas, conduces o tiras. Tres llegadas de tu equipo son gol.','Cuidas tu <b>dinero, tu familia y tu forma</b>. Al retirarte ves tu veredicto, de «Carrera de barrio» a «Leyenda eterna».'],
+  f:[['¿Cómo hago un desmarque?','desmarque|dibuj|correr|arranca','Arrastra el dedo desde tu ficha, la del aro amarillo, y pulsa «¡Arranca!». Si amagas hacia un lado y sales hacia el otro, tu marca llega tarde. No cruces la línea amarilla antes del pase.'],
+     ['¿Por qué no juego todos los partidos?','todos los partidos|simul|jornada','Solo juegas los que deciden la temporada. Los demás se simulan con tu media, tu forma y la racha que deja el último partido grande.'],
+     ['¿Qué son las llegadas?','llegada|circul','Cada buena acción acerca a tu equipo y cada pérdida acerca al rival. A la tercera, gol.'],
+     ['¿Cuándo termina?','termina|final|retir|fin','Desde los 34 años eliges cada verano si sigues. Te retiras a los 41, o antes si tu media baja de 60 después de los 33.'],
      ['¿Cómo llego a la selección?','seleccion|convoc|mundial','Sube tu media y juega bien. Cuanto más fuerte es tu país, más alta es la media que te piden.'],
      ['¿Qué es el código?','codigo|amigo|misma suerte','Con el código de un amigo los dos viven la misma suerte: mismas ofertas, lesiones y sorteos. Gana quien mejor decida.'],
      ['¿Cómo evito lesiones?','lesion|lesiones|cuidar','Entrena «Cuidar el físico», no hagas retos virales y no te pases con «Al máximo» si ya tienes edad.']]},
@@ -240,7 +242,7 @@ function drag(b){let sx=0,sy=0,ox=0,oy=0,moved=false,id=null;
   b.__noclick=true;setTimeout(()=>{b.__noclick=false},50)};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  b.addEventListener('dblclick',()=>{st.setPos(null);b.classList.remove('ta-free','ta-peek');b.style.left=b.style.top='';place()})}
-function tip(b){if(st.tipDone())return;st.setTip();setTimeout(()=>{if(open||b.hidden)return;const r=b.getBoundingClientRect(),t=document.createElement('div');t.id='ta-tip';t.textContent='¿Te estorbo? Arrástrame a otro lado o pégame al borde.';
+function tip(b){if(st.tipDone()||document.querySelector('.career-create'))return;st.setTip();setTimeout(()=>{if(open||b.hidden)return;const r=b.getBoundingClientRect(),t=document.createElement('div');t.id='ta-tip';t.textContent='¿Te estorbo? Arrástrame a otro lado o pégame al borde.';
  document.body.appendChild(t);const w=t.offsetWidth;t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+30-w/2))+'px';t.style.top=Math.max(8,r.top-t.offsetHeight-10)+'px';setTimeout(()=>t.remove(),5000)},1500)}
 function init(){
  const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);

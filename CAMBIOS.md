@@ -146,3 +146,13 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Funciones: tocarlo (salta y dice algo), girarlo con el dedo, te sigue con la mirada, parpadea, se duerme si nadie lo toca. Poses: saludo, gol con confeti, baile, cabecitas, pensar, el topo, triste, dormir.
 - En el panel del Topo: pestaña «Jugar con el Topo» con pregunta rápida (racha guardada) y dato futbolero sacados de la base de jugadores.
 - Base de jugadores: de 922 a 1598 (676 nuevos) con país, puesto, clubes, año de nacimiento, zurdos y títulos. Los menos conocidos quedan fuera de Topo y Adivina.
+
+## Carrera nueva: partidos por decisiones
+- Dibujas tus desmarques, decides con balón y cambias el plan del equipo. La misma decisión da siempre el mismo resultado.
+- Solo se juegan los partidos grandes: primer partido de tu carrera, clásicos, rivales directos, última jornada y copas desde cuartos. El resto se simula.
+- Los partidos grandes pesan más en la confianza, la fama, la prima, el crecimiento y la racha de las jornadas siguientes.
+- Córners, faltas laterales y última jugada. Guía de tres pasos en el primer partido.
+- Finanzas y Familia, al principio del menú. La estatura y el físico cuentan en el campo; fuera piel, pelo y botas.
+- Página nueva campo.html: partido suelto sin tocar la carrera.
+- Las partidas guardadas con la carrera anterior continúan.
+- Pruebas: `node qa/carrera/desmarque.cjs` y `node qa/carrera/motor.cjs`.

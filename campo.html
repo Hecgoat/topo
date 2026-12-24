@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOPO · Partido suelto</title>
+<link rel="stylesheet" href="partido/desmarque.css?v=10">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;color:#edf5ee;background:#0d191c}[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ffdc61;outline-offset:2px}
+.caja{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 40px}h1{font-size:34px;line-height:1.05;margin:18px 0 6px;letter-spacing:-.02em}.caja p{margin:0 0 18px;color:#c6d6cd}.caja a{color:#d3fc83;display:inline-block;min-height:44px;line-height:44px}
+label{display:block;font-weight:700;margin:16px 0 6px}select,input{width:100%;min-height:50px;padding:0 12px;border:1px solid #47615c;border-radius:12px;background:#1a2c2f}
+.num{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}#ficha{width:64px;height:64px;border-radius:50%;border:4px solid;display:grid;place-items:center;font-weight:850;font-size:26px;margin-top:20px}#ficha.rayas{text-shadow:0 0 4px #000,0 0 4px #000;color:#fff!important}
+.pos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pos button{min-height:50px;border:1px solid #47615c;border-radius:12px;background:#1a2c2f}.pos [aria-pressed=true]{background:#244039;border-color:#d3fc83;color:#d3fc83;font-weight:700}
+.jugar{width:100%;min-height:56px;margin-top:22px;border:0;border-radius:13px;background:#d3fc83;color:#142319;font-weight:800;font-size:18px}.jugar:disabled{opacity:.45}#aviso{color:#ffab9f;margin:8px 0 0;min-height:22px}
+#cancha{position:fixed;inset:0;background:#0d191c;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+.bar{height:calc(68px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;gap:10px;background:#0a1315}.bar b{font-size:24px;font-variant-numeric:tabular-nums}.bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#a9c4b6}.bar i{font-style:normal;font-weight:800;color:#ffd23c}.bar button{min-height:44px;padding:0 14px;border:1px solid #47615c;border-radius:11px;background:none}
+ol{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #2b4140}li b,li small{display:block}li small{color:#a9c4b6;font-size:14px}.bien b{color:#d3fc83}.mala b{color:#ffab9f}
+</style></head><body>
+<main class="caja" id="inicio"><a href="./carrera.html">Volver a la carrera</a><h1>Partido suelto</h1><p>Juega un partido completo sin tocar tu carrera. Tú dibujas los desmarques y decides el plan.</p>
+<label for="club">Tu club</label><select id="club"></select>
+<div class="num"><div id="ficha"></div><div><label for="dorsal">Tu número</label><input id="dorsal" type="number" inputmode="numeric" min="1" max="99"></div></div>
+<label>Tu posición</label><div class="pos" id="puestos"></div><label for="rival">Rival</label><select id="rival"></select>
+<p id="aviso" role="status"></p><button type="button" class="jugar" id="jugar">Jugar</button></main>
+<main id="cancha" hidden><div class="bar"><b id="marca">0 – 0</b><i id="min"></i><span id="quien"></span><button type="button" id="salir">Salir</button></div><div id="hueco"></div></main>
+<main class="caja" id="informe" hidden><h1 id="it"></h1><p id="ix"></p><ol id="il"></ol><button type="button" class="jugar" id="otra">Jugar otro</button><a href="./carrera.html">Volver a la carrera</a></main>
+<script src="partido/tactica.js?v=10"></script><script src="partido/clubes.js?v=10"></script><script src="partido/campo-motor.js?v=10"></script><script src="partido/momentos.js?v=10"></script><script src="partido/desmarque.js?v=10"></script>
+<script>{
+const LISTA=new Map(Object.values(CLUBES).flat().map(([n,a,b])=>[n,{a,b}]));
+const RGB=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]},lejos=(a,b)=>Math.hypot(...RGB(a).map((x,i)=>x-RGB(b)[i])),luz=h=>{const [r,g,b]=RGB(h);return r*.3+g*.59+b*.11};
+function kitDe(n){const c=LISTA.get(n)||{a:'#c8142c'};return {a:c.a,b:c.b||(luz(c.a)>160?'#17202b':'#ffffff'),rayas:RAYAS.has(n)}}
+function kitRival(n,mio){const k=kitDe(n);if(lejos(mio.a,k.a)>=120&&!(mio.rayas&&lejos(mio.b,k.a)<70))return k;return luz(mio.a)>140?{a:'#1a222d',b:k.a===mio.a?'#ffffff':k.a}:{a:'#f4f4ef',b:k.a}}
+const $=id=>document.getElementById(id),PUESTOS={DEL:'Delantero',MED:'Mediocampista',DEF:'Defensa',POR:'Portero'};
+let st={club:'Inter Miami',num:10,pos:'DEL',rival:'',vistas:[]},D=null,tok=0;try{const x=JSON.parse(localStorage.getItem('topo-suelto'));if(x&&typeof x==='object')st={...st,...x}}catch(e){}
+if(!LISTA.has(st.club))st.club='Inter Miami';if(!PUESTOS[st.pos])st.pos='DEL';if(!Array.isArray(st.vistas))st.vistas=[];if(st.rival&&!LISTA.has(st.rival))st.rival='';
+const guarda=()=>{try{localStorage.setItem('topo-suelto',JSON.stringify(st))}catch(e){}},ver=id=>{for(const x of ['inicio','cancha','informe'])$(x).hidden=x!==id;scrollTo(0,0)};
+const lista=el=>{for(const [pais,l] of Object.entries(CLUBES)){const g=document.createElement('optgroup');g.label=pais;for(const [n] of l)g.append(new Option(n,n));el.append(g)}};
+lista($('club'));$('rival').append(new Option('Sorpresa',''));lista($('rival'));$('club').value=st.club;$('rival').value=st.rival;$('dorsal').value=st.num;
+const num=()=>{const n=Number($('dorsal').value);return Number.isInteger(n)&&n>0&&n<100?n:null};
+for(const [k,n] of Object.entries(PUESTOS)){const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.p=k;b.onclick=()=>{st.pos=k;pinta()};$('puestos').append(b)}
+function pinta(){const k=kitDe($('club').value),n=num(),f=$('ficha');f.textContent=n||'?';f.style.color=luz(k.a)>150?'#10151b':'#fff';f.style.borderColor=k.b;f.style.background=k.rayas?`linear-gradient(90deg,${k.a} 0 34%,${k.b} 34% 66%,${k.a} 66%)`:k.a;f.classList.toggle('rayas',!!k.rayas);
+ const mismo=$('club').value===$('rival').value;$('aviso').textContent=!n?'Elige un número del 1 al 99.':mismo?'Elige un rival distinto a tu club.':'';$('jugar').disabled=!n||mismo;for(const b of $('puestos').children)b.setAttribute('aria-pressed',String(b.dataset.p===st.pos))}
+$('club').onchange=$('rival').onchange=$('dorsal').oninput=pinta;pinta();
+$('jugar').onclick=async()=>{
+ st.club=$('club').value;st.rival=$('rival').value;st.num=num();guarda();const fam=[...LISTA.keys()].filter(n=>n!==st.club),riv=st.rival||fam[Math.floor(Math.random()*fam.length)],yo=++tok,log=[];let nota=6.4,go=0,as=0,ata=0;
+ const ku=kitDe(st.club),kt=kitRival(riv,ku),plan=n=>DESMARQUE.planDe(TACTICA.philosophy(n,2026));$('quien').textContent=st.club+' – '+riv;ver('cancha');const box=document.createElement('section');$('hueco').replaceChildren(box);
+ const J=DESMARQUE.nuevo({pos:st.pos,vistas:st.vistas,riv:plan(riv),mio:plan(st.club)});
+ D=DESMARQUE.montar(box,{us:st.club,them:riv,pos:st.pos,num:st.num,nivel:3.5,hab:{ritmo:80,tiro:80,pase:80,defensa:80,reflejos:84},kits:{us:ku,them:kt},guarda(){},vista:id=>{st.vistas=[...st.vistas.filter(x=>x!==id),id].slice(-9);guarda()},
+  marca:j=>{$('marca').textContent=j.gf+' – '+j.gc;$('min').textContent=j.min+'′'},anota:x=>log.push(x),
+  fin:r=>{if(r.goal){J.gf++;go++}else if(r.assist){J.gf++;as++}else if(r.teamGoal)J.gf++;if(r.save)ata++;if(r.conceded)J.gc++;for(const m of r.equipo)m?J.gf++:J.gc++;nota+=((r.v-5)*.07+(r.goal?.3:r.assist?.25:0));let titulo='';if(r.red||r.yellow&&J.amar){titulo=r.red?'Roja directa':'Segunda amarilla: expulsado';J.guion=[];nota-=1.5}else if(r.yellow)J.amar=true;
+   log.push({min:J.min,choice:r.nombre+': '+(titulo||r.t),txt:r.camino,v:r.v});return {titulo,boton:J.guion.length?'Seguir el partido':'Ver el informe'}}});
+ while(J.guion.length){await D.siguiente(J);if(yo!==tok)return}
+ D.cancelar();D=null;const d=J.gf-J.gc;nota=Math.max(3,Math.min(10,nota+(d>0?.3:d<0?-.3:0)));$('it').textContent=J.gf+' – '+J.gc+' · '+(d>0?'Victoria':d<0?'Derrota':'Empate');
+ $('ix').textContent='Contra '+riv+'. Tu nota: '+nota.toFixed(1).replace('.',',')+'. '+(st.pos==='POR'?'Paradas: '+ata:'Goles: '+go+'. Asistencias: '+as)+'. Tomaste '+J.dec+' decisiones.';
+ $('il').replaceChildren(...log.map(x=>{const e=document.createElement('li'),a=document.createElement('b'),b=document.createElement('small');e.className=x.v==null?'':x.v>=7?'bien':x.v>=5?'':'mala';a.textContent=x.min+'′ '+x.choice;b.textContent=x.txt;e.append(a,b);return e}));ver('informe');
+};
+$('salir').onclick=()=>{tok++;D?.cancelar();D=null;ver('inicio')};$('otra').onclick=()=>ver('inicio');
+}</script></body></html>
