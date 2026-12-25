@@ -228,7 +228,7 @@ function remate(S,p,o){
  const f={g:o.g,c:o.c||0,y:o.y+Math.cos(a)*q,z:Math.max(.11,o.z+Math.sin(a)*q*.75)},L=Math.hypot(105-p.x,f.y-p.y),en=curso(p,f,L),T=L/GOLPES[o.g].v,N=48;
  const cerca=q=>{let b={d:99};for(let i=1;i<N;i++){const s=i/N,w=en(s),d=Math.hypot(w.x-q.x,w.y-q.y);if(d<b.d)b={d,s,w}}return b};
  let tapa=null,ciego=0;for(const q of S.P){if(!q.t||q.gk)continue;const b=cerca(q);if(b.s>.96)continue;const alto=q.barrera?(S.salta?2.4:1.9):1.95,hw=q.barrera?.36:.4+Math.min(b.s*L,9)*.045;if(b.d<hw+.5)ciego=.1;if(b.d<hw&&b.w.z<alto&&!(q.barrera&&S.salta&&b.w.z<.34)&&(!tapa||b.s<tapa.s))tapa={s:b.s,p:q,w:b.w}}
- const gk={x:g.x,y:g.y+(S.vence||0)*.95},b=cerca(gk),t=T*b.s,al=Math.min(3.35,1.08+(S.niv-3)*.07+(S.calma||0)*.4+Math.max(0,t-(S.vence!=null?.02:.17)-Math.abs(f.c)*.05-ciego)*(S.vence!=null?2.9:4.3)),nec=b.w.z>2.6?99:Math.hypot(b.d,Math.max(0,b.w.z-1.1)*.85);
+ const gk={x:g.x,y:g.y+(S.vence||0)*.95},b=cerca(gk),t=T*b.s,al=Math.min(3.35,1.08+(S.iq?(S.pos==='DEL'?.4:.16)+Math.max(0,S.niv-3)*.06:0)+(S.niv-3)*.07+(S.calma||0)*.4+Math.max(0,t-(S.vence!=null?.02:.17)-Math.abs(f.c)*.05-ciego)*(S.vence!=null?2.9:4.3)),nec=b.w.z>2.6?99:Math.hypot(b.d,Math.max(0,b.w.z-1.1)*.85);
  const x={f,L,T,r,gk:{s:b.s,y:b.w.y,z:b.w.z,llega:nec<al}};
  if(tapa)return {...x,motivo:'tapan',s:tapa.s,tapa:tapa.p};if(nec<al&&Math.abs(f.y-34)<4&&f.z<2.75)return {...x,motivo:'portero',s:b.s};
  const ly=Math.abs(f.y-34);if(ly<3.8&&ly>3.56&&f.z<2.5||ly<3.66&&f.z>2.37&&f.z<2.55)return {...x,motivo:'palo',s:1};

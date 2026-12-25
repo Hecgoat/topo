@@ -526,9 +526,9 @@ body.en-cancha{overflow:hidden}body.en-cancha #ta-btn,body.en-cancha #ta-tip{dis
 <script src="partido/tactica.js?v=12"></script>
 <script src="partido/jugadas.js"></script>
 <link rel="stylesheet" href="partido/desmarque.css?v=14">
-<script src="partido/campo-motor.js?v=14"></script>
+<script src="partido/campo-motor.js?v=15"></script>
 <script src="partido/momentos.js?v=12"></script>
-<script src="partido/desmarque.js?v=14"></script>
+<script src="partido/desmarque.js?v=15"></script>
 
 <script>
 {
@@ -537,7 +537,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BUILD="2026.12.24-carrera-14";
+const BUILD="2026.12.24-carrera-15";
 const store=(typeof window!=='undefined'&&window.TOPO_ALMACEN)||{get(k,d){try{const v=localStorage.getItem('topo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('topo2:'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('topo2:'+k)}catch(e){}}};
 const hashStr=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 // Generador aleatorio con semilla: el mismo código da la misma suerte.

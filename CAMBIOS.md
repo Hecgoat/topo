@@ -182,3 +182,8 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 
 ## Salas en Safari
 - Safari retenía las respuestas de Firebase y «Crear sala» se quedaba en «Conectando…». En Safari y iPhone se usan peticiones cortas. Si en 20 s no hay respuesta, se avisa.
+
+## Marcadores de los partidos grandes
+- El rival también ataca aunque no pierdas el balón, y aprieta más si vas ganando.
+- La defensa rival se cierra desde el primer gol de ventaja y su portero llega a más tiros.
+- Con ventaja, tu equipo genera menos llegadas sin ti. El delantero tiene 3 jugadas menos por partido y el medio 1 menos.
