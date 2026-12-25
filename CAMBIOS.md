@@ -179,3 +179,6 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Acciones nuevas: pase al hueco, pared, centro, reaccionar tras perderla y salir jugando después de robar.
 - Cada club tiene estilo, técnico, grada, trato a los jóvenes y un atributo que enseña.
 - Pestaña Vestuario: cinco compañeros, ayudante y preparador, con relación que cambia en el campo y fuera. 9 eventos nuevos.
+
+## Salas en Safari
+- Safari retenía las respuestas de Firebase y «Crear sala» se quedaba en «Conectando…». En Safari y iPhone se usan peticiones cortas. Si en 20 s no hay respuesta, se avisa.

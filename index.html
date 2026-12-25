@@ -1191,8 +1191,11 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'inici
 // ---- salas sin cuenta: Firebase (solo en la versión publicada en tu dominio) ----
 function fireDB(cfg){const L=s=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});const V='10.12.2';
   return L(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`).then(()=>L(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`)).then(()=>L(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`)).then(async()=>{const app=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);const auth=firebase.auth(app);await new Promise((ok,ko)=>{let unsub=()=>{};unsub=auth.onAuthStateChanged(()=>{unsub();ok()},ko)});if(!auth.currentUser)await auth.signInAnonymously();cid=auth.currentUser.uid;const fs=firebase.firestore(app);
+    // Safari (y todo navegador de iPhone) retiene las respuestas en directo hasta 30 s: ahí se usan peticiones cortas.
+    const ua=navigator.userAgent,saf=/iP(hone|ad|od)/.test(ua)||/AppleWebKit/.test(ua)&&!/Chrom(e|ium)|Edg|Android/.test(ua);if(saf||/[?&]lp=1/.test(location.search))fs.settings({host:'firestore.googleapis.com',experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false});
+    const plazo=q=>new Promise((ok,ko)=>{const t=setTimeout(()=>ko(Error('Sin respuesta')),20000);q.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);ko(e)})});
     const wrapS=s=>({exists:s.exists,id:s.id,data:()=>s.data()});
-    return{doc:p=>{const r=fs.doc(p);return{set:o=>r.set(o),update:o=>r.update(o),get:()=>r.get().then(wrapS),onSnapshot:(f,er)=>r.onSnapshot(s=>f(wrapS(s)),er)}},
+    return{doc:p=>{const r=fs.doc(p);return{set:o=>plazo(r.set(o)),update:o=>r.update(o),get:()=>plazo(r.get()).then(wrapS),onSnapshot:(f,er)=>r.onSnapshot(s=>f(wrapS(s)),er)}},
       collection:p=>{const r=fs.collection(p);return{onSnapshot:(f,er)=>r.onSnapshot(q=>f({docs:q.docs.map(wrapS)}),er)}}}})}
 // ================= TOPO =================
 const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
