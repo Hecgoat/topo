@@ -50,5 +50,7 @@ const entra=id=>store.set('pcur',id);
 // Sesión iniciada con la carrera de antes, que era común a todos los perfiles: pasa a este.
 {const id=sesion();if(id&&crudo.get(L,'car2'))adoptaCarrera(id)}
 store.sesion={id:sesion,perfil:()=>perfiles().find(p=>p.id===sesion())||null,perfiles,clave,adoptaCarrera,crea,entra,sale:()=>store.set('pcur',null),olvida:id=>CARRERA.forEach(k=>store.del(clave(k,id))),aviso:()=>aviso};
+// Freno contra abusos: como mucho n veces cada ms en este navegador. Devuelve true si se pasó.
+store.freno=(k,n,ms)=>{const c='freno:'+k,a=Date.now(),raw=store.get(c,[]),l=(Array.isArray(raw)?raw:[]).filter(t=>a-t<ms&&t<=a);if(l.length>=n)return true;l.push(a);store.set(c,l);return false};
 window.TOPO_ALMACEN=store;
 })();

@@ -1,7 +1,13 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070e0c"><!-- App instalable -->
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="app.js" defer></script>
-<title>Precio XI · TOPO</title>
+<title>Precio XI · Subasta de futbolistas | Topo</title>
+<meta name="description" content="Estima el valor de cada futbolista, gana la puja y arma el once más caro. De 2 a 8 jugadores, en un celular o en una sala con amigos.">
+<link rel="canonical" href="https://hecgoat.github.io/topo/precio-xi.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Topo"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Precio XI · Subasta de futbolistas | Topo"><meta property="og:description" content="Estima el valor de cada futbolista, gana la puja y arma el once más caro. De 2 a 8 jugadores, en un celular o en una sala con amigos."><meta property="og:url" content="https://hecgoat.github.io/topo/precio-xi.html">
+<meta property="og:image" content="https://hecgoat.github.io/topo/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Topo: juegos de fútbol con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070e0c;color:#fff;font:16px/1.4 system-ui,sans-serif}main,header{width:min(100%,1030px);margin:auto;padding:0 16px}header{display:flex;justify-content:space-between;align-items:center;padding-top:15px}header a{color:white;text-decoration:none;font-weight:800}button,input{font:inherit;color:inherit}button{background:#ffffff12;border:none;font-weight:650;padding:10px 14px;border-radius:12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:2px solid #d2fc61}h1,h2,h3{margin:0;line-height:1.1}[hidden]{display:none!important}#reglas{padding:15px;border:1px solid #ffffff25;border-radius:14px;margin-bottom:12px}#reglas p{margin:6px}#xi-head small{color:#b9d4c6}
 #v-precio{--lime:#d2fc61;--edge:#ffffff1f;--mut:#afbec2;padding-bottom:54px;color:#f3f8f5}
@@ -103,7 +109,7 @@ window.TOPO_FIREBASE = {
   appId: "1:577536582836:web:2b3ebd3c8bd219b650e3e1"
 };
 </script>
-<script src="sesion.js?v=3"></script>
+<script src="sesion.js?v=4"></script>
 </head><body>
 <header><a href="index.html#inicio">← TOPO</a><button id="help" aria-expanded="false" aria-controls="reglas">Cómo se juega</button></header>
 <main id="v-precio"><div id="xi-head"><h1>Precio <em>XI</em></h1></div>
@@ -426,6 +432,7 @@ async function run(a,i){
  if(b){b.disabled=true;b.textContent='Conectando…'}
  try{
  if(!DB&&dbState==='wait'){for(let j=0;j<40&&!DB&&dbState==='wait';j++)await new Promise(r=>setTimeout(r,200))}
+ check(!window.TOPO_ALMACEN?.freno?.(a==='create'?'crear':'entrar',a==='create'?8:20,a==='create'?6e5:3e5),'Demasiados intentos seguidos. Espera unos minutos.');
  await connect(a==='create')
  }finally{if(b){b.disabled=false;b.textContent=label}}
  }
@@ -468,5 +475,5 @@ XI.draw();window.XI=XI;
    if(n&&DB){const t=document.querySelector(code?'[data-xi=join]':'[data-xi=create]');t&&t.click()}else ni.focus()},60)};go()})();
 setTimeout(()=>{if(dbState==='wait'){dbState='no';offlineBanner()}},12000);fireDB(window.TOPO_FIREBASE).then(db=>{DB=db;dbState='ok';document.getElementById('offb')?.remove()}).catch(()=>{dbState='no';offlineBanner()});
 }
-</script><script src="topo-ayuda.js" data-modo="precio"></script>
+</script><footer style="text-align:center;padding:8px 16px 96px;font-size:14px"><a href="privacidad.html" style="color:#afbec2;display:inline-block;padding:12px">Privacidad</a><a href="terminos.html" style="color:#afbec2;display:inline-block;padding:12px">Términos</a></footer><script src="topo-ayuda.js" data-modo="precio"></script>
 </body></html>

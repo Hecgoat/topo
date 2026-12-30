@@ -6,18 +6,17 @@ vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/../../partido/
 (async()=>{for(const [l,n] of [['eng','Arsenal'],['esp','Barcelona'],['bra','Flamengo'],['arg','River Plate']]){let d=await c.loadOpenLeague(l,n);assert(d.fixtures.length);console.log(n,d.seasonLabel,d.fixtures.length)}
 const base={v:1,code:'ABCDE',rs:123,q:[],p:{name:'Test',nat:'Inglaterra',club:'Arsenal',pos:'DEL',style:0,foot:'Zurdo',dorsal:9,age:19,year:2026,ovr:72,form:75,moral:70,fame:15,cash:.05,ctr:3,clubs:[],yearsClub:1,height:188,body:'fuerte'},hist:[],tro:[],hl:[],flags:{},cur:{week:3,extraRisk:0},mode:'intensa',fin:false};c.S=base;assert(c.save());base.p.form=71;assert(c.save());assert(JSON.parse(storage.get('topo2:car2-backup')).p.form===75);
 const week={w:3,opponent:'Bayern Múnich'};assert(c.prepHTML(week).includes('Sala de vídeo'));assert(c.choosePrep(week,'analysis','scout'));assert(c.choosePrep(week,'training','team'));assert(c.choosePrep(week,'life','friends'));assert(!c.choosePrep(week,'life','unknown'));const prep=c.applyMatchPrep(week);assert.equal(prep.chemistry,59);assert.equal(prep.scout,'presion');assert.equal(prep.energy,-3);assert.equal(c.life().clubChemistry.Arsenal,59);const stp={t:'km',ctx:'liga',opponent:'Bayern Múnich',prep};const mp=c.matchInit(stp);assert.equal(mp.prep.chemistry,59);assert.equal(mp.fitness,Math.max(35,Math.min(100,base.p.form+12)));assert(c.save());assert.equal(JSON.parse(storage.get('topo2:car2')).p.life.clubChemistry.Arsenal,59);for(const pos of ['DEL','MED','DEF','POR']){base.p.pos=pos;const w={w:4,opponent:'Atlético de Madrid'};assert(c.choosePrep(w,'training','role'));const f=c.applyMatchPrep(w);assert.equal(f.stat,({DEL:'tiro',MED:'pase',DEF:'defensa',POR:'reflejos'})[pos]);assert.equal(f.boost,5)} console.log('PASS preparación semanal, conexión persistente, energía, roles y guardado.');
-// A real reload can render the match before escudos-prev.js has finished.
+// Los escudos son archivos sueltos en escudos/; si falta uno, quedan las iniciales.
 const savedMatch=JSON.parse(JSON.stringify(stp));
 savedMatch.match.mode='interactive';savedMatch.match.us='Vélez';savedMatch.match.them='Instituto';
 savedMatch.match.minute=13;savedMatch.match.score=[0,0];
 assert(c.STEPS.km(savedMatch).includes('Partido en marcha'));
 assert(c.clubBadge('Vélez').includes('logo-fallback'));
-assert(!c.clubBadge('Vélez').includes('base64,undefined'));
+assert(!c.clubBadge('Vélez').includes('undefined'));
 assert(c.clubBadge('Arsenal',42).includes('teams/42.png'));
-vm.runInContext(fs.readFileSync(__dirname+'/../../escudos-prev.js','utf8'),ctx);
-assert(c.clubBadge('Vélez').includes('data:image/webp;base64,Ukl'));
-assert(c.STEPS.km(savedMatch).includes('data:image/webp;base64,Ukl'));
-console.log('PASS partido guardado sin escudos, fallback y carga diferida de los escudos de club.');
+const deVelez=c.clubBadge('Vélez').match(/src="(escudos\/[^"]+)"/)[1];assert(fs.existsSync(__dirname+'/../../'+deVelez));
+assert(c.STEPS.km(savedMatch).includes(deVelez));
+console.log('PASS partido guardado sin escudos, iniciales de respaldo y escudos en archivos sueltos.');
 for(const pos of ['DEL','MED','DEF','POR']){
  base.p.pos=pos;
  for(const [w,opponent] of ['Bayern Múnich','Barcelona','PSG','Atlético de Madrid','Getafe','Arsenal'].entries()){

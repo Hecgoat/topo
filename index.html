@@ -6,10 +6,15 @@
 <link rel="preload" as="image" href="estadio.webp" fetchpriority="high">
 <link rel="preload" as="image" href="tarjeta.webp" fetchpriority="high">
 <!-- App instalable -->
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="app.js" defer></script>
 <title>Topo · Juegos de fútbol con amigos</title>
 <meta name="description" content="Cinco juegos de fútbol: descubre al topo, arma el Precio XI, crea tu carrera, pregúntale al Topo quién es el jugador y juega Muerte súbita con amigos.">
+<link rel="canonical" href="https://hecgoat.github.io/topo/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Topo"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Topo · Juegos de fútbol con amigos"><meta property="og:description" content="Cinco juegos de fútbol: descubre al topo, arma el Precio XI, crea tu carrera, pregúntale al Topo quién es el jugador y juega Muerte súbita con amigos."><meta property="og:url" content="https://hecgoat.github.io/topo/">
+<meta property="og:image" content="https://hecgoat.github.io/topo/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Topo: juegos de fútbol con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 /* Topo · configuración pública de Firebase para las salas en vivo.
    Las reglas de Firestore controlan el acceso; no incluir credenciales privadas. */
@@ -24,8 +29,8 @@ window.TOPO_FIREBASE = {
 </script>
 
 <meta name="claude:search" content="Topo es un juego de fútbol para jugar con amigos en llamada: todos reciben el mismo futbolista menos uno, el topo, que recibe tarjeta roja y debe disimular. Tiene pantalla de inicio, perfiles con álbum de cromos, modo Carrera con ligas, periódicos y carrera de entrenador, salas en vivo donde cada celular vota, salas por código, un modo Carrera para crear un futbolista y decidir su carrera temporada a temporada, un modo Adivina el jugador donde el Topo solo responde sí o no, Muerte súbita y un reto diario para compartir. Abre con una intro animada y escenas que se encadenan con el scroll: estadio de noche, vestuario, túnel, sala VAR y campo. Estética nocturna de estadio con acentos rojos, parecido a un juego de impostor.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fuentes/archivo.woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';src:url(fuentes/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
 <style>
 :root{color-scheme:dark;--bg:#030705;--card:#0f1813;--ink:#f3f6f2;--soft:#94a59b;--line:#22312a;--fill:#1a2620;--red:#ff3b30;--grass:#2fbf63;--sh:0 1px 2px rgba(0,0,0,.3),0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box;min-width:0}
@@ -136,7 +141,7 @@ nav#nav :is(button,a){white-space:nowrap}nav#nav a{text-decoration:none;color:va
 .story-feedback{font-size:14px;line-height:1.5;padding:10px 12px;border-left:3px solid #45cc97;background:#45cc9710;margin:12px 0}.story-feedback small{display:block;font-size:13px;margin-bottom:4px}
 .timetrack{position:relative;height:24px;border-radius:12px;margin:23px 4px;background:#ffffff28}.timetrack div{position:absolute;width:28%;height:100%;background:#36c992;border-radius:6px}.timetrack i{position:absolute;width:5px;top:-5px;bottom:-5px;background:white;border-radius:5px;transform:translateX(-50%);animation:trackRun 1.25s linear alternate infinite}
 @keyframes trackRun{from{left:0}to{left:100%}}.story-panel .choice button.story-hit{background:#8df4c2;color:#082a20;justify-content:center;font-size:18px}
-</style><script src="sesion.js?v=3"></script>
+</style><script src="sesion.js?v=4"></script>
 </head>
 <body>
 
@@ -433,7 +438,7 @@ nav#nav svg{width:20px;height:20px;flex:none}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 a.qc{color:inherit;text-decoration:none}
 .qc{display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:12px 16px;min-height:68px;background:var(--card);border:1px solid var(--line)}
-.qc span{display:flex;flex-direction:column}.qc small{color:var(--soft);font-weight:400;font-size:14px}
+.qc span{display:flex;flex-direction:column}.qc small{letter-spacing:normal;color:var(--soft);font-weight:400;font-size:14px}
 .qc .dot{width:12px;height:12px;border-radius:50%;flex:none;margin:0 10px}
 .sec{font-size:26px;margin:34px 0 14px}
 .mgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -706,10 +711,12 @@ a.qc{color:inherit;text-decoration:none}
    <ellipse cx="800" cy="900" rx="720" ry="170" fill="none" stroke="#e9efe6" stroke-opacity=".35" stroke-width="3"/>
    </svg>
   <div class="etxt">ESTADIO TOPO</div>
+  <button class="jugar-ya" data-go="topo">Jugar ahora</button>
   <div class="scroll-hint"><i></i>Desliza</div>
  </div>
 </section>
 <style>
+#v-inicio .stadium-open .jugar-ya{position:absolute;z-index:3;top:calc(45% + clamp(34px,6vw,60px));left:50%;translate:-50% 0;min-height:56px;padding:0 34px;border:0;border-radius:999px;background:#e8322b;color:#fff;font-weight:800;font-size:19px;white-space:nowrap;box-shadow:0 10px 30px #0008}
 #nav [data-v=precio]{color:#d2fc61}
 #nav [data-v=precio][aria-current=true]{background:#d2fc61;color:#092820}
 @media(max-width:380px){nav#nav :is(button,a){font-size:11px;padding-inline:1px;min-width:0}nav#nav{gap:1px}}
@@ -1030,9 +1037,10 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .mgrid i{width:36px;height:36px;border-radius:10px;background:var(--fill);display:grid;place-items:center;font-style:normal;font-weight:800}
 .mgrid i.r{background:var(--red);color:#fff}
 footer{padding:28px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+.legal{display:flex;justify-content:center;gap:8px;margin-top:8px}.legal a{color:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-underline-offset:4px}
 </style>
 
-<footer><div class="wrap"><span id="cnt"></span> futbolistas · clubes principales hasta mediados de 2026, sin cesiones cortas.</div></footer>
+<footer><div class="wrap"><span id="cnt"></span> futbolistas · clubes principales hasta mediados de 2026, sin cesiones cortas.<nav class="legal" aria-label="Información legal"><a href="privacidad.html">Privacidad</a><a href="privacidad.html#cookies">Cookies</a><a href="terminos.html">Términos</a></nav></div></footer>
 
 <style id="v12">
 /* v12 · identidad: césped de noche, cal blanca y tipografía de marcador */
@@ -1222,7 +1230,7 @@ const VAR=['Clásico','Doble topo','Eliminación'];
 function stopLive(){L.ck='';L.unsub.forEach(f=>{try{f()}catch(e){}});L.unsub=[];L.room=null;L.players={};L.code=''}
 const myKit=()=>({color:S.color||me()?.color||PCOL[0],dorsal:Math.max(1,Math.min(99,Math.round(+S.dorsal||10)))});
 async function liveCreate(){
-  if(!DB)return;L.busy=true;topo();
+  if(!DB)return;if(window.TOPO_ALMACEN?.freno?.('crear',8,6e5)){L.err='Creaste muchas salas seguidas. Espera unos minutos y vuelve a intentarlo.';topo();return}L.busy=true;topo();
   const code=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');
   try{
     if((await DB.doc('rooms/'+code).get()).exists)throw Error('Código ocupado');
@@ -1234,6 +1242,7 @@ async function liveCreate(){
 async function liveJoin(code){
   code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==4){L.err='El código en vivo tiene 4 caracteres.';topo();return}
+  if(window.TOPO_ALMACEN?.freno?.('entrar',20,3e5)){L.err='Demasiados intentos. Espera unos minutos y vuelve a probar.';topo();return}
   L.busy=true;topo();
   try{
     const snap=await DB.doc('rooms/'+code).get();
@@ -1327,7 +1336,7 @@ function liveView(){
       if(host)h+=`<div class="row c" style="margin-top:16px"><button data-a="lclose">Cerrar votación ya</button></div>`;
     }else if(r.phase==='guess'){
       if(imTopo){if(me2?.gr===(r.turn||r.round))h+=`<div class="note">Respuesta enviada. Esperando…</div>`;
-        else h+=`<div class="note red">Te han atrapado. Última oportunidad: ¿quién es el futbolista?</div><form id="lgf" class="row" style="margin-top:12px"><input id="lg" list="dl-all" placeholder="Escribe el nombre" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form>`}
+        else h+=`<div class="note red">Te han atrapado. Última oportunidad: ¿quién es el futbolista?</div><form id="lgf" class="row" style="margin-top:12px"><input id="lg" maxlength="60" list="dl-all" placeholder="Escribe el nombre" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form>`}
       else h+=`<div class="note ok">¡Atraparon a ${esc(pname(r.topo))}! Ahora intenta adivinar el futbolista…</div>`;if(host)h+=`<div class="row c"><button data-a="lskipguess">Finalizar sin respuesta</button></div>`;
     }else if(r.phase==='reveal'){
       const c=tally(),cont=r.v===2&&!r.over;
@@ -1358,7 +1367,7 @@ function codeView(){
     <div class="lab">Duración</div>${seg('cc',['Libre','Copa a 5 rondas'],S.cc||0)}
     <div class="lab">Futbolistas</div>${seg('f',FILT,S.f)}
     <div class="lab">Pista para el topo</div>${seg('hint',['Ve la posición','Sin pista'],S.hint?0:1)}
-    <div class="lab">Nombres (opcional)</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">${Array.from({length:S.n},(_,i)=>`<input data-nm="${i}" placeholder="Jugador ${i+1}" value="${esc(S.names[i]||'')}" aria-label="Nombre del jugador ${i+1}">`).join('')}</div>
+    <div class="lab">Nombres (opcional)</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">${Array.from({length:S.n},(_,i)=>`<input data-nm="${i}" maxlength="18" autocomplete="off" placeholder="Jugador ${i+1}" value="${esc(S.names[i]||'')}" aria-label="Nombre del jugador ${i+1}">`).join('')}</div>
     <div class="row c" style="margin-top:22px"><button class="red" data-a="make">Crear código</button><button data-a="home">Volver</button></div>`;
   if(S.scr==='code')return `<h2>Pasen este código</h2><div class="code">${S.code.slice(0,2)} ${S.code.slice(2)}</div><p class="muted" style="text-align:center">Cada uno: «Topo» → «Por código» → escribe el código y elige su número. Tú eres el 1.</p><div class="chips" style="justify-content:center">${Array.from({length:S.n},(_,i)=>`<span class="chip">${i+1} · ${esc(nm(i+1))}</span>`).join('')}</div><div class="row c" style="margin-top:20px"><button data-a="copy">Copiar código</button><button class="red" data-a="enter1">Empezar</button></div><p id="cp" class="muted" style="text-align:center" aria-live="polite"></p>`;
   const {p,topo:t,topo2:t2,c}=roundData(S.code,S.round),host=S.seat===1,key=S.code+':'+(S.cup||0)+':'+S.round,res=S.done[key],mine=S.seat===t||S.seat===t2;
@@ -1503,7 +1512,7 @@ function tray(){
   let h=`<div class="row" style="justify-content:space-between"><h2>${over?'Fin de la partida':'¿Quién es?'}</h2><span class="chip">${ns.length?`Jugador ${Math.min(T.rd,T.max)} de ${T.max} · `:''}${T.ans?'Respuesta':pts+(pts===1?' punto':' puntos')}</span></div>`;
   if(over){const r=ns.map(x=>[x,T.sc[x]||0]).sort((a,b)=>b[1]-a[1]);
     $('tray').innerHTML=h+`<div class="vit" style="margin-top:14px"><div>${trophy('cont',70)}<b>${esc(topLeaders(r).join(' y '))}</b><span>${topLeaders(r).length>1?'Empate · ':''}${r[0][1]} puntos</span></div></div><div class="score">${r.map(([x,s],i)=>`<div><span>${r.findIndex(v=>v[1]===s)+1}.º ${esc(x)}</span><span>${s}</span></div>`).join('')}</div><div class="row c" style="margin-top:16px"><button class="red" data-a="again">Otra partida</button></div>`;return}
-  h+=`<details ${ns.length?'':'open'}><summary>Jugadores y filtro</summary><div class="lab">Nombres separados por comas (los repetidos se distinguen; cambiar nombres reinicia la partida)</div><input id="tn" value="${esc(T.names)}" placeholder="Ana, Beto, Cris"><div class="lab">Futbolistas</div>${seg('f',FILT,T.f)}</details>`;
+  h+=`<details ${ns.length?'':'open'}><summary>Jugadores y filtro</summary><div class="lab">Nombres separados por comas (los repetidos se distinguen; cambiar nombres reinicia la partida)</div><input id="tn" value="${esc(T.names)}" placeholder="Ana, Beto, Cris" maxlength="240" autocomplete="off"><div class="lab">Futbolistas</div>${seg('f',FILT,T.f)}</details>`;
   h+=`<ol class="steps">${p.cl.map((c,i)=>i<T.k||T.ans?`<li><b>${i+1}</b>${crest(c,26)}${esc(c)}</li>`:`<li class="off"><b>${i+1}</b>Club oculto</li>`).join('')}</ol>`;
   if(T.ans)h+=pcard(p);
   if(T.ans&&ns.length&&!T.got)h+=`<div class="lab">¿Quién lo acertó? (+${pts})</div><div class="opts">${ns.map((x,i)=>`<button data-a="got" data-x="${i}">${esc(x)}</button>`).join('')}<button data-a="got" data-x="-1">Nadie</button></div>`;
@@ -1543,7 +1552,7 @@ function clues(history=false){
 const share=()=>`Topo · reto ${dayLabel}\n`+G.g.map(x=>x===today.n?'🟩':'🟥').join('')+'⬜'.repeat(MAX-G.g.length)+`\n${G.end===1?G.g.length:'X'}/${MAX}`;
 function reto(){
   refreshDaily();let h=`<div class="row" style="justify-content:space-between"><h2>Reto del ${esc(dayLabel)}</h2><span class="chip">Racha ${stk.n}</span></div>${clues()}`;
-    if(!G.end)h+=`<form id="rf" class="row"><input id="ri" list="dl-all" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form><p class="muted">Te quedan ${MAX-G.g.length} intentos.</p><p id="rm" class="muted" aria-live="polite"></p>`;
+    if(!G.end)h+=`<form id="rf" class="row"><input id="ri" maxlength="60" list="dl-all" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form><p class="muted">Te quedan ${MAX-G.g.length} intentos.</p><p id="rm" class="muted" aria-live="polite"></p>`;
   else h+=pcard(today,`<p class="pm">${G.end===1?'¡Acertaste!':'Mañana, otro jugador.'}</p>`)+`<div class="note ${G.end===1?'ok':''}" style="white-space:pre-line;text-align:center">${esc(share())}</div><div class="row c" style="margin-top:14px"><button class="red" data-a="sh">Copiar resultado</button><button data-a="rimg">Imagen</button></div><p class="muted" style="text-align:center">Próximo jugador en <b id="rcd"></b></p><p id="rm" class="muted" style="text-align:center" aria-live="polite"></p>`;
   $('reto').innerHTML=h+clues(true);
 }
@@ -1646,7 +1655,7 @@ function hdr(){const p=me(),b=$('pbtn');b.innerHTML=p?avatar(p,30)+`<span class=
 let PE={mode:'',name:'',color:PCOL[0],club:'',del:false};
 function pform(){return `<div class="lab">Tu nombre</div><input id="pn" value="${esc(PE.name)}" placeholder="Ej.: Héctor" maxlength="20" autocomplete="nickname">
   <div class="lab">Color</div><div class="cols">${PCOL.map(c=>`<button data-pc="${c}" aria-label="Color ${c}" aria-pressed="${PE.color===c}" style="background:${c}"></button>`).join('')}</div>
-  <div class="lab">Club favorito</div><div class="row"><span id="pcrest">${PE.club?crest(PE.club,40):''}</span><input id="pc" list="dl-clubs" value="${esc(PE.club)}" placeholder="Busca tu club" autocomplete="off" style="flex:1 1 180px"></div>`}
+  <div class="lab">Club favorito</div><div class="row"><span id="pcrest">${PE.club?crest(PE.club,40):''}</span><input id="pc" maxlength="60" list="dl-clubs" value="${esc(PE.club)}" placeholder="Busca tu club" autocomplete="off" style="flex:1 1 180px"></div>`}
 function perfil(){const p=me();let h='';
   if(p&&PE.mode!=='edit'){const s=p.st||{},car=s.car||[];
     h=`<div class="ch">${avatar(p,72)}<div><h2>${esc(p.name)}</h2><div class="muted">${p.club?cchip(p.club):'Sin club favorito'}</div></div></div>
@@ -1822,11 +1831,12 @@ const aDur=()=>{const R=A.room;if(!R)return 0;return R.g==='tray'?Math.min(44000
 const aK=()=>{const p=aT(A.room.r);return Math.min(p.cl.length,1+Math.floor((Date.now()-A.at)/4000))};
 function aStop(){A.unsub.forEach(f=>{try{f()}catch(e){}});A.unsub=[];clearInterval(A.hb);clearInterval(A.loop);A.room=null;A.players={};A.ck=''}
 async function aCreate(){if(!DB){A.err='Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.';arena();return}
-  A.busy=true;arena();const code=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');
+  if(window.TOPO_ALMACEN?.freno?.('crear',8,6e5)){A.err='Creaste muchas salas seguidas. Espera unos minutos y vuelve a intentarlo.';arena();return}A.busy=true;arena();const code=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>AL[x%AL.length]).join('');
   try{await DB.doc('arena/'+code).set(roomEnc({host:cid,g:A.g,f:0,n:8,seed:'',r:0,ph:'lobby',t:Date.now()}));await aEnter(code)}
   catch(e){A.busy=false;A.err='No se pudo crear la sala. Comprueba la conexión e inténtalo otra vez.';arena()}}
 async function aJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==4){A.err='El código tiene 4 caracteres.';arena();return}
+  if(window.TOPO_ALMACEN?.freno?.('entrar',20,3e5)){A.err='Demasiados intentos. Espera unos minutos y vuelve a probar.';arena();return}
   if(!DB){A.err='Aquí (vista previa) no se puede jugar con amigos. Abre hecgoat.github.io/topo para las salas online.';arena();return}
   A.busy=true;arena();
   try{const s=await DB.doc('arena/'+code).get();if(!s.exists||s.data()?.ph==='closed'){A.busy=false;A.err='No existe o está cerrada la sala '+code+'. Revisa el código.';store.set('alast','');arena();return}await aEnter(code)}
@@ -1923,12 +1933,12 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
           <h2 class="aq">¿Quién cumple más?</h2>`;
         if(rev){const r=Object.values(A.players).filter(p=>!p.gone&&p.sd===R.seed).sort((a,b)=>(b.ar===R.r?b.k||0:-1)-(a.ar===R.r?a.k||0:-1));
           h+=`<div class="msr">${r.map(p=>{const ans=p.ar===R.r,f=ans?findP(p.a):null,ok=f?cn.filter(c=>msHit(f,c)):[];return `<div class="${p.id===cid?'me':''}"><b>${esc(p.name)}</b><span>${f?esc(f.n)+(ok.length?' · '+ok.map(MS_TXT).map(esc).join(', '):' · sin aciertos'):'No eligió'}</span><em>+${ans?p.k||0:0}</em></div>`}).join('')}</div>`}
-        else if(!mine)h+=`<form id="amf" class="row"><input id="ami" list="dl-all" placeholder="Nombre o apellido" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form><p class="muted" style="text-align:center">Solo vale uno. Nadie ve tu elección hasta el final de la ronda.</p>`;
+        else if(!mine)h+=`<form id="amf" class="row"><input id="ami" maxlength="60" list="dl-all" placeholder="Nombre o apellido" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form><p class="muted" style="text-align:center">Solo vale uno. Nadie ve tu elección hasta el final de la ronda.</p>`;
         else h+=`<p class="muted" style="text-align:center">Elegiste a <b>${esc(m.a)}</b>. Esperando al resto…</p>`;
       }else{const p=aT(R.r),done=mine&&(m.ok||(m.tries||0)>=3);
         h+=`<h2 class="aq">¿Quién es?</h2><ol class="steps" id="asteps"></ol>`;
         if(rev)h+=pcard(p);
-        else if(!done)h+=`<form id="atf" class="row"><input id="ati" list="dl-all" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form>`;
+        else if(!done)h+=`<form id="atf" class="row"><input id="ati" maxlength="60" list="dl-all" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form>`;
         else h+=`<p class="muted" style="text-align:center">${m.ok?'¡Lo tienes! Esperando al resto…':'Sin intentos. Mira cómo lo sacan los demás.'}</p>`}
       if(A.msg&&!rev)h+=`<p class="muted" style="text-align:center" aria-live="polite">${esc(A.msg)}</p>`;
       h+=`<div class="lab">Marcador</div>${aBoard(rev)}`;
@@ -2856,7 +2866,7 @@ function carrera(){
     h=`<h2>Crea tu jugador</h2>
     <div class="lab">Nombre</div><input id="cn" value="${esc(C.name||'')}" placeholder="Ej.: Héctor Ramírez" maxlength="24" autocomplete="off">
     <div class="lab">Posición</div>${seg('cp',['Portero','Defensa','Centro','Delantero'],['POR','DEF','MED','DEL'].indexOf(C.pos))}
-    <div class="lab">Nacionalidad</div><input id="cc" list="dl-nat" value="${esc(C.country||'')}" placeholder="Busca tu país (${Object.keys(NAT).length} selecciones)" autocomplete="off">
+    <div class="lab">Nacionalidad</div><input id="cc" maxlength="60" list="dl-nat" value="${esc(C.country||'')}" placeholder="Busca tu país (${Object.keys(NAT).length} selecciones)" autocomplete="off">
     <p id="ccn" class="muted" style="font-size:14px;margin:6px 0 0">${C.country&&NAT[C.country]?natInfo(C.country):'Elige tu país de la lista: su nivel decide tus opciones en el Mundial y en su torneo continental.'}</p>
     <div class="note career-format"><b>14 temporadas. 7 capítulos.</b><br>De los 18 a los 32 años · unos 4–5 min. Decide en el vestuario, resuelve jugadas y compite por tu carta de legado.</div>
     <div class="lab">Modo</div>${seg('cg',['Solo','En grupo'],C.gm)}
@@ -2901,7 +2911,7 @@ function carrera(){
       <div class="lab">Sistema</div>${seg('dfm',FORM.map(f=>f[0]),C.dfm)}<p class="muted" style="font-size:14px;margin:6px 0 0">${esc(FORM[C.dfm][1])}</p>
       <div class="lab">Estilo</div>${seg('dst',['Ofensivo','Equilibrado','Defensivo'],C.dst)}<p class="muted" style="font-size:14px;margin:6px 0 0">${['Más goles y más riesgo: temporadas muy buenas o muy malas. Encaja con 4-3-3 y 3-4-3.','Resultados estables. Encaja con 4-4-2 y 4-2-3-1.','Rara vez fallas, rara vez brillas. Encaja con 5-3-2.'][C.dst]}</p>
       <div class="lab">Mercado</div>${seg('dmk',['Fichaje clave','Cantera','Sin fichajes'],C.dmk)}
-      ${C.dmk===0?`<div class="row" style="margin-top:10px"><input id="dsign" list="dl-act" value="${esc(d.signIn||'')}" placeholder="Escribe el jugador que quieres fichar" autocomplete="off" style="flex:1 1 220px"></div><p id="dsv" class="muted" style="font-size:14px;margin:6px 0 0">${d.signIn&&marketFind(d.signIn)?signInfo(marketFind(d.signIn)):'Futbolistas de la referencia 2026; el valor de mercado se usa como precio de juego.'}</p><div class="market-suggestions">${marketChoices(d).filter(p=>ASKPOS[d.ask]===p.p||d.ask==='ahorrar').sort((a,b)=>b.v-a.v).slice(0,4).map(p=>`<button data-a="dselect" data-x="${MARKET.indexOf(p)}"><b>${esc(p.n)}</b><small>${esc(fmtMV(p.v))} · ${esc(POS[p.p])}</small></button>`).join('')}</div><p class="muted" style="font-size:12px">Referencia: Transfermarkt, mayo–junio 2026. Valores estimados, no contratos ni traspasos reales.</p>`:`<p class="muted" style="font-size:14px;margin:6px 0 0">${C.dmk===1?'Poco este año, mucho cuando la cantera madure (dos temporadas).':'No gastas nada. Si la directiva pidió ahorrar, le encantará.'}</p>`}
+      ${C.dmk===0?`<div class="row" style="margin-top:10px"><input id="dsign" maxlength="60" list="dl-act" value="${esc(d.signIn||'')}" placeholder="Escribe el jugador que quieres fichar" autocomplete="off" style="flex:1 1 220px"></div><p id="dsv" class="muted" style="font-size:14px;margin:6px 0 0">${d.signIn&&marketFind(d.signIn)?signInfo(marketFind(d.signIn)):'Futbolistas de la referencia 2026; el valor de mercado se usa como precio de juego.'}</p><div class="market-suggestions">${marketChoices(d).filter(p=>ASKPOS[d.ask]===p.p||d.ask==='ahorrar').sort((a,b)=>b.v-a.v).slice(0,4).map(p=>`<button data-a="dselect" data-x="${MARKET.indexOf(p)}"><b>${esc(p.n)}</b><small>${esc(fmtMV(p.v))} · ${esc(POS[p.p])}</small></button>`).join('')}</div><p class="muted" style="font-size:12px">Referencia: Transfermarkt, mayo–junio 2026. Valores estimados, no contratos ni traspasos reales.</p>`:`<p class="muted" style="font-size:14px;margin:6px 0 0">${C.dmk===1?'Poco este año, mucho cuando la cantera madure (dos temporadas).':'No gastas nada. Si la directiva pidió ahorrar, le encantará.'}</p>`}
       <p id="dmsg" class="note red" ${d.msg?'':'hidden'}>${esc(d.msg||'')}</p>
       <div class="row c" style="margin-top:18px"><button class="pri" data-a="dplay" style="background:#30d158;color:#000">Jugar temporada</button><button data-a="dret">Retirarme</button></div></div>`;
   }else if(C.ph==='dtmid'){
@@ -3274,6 +3284,7 @@ async function run(a,i){
  if(b){b.disabled=true;b.textContent='Conectando…'}
  try{
  if(!DB&&dbState==='wait'){for(let j=0;j<40&&!DB&&dbState==='wait';j++)await new Promise(r=>setTimeout(r,200))}
+ check(!window.TOPO_ALMACEN?.freno?.(a==='create'?'crear':'entrar',a==='create'?8:20,a==='create'?6e5:3e5),'Demasiados intentos seguidos. Espera unos minutos.');
  await connect(a==='create')
  }finally{if(b){b.disabled=false;b.textContent=label}}
  }

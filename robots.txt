@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /topo/prueba-app/
+
+Sitemap: https://hecgoat.github.io/topo/sitemap.xml

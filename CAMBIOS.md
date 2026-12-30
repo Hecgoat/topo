@@ -187,3 +187,9 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - El rival también ataca aunque no pierdas el balón, y aprieta más si vas ganando.
 - La defensa rival se cierra desde el primer gol de ventaja y su portero llega a más tiros.
 - Con ventaja, tu equipo genera menos llegadas sin ti. El delantero tiene 3 jugadas menos por partido y el medio 1 menos.
+
+## Revisión antes de publicar
+- Páginas de privacidad, cookies, términos y 404. Título, descripción, imagen al compartir, sitemap y robots.txt.
+- Carrera: los escudos y el calendario ya no se cargan enteros al abrir; cada escudo es un archivo suelto en escudos/.
+- La letra Archivo se sirve desde la propia web, sin pedirla a Google. Fotos e íconos más ligeros.
+- Botón «Jugar ahora» en la portada. Límites de longitud en los campos y freno al crear salas o probar códigos.
