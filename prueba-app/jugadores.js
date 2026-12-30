@@ -1,5 +1,7 @@
 /* Topo · base de futbolistas compartida (portada, Adivina el jugador).
-   Formato: Nombre;País;Posición;Leyenda(1)/Actual(0);Clubes separados por | */
+   Formato: Nombre;País;Posición;Leyenda(1)/Actual(0);Clubes separados por |
+   IMPORTANTE: añade jugadores nuevos solo al final. Las salas identifican a cada futbolista por su número de línea.
+   Al cambiar este archivo, sube el número de ?v= en index.html y adivina.html para que todos los celulares usen la misma lista. */
 const RAW=`Lionel Messi;Argentina;DEL;0;Barcelona|PSG|Inter Miami
 Cristiano Ronaldo;Portugal;DEL;0;Sporting CP|Manchester United|Real Madrid|Juventus|Manchester United|Al-Nassr
 Zlatan Ibrahimović;Suecia;DEL;1;Malmö|Ajax|Juventus|Inter|Barcelona|AC Milan|PSG|Manchester United|LA Galaxy|AC Milan
@@ -26,16 +28,16 @@ Luis Suárez;Uruguay;DEL;0;Nacional|Groningen|Ajax|Liverpool|Barcelona|Atlético
 Neymar;Brasil;DEL;0;Santos|Barcelona|PSG|Al-Hilal|Santos
 Kylian Mbappé;Francia;DEL;0;Monaco|PSG|Real Madrid
 Erling Haaland;Noruega;DEL;0;Bryne|Molde|Salzburg|Borussia Dortmund|Manchester City
-Robert Lewandowski;Polonia;DEL;0;Znicz Pruszków|Lech Poznań|Borussia Dortmund|Bayern Múnich|Barcelona
+Robert Lewandowski;Polonia;DEL;0;Znicz Pruszków|Lech Poznań|Borussia Dortmund|Bayern Múnich|Barcelona|Chicago Fire
 Karim Benzema;Francia;DEL;0;Lyon|Real Madrid|Al-Ittihad
 Luka Modrić;Croacia;MED;0;Dinamo Zagreb|Tottenham|Real Madrid|AC Milan
 Kevin De Bruyne;Bélgica;MED;0;Genk|Chelsea|Werder Bremen|Wolfsburg|Manchester City|Napoli
-Mohamed Salah;Egipto;DEL;0;El Mokawloon|Basilea|Chelsea|Fiorentina|Roma|Liverpool
+Mohamed Salah;Egipto;DEL;0;El Mokawloon|Basilea|Chelsea|Fiorentina|Roma|Liverpool|Trabzonspor
 Virgil van Dijk;Países Bajos;DEF;0;Groningen|Celtic|Southampton|Liverpool
 Harry Kane;Inglaterra;DEL;0;Tottenham|Leyton Orient|Millwall|Norwich City|Leicester City|Tottenham|Bayern Múnich
 Vinícius Júnior;Brasil;DEL;0;Flamengo|Real Madrid
 Jude Bellingham;Inglaterra;MED;0;Birmingham City|Borussia Dortmund|Real Madrid
-Antoine Griezmann;Francia;DEL;0;Real Sociedad|Atlético Madrid|Barcelona|Atlético Madrid
+Antoine Griezmann;Francia;DEL;0;Real Sociedad|Atlético Madrid|Barcelona|Atlético Madrid|Orlando City
 Ángel Di María;Argentina;DEL;0;Rosario Central|Benfica|Real Madrid|Manchester United|PSG|Juventus|Benfica|Rosario Central
 Sergio Agüero;Argentina;DEL;1;Independiente|Atlético Madrid|Manchester City|Barcelona
 Gabriel Batistuta;Argentina;DEL;1;Newell's|River Plate|Boca Juniors|Fiorentina|Roma|Inter|Al-Arabi
@@ -81,8 +83,8 @@ Javier Mascherano;Argentina;MED;1;River Plate|Corinthians|West Ham|Liverpool|Bar
 Hernán Crespo;Argentina;DEL;1;River Plate|Parma|Lazio|Inter|Chelsea|AC Milan|Inter|Genoa|Parma
 Lautaro Martínez;Argentina;DEL;0;Racing Club|Inter
 Julián Álvarez;Argentina;DEL;0;River Plate|Manchester City|Atlético Madrid
-Emiliano Martínez;Argentina;POR;0;Arsenal|Wolves|Getafe|Reading|Arsenal|Aston Villa
-Enzo Fernández;Argentina;MED;0;River Plate|Defensa y Justicia|River Plate|Benfica|Chelsea
+Emiliano Martínez;Argentina;POR;0;Arsenal|Wolves|Getafe|Reading|Arsenal|Aston Villa|Chelsea
+Enzo Fernández;Argentina;MED;0;River Plate|Defensa y Justicia|River Plate|Benfica|Chelsea|Manchester City
 Alexis Mac Allister;Argentina;MED;0;Argentinos Juniors|Brighton|Boca Juniors|Brighton|Liverpool
 Paulo Dybala;Argentina;DEL;0;Instituto|Palermo|Juventus|Roma
 Federico Valverde;Uruguay;MED;0;Peñarol|Real Madrid|Deportivo La Coruña|Real Madrid
@@ -95,7 +97,7 @@ Thiago Silva;Brasil;DEF;0;Fluminense|AC Milan|PSG|Chelsea|Fluminense
 Alisson Becker;Brasil;POR;0;Internacional|Roma|Liverpool
 Lamine Yamal;España;DEL;0;Barcelona
 Pedri;España;MED;0;Las Palmas|Barcelona
-Rodri;España;MED;0;Villarreal|Atlético Madrid|Manchester City
+Rodri;España;MED;0;Villarreal|Atlético Madrid|Manchester City|Barcelona
 Sergio Busquets;España;MED;1;Barcelona|Inter Miami
 Gerard Piqué;España;DEF;1;Manchester United|Zaragoza|Manchester United|Barcelona
 Fernando Hierro;España;DEF;1;Real Valladolid|Real Madrid|Al-Rayyan|Bolton
@@ -169,7 +171,7 @@ Cuauhtémoc Blanco;México;DEL;1;América|Necaxa|Real Valladolid|América|Chicag
 Jamal Musiala;Alemania;MED;0;Bayern Múnich
 Florian Wirtz;Alemania;MED;0;Bayer Leverkusen|Liverpool
 Bruno Fernandes;Portugal;MED;0;Novara|Udinese|Sampdoria|Sporting CP|Manchester United
-Bernardo Silva;Portugal;MED;0;Benfica|Monaco|Manchester City
+Bernardo Silva;Portugal;MED;0;Benfica|Monaco|Manchester City|Real Madrid
 Rafael Leão;Portugal;DEL;0;Sporting CP|Lille|AC Milan
 Victor Osimhen;Nigeria;DEL;0;Wolfsburg|Charleroi|Lille|Napoli|Galatasaray
 Khvicha Kvaratskhelia;Georgia;DEL;0;Dinamo Tbilisi|Lokomotiv Moscú|Rubin Kazán|Dinamo Batumi|Napoli|PSG
@@ -203,8 +205,8 @@ Memphis Depay;Países Bajos;DEL;0;PSV|Manchester United|Lyon|Barcelona|Atlético
 İlkay Gündoğan;Alemania;MED;0;Bochum|Núremberg|Borussia Dortmund|Manchester City|Barcelona|Manchester City|Galatasaray
 Hulk;Brasil;DEL;0;Vitória|Kawasaki Frontale|Consadole Sapporo|Tokyo Verdy|Porto|Zenit|Shanghai SIPG|Atlético Mineiro
 Ángel Correa;Argentina;DEL;0;San Lorenzo|Atlético Madrid|Tigres
-Nahuel Molina;Argentina;DEF;0;Boca Juniors|Udinese|Atlético Madrid
-Cristian Romero;Argentina;DEF;0;Belgrano|Genoa|Atalanta|Tottenham
+Nahuel Molina;Argentina;DEF;0;Boca Juniors|Udinese|Atlético Madrid|Roma
+Cristian Romero;Argentina;DEF;0;Belgrano|Genoa|Atalanta|Tottenham|Atlético Madrid
 Lisandro Martínez;Argentina;DEF;0;Newell's|Defensa y Justicia|Ajax|Manchester United
 Nicolás Otamendi;Argentina;DEF;0;Vélez Sarsfield|Porto|Valencia|Manchester City|Benfica
 Alejandro Garnacho;Argentina;DEL;0;Manchester United|Chelsea
@@ -212,7 +214,7 @@ Giovani Lo Celso;Argentina;MED;0;Rosario Central|PSG|Real Betis|Tottenham|Villar
 Leandro Paredes;Argentina;MED;0;Boca Juniors|Chievo|Roma|Empoli|Zenit|PSG|Juventus|Roma|Boca Juniors
 Alexander Isak;Suecia;DEL;0;AIK|Borussia Dortmund|Real Sociedad|Newcastle United|Liverpool
 Viktor Gyökeres;Suecia;DEL;0;Brommapojkarna|Brighton|Coventry City|Sporting CP|Arsenal
-Marcus Rashford;Inglaterra;DEL;0;Manchester United|Aston Villa|Barcelona
+Marcus Rashford;Inglaterra;DEL;0;Manchester United|Aston Villa|Barcelona|Manchester United
 Trent Alexander-Arnold;Inglaterra;DEF;0;Liverpool|Real Madrid
 Jack Grealish;Inglaterra;MED;0;Aston Villa|Manchester City|Everton
 Raheem Sterling;Inglaterra;DEL;0;Liverpool|Manchester City|Chelsea|Arsenal
@@ -223,7 +225,7 @@ Jadon Sancho;Inglaterra;DEL;0;Borussia Dortmund|Manchester United|Borussia Dortm
 Ollie Watkins;Inglaterra;DEL;0;Exeter City|Brentford|Aston Villa
 João Félix;Portugal;DEL;0;Benfica|Atlético Madrid|Chelsea|Barcelona|Chelsea|AC Milan|Al-Nassr
 Rúben Dias;Portugal;DEF;0;Benfica|Manchester City
-João Cancelo;Portugal;DEF;0;Benfica|Valencia|Juventus|Manchester City|Bayern Múnich|Barcelona|Al-Hilal
+João Cancelo;Portugal;DEF;0;Benfica|Valencia|Juventus|Manchester City|Bayern Múnich|Barcelona|Al-Hilal|Barcelona
 Pepe;Portugal;DEF;1;Marítimo|Porto|Real Madrid|Beşiktaş|Porto
 Ricardo Quaresma;Portugal;DEL;1;Sporting CP|Barcelona|Porto|Inter|Beşiktaş|Porto|Kasımpaşa|Vitória Guimarães
 Deco;Portugal;MED;1;Porto|Barcelona|Chelsea|Fluminense
@@ -270,14 +272,14 @@ Ciro Immobile;Italia;DEL;0;Pescara|Genoa|Torino|Borussia Dortmund|Sevilla|Torino
 Lorenzo Insigne;Italia;DEL;0;Napoli|Cavese|Foggia|Pescara|Napoli|Toronto FC|Pescara
 Marco Verratti;Italia;MED;0;Pescara|PSG|Al-Arabi
 Federico Chiesa;Italia;DEL;0;Fiorentina|Juventus|Liverpool
-Sandro Tonali;Italia;MED;0;Brescia|AC Milan|Newcastle United
+Sandro Tonali;Italia;MED;0;Brescia|AC Milan|Newcastle United|Tottenham
 Gianfranco Zola;Italia;DEL;1;Nuorese|Torres|Napoli|Parma|Chelsea|Cagliari
 Patrick Kluivert;Países Bajos;DEL;1;Ajax|AC Milan|Barcelona|Newcastle United|Valencia|PSV|Lille
 Ruud van Nistelrooy;Países Bajos;DEL;1;Den Bosch|Heerenveen|PSV|Manchester United|Real Madrid|Hamburgo|Málaga
 Cody Gakpo;Países Bajos;DEL;0;PSV|Liverpool
 Matthijs de Ligt;Países Bajos;DEF;0;Ajax|Juventus|Bayern Múnich|Manchester United
 Vincent Kompany;Bélgica;DEF;1;Anderlecht|Hamburgo|Manchester City|Anderlecht
-Gabriel Jesus;Brasil;DEL;0;Palmeiras|Manchester City|Arsenal
+Gabriel Jesus;Brasil;DEL;0;Palmeiras|Manchester City|Arsenal|Barcelona
 Roberto Firmino;Brasil;DEL;0;Figueirense|Hoffenheim|Liverpool|Al-Ahli
 Philippe Coutinho;Brasil;MED;0;Vasco da Gama|Inter|Espanyol|Liverpool|Barcelona|Bayern Múnich|Barcelona|Aston Villa|Al-Duhail|Vasco da Gama
 Willian;Brasil;DEL;0;Corinthians|Shakhtar Donetsk|Anzhi|Chelsea|Arsenal|Corinthians|Fulham|Olympiacos
@@ -287,7 +289,7 @@ Bebeto;Brasil;DEL;1;Vitória|Flamengo|Vasco da Gama|Deportivo La Coruña|Flameng
 Juninho Pernambucano;Brasil;MED;1;Sport Recife|Vasco da Gama|Lyon|Al-Gharafa|Vasco da Gama|New York Red Bulls
 Alexandre Pato;Brasil;DEL;1;Internacional|AC Milan|Corinthians|Chelsea|Villarreal|Tianjin Quanjian|São Paulo|Orlando City
 Sócrates;Brasil;MED;1;Botafogo-SP|Corinthians|Fiorentina|Flamengo|Santos
-Ronald Araújo;Uruguay;DEF;0;Rentistas|Boston River|Barcelona
+Ronald Araújo;Uruguay;DEF;0;Rentistas|Boston River|Barcelona|Liverpool
 René Higuita;Colombia;POR;1;Millonarios|Atlético Nacional|Real Valladolid|Atlético Nacional
 Faustino Asprilla;Colombia;DEL;1;Cúcuta|Atlético Nacional|Parma|Newcastle United|Parma
 Juan Cuadrado;Colombia;DEF;0;Independiente Medellín|Udinese|Lecce|Fiorentina|Chelsea|Juventus|Inter|Atalanta|Pisa
@@ -322,7 +324,7 @@ Arda Güler;Turquía;MED;0;Fenerbahçe|Real Madrid
 Weston McKennie;Estados Unidos;MED;0;Schalke 04|Juventus|Leeds United|Juventus
 Tyler Adams;Estados Unidos;MED;0;New York Red Bulls|RB Leipzig|Leeds United|Bournemouth
 Alphonso Davies;Canadá;DEF;0;Vancouver Whitecaps|Bayern Múnich
-Jonathan David;Canadá;DEL;0;Gent|Lille|Juventus
+Jonathan David;Canadá;DEL;0;Gent|Lille|Juventus|Atlético Madrid
 Gary Lineker;Inglaterra;DEL;1;Leicester City|Everton|Barcelona|Tottenham|Nagoya Grampus
 Bobby Charlton;Inglaterra;MED;1;Manchester United|Preston North End
 Kenny Dalglish;Escocia;DEL;1;Celtic|Liverpool
@@ -331,12 +333,12 @@ Henrik Larsson;Suecia;DEL;1;Helsingborg|Feyenoord|Celtic|Barcelona|Helsingborg|M
 Mikel Merino;España;MED;0;Osasuna|Borussia Dortmund|Newcastle United|Real Sociedad|Arsenal
 Martín Zubimendi;España;MED;0;Real Sociedad|Arsenal
 Fabián Ruiz;España;MED;0;Real Betis|Napoli|PSG
-Marc Cucurella;España;DEF;0;Barcelona|Eibar|Getafe|Brighton|Chelsea
+Marc Cucurella;España;DEF;0;Barcelona|Eibar|Getafe|Brighton|Chelsea|Real Madrid
 Robin Le Normand;España;DEF;0;Real Sociedad|Atlético Madrid
 Aymeric Laporte;España;DEF;0;Athletic Club|Manchester City|Al-Nassr|Athletic Club
 Unai Simón;España;POR;0;Athletic Club
-Dani Ceballos;España;MED;0;Real Betis|Real Madrid|Arsenal
-Ferran Torres;España;DEL;0;Valencia|Manchester City|Barcelona
+Dani Ceballos;España;MED;0;Real Betis|Real Madrid|Arsenal|Real Betis
+Ferran Torres;España;DEL;0;Valencia|Manchester City|Barcelona|PSG
 Gavi;España;MED;0;Barcelona
 Fermín López;España;MED;0;Barcelona
 Pau Cubarsí;España;DEF;0;Barcelona
@@ -348,13 +350,13 @@ Gerard Moreno;España;DEL;0;Villarreal|Espanyol|Villarreal
 Iago Aspas;España;DEL;0;Celta de Vigo|Liverpool|Sevilla|Celta de Vigo
 Koke;España;MED;0;Atlético Madrid
 Marcos Llorente;España;MED;0;Real Madrid|Alavés|Atlético Madrid
-Giuliano Simeone;Argentina;DEL;0;River Plate|Atlético Madrid|Zaragoza|Alavés
+Giuliano Simeone;Argentina;DEL;0;River Plate|Atlético Madrid|Zaragoza|Alavés|Atlético Madrid
 Eduardo Camavinga;Francia;MED;0;Rennes|Real Madrid
 Éder Militão;Brasil;DEF;0;São Paulo|Porto|Real Madrid
 David Alaba;Austria;DEF;0;Bayern Múnich|Real Madrid
 Ferland Mendy;Francia;DEF;0;Le Havre|Lyon|Real Madrid
-Brahim Díaz;Marruecos;MED;0;Manchester City|Real Madrid|AC Milan
-Franco Mastantuono;Argentina;MED;0;River Plate|Real Madrid
+Brahim Díaz;Marruecos;MED;0;Manchester City|Real Madrid|AC Milan|Real Madrid
+Franco Mastantuono;Argentina;MED;0;River Plate|Real Madrid|Fiorentina
 Jules Koundé;Francia;DEF;0;Burdeos|Sevilla|Barcelona
 Wojciech Szczęsny;Polonia;POR;0;Arsenal|Brentford|Roma|Juventus|Barcelona
 Joan García;España;POR;0;Espanyol|Barcelona
@@ -363,7 +365,7 @@ Nacho Fernández;España;DEF;0;Real Madrid|Al-Qadsiah
 Joselu;España;DEL;0;Celta de Vigo|Real Madrid|Hoffenheim|Eintracht Fráncfort|Hannover|Stoke City|Newcastle United|Alavés|Espanyol|Al-Gharafa
 Kepa Arrizabalaga;España;POR;0;Athletic Club|Chelsea|Real Madrid|Bournemouth|Arsenal
 Ansu Fati;España;DEL;0;Barcelona|Brighton|Monaco
-Alejandro Grimaldo;España;DEF;0;Barcelona|Benfica|Bayer Leverkusen
+Alejandro Grimaldo;España;DEF;0;Barcelona|Benfica|Bayer Leverkusen|Atlético Madrid
 Gabriel Magalhães;Brasil;DEF;0;Avaí|Lille|Arsenal
 Ben White;Inglaterra;DEF;0;Brighton|Leeds United|Arsenal
 Gabriel Martinelli;Brasil;DEL;0;Ituano|Arsenal
@@ -374,27 +376,27 @@ David Raya;España;POR;0;Blackburn Rovers|Brentford|Arsenal
 Jurriën Timber;Países Bajos;DEF;0;Ajax|Arsenal
 Riccardo Calafiori;Italia;DEF;0;Roma|Basilea|Bologna|Arsenal
 Piero Hincapié;Ecuador;DEF;0;Independiente del Valle|Talleres|Bayer Leverkusen|Arsenal
-Andy Robertson;Escocia;DEF;0;Queen's Park|Dundee United|Hull City|Liverpool
-Ibrahima Konaté;Francia;DEF;0;Sochaux|RB Leipzig|Liverpool
+Andy Robertson;Escocia;DEF;0;Queen's Park|Dundee United|Hull City|Liverpool|Tottenham
+Ibrahima Konaté;Francia;DEF;0;Sochaux|RB Leipzig|Liverpool|Real Madrid
 Dominik Szoboszlai;Hungría;MED;0;Salzburg|RB Leipzig|Liverpool
 Ryan Gravenberch;Países Bajos;MED;0;Ajax|Bayern Múnich|Liverpool
 Hugo Ekitiké;Francia;DEL;0;Reims|PSG|Eintracht Fráncfort|Liverpool
 Curtis Jones;Inglaterra;MED;0;Liverpool
 Jeremie Frimpong;Países Bajos;DEF;0;Celtic|Bayer Leverkusen|Liverpool
 Jérémy Doku;Bélgica;DEL;0;Anderlecht|Rennes|Manchester City
-Omar Marmoush;Egipto;DEL;0;Wolfsburg|Eintracht Fráncfort|Manchester City
-John Stones;Inglaterra;DEF;0;Barnsley|Everton|Manchester City
+Omar Marmoush;Egipto;DEL;0;Wolfsburg|Eintracht Fráncfort|Manchester City|Tottenham
+John Stones;Inglaterra;DEF;0;Barnsley|Everton|Manchester City|Inter
 Nathan Aké;Países Bajos;DEF;0;Chelsea|Bournemouth|Manchester City
 Mateo Kovačić;Croacia;MED;0;Dinamo Zagreb|Inter|Real Madrid|Chelsea|Manchester City
 Tijjani Reijnders;Países Bajos;MED;0;AZ Alkmaar|AC Milan|Manchester City
 Rayan Cherki;Francia;MED;0;Lyon|Manchester City
-Savinho;Brasil;DEL;0;Atlético Mineiro|Troyes|PSV|Girona|Manchester City
-Reece James;Inglaterra;DEF;0;Chelsea|Wigan
-Nicolas Jackson;Senegal;DEL;0;Villarreal|Chelsea|Bayern Múnich
+Savinho;Brasil;DEL;0;Atlético Mineiro|Troyes|PSV|Girona|Manchester City|Tottenham
+Reece James;Inglaterra;DEF;0;Chelsea|Wigan|Chelsea
+Nicolas Jackson;Senegal;DEL;0;Villarreal|Chelsea|Bayern Múnich|Aston Villa
 João Pedro;Brasil;DEL;0;Fluminense|Watford|Brighton|Chelsea
 Pedro Neto;Portugal;DEL;0;Braga|Lazio|Wolves|Chelsea
 Estêvão;Brasil;DEL;0;Palmeiras|Chelsea
-Christopher Nkunku;Francia;DEL;0;PSG|RB Leipzig|Chelsea|AC Milan
+Christopher Nkunku;Francia;DEL;0;PSG|RB Leipzig|Chelsea|AC Milan|RB Leipzig
 Matheus Cunha;Brasil;DEL;0;Sion|RB Leipzig|Hertha Berlín|Atlético Madrid|Wolves|Manchester United
 Bryan Mbeumo;Camerún;DEL;0;Troyes|Brentford|Manchester United
 Benjamin Šeško;Eslovenia;DEL;0;Salzburg|RB Leipzig|Manchester United
@@ -404,17 +406,17 @@ André Onana;Camerún;POR;0;Ajax|Inter|Manchester United|Trabzonspor
 James Maddison;Inglaterra;MED;0;Coventry City|Norwich City|Leicester City|Tottenham
 Dejan Kulusevski;Suecia;MED;0;Atalanta|Parma|Juventus|Tottenham
 Micky van de Ven;Países Bajos;DEF;0;Volendam|Wolfsburg|Tottenham
-Guglielmo Vicario;Italia;POR;0;Venezia|Cagliari|Empoli|Tottenham
+Guglielmo Vicario;Italia;POR;0;Venezia|Cagliari|Empoli|Tottenham|Juventus
 Richarlison;Brasil;DEL;0;América Mineiro|Fluminense|Watford|Everton|Tottenham
 Pedro Porro;España;DEF;0;Girona|Real Valladolid|Sporting CP|Tottenham
 Mohammed Kudus;Ghana;MED;0;Nordsjælland|Ajax|West Ham|Tottenham
 Xavi Simons;Países Bajos;MED;0;PSG|PSV|RB Leipzig|Tottenham
-Bruno Guimarães;Brasil;MED;0;Athletico Paranaense|Lyon|Newcastle United
-Anthony Gordon;Inglaterra;DEL;0;Everton|Preston North End|Everton|Newcastle United
+Bruno Guimarães;Brasil;MED;0;Athletico Paranaense|Lyon|Newcastle United|Arsenal
+Anthony Gordon;Inglaterra;DEL;0;Everton|Preston North End|Everton|Newcastle United|Barcelona
 Kieran Trippier;Inglaterra;DEF;0;Burnley|Tottenham|Atlético Madrid|Newcastle United
 Joelinton;Brasil;MED;0;Sport Recife|Hoffenheim|Rapid Viena|Newcastle United
 Yoane Wissa;RD Congo;DEL;0;Lorient|Brentford|Newcastle United
-Youri Tielemans;Bélgica;MED;0;Anderlecht|Monaco|Leicester City|Aston Villa
+Youri Tielemans;Bélgica;MED;0;Anderlecht|Monaco|Leicester City|Aston Villa|Manchester United
 John McGinn;Escocia;MED;0;St Mirren|Hibernian|Aston Villa
 Jarrod Bowen;Inglaterra;DEL;0;Hull City|West Ham
 Jordan Pickford;Inglaterra;POR;0;Sunderland|Everton
@@ -423,7 +425,7 @@ Ivan Toney;Inglaterra;DEL;0;Northampton|Newcastle United|Peterborough|Brentford|
 Jean-Philippe Mateta;Francia;DEL;0;Lyon|Mainz|Crystal Palace
 Chris Wood;Nueva Zelanda;DEL;0;West Brom|Barnsley|Brighton|Birmingham City|Bristol City|Millwall|Leicester City|Leeds United|Burnley|Newcastle United|Nottingham Forest
 Serge Gnabry;Alemania;DEL;0;Arsenal|Werder Bremen|Hoffenheim|Bayern Múnich
-Leon Goretzka;Alemania;MED;0;Bochum|Schalke 04|Bayern Múnich
+Leon Goretzka;Alemania;MED;0;Bochum|Schalke 04|Bayern Múnich|Aston Villa
 Dayot Upamecano;Francia;DEF;0;Salzburg|RB Leipzig|Bayern Múnich
 Kim Min-jae;Corea del Sur;DEF;0;Jeonbuk|Beijing Guoan|Fenerbahçe|Napoli|Bayern Múnich
 Jonathan Tah;Alemania;DEF;0;Hamburgo|Fortuna Düsseldorf|Bayer Leverkusen|Bayern Múnich
@@ -435,7 +437,7 @@ Gregor Kobel;Suiza;POR;0;Hoffenheim|Augsburg|Stuttgart|Borussia Dortmund
 Emre Can;Alemania;MED;0;Bayern Múnich|Bayer Leverkusen|Liverpool|Juventus|Borussia Dortmund
 Nico Schlotterbeck;Alemania;DEF;0;Friburgo|Union Berlín|Borussia Dortmund
 Alessandro Bastoni;Italia;DEF;0;Atalanta|Parma|Inter
-Federico Dimarco;Italia;DEF;0;Inter|Empoli|Ascoli|Sion|Parma|Hellas Verona
+Federico Dimarco;Italia;DEF;0;Inter|Empoli|Ascoli|Sion|Parma|Hellas Verona|Inter
 Yann Sommer;Suiza;POR;0;Basilea|Borussia Mönchengladbach|Bayern Múnich|Inter
 Henrikh Mkhitaryan;Armenia;MED;0;Shakhtar Donetsk|Borussia Dortmund|Manchester United|Arsenal|Roma|Inter
 Mike Maignan;Francia;POR;0;Lille|AC Milan
@@ -450,9 +452,9 @@ Teun Koopmeiners;Países Bajos;MED;0;AZ Alkmaar|Atalanta|Juventus
 Scott McTominay;Escocia;MED;0;Manchester United|Napoli
 Giovanni Di Lorenzo;Italia;DEF;0;Matera|Empoli|Napoli
 Stanislav Lobotka;Eslovaquia;MED;0;Nordsjælland|Celta de Vigo|Napoli
-Ademola Lookman;Nigeria;DEL;0;Charlton|Everton|RB Leipzig|Fulham|Leicester City|Atalanta
+Ademola Lookman;Nigeria;DEL;0;Charlton|Everton|RB Leipzig|Fulham|Leicester City|Atalanta|Atlético Madrid
 Mateo Retegui;Italia;DEL;0;Boca Juniors|Tigre|Genoa|Atalanta|Al-Qadsiah
-Lorenzo Pellegrini;Italia;MED;0;Roma|Sassuolo
+Lorenzo Pellegrini;Italia;MED;0;Roma|Sassuolo|Roma
 Matías Soulé;Argentina;MED;0;Juventus|Frosinone|Roma
 Artem Dovbyk;Ucrania;DEL;0;Dnipro|Midtjylland|Girona|Roma
 Nico Paz;Argentina;MED;0;Real Madrid|Como
@@ -461,12 +463,12 @@ João Neves;Portugal;MED;0;Benfica|PSG
 Nuno Mendes;Portugal;DEF;0;Sporting CP|PSG
 Marquinhos;Brasil;DEF;0;Corinthians|Roma|PSG
 Désiré Doué;Francia;MED;0;Rennes|PSG
-Bradley Barcola;Francia;DEL;0;Lyon|PSG
+Bradley Barcola;Francia;DEL;0;Lyon|PSG|Liverpool
 Lucas Hernández;Francia;DEF;0;Atlético Madrid|Bayern Múnich|PSG
-Gonçalo Ramos;Portugal;DEL;0;Benfica|PSG
+Gonçalo Ramos;Portugal;DEL;0;Benfica|PSG|AC Milan
 Pierre-Emile Højbjerg;Dinamarca;MED;0;Bayern Múnich|Southampton|Tottenham|Marsella
-Benjamin Pavard;Francia;DEF;0;Lille|Stuttgart|Bayern Múnich|Inter|Marsella
-Randal Kolo Muani;Francia;DEL;0;Nantes|Eintracht Fráncfort|PSG|Juventus|Tottenham
+Benjamin Pavard;Francia;DEF;0;Lille|Stuttgart|Bayern Múnich|Inter|Marsella|Inter
+Randal Kolo Muani;Francia;DEL;0;Nantes|Eintracht Fráncfort|PSG|Juventus|Tottenham|Juventus
 Moussa Diaby;Francia;DEL;0;PSG|Bayer Leverkusen|Aston Villa|Al-Ittihad
 Arkadiusz Milik;Polonia;DEL;0;Górnik Zabrze|Bayer Leverkusen|Ajax|Napoli|Marsella|Juventus
 Diogo Costa;Portugal;POR;0;Porto
@@ -485,7 +487,7 @@ Noussair Mazraoui;Marruecos;DEF;0;Ajax|Bayern Múnich|Manchester United
 Sofyan Amrabat;Marruecos;MED;0;Utrecht|Feyenoord|Club Brujas|Hellas Verona|Fiorentina|Manchester United|Fenerbahçe|Real Betis
 Youssef En-Nesyri;Marruecos;DEL;0;Málaga|Leganés|Sevilla|Fenerbahçe|Al-Ittihad
 Nicolas Pépé;Costa de Marfil;DEL;0;Angers|Lille|Arsenal|Niza|Trabzonspor|Villarreal
-Franck Kessié;Costa de Marfil;MED;0;Atalanta|AC Milan|Barcelona|Al-Ahli
+Franck Kessié;Costa de Marfil;MED;0;Atalanta|AC Milan|Barcelona|Al-Ahli|Atalanta
 Wilfried Zaha;Costa de Marfil;DEL;0;Crystal Palace|Manchester United|Galatasaray|Lyon|Charlotte
 Takumi Minamino;Japón;MED;0;Cerezo Osaka|Salzburg|Liverpool|Southampton|Monaco
 Wataru Endo;Japón;MED;0;Shonan Bellmare|Urawa Reds|Sint-Truiden|Stuttgart|Liverpool
@@ -721,7 +723,7 @@ Aleksandar Pavlović;Alemania;MED;0;Bayern Múnich
 Josip Stanišić;Croacia;DEF;0;Bayern Múnich|Bayer Leverkusen|Bayern Múnich
 Raphaël Guerreiro;Portugal;DEF;0;Caen|Lorient|Borussia Dortmund|Bayern Múnich
 Hiroki Itō;Japón;DEF;0;Júbilo Iwata|Stuttgart|Bayern Múnich
-Karim Adeyemi;Alemania;DEL;0;Salzburg|Borussia Dortmund
+Karim Adeyemi;Alemania;DEL;0;Salzburg|Borussia Dortmund|Barcelona
 Marcel Sabitzer;Austria;MED;0;Admira|Rapid Viena|Salzburg|RB Leipzig|Bayern Múnich|Manchester United|Borussia Dortmund
 Waldemar Anton;Alemania;DEF;0;Hannover|Stuttgart|Borussia Dortmund
 Felix Nmecha;Alemania;MED;0;Manchester City|Wolfsburg|Borussia Dortmund
@@ -783,13 +785,13 @@ Callum Wilson;Inglaterra;DEL;0;Coventry City|Bournemouth|Newcastle United|West H
 Leon Bailey;Jamaica;DEL;0;Genk|Bayer Leverkusen|Aston Villa|Roma
 Boubacar Kamara;Francia;MED;0;Marsella|Aston Villa
 Pau Torres;España;DEF;0;Villarreal|Málaga|Villarreal|Aston Villa
-Danny Welbeck;Inglaterra;DEL;0;Manchester United|Preston North End|Sunderland|Manchester United|Arsenal|Watford|Brighton
+Danny Welbeck;Inglaterra;DEL;0;Manchester United|Preston North End|Sunderland|Manchester United|Arsenal|Watford|Brighton|Chelsea
 Idrissa Gueye;Senegal;MED;0;Lille|Aston Villa|Everton|PSG|Everton
 Seamus Coleman;Irlanda;DEF;0;Sligo Rovers|Everton
-Aaron Wan-Bissaka;Inglaterra;DEF;0;Crystal Palace|Manchester United|West Ham
+Aaron Wan-Bissaka;Inglaterra;DEF;0;Crystal Palace|Manchester United|West Ham|Aston Villa
 Andreas Pereira;Brasil;MED;0;Manchester United|Granada|Valencia|Lazio|Flamengo|Fulham|Palmeiras
 Morgan Gibbs-White;Inglaterra;MED;0;Wolves|Swansea|Sheffield United|Nottingham Forest
-Elliot Anderson;Inglaterra;MED;0;Newcastle United|Bristol Rovers|Nottingham Forest
+Elliot Anderson;Inglaterra;MED;0;Newcastle United|Bristol Rovers|Nottingham Forest|Manchester City
 Jamie Vardy;Inglaterra;DEL;0;Stocksbridge|Halifax|Fleetwood|Leicester City|Cremonese
 Robbie Fowler;Inglaterra;DEL;1;Liverpool|Leeds United|Manchester City|Liverpool|Cardiff City|Blackburn Rovers|Perth Glory
 Michael Carrick;Inglaterra;MED;1;West Ham|Tottenham|Manchester United
@@ -811,7 +813,7 @@ Fran García;España;DEF;0;Real Madrid|Rayo Vallecano|Real Madrid
 Álvaro Carreras;España;DEF;0;Manchester United|Preston North End|Granada|Benfica|Real Madrid
 Eric García;España;DEF;0;Manchester City|Barcelona|Girona|Barcelona
 Andreas Christensen;Dinamarca;DEF;0;Chelsea|Borussia Mönchengladbach|Chelsea|Barcelona
-Conor Gallagher;Inglaterra;MED;0;Chelsea|Charlton|Swansea|West Brom|Crystal Palace|Chelsea|Atlético Madrid
+Conor Gallagher;Inglaterra;MED;0;Chelsea|Charlton|Swansea|West Brom|Crystal Palace|Chelsea|Atlético Madrid|Tottenham
 Clément Lenglet;Francia;DEF;0;Nancy|Sevilla|Barcelona|Tottenham|Aston Villa|Atlético Madrid
 Thiago Almada;Argentina;MED;0;Vélez Sarsfield|Atlanta United|Botafogo|Lyon|Atlético Madrid
 Dani Parejo;España;MED;0;Real Madrid|QPR|Getafe|Valencia|Villarreal
@@ -844,7 +846,7 @@ José Antonio Reyes;España;DEL;1;Sevilla|Arsenal|Real Madrid|Atlético Madrid|B
 Éver Banega;Argentina;MED;1;Boca Juniors|Valencia|Atlético Madrid|Valencia|Newell's|Sevilla|Inter|Sevilla|Al-Shabab|Newell's
 Kily González;Argentina;MED;1;Rosario Central|Boca Juniors|Zaragoza|Valencia|Inter|Rosario Central
 Claudio López;Argentina;DEL;1;Racing Club|Valencia|Lazio|América|Colorado Rapids
-Denzel Dumfries;Países Bajos;DEF;0;Sparta Rotterdam|Heerenveen|PSV|Inter
+Denzel Dumfries;Países Bajos;DEF;0;Sparta Rotterdam|Heerenveen|PSV|Inter|Real Madrid
 Stefan de Vrij;Países Bajos;DEF;0;Feyenoord|Lazio|Inter
 Davide Frattesi;Italia;MED;0;Sassuolo|Ascoli|Empoli|Monza|Sassuolo|Inter
 Ruben Loftus-Cheek;Inglaterra;MED;0;Chelsea|Crystal Palace|Fulham|AC Milan
@@ -862,7 +864,7 @@ Charles De Ketelaere;Bélgica;MED;0;Club Brujas|AC Milan|Atalanta
 Bryan Cristante;Italia;MED;0;AC Milan|Benfica|Palermo|Pescara|Atalanta|Roma
 Gianluca Mancini;Italia;DEF;0;Perugia|Atalanta|Roma
 Mattia Zaccagni;Italia;DEL;0;Hellas Verona|Lazio
-Moise Kean;Italia;DEL;0;Juventus|Hellas Verona|Juventus|Everton|PSG|Juventus|Fiorentina
+Moise Kean;Italia;DEL;0;Juventus|Hellas Verona|Juventus|Everton|PSG|Juventus|Fiorentina|Como
 Gianni Rivera;Italia;MED;1;Alessandria|AC Milan
 Giacinto Facchetti;Italia;DEF;1;Inter
 Sandro Mazzola;Italia;DEL;1;Inter
@@ -1291,7 +1293,7 @@ Roberto Di Matteo;Italia;MED;1;Schaffhausen|Zürich|Aarau|Lazio|Chelsea
 Gustavo Poyet;Uruguay;MED;1;River Plate|Grenoble|Bella Vista|Zaragoza|Chelsea|Tottenham|Swindon
 Daniel Sturridge;Inglaterra;DEL;1;Manchester City|Chelsea|Bolton|Liverpool|West Brom|Trabzonspor|Perth Glory
 Callum Hudson-Odoi;Inglaterra;DEL;0;Chelsea|Bayer Leverkusen|Nottingham Forest
-Tammy Abraham;Inglaterra;DEL;0;Chelsea|Bristol City|Swansea|Aston Villa|Chelsea|Roma|AC Milan|Beşiktaş
+Tammy Abraham;Inglaterra;DEL;0;Chelsea|Bristol City|Swansea|Aston Villa|Chelsea|Roma|AC Milan|Beşiktaş|Aston Villa
 Ben Chilwell;Inglaterra;DEF;0;Leicester City|Chelsea|Crystal Palace|Estrasburgo
 Édouard Mendy;Senegal;POR;0;Cherbourg|Marsella|Reims|Rennes|Chelsea|Al-Ahli
 Diogo Jota;Portugal;DEL;1;Paços de Ferreira|Atlético Madrid|Porto|Wolves|Liverpool
@@ -1523,7 +1525,7 @@ Pedro Gonçalves;Portugal;MED;0;Braga|Wolves|Famalicão|Sporting CP
 Francisco Trincão;Portugal;DEL;0;Braga|Barcelona|Wolves|Sporting CP
 Gonçalo Inácio;Portugal;DEF;0;Sporting CP
 Geovany Quenda;Portugal;DEL;0;Sporting CP|Chelsea
-Morten Hjulmand;Dinamarca;MED;0;Admira|Lecce|Sporting CP
+Morten Hjulmand;Dinamarca;MED;0;Admira|Lecce|Sporting CP|Atlético Madrid
 Sebastián Coates;Uruguay;DEF;1;Nacional|Liverpool|Sunderland|Sporting CP|Nacional
 William Carvalho;Portugal;MED;0;Sporting CP|Real Betis
 Adrien Silva;Portugal;MED;1;Sporting CP|Leicester City|Monaco|Sampdoria|Rio Ave
@@ -1597,7 +1599,37 @@ Gerald Vanenburg;Países Bajos;MED;1;Ajax|PSV|Júbilo Iwata|Cannes|1860 Múnich
 Erwin Koeman;Países Bajos;MED;1;Groningen|Oostende|Mechelen|PSV|Groningen
 Berry van Aerle;Países Bajos;DEF;1;PSV|Helmond Sport
 Adri van Tiggelen;Países Bajos;DEF;1;Sparta Rotterdam|Groningen|Anderlecht|PSV|Dordrecht
-Óscar Cardozo;Paraguay;DEL;1;Newell's|Benfica|Trabzonspor|Olympiacos|Libertad`;
+Óscar Cardozo;Paraguay;DEL;1;Newell's|Benfica|Trabzonspor|Olympiacos|Libertad
+Senne Lammens;Bélgica;POR;0;Royal Antwerp|Manchester United
+Mile Svilar;Serbia;POR;0;Benfica|Roma
+Lucas Digne;Francia;DEF;0;Lille|PSG|Roma|Barcelona|Everton|Aston Villa|PSG
+Conor Bradley;Irlanda del Norte;DEF;0;Liverpool|Bolton|Liverpool
+Marc Guéhi;Inglaterra;DEF;0;Chelsea|Swansea|Crystal Palace|Manchester City
+Willian Pacho;Ecuador;DEF;0;Independiente del Valle|Royal Antwerp|Eintracht Fráncfort|PSG
+Pablo Barrios;España;MED;0;Atlético Madrid
+Antoine Semenyo;Ghana;DEL;0;Bristol City|Bournemouth|Manchester City
+Abde Ezzalzouli;Marruecos;DEL;0;Barcelona|Osasuna|Real Betis
+Morgan Rogers;Inglaterra;MED;0;Manchester City|Middlesbrough|Aston Villa|Chelsea`;
 // Jugadores poco conocidos: siguen en la base, pero no salen en los juegos de adivinar.
-const LOW=new Set(["Joan García", "Yoane Wissa", "Chris Wood", "Jean-Philippe Mateta", "Stanislav Lobotka", "John McGinn", "Guglielmo Vicario", "Gregor Kobel", "Exequiel Palacios", "Tim Weah", "Folarin Balogun", "Wataru Endo", "Tomáš Souček", "Santillana", "Giuseppe Bergomi", "Giuseppe Signori", "Jürgen Kohler", "Tore André Flo", "Brad Friedel", "Michael Bradley", "Claudio Reyna", "Konrad Laimer", "Aleksandar Pavlović", "Josip Stanišić", "Hiroki Itō", "Waldemar Anton", "Felix Nmecha", "Julian Ryerson", "Maximilian Beier", "Edmond Tapsoba", "Lukáš Hrádecký", "Robert Andrich", "Willi Orbán", "Péter Gulácsi", "Christoph Baumgartner", "Deniz Undav", "Alexander Nübel", "Vincenzo Grifo", "Christian Günter", "Jonas Hofmann", "Oliver Baumann", "Bernd Schneider", "Roman Weidenfeller", "Lars Ricken", "Karl-Heinz Riedle", "Stéphane Chapuisat", "Milos Kerkez", "Levi Colwill", "Wesley Fofana", "Malo Gusto", "Liam Delap", "Romeo Lavia", "Brennan Johnson", "Destiny Udogie", "Nick Pope", "Sven Botman", "Fabian Schär", "Callum Wilson", "Leon Bailey", "Boubacar Kamara", "Seamus Coleman", "Aaron Wan-Bissaka", "Andreas Pereira", "Morgan Gibbs-White", "Elliot Anderson", "Les Ferdinand", "Fran García", "Vedat Muriqi", "Rafael Martín Vázquez", "Txiki Begiristain", "José Mari Bakero", "Julio Salinas", "Fran González", "Noureddine Naybet", "Joseba Etxeberria", "Youssouf Fofana", "Alexis Saelemaekers", "Andrea Cambiaso", "Khéphren Thuram", "Alessandro Buongiorno", "Amir Rrahmani", "André-Frank Zambo Anguissa", "Marten de Roon", "Bryan Cristante", "Gianluca Mancini", "Mattia Zaccagni", "Giancarlo Antognoni", "Enrico Chiesa", "Sebastián Driussi", "Agustín Marchesín", "Valentín Barco", "Emiliano Buendía", "Marcos Senesi", "Daniel Bertoni", "Pedro Guilherme", "Rony", "Gabriel Menino", "Ralf", "Luciano", "Luan Guilherme", "Kannemann", "Iarley", "Alan Patrick", "Pablo Vegetti", "Igor Jesus", "Victor Ferraz", "Thiago Ribeiro", "Anderson Polga", "Pote", "Geovany Quenda", "Samu Aghehowa", "Derlei", "Rui Barros", "Fernando Gomes", "Anatoliy Trubin", "António Silva", "Florentino Luís", "Pizzi", "Lima", "Hugo Viana", "Ricardo Horta", "Ivan Fresneda", "Kenneth Taylor", "Jorrel Hato", "Tijani Babangida", "Joey Veerman", "Wim Kieft", "Gerald Vanenburg", "Erwin Koeman", "Berry van Aerle", "Adri van Tiggelen", "Mikel Jauregizar", "Aitor Paredes", "Ander Iturraspe", "Markel Susaeta", "Gaizka Toquero", "Antonio López", "Luis Milla", "Jaime Mata", "Kike García", "Iñigo Pérez", "Fran Beltrán", "Isaac Palazón", "Óscar Trejo", "Joseba Llorente", "Gonzalo Colsa", "Diego López", "Javi Guerra", "Albert Ferrer", "Unai Núñez", "Dani Vivian", "Hugo Duro", "Carlos Alcaraz", "Facundo Buonanotte", "Alan Varela", "Santiago Castro", "Lucas Beltrán", "Luka Romero", "Franco Carboni", "Máximo Perrone", "Tomás Avilés", "Kevin Zenón", "Miguel Merentiel", "Exequiel Zeballos", "Cristian Medina", "Carlos Izquierdoz", "Agustín Rossi", "Esteban Andrada", "Facundo Colidio", "Paulo Díaz", "Milton Casco", "Ignacio Fernández", "Ariel Garcé", "Hernán Díaz", "Ramón Medina Bello", "Ricardo Giusti", "Jorge Olguín", "Américo Gallego", "Federico Insúa", "Gustavo Bou", "Darío Cvitanich", "Maximiliano Salas", "Adrián Martínez", "Gabriel Arias", "Leonardo Sigali", "Agustín Almendra", "Roger Martínez", "Lautaro Acosta", "José Sand", "Walter Erviti", "Nicolás Blandi", "Ignacio Malcorra", "Lucas Bernardi", "Mariano Pavone", "Rodrigo Braña", "Fernando Gamboa", "Pablo Ledesma", "Diego Cagna", "Antonio Barijho", "Gianluca Caprari", "Samuele Ricci", "Michael Folorunsho", "Francesco Caputo", "Antonio Floro Flores", "Simone Barone", "Cristian Zaccardo", "Angelo Di Livio", "Moreno Torricelli", "Attilio Lombardo", "Aldo Serena", "Luca Marchegiani", "Stefano Fiore", "Fulvio Collovati", "Gabriele Oriali", "Ivan Provedel", "Thomas Strakosha", "Stefan Radu", "Federico Gatti", "Manuel Lazzari", "Rade Krunić", "Amine Adli", "Nathan Tella", "Odilon Kossounou", "Simon Rolfes", "Carsten Ramelow", "Yıldıray Baştürk", "Thomas Berthold", "Chris Führich", "Angelo Stiller", "Ermedin Demirović", "Maximilian Mittelstädt", "Lukas Klostermann", "Xaver Schlager", "Grischa Prömel", "Kevin Vogt", "Ralf Fährmann", "Aaron Hunt", "Milot Rashica", "Marvin Ducksch", "Mitchell Weiser", "Pal Dardai", "Zecke Neuendorf", "Marc Guiu", "Filip Jörgensen", "Trevoh Chalobah", "Victor Lindelöf", "Patrick Dorgu", "Rico Lewis", "Nico O'Reilly", "Jacob Murphy", "Dan Burn", "Lewis Hall", "Philippe Albert", "Lee Dixon", "Gary Mabbutt", "Mark Lawrenson", "Phil Neal", "Lou Macari", "Norman Whiteside", "Steve Bruce", "Gary Pallister", "Djed Spence", "Pape Matar Sarr", "Harry Winks", "Jarrad Branthwaite", "Iliman Ndiaye", "Senny Mayulu", "Lucas Chevalier", "Ilya Zabarnyi", "Maxence Caqueret", "Malick Fofana", "Georges Mikautadze", "Benjamin André", "Bafodé Diakité", "Edon Zhegrova", "Maghnes Akliouche", "Thilo Kehrer", "Jonathan Clauss", "Amine Harit", "Joël Bats", "Manuel Amoros", "Maxime Bossis", "Sidney Govou", "Cris", "Dado Pršo", "Jérôme Rothen", "Mamadou Niang", "Bafétimbi Gomis", "Kim Källström", "Moussa Sow", "Hans van Breukelen", "Sebastián Villa", "Leonardo Ponzio"]);
+const LOW=new Set(["Yoane Wissa", "Chris Wood", "Jean-Philippe Mateta", "Stanislav Lobotka", "John McGinn", "Exequiel Palacios", "Tim Weah", "Folarin Balogun", "Tomáš Souček", "Santillana", "Giuseppe Bergomi", "Giuseppe Signori", "Jürgen Kohler", "Tore André Flo", "Brad Friedel", "Michael Bradley", "Claudio Reyna", "Josip Stanišić", "Hiroki Itō", "Waldemar Anton", "Felix Nmecha", "Julian Ryerson", "Maximilian Beier", "Edmond Tapsoba", "Lukáš Hrádecký", "Robert Andrich", "Willi Orbán", "Péter Gulácsi", "Christoph Baumgartner", "Deniz Undav", "Alexander Nübel", "Vincenzo Grifo", "Christian Günter", "Jonas Hofmann", "Oliver Baumann", "Bernd Schneider", "Roman Weidenfeller", "Lars Ricken", "Karl-Heinz Riedle", "Stéphane Chapuisat", "Wesley Fofana", "Liam Delap", "Romeo Lavia", "Brennan Johnson", "Destiny Udogie", "Sven Botman", "Fabian Schär", "Callum Wilson", "Leon Bailey", "Boubacar Kamara", "Seamus Coleman", "Andreas Pereira", "Morgan Gibbs-White", "Les Ferdinand", "Fran García", "Vedat Muriqi", "Rafael Martín Vázquez", "Txiki Begiristain", "José Mari Bakero", "Julio Salinas", "Fran González", "Noureddine Naybet", "Joseba Etxeberria", "Youssouf Fofana", "Alexis Saelemaekers", "Andrea Cambiaso", "Khéphren Thuram", "Alessandro Buongiorno", "Amir Rrahmani", "André-Frank Zambo Anguissa", "Marten de Roon", "Gianluca Mancini", "Giancarlo Antognoni", "Enrico Chiesa", "Sebastián Driussi", "Agustín Marchesín", "Valentín Barco", "Emiliano Buendía", "Marcos Senesi", "Daniel Bertoni", "Pedro Guilherme", "Rony", "Gabriel Menino", "Ralf", "Luciano", "Luan Guilherme", "Kannemann", "Iarley", "Alan Patrick", "Pablo Vegetti", "Igor Jesus", "Victor Ferraz", "Thiago Ribeiro", "Anderson Polga", "Pote", "Geovany Quenda", "Samu Aghehowa", "Derlei", "Rui Barros", "Fernando Gomes", "Anatoliy Trubin", "António Silva", "Florentino Luís", "Pizzi", "Lima", "Hugo Viana", "Ricardo Horta", "Ivan Fresneda", "Kenneth Taylor", "Jorrel Hato", "Tijani Babangida", "Joey Veerman", "Wim Kieft", "Gerald Vanenburg", "Erwin Koeman", "Berry van Aerle", "Adri van Tiggelen", "Mikel Jauregizar", "Aitor Paredes", "Ander Iturraspe", "Markel Susaeta", "Gaizka Toquero", "Antonio López", "Luis Milla", "Jaime Mata", "Kike García", "Iñigo Pérez", "Fran Beltrán", "Isaac Palazón", "Óscar Trejo", "Joseba Llorente", "Gonzalo Colsa", "Diego López", "Javi Guerra", "Albert Ferrer", "Unai Núñez", "Dani Vivian", "Hugo Duro", "Carlos Alcaraz", "Facundo Buonanotte", "Alan Varela", "Santiago Castro", "Lucas Beltrán", "Luka Romero", "Franco Carboni", "Máximo Perrone", "Tomás Avilés", "Kevin Zenón", "Miguel Merentiel", "Exequiel Zeballos", "Cristian Medina", "Carlos Izquierdoz", "Agustín Rossi", "Esteban Andrada", "Facundo Colidio", "Paulo Díaz", "Milton Casco", "Ignacio Fernández", "Ariel Garcé", "Hernán Díaz", "Ramón Medina Bello", "Ricardo Giusti", "Jorge Olguín", "Américo Gallego", "Federico Insúa", "Gustavo Bou", "Darío Cvitanich", "Maximiliano Salas", "Adrián Martínez", "Gabriel Arias", "Leonardo Sigali", "Agustín Almendra", "Roger Martínez", "Lautaro Acosta", "José Sand", "Walter Erviti", "Nicolás Blandi", "Ignacio Malcorra", "Lucas Bernardi", "Mariano Pavone", "Rodrigo Braña", "Fernando Gamboa", "Pablo Ledesma", "Diego Cagna", "Antonio Barijho", "Gianluca Caprari", "Samuele Ricci", "Michael Folorunsho", "Francesco Caputo", "Antonio Floro Flores", "Simone Barone", "Cristian Zaccardo", "Angelo Di Livio", "Moreno Torricelli", "Attilio Lombardo", "Aldo Serena", "Luca Marchegiani", "Stefano Fiore", "Fulvio Collovati", "Gabriele Oriali", "Ivan Provedel", "Thomas Strakosha", "Stefan Radu", "Federico Gatti", "Manuel Lazzari", "Rade Krunić", "Amine Adli", "Nathan Tella", "Odilon Kossounou", "Simon Rolfes", "Carsten Ramelow", "Yıldıray Baştürk", "Thomas Berthold", "Chris Führich", "Angelo Stiller", "Ermedin Demirović", "Maximilian Mittelstädt", "Lukas Klostermann", "Xaver Schlager", "Grischa Prömel", "Kevin Vogt", "Ralf Fährmann", "Aaron Hunt", "Milot Rashica", "Marvin Ducksch", "Mitchell Weiser", "Pal Dardai", "Zecke Neuendorf", "Marc Guiu", "Filip Jörgensen", "Trevoh Chalobah", "Victor Lindelöf", "Patrick Dorgu", "Rico Lewis", "Nico O'Reilly", "Jacob Murphy", "Dan Burn", "Philippe Albert", "Lee Dixon", "Gary Mabbutt", "Mark Lawrenson", "Phil Neal", "Lou Macari", "Norman Whiteside", "Steve Bruce", "Gary Pallister", "Djed Spence", "Pape Matar Sarr", "Harry Winks", "Jarrad Branthwaite", "Iliman Ndiaye", "Senny Mayulu", "Ilya Zabarnyi", "Maxence Caqueret", "Malick Fofana", "Georges Mikautadze", "Benjamin André", "Bafodé Diakité", "Edon Zhegrova", "Maghnes Akliouche", "Thilo Kehrer", "Jonathan Clauss", "Amine Harit", "Joël Bats", "Manuel Amoros", "Maxime Bossis", "Sidney Govou", "Cris", "Dado Pršo", "Jérôme Rothen", "Mamadou Niang", "Bafétimbi Gomis", "Kim Källström", "Moussa Sow", "Hans van Breukelen", "Sebastián Villa", "Leonardo Ponzio"]);
 const KNOWN=p=>!LOW.has(p.n);
+// Los más famosos: solo estos salen como futbolista secreto en Topo y en Adivina.
+const FAMOSOS=new Set(["Thibaut Courtois", "Joan García", "Jan Oblak", "Unai Simón", "Wojciech Szczęsny", "David Raya", "Alisson Becker", "Giorgi Mamardashvili", "Emiliano Martínez", "Gianluigi Donnarumma", "Mike Maignan", "David de Gea", "Manuel Neuer", "Nuno Mendes", "Marc Cucurella", "Ferland Mendy", "Alejandro Balde", "Alejandro Grimaldo", "Joško Gvardiol", "Andy Robertson", "Luke Shaw", "Federico Dimarco", "Alphonso Davies", "Lucas Hernández", "Achraf Hakimi", "Trent Alexander-Arnold", "Denzel Dumfries", "Jules Koundé", "João Cancelo", "Reece James", "Pedro Porro", "Jeremie Frimpong", "Giovanni Di Lorenzo", "Pau Cubarsí", "Andreas Christensen", "Dean Huijsen", "Antonio Rüdiger", "Ibrahima Konaté", "Cristian Romero", "Aymeric Laporte", "William Saliba", "Gabriel Magalhães", "Virgil van Dijk", "Ronald Araújo", "Rúben Dias", "Matthijs de Ligt", "Lisandro Martínez", "Harry Maguire", "John Stones", "Manuel Akanji", "Benjamin Pavard", "Alessandro Bastoni", "Gleison Bremer", "Dayot Upamecano", "Kim Min-jae", "Jonathan Tah", "Marquinhos", "Rodri", "Aurélien Tchouaméni", "Koke", "Martín Zubimendi", "Declan Rice", "Moisés Caicedo", "Ryan Gravenberch", "Sandro Tonali", "Hakan Çalhanoğlu", "Joshua Kimmich", "Emre Can", "Pedri", "Gavi", "Frenkie de Jong", "Fermín López", "Dani Olmo", "Jude Bellingham", "Federico Valverde", "Eduardo Camavinga", "Arda Güler", "Bernardo Silva", "Isco", "Martin Ødegaard", "Eberechi Eze", "Bruno Guimarães", "Mikel Merino", "Dominik Szoboszlai", "Florian Wirtz", "Alexis Mac Allister", "Cole Palmer", "Enzo Fernández", "Phil Foden", "Rayan Cherki", "Bruno Fernandes", "Kobbie Mainoo", "Xavi Simons", "James Maddison", "Leon Goretzka", "Nicolò Barella", "Henrikh Mkhitaryan", "Luka Modrić", "Adrien Rabiot", "Kevin De Bruyne", "Scott McTominay", "Nico Paz", "Jamal Musiala", "Mario Götze", "Vitinha", "João Neves", "Warren Zaïre-Emery", "Fabián Ruiz", "Lamine Yamal", "Rodrygo", "Brahim Díaz", "Takefusa Kubo", "Antony", "Bukayo Saka", "Estêvão", "Bryan Mbeumo", "Federico Chiesa", "Christian Pulisic", "Franco Mastantuono", "Paulo Dybala", "Michael Olise", "Serge Gnabry", "Ousmane Dembélé", "Désiré Doué", "Lionel Messi", "Vinícius Júnior", "Raphinha", "Anthony Gordon", "Nico Williams", "Álex Baena", "Ademola Lookman", "Cody Gakpo", "Bradley Barcola", "Matheus Cunha", "Marcus Rashford", "Jérémy Doku", "Savinho", "Kenan Yıldız", "Luis Díaz", "Khvicha Kvaratskhelia", "Son Heung-min", "Kylian Mbappé", "Endrick", "Julián Álvarez", "Gabriel Jesus", "Mikel Oyarzabal", "Iñaki Williams", "Erling Haaland", "Alexander Isak", "Hugo Ekitiké", "Viktor Gyökeres", "Kai Havertz", "João Pedro", "Omar Marmoush", "Richarlison", "Benjamin Šeško", "Nicolas Jackson", "Lautaro Martínez", "Marcus Thuram", "Rasmus Højlund", "Moise Kean", "Gonçalo Ramos", "Harry Kane", "Christopher Nkunku", "Ferran Torres", "Olivier Giroud", "Cristiano Ronaldo", "Victor Osimhen", "Mohamed Salah", "Neymar", "Robert Lewandowski", "Antoine Griezmann", "Luis Suárez", "Karim Benzema", "Ángel Di María", "James Rodríguez", "Casemiro", "Darwin Núñez", "Sergio Ramos", "Thiago Silva", "Romelu Lukaku", "Paul Pogba", "N'Golo Kanté", "Sadio Mané", "Riyad Mahrez", "Keylor Navas", "Rafael Leão", "Dani Carvajal", "Marc-André ter Stegen", "İlkay Gündoğan", "Jack Grealish", "Raheem Sterling", "Kyle Walker", "João Félix", "Álvaro Morata", "Leroy Sané", "Kingsley Coman", "Roberto Firmino", "Philippe Coutinho", "Ederson", "Dušan Vlahović", "Éder Militão", "David Alaba", "Alejandro Garnacho", "Gabriel Martinelli", "Jordan Pickford", "André Onana", "Theo Hernández", "Thomas Müller", "Edinson Cavani", "Memphis Depay", "Nicolás Otamendi", "Pierre-Emerick Aubameyang", "Jamie Vardy", "Marco Verratti", "Rodrigo De Paul", "Mauro Icardi", "Yassine Bounou", "Hirving Lozano", "Guillermo Ochoa", "Raúl Jiménez", "Arturo Vidal", "Alexis Sánchez", "Radamel Falcao", "Marco Reus", "Hugo Lloris", "Ansu Fati", "Jadon Sancho", "Ollie Watkins", "Tijjani Reijnders", "Christian Eriksen", "Leandro Paredes", "Iago Aspas", "Zlatan Ibrahimović", "Ronaldo Nazário", "Ronaldinho", "Zinedine Zidane", "Thierry Henry", "David Beckham", "Kaká", "Andrea Pirlo", "Xavi Hernández", "Andrés Iniesta", "Iker Casillas", "Gianluigi Buffon", "Paolo Maldini", "Carles Puyol", "Wayne Rooney", "Steven Gerrard", "Frank Lampard", "Didier Drogba", "Samuel Eto'o", "Sergio Agüero", "Gabriel Batistuta", "Diego Maradona", "Pelé", "Johan Cruyff", "Franz Beckenbauer", "Roberto Carlos", "Cafu", "Francesco Totti", "Alessandro Del Piero", "Fabio Cannavaro", "Raúl González", "Fernando Torres", "David Villa", "Luis Figo", "Rivaldo", "Andriy Shevchenko", "Pavel Nedvěd", "Michael Ballack", "Oliver Kahn", "Arjen Robben", "Wesley Sneijder", "Robin van Persie", "Diego Forlán", "Carlos Valderrama", "Hugo Sánchez", "Rafael Márquez", "Juan Román Riquelme", "Carlos Tevez", "Javier Zanetti", "Javier Mascherano", "Sergio Busquets", "Gerard Piqué", "Gareth Bale", "Eden Hazard", "Franck Ribéry", "Patrick Vieira", "Petr Čech", "Peter Schmeichel", "Ryan Giggs", "Paul Scholes", "Rio Ferdinand", "John Terry", "Alan Shearer", "Michael Owen", "George Weah", "Yaya Touré", "Mesut Özil", "Toni Kroos", "Bastian Schweinsteiger", "Miroslav Klose", "Lothar Matthäus", "Marco van Basten", "Ruud Gullit", "Dennis Bergkamp", "Clarence Seedorf", "Eric Cantona", "Roberto Baggio", "Filippo Inzaghi", "Alessandro Nesta", "Gennaro Gattuso", "Giorgio Chiellini", "Hristo Stoichkov", "Ivan Rakitić", "Juan Sebastián Verón", "Diego Godín", "Claudio Pizarro", "Cuauhtémoc Blanco", "Alfredo Di Stéfano", "Eusébio", "Garrincha", "Zico", "Romário", "Adriano", "Marcelo Vieira", "Philipp Lahm", "Jordi Alba", "Cesc Fàbregas", "David Silva", "Gonzalo Higuaín", "Pepe", "Xabi Alonso", "Víctor Valdés", "Joaquín Sánchez", "Jesús Navas", "Mats Hummels", "Raphaël Varane", "Michel Platini", "Ruud van Nistelrooy", "Vincent Kompany", "René Higuita", "Faustino Asprilla", "Pep Guardiola", "Mario Balotelli", "Edwin van der Sar", "David Luiz", "Maicon", "Lúcio", "Diego Simeone", "Martín Palermo", "Robinho"]);
+const FAMOSO=p=>FAMOSOS.has(p.n);
+// Buscador de nombres: acepta apellido, apodo, sin tildes y con una letra mal.
+const APODOS={cr7:'Cristiano Ronaldo',cristiano:'Cristiano Ronaldo',vini:'Vinícius Júnior','vini jr':'Vinícius Júnior','vinicius jr':'Vinícius Júnior',leo:'Lionel Messi','leo messi':'Lionel Messi',lewa:'Robert Lewandowski',kdb:'Kevin De Bruyne',kvara:'Khvicha Kvaratskhelia','el cholo':'Diego Simeone',dibu:'Emiliano Martínez','dibu martinez':'Emiliano Martínez',taa:'Trent Alexander-Arnold',trent:'Trent Alexander-Arnold',alisson:'Alisson Becker',savio:'Savinho',bremer:'Gleison Bremer',ibra:'Zlatan Ibrahimović','ronaldo brasileno':'Ronaldo Nazário','el fenomeno':'Ronaldo Nazário',auba:'Pierre-Emerick Aubameyang',chicharito:'Javier Hernández','fideo':'Ángel Di María','kun aguero':'Sergio Agüero','kun':'Sergio Agüero',xavi:'Xavi Hernández',raul:'Raúl González',marcelo:'Marcelo Vieira',casillas:'Iker Casillas'};
+const limpiaNombre=s=>String(s||'').toLowerCase().replace(/ø/g,'o').replace(/đ/g,'d').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function letras(a,b){if(Math.abs(a.length-b.length)>2)return 9;let f=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const g=[i];for(let k=1;k<=b.length;k++)g[k]=Math.min(f[k]+1,g[k-1]+1,f[k-1]+(a[i-1]===b[k-1]?0:1));f=g}return f[b.length]}
+// Devuelve los futbolistas que encajan con lo escrito, primero los famosos.
+function buscaNombre(v,lista){
+ const q=limpiaNombre(v);if(q.length<2)return [];
+ const N=lista.map(p=>[p,p._k||(p._k=limpiaNombre(p.n))]),orden=l=>l.sort((a,b)=>FAMOSOS.has(b.n)-FAMOSOS.has(a.n)||KNOWN(b)-KNOWN(a)||a.n.length-b.n.length);
+ const igual=N.filter(([,k])=>k===q||k.replace(/ /g,'')===q.replace(/ /g,''));if(igual.length)return igual.map(x=>x[0]);
+ const ap=APODOS[q]&&lista.find(p=>p.n===APODOS[q]);if(ap)return [ap];
+ const t=q.split(' '),con=f=>N.filter(([,k])=>{const w=k.split(' ');return t.every(x=>w.some(y=>f(x,y)))}).map(x=>x[0]);
+ let l=con((x,y)=>x===y);if(l.length)return orden(l);
+ l=con((x,y)=>y.startsWith(x));if(l.length)return orden(l);
+ // Nombre completo de más: «Pedri González» es Pedri
+ l=N.filter(([,k])=>k.length>3&&!k.includes(' ')&&t.includes(k)).map(x=>x[0]);if(l.length)return orden(l);
+ const D=N.map(([p,k])=>{const w=k.split(' ');let s=0;for(const x of t){const m=Math.min(...w.map(y=>letras(x,y)));if(m>(x.length>6?2:x.length>3?1:0))return [p,99];s+=m}return [p,s]}),m=Math.min(...D.map(x=>x[1]));
+ return m>9?[]:orden(D.filter(x=>x[1]===m).map(x=>x[0]))}

@@ -115,7 +115,7 @@ window.TOPO_FIREBASE = {
 <main id="v-precio"><div id="xi-head"><h1>Precio <em>XI</em></h1></div>
 <div hidden id="reglas"><p>Elige un celular para jugar por turnos o crea una sala y comparte el código.</p><p>Cada equipo tiene <b>500 M€</b>. Sale un futbolista y los que necesitan ese puesto escriben cuánto vale: el que más se acerca lo ficha y se le descuenta del presupuesto. Si no te conviene, pasa y guarda el dinero.</p><p>Los que ya tienen ese puesto no juegan esa ronda. Reparte bien: uno caro y dos baratos… Si no completas los 11, quedas descalificado.</p><p>Al final, los onces juegan una liga todos contra todos con goleadores. El campeón gana la partida.</p></div>
 <div id="precio"><p>Preparando la partida…</p></div></main>
-<script src="precio-mercado.js"></script>
+<script src="precio-mercado.js?v=2"></script>
 <script>
 {
 const cur='precio';
@@ -153,14 +153,7 @@ const PCOL=['#ff3b30','#0a84ff','#30d158','#ffd60a','#bf5af2','#ff9f0a','#64d2ff
 const myKit=()=>({color:S.color||me()?.color||PCOL[0],dorsal:Math.max(1,Math.min(99,Math.round(+S.dorsal||10)))});
 const XI=(()=>{
 const slots=['POR','LD','DFC','DFC','LI','MCD','MC','MC','ED','DC','EI'],labels=['Portero','Lateral derecho','Central derecho','Central izquierdo','Lateral izquierdo','Pivote','Interior derecho','Interior izquierdo','Extremo derecho','Delantero centro','Extremo izquierdo'];
-const special={
- LD:'Achraf Hakimi|Buba Sangaré|Givairo Read|Israel Reyes|Jules Koundé|Roland Sallai|Wesley|Wilfried Singo|Xavi Espart',
- LI:'Alejandro Balde|Archie Brown|Bryan González|Gerard Martín|Matteo Ruggeri|Nuno Mendes|Youssef Enríquez|Álvaro Carreras|Yuta Nakayama',
- MCD:'Angelo Stiller|Aníbal Moreno|Aurélien Tchouaméni|Declan Rice|Eduardo Camavinga|Jerdy Schouten|João Neves|Marc Bernal|Milton Delgado|Moisés Caicedo|Oussama Targhalline|Pape Gueye|Rodri|Ryan Gravenberch|Rúben Neves|Santiago Sosa|Vitinha',
- ED:'Anders Dreyer|Anis Hadj Moussa|Antoine Semenyo|Brahim Díaz|Bukayo Saka|Christian Pulisic|Diego Lainez|Dorgeles Nene|Désiré Doué|Facundo Torres|Franco Mastantuono|Jamie Leweling|Jhon Arias|Juan Bezerra|Lamine Yamal|Lionel Messi|Luca Orellano|Matías Soulé|Michael Olise|Mohamed Salah|Moussa Diaby|Ousmane Dembélé|Rodrygo|Yunus Akgün|Álex Zendejas',
- EI:'Abde Ezzalzouli|Alexis Vega|Anthony Gordon|Exequiel Zeballos|Igor Paixão|Jordán Carrillo|João Félix|Kenan Yıldız|Khvicha Kvaratskhelia|Kylian Mbappé|Matias Fernandez-Pardo|Mika Godts|Raphinha|Reda Slim|Son Heung-min|Vinícius Júnior|Yan Diomande|Álex Baena'
-};
-const pool=MARKET.map((p,i)=>({...p,i,v:Math.round(p.v*100),role:Object.keys(special).find(k=>special[k].split('|').includes(p.n))||({POR:'POR',MED:'MC',DEF:'DFC',DEL:'DC'})[p.p]}));
+const pool=MARKET.map((p,i)=>({...p,i,v:Math.round(p.v*100),role:p.rol}));
 const money=v=>(v/100).toLocaleString('es-ES',{maximumFractionDigits:2})+' M€';
 const read=s=>{s=String(s).trim().replace(',','.');return /^(?:\d{1,3}(?:\.\d{1,2})?|\.\d{1,2})$/.test(s)&&+s<=500?Math.round(+s*100):null};
 const token=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('');
@@ -265,7 +258,7 @@ const getBids=()=>room.order.map(id=>{const p=players[id];return p?.gr===turn()?
 // Turno en un celular: el siguiente equipo con el puesto libre que todavía no respondió
 const localTurn=()=>g.names.findIndex((_,k)=>eligible(g,k)&&local[k]===undefined);
 const liveList=()=>Object.values(players).filter(p=>fresh(p,50000)).sort((a,b)=>a.j-b.j);
-const dateLine='<p class="xi-source">Valores de Transfermarkt · mayo–junio de 2026 · millones de euros</p>';
+const dateLine='<p class="xi-source">Valores de mercado · diciembre de 2026 · millones de euros</p>';
 const tones=['#d2fc61','#9ed9ff','#ffb594','#ddafff','#8ff3dc','#ffcaea','#ffd979','#c0caff'];
 function pitch(team,s=-1){
 

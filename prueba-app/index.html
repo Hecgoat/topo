@@ -1037,6 +1037,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .mgrid i{width:36px;height:36px;border-radius:10px;background:var(--fill);display:grid;place-items:center;font-style:normal;font-weight:800}
 .mgrid i.r{background:var(--red);color:#fff}
 footer{padding:28px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sugs button{min-height:44px;padding:0 16px;border-radius:999px;font-weight:700}.sugs p{margin:0;font-size:15px}
 .legal{display:flex;justify-content:center;gap:8px;margin-top:8px}.legal a{color:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-underline-offset:4px}
 </style>
 
@@ -1118,9 +1119,9 @@ button.big{letter-spacing:0}
 #shr img{width:100%;height:auto;border-radius:12px;display:block}
 #shr p{font-size:14px;margin:12px 0}
 </style>
-<script src="jugadores.js"></script>
-<script src="datos-extra.js"></script>
-<script src="precio-mercado.js"></script>
+<script src="jugadores.js?v=2"></script>
+<script src="datos-extra.js?v=2"></script>
+<script src="precio-mercado.js?v=2"></script>
 <script>
 {
 
@@ -1144,15 +1145,23 @@ const scopedSet=(k,v,owner=localOwner())=>store.set(scopedKey(k,owner),v);
 const topLeaders=rows=>{if(!rows.length)return[];const m=Math.max(...rows.map(x=>x[1]));return rows.filter(x=>x[1]===m).map(x=>x[0])};
 const winnerText=(names,one='gana la Copa')=>names.length>1?`Empate: ${names.join(' y ')} comparten el primer puesto.`:`¡${names[0]} ${one}!`;
 const FILT=['Todos','Leyendas','Actuales'];
-const pool=f=>P.filter(p=>KNOWN(p)&&(f===0||(f===1?p.leg:!p.leg)));
+const pool=f=>P.filter(p=>FAMOSO(p)&&(f===0||(f===1?p.leg:!p.leg)));
 const seg=(a,list,cur)=>`<div class="seg">${list.map((t,i)=>`<button data-a="${a}" data-x="${i}" aria-pressed="${cur===i}">${esc(t)}</button>`).join('')}</div>`;
 const pcard=(p,extra='')=>`<div class="pcard in"><div class="av">${esc(ini(p.n))}</div><div class="pn">${esc(p.n)}</div><div class="pm">${esc(POS[p.p])} · ${esc(p.c)}</div>${extra}</div>`;
 const flip=(on,back,meta)=>`<div class="fc${on?' on':''}" data-a="flip" role="button" tabindex="0" aria-label="${on?'Ocultar':'Ver'} tu carta"><div class="in3"><div class="face cover"><div class="logo" style="font-size:28px"><i></i>Topo</div><div style="margin-top:18px;opacity:.75;font-size:15px">${esc(meta)}<br>Toca para ver tu carta</div></div>${back}</div></div>`;
 const backP=p=>`<div class="face back"><div class="av">${esc(ini(p.n))}</div><div class="pn">${esc(p.n)}</div><div class="pm">${esc(POS[p.p])} · ${esc(p.c)}</div></div>`;
 const backT=hint=>`<div class="face back redc"><div class="pn" style="font-size:40px">Eres el topo</div><div class="pm" style="margin-top:12px">${hint?esc(hint):'Sin pista. Escucha y disimula.'}</div></div>`;
 const datalist=id=>`<datalist id="${id}">${P.map(p=>p.n).sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
-const findP=v=>P.find(p=>norm(p.n)===norm(v||''));
-document.body.insertAdjacentHTML('beforeend',datalist('dl-all'));
+const findP=v=>{const l=buscaNombre(v,P);return l.length===1?l[0]:l.find(p=>p._k===limpiaNombre(v))||null};
+// Sugerencias al escribir un futbolista: se tocan para elegirlo. Sustituyen a la lista del navegador, que en iPhone falla.
+const BUSCA=new Set(['lg','ami','ati','ri']),escrito={};
+function sugiere(i){const f=i.closest('form');if(!f)return;let d=f.nextElementSibling;if(!d?.classList?.contains('sugs')){d=document.createElement('div');d.className='sugs';f.after(d)}
+ const l=buscaNombre(i.value,P),v=limpiaNombre(i.value);d.innerHTML=l.length===1&&l[0]._k===v?'':v.length<2?'':l.length?l.slice(0,5).map(p=>`<button type="button" data-elige="${esc(p.n)}">${esc(p.n)}</button>`).join(''):'<p class="muted">No encuentro ese nombre.</p>'}
+document.addEventListener('input',e=>{const i=e.target;if(!BUSCA.has(i.id))return;i.setCustomValidity('');escrito[i.id]=i.value;sugiere(i)});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-elige]');if(!b)return;const f=b.closest('.sugs').previousElementSibling,i=f.querySelector('input');i.value=b.dataset.elige;escrito[i.id]=i.value;i.setCustomValidity('');b.closest('.sugs').innerHTML='';f.requestSubmit()});
+// Si la pantalla se redibuja mientras escribes (llega algo de la sala), lo escrito no se pierde.
+function repone(el){for(const id of BUSCA){const i=$(id);if(i&&el.contains(i)&&!i.value&&escrito[id]){i.value=escrito[id];sugiere(i)}}}
+const olvida=id=>{delete escrito[id]};
 
 // ---------- NAV ----------
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1217,7 +1226,8 @@ const fresh=(p,ms)=>!!p&&!p.gone&&Date.now()-(SEEN[p.id]?SEEN[p.id][1]:Date.now(
 let cid=store.get('cid',null);if(!cid){cid=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('');store.set('cid',cid)}
 function offlineBanner(){if(document.getElementById('offb'))return;const d=document.createElement('div');d.id='offb';d.setAttribute('role','status');d.style.cssText='position:sticky;top:0;z-index:60;background:#ffd60a;color:#111;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center';d.innerHTML='Aquí (vista previa) no se puede jugar con amigos. Para salas online abre <a href="https://hecgoat.github.io/topo/" target="_blank" rel="noopener" style="color:#111;text-decoration:underline">hecgoat.github.io/topo</a>';document.body.prepend(d)}
 let DB=null,dbState='wait';
-const S=Object.assign({scr:'home',way:'live',n:4,f:0,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
+const S=Object.assign({scr:'home',way:'live',n:4,f:2,hint:1,name:'',names:[],code:'',seat:0,round:1,show:false,vote:null,score:{},done:{}},store.get('topo',{}));
+if(!S.act26){S.f=2;S.act26=1} // desde dic. 2026 salen de entrada los actuales más conocidos
 // El modo «por código» en un solo juego de cartas ya no existe: siempre salas en vivo
 S.way='live';if(S.scr==='code'||S.scr==='game')S.scr='home';
 S.show=false;if(S.scr==='live'||S.scr==='lobbyJoin')S.scr='home';
@@ -1336,7 +1346,7 @@ function liveView(){
       if(host)h+=`<div class="row c" style="margin-top:16px"><button data-a="lclose">Cerrar votación ya</button></div>`;
     }else if(r.phase==='guess'){
       if(imTopo){if(me2?.gr===(r.turn||r.round))h+=`<div class="note">Respuesta enviada. Esperando…</div>`;
-        else h+=`<div class="note red">Te han atrapado. Última oportunidad: ¿quién es el futbolista?</div><form id="lgf" class="row" style="margin-top:12px"><input id="lg" maxlength="60" list="dl-all" placeholder="Escribe el nombre" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form>`}
+        else h+=`<div class="note red">Te han atrapado. Última oportunidad: ¿quién es el futbolista?</div><form id="lgf" class="row" style="margin-top:12px"><input id="lg" maxlength="60" placeholder="Escribe el nombre" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form>`}
       else h+=`<div class="note ok">¡Atraparon a ${esc(pname(r.topo))}! Ahora intenta adivinar el futbolista…</div>`;if(host)h+=`<div class="row c"><button data-a="lskipguess">Finalizar sin respuesta</button></div>`;
     }else if(r.phase==='reveal'){
       const c=tally(),cont=r.v===2&&!r.over;
@@ -1407,7 +1417,7 @@ function topo(force=true){
   else h=codeView();
   // Sin cambios visibles no se redibuja: los toques en botones no se pierden
   if(!force&&topo.sig===sk+'#'+h)return;topo.sig=sk+'#'+h;
-  el.innerHTML=h;
+  el.innerHTML=h;repone(el);
 }
 function mk(){const r=crypto.getRandomValues(new Uint32Array(4));let c=(S.n===10?'X':String(S.n))+FL[S.f+(S.hint?3:0)+(S.cv?6:0)+(S.cc?12:0)];for(const x of r)c+=AL[x%AL.length];return c}
 $('topo').addEventListener('input',e=>{const t=e.target;
@@ -1418,7 +1428,7 @@ $('topo').addEventListener('input',e=>{const t=e.target;
 $('topo').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.a==='flip'){e.preventDefault();e.target.click()}});
 $('topo').addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='ljf')liveJoin($('ljc').value);
-  if(e.target.id==='lgf'){const v=$('lg').value;if(!findP(v)){$('lg').setCustomValidity('Elige un nombre de la lista');$('lg').reportValidity();return}$('lg').blur();meWrite({guess:findP(v).n,gr:L.room.turn||L.room.round})}});
+  if(e.target.id==='lgf'){const v=$('lg').value;if(!findP(v)){sugiere($('lg'));$('lg').focus();return}$('lg').blur();olvida('lg');meWrite({guess:findP(v).n,gr:L.room.turn||L.room.round})}});
 $('topo').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,x=+b.dataset.x;L.err=a==='flip'?L.err:'';
   if(a==='flip'){if(S.scr==='live')L.showCard=!L.showCard;else S.show=!S.show;b.classList.toggle('on');b.setAttribute('aria-label',b.classList.contains('on')?'Ocultar tu carta':'Ver tu carta');return}
   if(a==='way'){S.way=x?'code':'live'}
@@ -1552,7 +1562,7 @@ function clues(history=false){
 const share=()=>`Topo · reto ${dayLabel}\n`+G.g.map(x=>x===today.n?'🟩':'🟥').join('')+'⬜'.repeat(MAX-G.g.length)+`\n${G.end===1?G.g.length:'X'}/${MAX}`;
 function reto(){
   refreshDaily();let h=`<div class="row" style="justify-content:space-between"><h2>Reto del ${esc(dayLabel)}</h2><span class="chip">Racha ${stk.n}</span></div>${clues()}`;
-    if(!G.end)h+=`<form id="rf" class="row"><input id="ri" maxlength="60" list="dl-all" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form><p class="muted">Te quedan ${MAX-G.g.length} intentos.</p><p id="rm" class="muted" aria-live="polite"></p>`;
+    if(!G.end)h+=`<form id="rf" class="row"><input id="ri" maxlength="60" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form><p class="muted">Te quedan ${MAX-G.g.length} intentos.</p><p id="rm" class="muted" aria-live="polite"></p>`;
   else h+=pcard(today,`<p class="pm">${G.end===1?'¡Acertaste!':'Mañana, otro jugador.'}</p>`)+`<div class="note ${G.end===1?'ok':''}" style="white-space:pre-line;text-align:center">${esc(share())}</div><div class="row c" style="margin-top:14px"><button class="red" data-a="sh">Copiar resultado</button><button data-a="rimg">Imagen</button></div><p class="muted" style="text-align:center">Próximo jugador en <b id="rcd"></b></p><p id="rm" class="muted" style="text-align:center" aria-live="polite"></p>`;
   $('reto').innerHTML=h+clues(true);
 }
@@ -1878,15 +1888,15 @@ function msNext(r,seed,extra){const R=A.room,sd=seed||R.seed,ids=aActive().sort(
   aRoom({...(extra||{}),ph:'q',r,cn:cn.slice(0,Math.max(2,ids.length)),co:ids})}
 function aStart(){const R=A.room;if(AG[R.g]?.hide)R.g='ms';const seed=Math.random().toString(36).slice(2,9);if(R.g==='ms'){msNext(1,seed,{seed,g:'ms',goal:msGoal(R)});return}aRoom({ph:'q',r:1,seed,g:R.g,f:R.f||0,n:R.n||8})}
 function aAnswerM(v){const R=A.room,m=aMine();if(R.ph!=='q'||Date.now()-A.at>aDur()||A.answerBusy)return;if(m.sd===R.seed&&m.ar===R.r)return;
-  const f=findP(v);if(!f){A.msg='Elige un nombre de la lista.';arena();return}
-  const hits=(R.cn||[]).filter(c=>msHit(f,c)).length;sfx('pop');A.msg='';
+  const f=findP(v);if(!f){A.msg=buscaNombre(v,P).length?'Hay varios con ese nombre. Toca el tuyo.':'No encuentro ese nombre. Revisa cómo lo escribiste.';arena();return}
+  olvida('ami');const hits=(R.cn||[]).filter(c=>msHit(f,c)).length;sfx('pop');A.msg='';
   A.answerBusy=true;aMe({ar:R.r,a:f.n,ok:hits>0,k:hits,pts:aPts(m)+hits,sd:R.seed,t:Date.now()}).finally(()=>{A.answerBusy=false});arena()}
 function aAnswerI(i){const R=A.room;const m=aMine();if(A.pick>=0||R.ph!=='q'||(m.sd===R.seed&&m.ar===R.r)||Date.now()-A.at>aDur())return;A.pick=i;const q=aQ(R.r),ok=i===q.odd,el=Date.now()-A.at;
   const gain=ok?50+Math.max(0,Math.round((AG.intruso.q-el)/1000))*5:0;
   aMe({ar:R.r,a:String(i),ok,pts:aPts(aMine())+gain,sd:R.seed,t:Date.now()});A.msg='';arena()}
 function aAnswerT(v){const R=A.room,m=aMine();if(R.ph!=='q'||Date.now()-A.at>aDur()||A.answerBusy)return;if(m.sd===R.seed&&m.ar===R.r&&(m.ok||(m.tries||0)>=3))return;
-  const f=findP(v);if(!f){A.msg='Elige un nombre de la lista.';arena();return}
-  const p=aT(R.r),ok=f.i===p.i,tries=(m.sd===R.seed&&m.ar===R.r?m.tries||0:0)+(ok?0:1),k=aK(),gain=ok?Math.max(20,(7-k)*20):0;sfx(ok?'win':'bad');
+  const f=findP(v);if(!f){A.msg=buscaNombre(v,P).length?'Hay varios con ese nombre. Toca el tuyo.':'No encuentro ese nombre. Revisa cómo lo escribiste.';arena();return}
+  olvida('ati');const p=aT(R.r),ok=f.i===p.i,tries=(m.sd===R.seed&&m.ar===R.r?m.tries||0:0)+(ok?0:1),k=aK(),gain=ok?Math.max(20,(7-k)*20):0;sfx(ok?'win':'bad');
   A.msg=ok?`¡Correcto! +${gain}`:tries>=3?'Sin intentos en esta ronda.':`No es ${f.n}. Te quedan ${3-tries}.`;
   A.answerBusy=true;aMe({ar:R.r,a:ok?f.n:'',ok,tries,k,pts:aPts(m)+gain,sd:R.seed,t:Date.now()}).finally(()=>{A.answerBusy=false});arena()}
 const aChip=(p,extra='')=>{const off=!fresh(p,ALIVE),c=/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#555';return `<span class="chip${p.id===cid?' me':''}${off?' off':''}"><span class="shirt" style="--sc:${c};width:24px;height:24px;font-size:9px;color:${lum(c)>150?'#111':'#fff'}">${esc(p.dorsal??'')}</span>${esc(p.name)}${p.id===A.room?.host?' <small>anfitrión</small>':''}${off?' <small>desconectado</small>':''}${extra}</span>`};
@@ -1933,12 +1943,12 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
           <h2 class="aq">¿Quién cumple más?</h2>`;
         if(rev){const r=Object.values(A.players).filter(p=>!p.gone&&p.sd===R.seed).sort((a,b)=>(b.ar===R.r?b.k||0:-1)-(a.ar===R.r?a.k||0:-1));
           h+=`<div class="msr">${r.map(p=>{const ans=p.ar===R.r,f=ans?findP(p.a):null,ok=f?cn.filter(c=>msHit(f,c)):[];return `<div class="${p.id===cid?'me':''}"><b>${esc(p.name)}</b><span>${f?esc(f.n)+(ok.length?' · '+ok.map(MS_TXT).map(esc).join(', '):' · sin aciertos'):'No eligió'}</span><em>+${ans?p.k||0:0}</em></div>`}).join('')}</div>`}
-        else if(!mine)h+=`<form id="amf" class="row"><input id="ami" maxlength="60" list="dl-all" placeholder="Nombre o apellido" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form><p class="muted" style="text-align:center">Solo vale uno. Nadie ve tu elección hasta el final de la ronda.</p>`;
+        else if(!mine)h+=`<form id="amf" class="row"><input id="ami" maxlength="60" placeholder="Nombre o apellido" autocomplete="off" style="flex:1 1 200px"><button class="red">Enviar</button></form><p class="muted" style="text-align:center">Solo vale uno. Nadie ve tu elección hasta el final de la ronda.</p>`;
         else h+=`<p class="muted" style="text-align:center">Elegiste a <b>${esc(m.a)}</b>. Esperando al resto…</p>`;
       }else{const p=aT(R.r),done=mine&&(m.ok||(m.tries||0)>=3);
         h+=`<h2 class="aq">¿Quién es?</h2><ol class="steps" id="asteps"></ol>`;
         if(rev)h+=pcard(p);
-        else if(!done)h+=`<form id="atf" class="row"><input id="ati" maxlength="60" list="dl-all" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form>`;
+        else if(!done)h+=`<form id="atf" class="row"><input id="ati" maxlength="60" placeholder="Escribe un futbolista" autocomplete="off" style="flex:1 1 200px"><button class="red">Probar</button></form>`;
         else h+=`<p class="muted" style="text-align:center">${m.ok?'¡Lo tienes! Esperando al resto…':'Sin intentos. Mira cómo lo sacan los demás.'}</p>`}
       if(A.msg&&!rev)h+=`<p class="muted" style="text-align:center" aria-live="polite">${esc(A.msg)}</p>`;
       h+=`<div class="lab">Marcador</div>${aBoard(rev)}`;
@@ -1947,7 +1957,7 @@ function arena(force=true){const el=$('sala');if(!el)return;const ae=document.ac
     h+=`<div class="row c" style="margin-top:18px"><button data-a="aleave">Salir de la sala</button>${host&&(R.ph==='lobby'||R.ph==='end')?'<button data-a="aend">Cerrar la sala</button>':''}</div>`;
     // Si nada visible cambió (solo latidos de conexión), no se redibuja: así no se pierden toques en botones
     {const sig=sk+'#'+h.replace(/id="at">\d+/,'').replace(/id="ab" style="width:[\d.e-]+/,'');if(!force&&arena.sig===sig)return;arena.sig=sig}
-    el.innerHTML=h;if(R.g==='tray'&&R.ph!=='lobby'&&R.ph!=='end')aSteps();return}
+    el.innerHTML=h;repone(el);if(R.g==='tray'&&R.ph!=='lobby'&&R.ph!=='end')aSteps();return}
   if(A.err)h+=`<div class="note red">${esc(A.err)}</div>`;
   arena.sig='';el.innerHTML=h}
 $('sala').addEventListener('input',e=>{if(e.target.id==='ani'){S.name=e.target.value;save()}});
@@ -2744,7 +2754,7 @@ const EPI=[['Entrenador','Empieza tu carrera en los banquillos.'],['Comentarista
 let qT=[];function playQ(){qT.forEach(clearTimeout);qT=[];if(!C.q||!C.q.length)return;if(C.version===2&&!C.dt){C.q=[];CS();return;}const q=C.q.splice(0,3);C.q=[];CS();const d0=C.anim?2300:0;q.forEach((x,i)=>qT.push(setTimeout(()=>cine(...x),d0+i*3000)))}
 // ---- entrenador ----
 const FORM=[['4-3-3','Extremos abiertos y presión alta.',0],['4-4-2','Dos líneas de cuatro, dos puntas.',1],['4-2-3-1','Doble pivote y un enganche.',1],['3-5-2','Carrileros y dominio del centro.',0],['5-3-2','Bloque bajo y contragolpe.',2],['3-4-3','Ataque total con tres delanteros.',0]];
-// Mercado independiente del banco histórico de preguntas. Referencia Transfermarkt, mayo–junio 2026.
+// Mercado independiente del banco histórico de preguntas. Fechas y fuentes en precio-mercado.js y market-2026.json.
 const marketNorm=n=>norm((n||'').toLowerCase().replace(/ø/g,'o').replace(/đ/g,'d').replace(/ł/g,'l').replace(/ß/g,'ss'));const marketFind=n=>MARKET.find(p=>marketNorm(p.n)===marketNorm(n));
 const STARS=MARKET.filter(p=>p.v>=75).map(p=>p.n);
 const pval=p=>{const m=p&&marketFind(p.n);if(!m)return {r:0,v:Infinity};let r=Math.round(62+9*Math.log10(1+m.v)+Math.min(11,Math.max(0,(m.a-20)*.65)));if(m.n==='Lionel Messi')r=88;if(m.n==='Cristiano Ronaldo')r=85;return {r:Math.max(56,Math.min(94,r)),v:m.v}};
@@ -3093,14 +3103,7 @@ function mtFin(){const m=C.mt;m.done=true;const w=m.us>m.them||m.pw;C.flags.mCat
 // Precio XI. The market snapshot is deliberately fixed throughout a match.
 const XI=(()=>{
 const slots=['POR','LD','DFC','DFC','LI','MCD','MC','MC','ED','DC','EI'],labels=['Portero','Lateral derecho','Central derecho','Central izquierdo','Lateral izquierdo','Pivote','Interior derecho','Interior izquierdo','Extremo derecho','Delantero centro','Extremo izquierdo'];
-const special={
- LD:'Achraf Hakimi|Buba Sangaré|Givairo Read|Israel Reyes|Jules Koundé|Roland Sallai|Wesley|Wilfried Singo|Xavi Espart',
- LI:'Alejandro Balde|Archie Brown|Bryan González|Gerard Martín|Matteo Ruggeri|Nuno Mendes|Youssef Enríquez|Álvaro Carreras|Yuta Nakayama',
- MCD:'Angelo Stiller|Aníbal Moreno|Aurélien Tchouaméni|Declan Rice|Eduardo Camavinga|Jerdy Schouten|João Neves|Marc Bernal|Milton Delgado|Moisés Caicedo|Oussama Targhalline|Pape Gueye|Rodri|Ryan Gravenberch|Rúben Neves|Santiago Sosa|Vitinha',
- ED:'Anders Dreyer|Anis Hadj Moussa|Antoine Semenyo|Brahim Díaz|Bukayo Saka|Christian Pulisic|Diego Lainez|Dorgeles Nene|Désiré Doué|Facundo Torres|Franco Mastantuono|Jamie Leweling|Jhon Arias|Juan Bezerra|Lamine Yamal|Lionel Messi|Luca Orellano|Matías Soulé|Michael Olise|Mohamed Salah|Moussa Diaby|Ousmane Dembélé|Rodrygo|Yunus Akgün|Álex Zendejas',
- EI:'Abde Ezzalzouli|Alexis Vega|Anthony Gordon|Exequiel Zeballos|Igor Paixão|Jordán Carrillo|João Félix|Kenan Yıldız|Khvicha Kvaratskhelia|Kylian Mbappé|Matias Fernandez-Pardo|Mika Godts|Raphinha|Reda Slim|Son Heung-min|Vinícius Júnior|Yan Diomande|Álex Baena'
-};
-const pool=MARKET.map((p,i)=>({...p,i,v:Math.round(p.v*100),role:Object.keys(special).find(k=>special[k].split('|').includes(p.n))||({POR:'POR',MED:'MC',DEF:'DFC',DEL:'DC'})[p.p]}));
+const pool=MARKET.map((p,i)=>({...p,i,v:Math.round(p.v*100),role:p.rol}));
 const money=v=>(v/100).toLocaleString('es-ES',{maximumFractionDigits:2})+' M€';
 const read=s=>{s=String(s).trim().replace(',','.');return /^(?:\d{1,3}(?:\.\d{1,2})?|\.\d{1,2})$/.test(s)&&+s<=500?Math.round(+s*100):null};
 const token=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('');
@@ -3149,7 +3152,7 @@ const saveLocal=()=>scopedSet('xi-v1',{g,local});
 const turn=()=>g.seed+':'+g.round;
 const getBids=()=>room.order.map(id=>{const p=players[id];return p?.gr===turn()?read(p.guess):null});
 const liveList=()=>Object.values(players).filter(p=>fresh(p,50000)).sort((a,b)=>a.j-b.j);
-const dateLine='<p class="xi-source">Valores de Transfermarkt · mayo–junio de 2026 · millones de euros</p>';
+const dateLine='<p class="xi-source">Valores de mercado · diciembre de 2026 · millones de euros</p>';
 const tones=['#d2fc61','#9ed9ff','#ffb594','#ddafff','#8ff3dc','#ffcaea','#ffd979','#c0caff'];
 function pitch(team,s=-1){
 

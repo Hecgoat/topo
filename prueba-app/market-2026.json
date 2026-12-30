@@ -2,10 +2,11 @@
   {
     "n": "Abde Ezzalzouli",
     "p": "DEL",
-    "a": 24,
-    "v": 40,
+    "a": 25,
+    "v": 50.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026/page/2"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Abderrahim Deghmoum",
@@ -18,10 +19,11 @@
   {
     "n": "Achraf Hakimi",
     "p": "DEF",
-    "a": 27,
-    "v": 80,
+    "a": 28,
+    "v": 80.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Ahmed Kouka",
@@ -42,26 +44,29 @@
   {
     "n": "Alejandro Balde",
     "p": "DEF",
-    "a": 22,
-    "v": 50,
+    "a": 23,
+    "v": 35.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Alessandro Bastoni",
     "p": "DEF",
     "a": 27,
-    "v": 65,
+    "v": 60.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Alexander Isak",
     "p": "DEL",
-    "a": 26,
-    "v": 85,
+    "a": 27,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Alexis Vega",
@@ -74,10 +79,11 @@
   {
     "n": "Alisson",
     "p": "POR",
-    "a": 33,
-    "v": 15,
+    "a": 34,
+    "v": 12.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/alisson/marktwertverlauf/spieler/105470"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Anatoliy Trubin",
@@ -123,17 +129,19 @@
     "n": "Anthony Gordon",
     "p": "DEL",
     "a": 25,
-    "v": 65,
+    "v": 80.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/pokalwettbewerb/ES1/pos//detailpos/0/altersklasse/alle/plus/1"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Antoine Semenyo",
     "p": "DEL",
     "a": 26,
-    "v": 80,
+    "v": 80.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Aníbal Moreno",
@@ -155,9 +163,10 @@
     "n": "Arda Güler",
     "p": "MED",
     "a": 21,
-    "v": 90,
+    "v": 120.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Armando González",
@@ -171,9 +180,10 @@
     "n": "Aurélien Tchouaméni",
     "p": "MED",
     "a": 26,
-    "v": 70,
+    "v": 65.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/pokalwettbewerb/ES1/pos//detailpos/0/altersklasse/alle/plus/1"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Bart Verbruggen",
@@ -186,10 +196,11 @@
   {
     "n": "Brahim Díaz",
     "p": "DEL",
-    "a": 26,
-    "v": 35,
+    "a": 27,
+    "v": 35.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026/page/2"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Breno Bidon",
@@ -218,10 +229,11 @@
   {
     "n": "Bukayo Saka",
     "p": "DEL",
-    "a": 24,
-    "v": 110,
+    "a": 25,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Caoimhín Kelleher",
@@ -242,18 +254,20 @@
   {
     "n": "Christian Pulisic",
     "p": "DEL",
-    "a": 27,
-    "v": 40,
+    "a": 28,
+    "v": 35.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Cole Palmer",
     "p": "MED",
     "a": 24,
-    "v": 100,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Cristiano Ronaldo",
@@ -267,25 +281,28 @@
     "n": "Dani Olmo",
     "p": "MED",
     "a": 28,
-    "v": 60,
+    "v": 60.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/pokalwettbewerb/ES1/pos//detailpos/0/altersklasse/alle/plus/1"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "David Raya",
     "p": "POR",
-    "a": 30,
-    "v": 30,
+    "a": 31,
+    "v": 28.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos/Torwart/detailpos/0/altersklasse/alle/land_id/0/plus/1/page/4/sort/marktwert"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Dayot Upamecano",
     "p": "DEF",
-    "a": 27,
-    "v": 70,
+    "a": 28,
+    "v": 75.0,
     "league": "Alemania",
-    "source": "https://www.transfermarkt.com/bundesliga/marktwerte/pokalwettbewerb/L1"
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
   },
   {
     "n": "Dean Henderson",
@@ -299,9 +316,10 @@
     "n": "Declan Rice",
     "p": "MED",
     "a": 27,
-    "v": 120,
+    "v": 120.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Diego Lainez",
@@ -322,10 +340,11 @@
   {
     "n": "Dominik Szoboszlai",
     "p": "MED",
-    "a": 25,
-    "v": 100,
+    "a": 26,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Dorgeles Nene",
@@ -339,17 +358,19 @@
     "n": "Désiré Doué",
     "p": "DEL",
     "a": 21,
-    "v": 120,
+    "v": 120.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Eduardo Camavinga",
     "p": "MED",
-    "a": 23,
-    "v": 50,
+    "a": 24,
+    "v": 45.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Emam Ashour",
@@ -371,9 +392,10 @@
     "n": "Enzo Fernández",
     "p": "MED",
     "a": 25,
-    "v": 90,
+    "v": 120.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Enzo Millot",
@@ -394,10 +416,11 @@
   {
     "n": "Erling Haaland",
     "p": "DEL",
-    "a": 25,
-    "v": 200,
+    "a": 26,
+    "v": 220.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Estéban Lepaul",
@@ -450,10 +473,11 @@
   {
     "n": "Federico Valverde",
     "p": "MED",
-    "a": 27,
-    "v": 90,
+    "a": 28,
+    "v": 80.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Felix Nmecha",
@@ -467,17 +491,19 @@
     "n": "Fermín López",
     "p": "MED",
     "a": 23,
-    "v": 100,
+    "v": 120.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Ferran Torres",
     "p": "DEL",
     "a": 26,
-    "v": 50,
-    "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "v": 55.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Flaco López",
@@ -491,9 +517,10 @@
     "n": "Florian Wirtz",
     "p": "MED",
     "a": 23,
-    "v": 100,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Francisco Trincão",
@@ -506,10 +533,11 @@
   {
     "n": "Franco Mastantuono",
     "p": "DEL",
-    "a": 18,
-    "v": 45,
-    "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "a": 19,
+    "v": 40.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Franco Romero",
@@ -563,17 +591,19 @@
     "n": "Gianluigi Donnarumma",
     "p": "POR",
     "a": 27,
-    "v": 45,
+    "v": 40.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/spieler-statistik/wertvollstespieler/marktwertetop/mw/spielerposition_id/1/sort/marktwert"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Giorgi Mamardashvili",
     "p": "POR",
-    "a": 25,
-    "v": 28,
+    "a": 26,
+    "v": 25.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos/Torwart/detailpos/0/altersklasse/alle/land_id/0/plus/1/page/4/sort/marktwert"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Givairo Read",
@@ -594,18 +624,20 @@
   {
     "n": "Gregor Kobel",
     "p": "POR",
-    "a": 28,
-    "v": 40,
+    "a": 29,
+    "v": 40.0,
     "league": "Alemania",
-    "source": "https://www.transfermarkt.com/bundesliga/marktwerte/pokalwettbewerb/L1"
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
   },
   {
     "n": "Harry Kane",
     "p": "DEL",
-    "a": 32,
-    "v": 60,
+    "a": 33,
+    "v": 60.0,
     "league": "Alemania",
-    "source": "https://www.transfermarkt.com/bundesliga/marktwerte/pokalwettbewerb/L1"
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
   },
   {
     "n": "Haruya Fujii",
@@ -691,9 +723,10 @@
     "n": "Jamal Musiala",
     "p": "MED",
     "a": 23,
-    "v": 100,
+    "v": 50.0,
     "league": "Alemania",
-    "source": "https://www.transfermarkt.com/bundesliga/marktwerte/pokalwettbewerb/L1"
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
   },
   {
     "n": "Jamie Leweling",
@@ -731,9 +764,10 @@
     "n": "Joan García",
     "p": "POR",
     "a": 25,
-    "v": 45,
+    "v": 45.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Joaquín Panichelli",
@@ -794,18 +828,20 @@
   {
     "n": "João Neves",
     "p": "MED",
-    "a": 21,
-    "v": 140,
+    "a": 22,
+    "v": 140.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "João Pedro",
     "p": "DEL",
-    "a": 24,
-    "v": 80,
+    "a": 25,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Juan Bezerra",
@@ -818,26 +854,29 @@
   {
     "n": "Jude Bellingham",
     "p": "MED",
-    "a": 22,
-    "v": 130,
+    "a": 23,
+    "v": 200.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Jules Koundé",
     "p": "DEF",
-    "a": 27,
-    "v": 60,
+    "a": 28,
+    "v": 50.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/pokalwettbewerb/ES1/pos//detailpos/0/altersklasse/alle/plus/1"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Julián Álvarez",
     "p": "DEL",
     "a": 26,
-    "v": 100,
+    "v": 110.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Junior Kroupi",
@@ -883,9 +922,10 @@
     "n": "Kenan Yıldız",
     "p": "DEL",
     "a": 21,
-    "v": 75,
+    "v": 75.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Kendry Páez",
@@ -907,9 +947,10 @@
     "n": "Khvicha Kvaratskhelia",
     "p": "DEL",
     "a": 25,
-    "v": 140,
+    "v": 130.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Khéphren Thuram",
@@ -930,10 +971,11 @@
   {
     "n": "Kylian Mbappé",
     "p": "DEL",
-    "a": 27,
-    "v": 180,
+    "a": 28,
+    "v": 200.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Kévin Denkey",
@@ -946,10 +988,11 @@
   {
     "n": "Lamine Yamal",
     "p": "DEL",
-    "a": 18,
-    "v": 200,
+    "a": 19,
+    "v": 250.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Lautaro Di Lollo",
@@ -962,10 +1005,11 @@
   {
     "n": "Lautaro Martínez",
     "p": "DEL",
-    "a": 28,
-    "v": 85,
+    "a": 29,
+    "v": 80.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Lautaro Rivero",
@@ -1082,10 +1126,11 @@
   {
     "n": "Martin Ødegaard",
     "p": "MED",
-    "a": 27,
-    "v": 65,
+    "a": 28,
+    "v": 80.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/martin-odegaard/news/spieler/316264"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Martinelli",
@@ -1170,10 +1215,11 @@
   {
     "n": "Michael Olise",
     "p": "DEL",
-    "a": 24,
-    "v": 150,
+    "a": 25,
+    "v": 200.0,
     "league": "Alemania",
-    "source": "https://www.transfermarkt.com/bundesliga/marktwerte/pokalwettbewerb/L1"
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
   },
   {
     "n": "Mika Godts",
@@ -1186,10 +1232,11 @@
   {
     "n": "Mile Svilar",
     "p": "POR",
-    "a": 26,
-    "v": 35,
+    "a": 27,
+    "v": 35.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Milton Delgado",
@@ -1210,18 +1257,20 @@
   {
     "n": "Moisés Caicedo",
     "p": "MED",
-    "a": 24,
-    "v": 100,
+    "a": 25,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Morgan Rogers",
-    "p": "MED",
-    "a": 23,
-    "v": 90,
+    "p": "DEL",
+    "a": 24,
+    "v": 120.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Moussa Diaby",
@@ -1242,26 +1291,29 @@
   {
     "n": "Nico Paz",
     "p": "MED",
-    "a": 21,
-    "v": 80,
+    "a": 22,
+    "v": 100.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Nicolò Barella",
     "p": "MED",
     "a": 29,
-    "v": 50,
+    "v": 45.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Nuno Mendes",
     "p": "DEF",
     "a": 24,
-    "v": 80,
+    "v": 80.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Orlando Gill",
@@ -1283,9 +1335,10 @@
     "n": "Ousmane Dembélé",
     "p": "DEL",
     "a": 29,
-    "v": 100,
+    "v": 90.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Oussama Targhalline",
@@ -1307,9 +1360,10 @@
     "n": "Pau Cubarsí",
     "p": "DEF",
     "a": 19,
-    "v": 80,
+    "v": 100.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Paul Wanner",
@@ -1322,10 +1376,11 @@
   {
     "n": "Pedri",
     "p": "MED",
-    "a": 23,
-    "v": 150,
+    "a": 24,
+    "v": 150.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Pedro",
@@ -1362,26 +1417,29 @@
   {
     "n": "Raphinha",
     "p": "DEL",
-    "a": 29,
-    "v": 70,
+    "a": 30,
+    "v": 70.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/pokalwettbewerb/ES1/pos//detailpos/0/altersklasse/alle/plus/1"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Rasmus Højlund",
     "p": "DEL",
     "a": 23,
-    "v": 60,
+    "v": 55.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Rayan Cherki",
     "p": "MED",
-    "a": 22,
-    "v": 90,
+    "a": 23,
+    "v": 110.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Reda Slim",
@@ -1419,9 +1477,10 @@
     "n": "Rodri",
     "p": "MED",
     "a": 30,
-    "v": 50,
-    "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/rodri/marktwertverlauf/spieler/357565"
+    "v": 60.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Rodrigo De Paul",
@@ -1451,9 +1510,10 @@
     "n": "Rodrygo",
     "p": "DEL",
     "a": 25,
-    "v": 45,
+    "v": 40.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Roland Sallai",
@@ -1467,9 +1527,10 @@
     "n": "Ryan Gravenberch",
     "p": "MED",
     "a": 24,
-    "v": 80,
+    "v": 65.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Rúben Neves",
@@ -1506,18 +1567,20 @@
   {
     "n": "Scott McTominay",
     "p": "MED",
-    "a": 29,
-    "v": 40,
+    "a": 30,
+    "v": 35.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Senne Lammens",
     "p": "POR",
-    "a": 23,
-    "v": 35,
+    "a": 24,
+    "v": 30.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos/Torwart/detailpos/0/altersklasse/alle/land_id/0/plus/1/page/4/sort/marktwert"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Son Heung-min",
@@ -1619,25 +1682,28 @@
     "n": "Viktor Gyökeres",
     "p": "DEL",
     "a": 28,
-    "v": 65,
+    "v": 50.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/14/altersklasse/page_view_event/plus/1/sort/page_action/aggregate/"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Vinícius Júnior",
     "p": "DEL",
-    "a": 25,
-    "v": 140,
+    "a": 26,
+    "v": 110.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Vitinha",
     "p": "MED",
     "a": 26,
-    "v": 140,
+    "v": 140.0,
     "league": "Francia",
-    "source": "https://www.transfermarkt.com/ligue-1/marktwerte/pokalwettbewerb/FR1"
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   },
   {
     "n": "Vitor Roque",
@@ -1650,10 +1716,11 @@
   {
     "n": "Wesley",
     "p": "DEF",
-    "a": 22,
-    "v": 40,
+    "a": 23,
+    "v": 45.0,
     "league": "Italia",
-    "source": "https://www.transfermarkt.com/serie-a/marktwerte/pokalwettbewerb/IT1"
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
   },
   {
     "n": "Wilfried Singo",
@@ -1667,9 +1734,10 @@
     "n": "William Saliba",
     "p": "DEF",
     "a": 25,
-    "v": 100,
+    "v": 100.0,
     "league": "Inglaterra",
-    "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/session_trace/land_id/0/plus/1"
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
   },
   {
     "n": "Xavi Espart",
@@ -1738,10 +1806,11 @@
   {
     "n": "Álex Baena",
     "p": "DEL",
-    "a": 24,
-    "v": 40,
+    "a": 25,
+    "v": 55.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026/page/2"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Álex Zendejas",
@@ -1755,9 +1824,10 @@
     "n": "Álvaro Carreras",
     "p": "DEF",
     "a": 23,
-    "v": 50,
+    "v": 40.0,
     "league": "España",
-    "source": "https://www.transfermarkt.com/laliga/marktwerte/wettbewerb/ES1/saison_id/2026"
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
   },
   {
     "n": "Áron Yaakobishvili",
@@ -1774,5 +1844,1616 @@
     "v": 28,
     "league": "Inglaterra",
     "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos/Torwart/detailpos/0/altersklasse/alle/land_id/0/plus/1/page/4/sort/marktwert"
+  },
+  {
+    "n": "Thibaut Courtois",
+    "p": "POR",
+    "a": 34,
+    "v": 14.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Jan Oblak",
+    "p": "POR",
+    "a": 33,
+    "v": 14.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Unai Simón",
+    "p": "POR",
+    "a": 29,
+    "v": 22.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Wojciech Szczęsny",
+    "p": "POR",
+    "a": 36,
+    "v": 0.7,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Emiliano Martínez",
+    "p": "POR",
+    "a": 34,
+    "v": 8.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Kepa Arrizabalaga",
+    "p": "POR",
+    "a": 32,
+    "v": 4.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Nick Pope",
+    "p": "POR",
+    "a": 34,
+    "v": 2.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mike Maignan",
+    "p": "POR",
+    "a": 31,
+    "v": 18.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "David de Gea",
+    "p": "POR",
+    "a": 36,
+    "v": 2.5,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Guglielmo Vicario",
+    "p": "POR",
+    "a": 30,
+    "v": 10.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Manuel Neuer",
+    "p": "POR",
+    "a": 40,
+    "v": 4.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lucas Chevalier",
+    "p": "POR",
+    "a": 25,
+    "v": 18.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Marc Cucurella",
+    "p": "DEF",
+    "a": 28,
+    "v": 60.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Ferland Mendy",
+    "p": "DEF",
+    "a": 31,
+    "v": 3.5,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Alejandro Grimaldo",
+    "p": "DEF",
+    "a": 31,
+    "v": 20.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "José Gayà",
+    "p": "DEF",
+    "a": 31,
+    "v": 3.5,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Joško Gvardiol",
+    "p": "DEF",
+    "a": 24,
+    "v": 75.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Rayan Aït-Nouri",
+    "p": "DEF",
+    "a": 25,
+    "v": 30.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Riccardo Calafiori",
+    "p": "DEF",
+    "a": 24,
+    "v": 70.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Piero Hincapié",
+    "p": "DEF",
+    "a": 24,
+    "v": 50.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Milos Kerkez",
+    "p": "DEF",
+    "a": 23,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Andrew Robertson",
+    "p": "DEF",
+    "a": 32,
+    "v": 6.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Luke Shaw",
+    "p": "DEF",
+    "a": 31,
+    "v": 6.5,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lewis Hall",
+    "p": "DEF",
+    "a": 22,
+    "v": 65.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Federico Dimarco",
+    "p": "DEF",
+    "a": 29,
+    "v": 40.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Leonardo Spinazzola",
+    "p": "DEF",
+    "a": 33,
+    "v": 3.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Alphonso Davies",
+    "p": "DEF",
+    "a": 26,
+    "v": 45.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "David Raum",
+    "p": "DEF",
+    "a": 28,
+    "v": 22.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lucas Hernández",
+    "p": "DEF",
+    "a": 30,
+    "v": 16.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lucas Digne",
+    "p": "DEF",
+    "a": 33,
+    "v": 5.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Trent Alexander-Arnold",
+    "p": "DEF",
+    "a": 28,
+    "v": 50.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Denzel Dumfries",
+    "p": "DEF",
+    "a": 30,
+    "v": 20.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "João Cancelo",
+    "p": "DEF",
+    "a": 32,
+    "v": 6.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Marcos Llorente",
+    "p": "DEF",
+    "a": 31,
+    "v": 18.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Héctor Bellerín",
+    "p": "DEF",
+    "a": 31,
+    "v": 2.2,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Jurriën Timber",
+    "p": "DEF",
+    "a": 25,
+    "v": 70.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Reece James",
+    "p": "DEF",
+    "a": 27,
+    "v": 50.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Malo Gusto",
+    "p": "DEF",
+    "a": 23,
+    "v": 32.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Pedro Porro",
+    "p": "DEF",
+    "a": 27,
+    "v": 50.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Jeremie Frimpong",
+    "p": "DEF",
+    "a": 26,
+    "v": 25.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Conor Bradley",
+    "p": "DEF",
+    "a": 23,
+    "v": 17.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Diogo Dalot",
+    "p": "DEF",
+    "a": 27,
+    "v": 23.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Noussair Mazraoui",
+    "p": "DEF",
+    "a": 29,
+    "v": 15.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Tino Livramento",
+    "p": "DEF",
+    "a": 24,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Aaron Wan-Bissaka",
+    "p": "DEF",
+    "a": 29,
+    "v": 15.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Giovanni Di Lorenzo",
+    "p": "DEF",
+    "a": 33,
+    "v": 6.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Nahuel Molina",
+    "p": "DEF",
+    "a": 28,
+    "v": 15.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Konrad Laimer",
+    "p": "DEF",
+    "a": 29,
+    "v": 32.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lucas Vázquez",
+    "p": "DEF",
+    "a": 35,
+    "v": 1.5,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Eric García",
+    "p": "DEF",
+    "a": 25,
+    "v": 45.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Andreas Christensen",
+    "p": "DEF",
+    "a": 30,
+    "v": 7.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Dean Huijsen",
+    "p": "DEF",
+    "a": 21,
+    "v": 60.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Antonio Rüdiger",
+    "p": "DEF",
+    "a": 33,
+    "v": 5.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Ibrahima Konaté",
+    "p": "DEF",
+    "a": 27,
+    "v": 45.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Cristian Romero",
+    "p": "DEF",
+    "a": 28,
+    "v": 30.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Robin Le Normand",
+    "p": "DEF",
+    "a": 30,
+    "v": 15.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Aymeric Laporte",
+    "p": "DEF",
+    "a": 32,
+    "v": 8.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Gabriel Magalhães",
+    "p": "DEF",
+    "a": 29,
+    "v": 75.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Virgil van Dijk",
+    "p": "DEF",
+    "a": 35,
+    "v": 12.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Ronald Araújo",
+    "p": "DEF",
+    "a": 27,
+    "v": 35.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Rúben Dias",
+    "p": "DEF",
+    "a": 29,
+    "v": 45.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Marc Guéhi",
+    "p": "DEF",
+    "a": 26,
+    "v": 70.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Abdukodir Khusanov",
+    "p": "DEF",
+    "a": 22,
+    "v": 60.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Micky van de Ven",
+    "p": "DEF",
+    "a": 25,
+    "v": 55.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Matthijs de Ligt",
+    "p": "DEF",
+    "a": 27,
+    "v": 20.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lisandro Martínez",
+    "p": "DEF",
+    "a": 28,
+    "v": 35.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Harry Maguire",
+    "p": "DEF",
+    "a": 33,
+    "v": 6.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Leny Yoro",
+    "p": "DEF",
+    "a": 21,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Levi Colwill",
+    "p": "DEF",
+    "a": 23,
+    "v": 50.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "John Stones",
+    "p": "DEF",
+    "a": 32,
+    "v": 7.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Manuel Akanji",
+    "p": "DEF",
+    "a": 31,
+    "v": 14.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Benjamin Pavard",
+    "p": "DEF",
+    "a": 30,
+    "v": 8.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bremer",
+    "p": "DEF",
+    "a": 29,
+    "v": 30.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Fikayo Tomori",
+    "p": "DEF",
+    "a": 29,
+    "v": 9.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Kim Min-jae",
+    "p": "DEF",
+    "a": 30,
+    "v": 18.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Jonathan Tah",
+    "p": "DEF",
+    "a": 30,
+    "v": 22.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Nico Schlotterbeck",
+    "p": "DEF",
+    "a": 27,
+    "v": 55.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Willian Pacho",
+    "p": "DEF",
+    "a": 25,
+    "v": 80.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Marquinhos",
+    "p": "DEF",
+    "a": 32,
+    "v": 25.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Koke",
+    "p": "MED",
+    "a": 34,
+    "v": 4.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Morten Hjulmand",
+    "p": "MED",
+    "a": 27,
+    "v": 40.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Martín Zubimendi",
+    "p": "MED",
+    "a": 27,
+    "v": 60.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Elliot Anderson",
+    "p": "MED",
+    "a": 24,
+    "v": 120.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Sandro Tonali",
+    "p": "MED",
+    "a": 26,
+    "v": 90.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Rodrigo Bentancur",
+    "p": "MED",
+    "a": 29,
+    "v": 15.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Carlos Baleba",
+    "p": "MED",
+    "a": 22,
+    "v": 60.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Amadou Onana",
+    "p": "MED",
+    "a": 25,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Wataru Endo",
+    "p": "MED",
+    "a": 33,
+    "v": 2.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Hakan Çalhanoğlu",
+    "p": "MED",
+    "a": 32,
+    "v": 13.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Manuel Locatelli",
+    "p": "MED",
+    "a": 28,
+    "v": 20.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bryan Cristante",
+    "p": "MED",
+    "a": 31,
+    "v": 7.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Joshua Kimmich",
+    "p": "MED",
+    "a": 31,
+    "v": 30.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Aleksandar Pavlović",
+    "p": "MED",
+    "a": 22,
+    "v": 100.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Emre Can",
+    "p": "MED",
+    "a": 32,
+    "v": 2.5,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Denis Zakaria",
+    "p": "MED",
+    "a": 30,
+    "v": 22.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Pierre-Emile Højbjerg",
+    "p": "MED",
+    "a": 31,
+    "v": 14.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Gavi",
+    "p": "MED",
+    "a": 22,
+    "v": 20.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Frenkie de Jong",
+    "p": "MED",
+    "a": 29,
+    "v": 20.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bernardo Silva",
+    "p": "MED",
+    "a": 32,
+    "v": 18.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Dani Ceballos",
+    "p": "MED",
+    "a": 30,
+    "v": 5.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Isco",
+    "p": "MED",
+    "a": 34,
+    "v": 3.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Pablo Barrios",
+    "p": "MED",
+    "a": 23,
+    "v": 70.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Eberechi Eze",
+    "p": "MED",
+    "a": 28,
+    "v": 50.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bruno Guimarães",
+    "p": "MED",
+    "a": 29,
+    "v": 65.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mikel Merino",
+    "p": "MED",
+    "a": 30,
+    "v": 20.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Alexis Mac Allister",
+    "p": "MED",
+    "a": 28,
+    "v": 70.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Phil Foden",
+    "p": "MED",
+    "a": 26,
+    "v": 60.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mateo Kovačić",
+    "p": "MED",
+    "a": 32,
+    "v": 8.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bruno Fernandes",
+    "p": "MED",
+    "a": 32,
+    "v": 30.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Kobbie Mainoo",
+    "p": "MED",
+    "a": 21,
+    "v": 70.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Youri Tielemans",
+    "p": "MED",
+    "a": 29,
+    "v": 35.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Xavi Simons",
+    "p": "MED",
+    "a": 23,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "James Maddison",
+    "p": "MED",
+    "a": 30,
+    "v": 17.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Conor Gallagher",
+    "p": "MED",
+    "a": 26,
+    "v": 30.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Joelinton",
+    "p": "MED",
+    "a": 30,
+    "v": 17.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Leon Goretzka",
+    "p": "MED",
+    "a": 31,
+    "v": 8.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Henrikh Mkhitaryan",
+    "p": "MED",
+    "a": 37,
+    "v": 2.5,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Luka Modrić",
+    "p": "MED",
+    "a": 41,
+    "v": 3.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Adrien Rabiot",
+    "p": "MED",
+    "a": 31,
+    "v": 18.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Kevin De Bruyne",
+    "p": "MED",
+    "a": 35,
+    "v": 5.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Lorenzo Pellegrini",
+    "p": "MED",
+    "a": 30,
+    "v": 6.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Weston McKennie",
+    "p": "MED",
+    "a": 28,
+    "v": 25.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Franck Kessié",
+    "p": "MED",
+    "a": 30,
+    "v": 10.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mario Götze",
+    "p": "MED",
+    "a": 34,
+    "v": 3.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Warren Zaïre-Emery",
+    "p": "MED",
+    "a": 20,
+    "v": 80.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Fabián Ruiz",
+    "p": "MED",
+    "a": 30,
+    "v": 30.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Karim Adeyemi",
+    "p": "DEL",
+    "a": 24,
+    "v": 40.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Takefusa Kubo",
+    "p": "DEL",
+    "a": 25,
+    "v": 18.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Giuliano Simeone",
+    "p": "DEL",
+    "a": 24,
+    "v": 40.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Antony",
+    "p": "DEL",
+    "a": 26,
+    "v": 40.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Noni Madueke",
+    "p": "DEL",
+    "a": 24,
+    "v": 50.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Estêvão",
+    "p": "DEL",
+    "a": 19,
+    "v": 75.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Pedro Neto",
+    "p": "DEL",
+    "a": 26,
+    "v": 60.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bryan Mbeumo",
+    "p": "DEL",
+    "a": 27,
+    "v": 65.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Amad Diallo",
+    "p": "DEL",
+    "a": 24,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mohammed Kudus",
+    "p": "DEL",
+    "a": 26,
+    "v": 45.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Federico Chiesa",
+    "p": "DEL",
+    "a": 29,
+    "v": 8.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Francisco Conceição",
+    "p": "DEL",
+    "a": 24,
+    "v": 30.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Paulo Dybala",
+    "p": "DEL",
+    "a": 33,
+    "v": 4.5,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Matteo Politano",
+    "p": "DEL",
+    "a": 33,
+    "v": 4.5,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Serge Gnabry",
+    "p": "DEL",
+    "a": 31,
+    "v": 15.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Nico Williams",
+    "p": "DEL",
+    "a": 24,
+    "v": 45.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Ademola Lookman",
+    "p": "DEL",
+    "a": 29,
+    "v": 30.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Gonçalo Guedes",
+    "p": "DEL",
+    "a": 30,
+    "v": 5.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Cody Gakpo",
+    "p": "DEL",
+    "a": 27,
+    "v": 75.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Bradley Barcola",
+    "p": "DEL",
+    "a": 24,
+    "v": 100.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Matheus Cunha",
+    "p": "DEL",
+    "a": 27,
+    "v": 65.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Marcus Rashford",
+    "p": "DEL",
+    "a": 29,
+    "v": 25.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Jérémy Doku",
+    "p": "DEL",
+    "a": 24,
+    "v": 75.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Sávio",
+    "p": "DEL",
+    "a": 22,
+    "v": 40.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Harvey Barnes",
+    "p": "DEL",
+    "a": 29,
+    "v": 35.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mattia Zaccagni",
+    "p": "DEL",
+    "a": 31,
+    "v": 7.5,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Noa Lang",
+    "p": "DEL",
+    "a": 27,
+    "v": 20.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Luis Díaz",
+    "p": "DEL",
+    "a": 29,
+    "v": 65.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Takumi Minamino",
+    "p": "DEL",
+    "a": 31,
+    "v": 9.0,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Endrick",
+    "p": "DEL",
+    "a": 20,
+    "v": 40.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Alexander Sørloth",
+    "p": "DEL",
+    "a": 31,
+    "v": 12.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Jonathan David",
+    "p": "DEL",
+    "a": 26,
+    "v": 25.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Gabriel Jesus",
+    "p": "DEL",
+    "a": 29,
+    "v": 15.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Mikel Oyarzabal",
+    "p": "DEL",
+    "a": 29,
+    "v": 25.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Iñaki Williams",
+    "p": "DEL",
+    "a": 32,
+    "v": 7.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Gerard Moreno",
+    "p": "DEL",
+    "a": 34,
+    "v": 2.0,
+    "league": "España",
+    "source": "https://fmag.tr/en/lig/la-liga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Hugo Ekitiké",
+    "p": "DEL",
+    "a": 24,
+    "v": 75.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Kai Havertz",
+    "p": "DEL",
+    "a": 27,
+    "v": 60.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Danny Welbeck",
+    "p": "DEL",
+    "a": 36,
+    "v": 3.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Omar Marmoush",
+    "p": "DEL",
+    "a": 27,
+    "v": 45.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Dominic Solanke",
+    "p": "DEL",
+    "a": 29,
+    "v": 22.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Richarlison",
+    "p": "DEL",
+    "a": 29,
+    "v": 10.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Benjamin Šeško",
+    "p": "DEL",
+    "a": 23,
+    "v": 65.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Nicolas Jackson",
+    "p": "DEL",
+    "a": 25,
+    "v": 55.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Tammy Abraham",
+    "p": "DEL",
+    "a": 29,
+    "v": 16.0,
+    "league": "Inglaterra",
+    "source": "https://fmag.tr/en/lig/premier-league",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Marcus Thuram",
+    "p": "DEL",
+    "a": 29,
+    "v": 50.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Randal Kolo Muani",
+    "p": "DEL",
+    "a": 28,
+    "v": 28.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Moise Kean",
+    "p": "DEL",
+    "a": 26,
+    "v": 30.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Gonçalo Ramos",
+    "p": "DEL",
+    "a": 25,
+    "v": 50.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Donyell Malen",
+    "p": "DEL",
+    "a": 27,
+    "v": 65.0,
+    "league": "Italia",
+    "source": "https://fmag.tr/en/lig/serie-a",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Serhou Guirassy",
+    "p": "DEL",
+    "a": 30,
+    "v": 28.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Christopher Nkunku",
+    "p": "DEL",
+    "a": 29,
+    "v": 25.0,
+    "league": "Alemania",
+    "source": "https://fmag.tr/en/lig/bundesliga",
+    "date": "2026-12-30"
+  },
+  {
+    "n": "Olivier Giroud",
+    "p": "DEL",
+    "a": 40,
+    "v": 0.8,
+    "league": "Francia",
+    "source": "https://fmag.tr/en/lig/ligue-1",
+    "date": "2026-12-30"
   }
 ]
