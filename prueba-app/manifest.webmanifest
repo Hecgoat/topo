@@ -1,6 +1,6 @@
 {
- "name": "Topo (prueba)",
- "short_name": "Topo prueba",
+ "name": "Topo",
+ "short_name": "Topo",
  "description": "Juegos de fútbol con amigos.",
  "lang": "es",
  "start_url": "./",

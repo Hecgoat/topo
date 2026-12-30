@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- App instalable --><meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo prueba"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!-- App instalable -->
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="app.js" defer></script>
-<title>Carrera · TOPO</title>
+<title>Carrera · Crea tu futbolista | Topo</title>
+<meta name="description" content="Crea tu futbolista y vive su carrera desde la cantera: partidos por decisiones, fichajes, Mundiales y Balón de Oro. Gratis y sin descargar nada.">
+<link rel="canonical" href="https://hecgoat.github.io/topo/carrera.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Topo"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Carrera · Crea tu futbolista | Topo"><meta property="og:description" content="Crea tu futbolista y vive su carrera desde la cantera: partidos por decisiones, fichajes, Mundiales y Balón de Oro. Gratis y sin descargar nada."><meta property="og:url" content="https://hecgoat.github.io/topo/carrera.html">
+<meta property="og:image" content="https://hecgoat.github.io/topo/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Topo: juegos de fútbol con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Modo Carrera de Topo: creas un futbolista con país, posición y pierna hábil y vives su carrera desde los 17 hasta los 41 años como máximo. Cada temporada eliges cómo entrenar, respondes a eventos con consecuencias, tomas decisiones tácticas en partidos simulados y tandas de penales, disputas Mundiales y finales y compites por el Balón de Oro. Al retirarte ves un resumen con títulos y portadas de periódico para compartir. Parecido a un simulador de carrera futbolística de decisiones.">
 <style>
 :root{color-scheme:dark;--bg:#030705;--card:#0f1813;--card2:#14201a;--ink:#f3f6f2;--soft:#9aaba1;--line:#22312a;--fill:#1a2620;--blue:#0a84ff;--red:#ff3b30;--gold:#ffd60a;--green:#30d158;--paper:#f3f1ea}
@@ -63,8 +69,8 @@ a{color:inherit}
 
 </style>
 </head>
-<script src="sesion.js?v=3"></script>
-<body><script async src="escudos-prev.js" onload="window.__car?.refreshBadges()"></script><script async src="football-reference.js"></script>
+<script src="sesion.js?v=4"></script>
+<body>
 <div id="scene" aria-hidden="true"></div>
 
 <style>
@@ -611,7 +617,9 @@ const OPEN_NAMES={
 };
 const openName=n=>OPEN_NAMES[n]||n;
 let referencePromise;
-function referenceSnapshot(){return referencePromise||(referencePromise=(window.__TOPO_REFERENCE?Promise.resolve(window.__TOPO_REFERENCE):timedJSON('football-reference.json',3500)).catch(e=>{referencePromise=null;throw e}))}
+// El calendario de referencia pesa 280 KB: se pide solo cuando empieza una temporada.
+const referenceScript=()=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src='football-reference.js';e.onload=()=>window.__TOPO_REFERENCE?ok(window.__TOPO_REFERENCE):ko(Error('vacío'));e.onerror=()=>ko(Error('sin calendario'));document.head.append(e)});
+function referenceSnapshot(){return referencePromise||(referencePromise=(window.__TOPO_REFERENCE?Promise.resolve(window.__TOPO_REFERENCE):referenceScript().catch(()=>timedJSON('football-reference.json',3500))).catch(e=>{referencePromise=null;throw e}))}
 async function timedJSON(url,ms){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{signal:ac.signal,cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
 function normalizeOpen(league,y,data,origin){
  const now=new Date(), actual=now.getUTCFullYear()-(!['bra','arg','col','jpn'].includes(league)&&now.getUTCMonth()<6?1:0),year=Number(y.slice(0,4));
@@ -651,16 +659,14 @@ const logoLists={},logoPending={},logoFailed={};
 function logoId(n){const c=CLUB(n);if(!c)return null;const real=realData();const local=real&&club()?.l===c.l?findReal(real,n):null;return (local?.id>0?local.id:null)||findReal({teams:logoLists[c.l]||logoSeed[c.l]||[]},n)?.id||null}
 function badgeImg(id,n){
  const file=ESCUDOS[n],remote=Number.isInteger(id)&&id>0?'https://media.api-sports.io/football/teams/'+id+'.png':'';
- // The asynchronous bundle can still be in flight when restoring a saved match.
- const local=file&&window.__E?.[file];
- const primary=local?'data:image/webp;base64,'+local:remote,fallback=remote;
+ const primary=file?'escudos/'+file+'.webp':remote,fallback=remote;
  if(!primary)return '';
  return `<img src="${esc(primary)}" data-alt-src="${primary!==fallback?esc(fallback):''}" alt="" decoding="async" onload="this.parentElement?.classList.add('has-logo')" onerror="if(this.dataset.altSrc){this.src=this.dataset.altSrc;this.dataset.altSrc=''}else{this.parentElement?.classList.remove('has-logo');this.remove()}" title="${esc(n)}">`;
 }
 function clubBadge(n,id){const c=CLUB(n),i=id||logoId(n);return `<span class="club-badge" data-club="${esc(n)}" style="--bc:${c?.c||'#53656b'}"><span class="logo-fallback">${esc(n.slice(0,2).toUpperCase())}</span>${badgeImg(i,n)}</span>`}
 function hydrateClubBadges(root){
  const els=[...root.querySelectorAll('.club-badge[data-club]')];const needed=new Set();
- for(const e of els){if(e.querySelector('img'))continue;const n=e.dataset.club,c=CLUB(n);if(!c)continue;const id=logoId(n);if(id||window.__E?.[ESCUDOS[n]]){e.insertAdjacentHTML('beforeend',badgeImg(id,n));continue}if(!ESCUDOS[n]&&!logoSeed[c.l]&&!logoLists[c.l])needed.add(c.l)}
+ for(const e of els){if(e.querySelector('img'))continue;const n=e.dataset.club,c=CLUB(n);if(!c)continue;const id=logoId(n);if(id||ESCUDOS[n]){e.insertAdjacentHTML('beforeend',badgeImg(id,n));continue}if(!ESCUDOS[n]&&!logoSeed[c.l]&&!logoLists[c.l])needed.add(c.l)}
  for(const l of needed){if(logoPending[l]||logoFailed[l]>Date.now())continue;const cached=store.get('clublogos:'+l,null);if(cached?.teams?.length&&Date.now()-cached.ts<7*86400000){logoLists[l]=cached.teams;hydrateClubBadges(root);continue}
  logoPending[l]=true;fetch('/api/football?league='+encodeURIComponent(l)+'&kind=teams').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d.teams?.length)throw Error('empty');logoLists[l]=d.teams;store.set('clublogos:'+l,{teams:d.teams,ts:Date.now()});hydrateClubBadges(root)}).catch(()=>{logoFailed[l]=Date.now()+300000}).finally(()=>{delete logoPending[l]})}
 }
@@ -2618,7 +2624,7 @@ STEPS.end.after=()=>{
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 // Exponer para pruebas automáticas
-window.__car={BUILD,simPartido,elegirClaves,compacta,clubBadge,exportCareer,validSave,save,traits,looks,playCtx,matchDecision,planOf,refreshBadges:()=>{const root=document;for(const e of root.querySelectorAll('.club-badge[data-club]')){const n=e.dataset.club;if(!window.__E?.[ESCUDOS[n]])continue;const img=e.querySelector('img');if(img?.src.startsWith('data:'))continue;if(img){img.remove();e.classList.remove('has-logo')}e.insertAdjacentHTML('beforeend',badgeImg(logoId(n),n))}hydrateClubBadges(root)},AUTO,BALON,absent,injure,leagueFinish,CN,matchPlay,matchContinue,matchScene,JUGADAS,winterLoanTarget,acceptWinterLoan,get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance,life,DAILY,TRAIN,weeklyStart,weekSteps,weeklySelected,weekMatchStep,matchInit,matchAuto,finalizeMatch,chooseTraining,trainChoice,dailyPick,dailyChoice,director,directorPrepare,directorChoice,directorBefore,directorResult,leagueRanks,hubHTML,hubRun,drillOptions,clipRecord,feedback,weekPrep,choosePrep,prepHTML,applyMatchPrep,STORIES,leagueState,normalizeOpen,loadOpenLeague};
+window.__car={BUILD,simPartido,elegirClaves,compacta,clubBadge,exportCareer,validSave,save,traits,looks,playCtx,matchDecision,planOf,refreshBadges:()=>{const root=document;hydrateClubBadges(root)},AUTO,BALON,absent,injure,leagueFinish,CN,matchPlay,matchContinue,matchScene,JUGADAS,winterLoanTarget,acceptWinterLoan,get S(){return S},set S(v){S=v},STEPS,simSeason,endSeason,nextSeason,begin,finish,scoreOf,verdict,EVS,CL,LG,NAT,render,advance,life,DAILY,TRAIN,weeklyStart,weekSteps,weeklySelected,weekMatchStep,matchInit,matchAuto,finalizeMatch,chooseTraining,trainChoice,dailyPick,dailyChoice,director,directorPrepare,directorChoice,directorBefore,directorResult,leagueRanks,hubHTML,hubRun,drillOptions,clipRecord,feedback,weekPrep,choosePrep,prepHTML,applyMatchPrep,STORIES,leagueState,normalizeOpen,loadOpenLeague};
 render();
 }
 </script>

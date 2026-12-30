@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- App instalable --><meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo prueba"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!-- App instalable -->
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><meta name="theme-color" content="#030705"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Topo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="app.js" defer></script>
-<title>Adivina el jugador · TOPO</title>
+<title>Adivina el jugador · Juego de fútbol | Topo</title>
+<meta name="description" content="El Topo piensa en un futbolista y solo responde sí o no. Pregunta por su país, posición, época y clubes, y adivínalo con el menor número de preguntas.">
+<link rel="canonical" href="https://hecgoat.github.io/topo/adivina.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Topo"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Adivina el jugador · Juego de fútbol | Topo"><meta property="og:description" content="El Topo piensa en un futbolista y solo responde sí o no. Pregunta por su país, posición, época y clubes, y adivínalo con el menor número de preguntas."><meta property="og:url" content="https://hecgoat.github.io/topo/adivina.html">
+<meta property="og:image" content="https://hecgoat.github.io/topo/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Topo: juegos de fútbol con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Juego de fútbol Adivina el jugador de Topo: el Topo piensa en un futbolista conocido y tú le haces preguntas que solo responde con sí o no, sobre su país, posición, época y clubes. Se van descubriendo cinco datos del jugador y gana más puntos quien lo adivina con menos preguntas. Tiene reto diario igual para todos, partida libre y modo con amigos en un mismo celular. Parecido a Akinator al revés o a un juego de veinte preguntas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fuentes/archivo.woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';src:url(fuentes/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
 <style>
 :root{color-scheme:dark;--bg:#030705;--card:#0f1813;--card2:#14201a;--ink:#f3f6f2;--soft:#9aaba1;--line:#22312a;--fill:#1a2620;--red:#ff3b30;--green:#30d158;--lime:#d2fc61}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -26,7 +32,7 @@ a{color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 .muted{color:var(--soft)}
 </style>
-<script src="sesion.js?v=3"></script>
+<script src="sesion.js?v=4"></script>
 </head>
 <body>
 
@@ -337,7 +343,7 @@ SCR.play=()=>{const g=S.g,T=target(g);
  <div class="meter"><span>Preguntas <b>${g.q}/${MAXQ}</b></span><span>Puntos posibles <b>${Math.max(10,110-g.q*6-g.wrong*8-g.hints*12)}</b></span></div><div class="facts">${facts}</div>
  <div class="chat" id="chat" aria-label="Historial">${chat}</div>
  <div class="ask"><div class="sug" id="sug">${sugg.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
- <form class="inrow" id="f" autocomplete="off"><input id="qi" placeholder="Pregúntale al Topo: ¿Ganó la Champions?" enterkeyhint="send" aria-label="Tu pregunta"><button>Preguntar</button></form>
+ <form class="inrow" id="f" autocomplete="off"><input id="qi" maxlength="140" placeholder="Pregúntale al Topo: ¿Ganó la Champions?" enterkeyhint="send" aria-label="Tu pregunta"><button>Preguntar</button></form>
  <div class="tools"><button id="hint">Pista (−12)</button><button id="give">Rendirme</button></div></div>`};
 function suggestions(g){const k=g.known,s=[];
  if(!k.cont&&!k.pais)s.push('¿Es europeo?','¿Es sudamericano?');
