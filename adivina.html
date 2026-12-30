@@ -141,8 +141,8 @@ a{color:inherit}
 @keyframes hmm{50%{transform:rotate(-3deg)}}
 </style>
 
-<script src="jugadores.js"></script>
-<script src="datos-extra.js"></script>
+<script src="jugadores.js?v=2"></script>
+<script src="datos-extra.js?v=2"></script>
 <script src="mascota/topo-svg.js"></script>
 <script>
 {
@@ -158,7 +158,7 @@ const mas=(pose,cls='mas')=>`<div class="${cls}">${topoSVG(pose,{anim:true,id:po
 
 // ================= Jugadores (solo conocidos) =================
 const ALL=RAW.trim().split('\n').map((l,i)=>{const[n,c,p,L,cl]=l.split(';');return{i,n,c,p,leg:L==='1',cl:cl.split('|')}});
-const POOL=ALL.filter(p=>KNOWN(p)&&p.cl.length>=2);
+const POOL=ALL.filter(KNOWN);
 const POSN={POR:'Portero',DEF:'Defensa',MED:'Centrocampista',DEL:'Delantero'};
 
 // ================= Diccionarios para entender las preguntas =================
@@ -225,7 +225,7 @@ function answer(qRaw,T){
  let t=norm(qRaw);if(!t)return {kind:'info',text:'Escribe una pregunta.'};
  const rr=rulesAnswer(t);if(rr)return {kind:'info',rules:1,text:rr};
  // 1. ¿Intenta adivinar con el nombre completo?
- const full=POOL.filter(p=>t.includes(norm(p.n))).sort((a,b)=>b.n.length-a.n.length)[0];
+ const full=ALL.filter(p=>hasPhrase(t,norm(p.n))).sort((a,b)=>b.n.length-a.n.length)[0];
  if(full)return full.i===T.i?{kind:'win'}:{kind:'wrong',text:`No, no es ${full.n}.`};
  const conds=[];
  // Títulos: solo si pregunta si lo ganó
@@ -281,9 +281,10 @@ function answer(qRaw,T){
  if(num){const n={uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8}[num[2]]??+num[2],k=new Set(T.cl).size;conds.push({f:'n',ok:num[1]==='mas'?k>n:k<n})}
  if(conds.length){const ok=conds.every(c=>c.ok);return {kind:ok?'yes':'no',conds,facts:ok?conds:conds.filter(c=>c.f==='epoca'),text:ok?'Sí.':'No.'}}
  // 6. ¿Adivina por apellido?
- const byS=POOL.filter(p=>{const s=surname(p.n);return s.length>=4&&hasWord(t,s)});
+ const nombre=t.replace(/^(y )?(si )?(es|sera|seria|creo que es|se llama|el jugador es)\s+/,'');let byS=POOL.filter(p=>{const s=surname(p.n);return s.length>=4&&hasWord(t,s)});
+ if(!byS.length&&nombre.split(' ').length<=3&&nombre.length>=4)byS=buscaNombre(nombre,POOL).slice(0,6);
  if(byS.length===1)return byS[0].i===T.i?{kind:'win'}:{kind:'wrong',text:`No, no es ${byS[0].n}.`};
- if(byS.length>1)return byS.some(p=>p.i===T.i)?{kind:'info',text:'Hay varios con ese apellido. Dime el nombre completo.'}:{kind:'wrong',text:'No, no es ninguno con ese apellido.'};
+ if(byS.length>1)return {kind:'info',text:`Hay varios que encajan: ${byS.slice(0,6).map(p=>p.n).join(', ')}. ¿Cuál dices?`};
  return {kind:'info',text:'Esa no la entiendo. Pregúntame por su país, posición, época, clubes, ligas, títulos o si es zurdo. Para adivinar, escribe su nombre.'}}
 
 // Los cinco datos del jugador
@@ -295,9 +296,9 @@ const MAXQ=20;
 const pointsOf=g=>g.won?Math.max(10,110-g.q*6-g.wrong*8-g.hints*12):0;
 
 // ================= Estado =================
-let S={scr:'home',f:0,g:null,party:null};
-const pickPlayer=(seed,f)=>{const pool=POOL.filter(p=>f===0||(f===1?p.leg:!p.leg));return pool[Math.floor(rng(seed)()*pool.length)]};
-function newGame(kind,seed){const T=pickPlayer(seed,kind==='diario'?0:S.f);return {kind,seed,t:T.i,log:[],q:0,wrong:0,hints:0,known:{},club:null,won:false,over:false}}
+let S={scr:'home',f:2,g:null,party:null};
+const pickPlayer=(seed,f)=>{const pool=POOL.filter(p=>FAMOSO(p)&&(f===0||(f===1?p.leg:!p.leg)));return pool[Math.floor(rng(seed)()*pool.length)]};
+function newGame(kind,seed){const T=pickPlayer(seed,kind==='diario'?2:S.f);return {kind,seed,t:T.i,log:[],q:0,wrong:0,hints:0,known:{},club:null,won:false,over:false}}
 const target=g=>ALL[g.t];
 
 // ================= Pantallas =================

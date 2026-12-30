@@ -193,3 +193,11 @@ Pendiente fuera del código: restringir la clave de API por dominio y activar Ap
 - Carrera: los escudos y el calendario ya no se cargan enteros al abrir; cada escudo es un archivo suelto en escudos/.
 - La letra Archivo se sirve desde la propia web, sin pedirla a Google. Fotos e íconos más ligeros.
 - Botón «Jugar ahora» en la portada. Límites de longitud en los campos y freno al crear salas o probar códigos.
+
+## Jugadores más conocidos y buscador de nombres
+- Topo y Adivina: el futbolista secreto sale de una lista de 353 famosos (233 actuales y 120 leyendas; FAMOSOS en jugadores.js). De entrada salen los actuales.
+- Precio XI: 254 conocidos, casi todos de las cinco grandes ligas, con valores de diciembre de 2026. Los demás solo salen si faltan jugadores.
+- Arreglado: al escribir mal un nombre una vez, Topo rechazaba después el correcto. Tampoco se borra ya lo escrito si llega algo de la sala.
+- Se acepta apellido, apodo, sin tildes, nombre completo o una letra mal, con sugerencias para tocar.
+- Adivina: antes no reconocía a quienes solo han jugado en un club (Lamine Yamal, Saka, Gavi…) y tomaba «rojo» por Jô.
+- Clubes al día, campeones del Mundial y la Champions de 2026 y Balón de Oro de Kane.

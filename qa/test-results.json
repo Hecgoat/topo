@@ -7,9 +7,9 @@
       "issues": {},
       "metrics": {
         "rounds": 500,
-        "ties_resolved": 26,
         "rejoins_ok": 100,
-        "double": 185
+        "double": 185,
+        "ties_resolved": 28
       }
     },
     "Intruso": {
@@ -30,7 +30,7 @@
       "issues": {},
       "metrics": {
         "questions": 1000,
-        "ties_resolved": 15
+        "ties_resolved": 16
       }
     },
     "Reto": {
@@ -42,7 +42,7 @@
         "wins": 86,
         "attempts": 381,
         "losses": 14,
-        "long_careers": 5
+        "long_careers": 4
       }
     },
     "Carrera": {
@@ -51,17 +51,17 @@
       "errors": {},
       "issues": {},
       "metrics": {
-        "decisions": 4075,
+        "decisions": 4081,
         "player_seasons": 1400,
         "finished": 100,
-        "grade_A": 21,
+        "grade_B": 75,
         "phase_start": 100,
         "phase_story": 2100,
         "phase_result": 700,
         "phase_event": 600,
-        "phase_match": 575,
-        "grade_B": 70,
-        "grade_C": 9
+        "phase_match": 581,
+        "grade_A": 19,
+        "grade_C": 6
       }
     },
     "Sala_Intruso": {
